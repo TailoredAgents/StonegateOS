@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { WinterSaleSnapshotSchema } from "@myst-os/sdk";
-import { activeWinterSale, winterServiceDateAllowed } from "@/lib/winter-sale";
+import { winterServiceDateAllowed } from "@/lib/winter-sale";
 import { NextResponse } from "next/server";
 import { DateTime } from "luxon";
 import { nanoid } from "nanoid";
@@ -395,12 +395,6 @@ export async function POST(request: NextRequest): Promise<Response> {
 
   try {
     const result = await db.transaction(async (tx) => {
-      if (!instantQuoteId && (await activeWinterSale(tx, now, contactId)))
-        throw new InstantQuoteHandoffFailure(
-          "instant_quote_relationship_missing",
-          "Book from a reviewed sale quote or an instant quote so the customer's exact offer is saved with the job.",
-          409,
-        );
       await acquireScheduleConflictLock(tx);
       let resolvedPropertyId = propertyId;
       let resolvedLeadId: string | null = null;

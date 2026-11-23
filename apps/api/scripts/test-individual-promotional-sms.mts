@@ -748,6 +748,30 @@ try {
   pass(
     "MCP-only owner test plus five sequential exact-text sends; each inbound reply shares its outbound thread; retries add zero sends; no per-action dashboard approvals",
   );
+  // Normal staff booking must work even while private and public offers exist.
+  assert.equal(
+    (await activeWinterSale(getDb(), new Date(), recipientIds[0]))?.basisPoints,
+    3000,
+  );
+  assert.equal((await activeWinterSale(getDb()))?.basisPoints, 4000);
+  const manualBooking = await http("/api/admin/booking/book", {
+    contactId: recipientIds[0],
+    startAt: new Date(now.getTime() + 35 * 86400_000).toISOString(),
+    durationMinutes: 60,
+    services: ["junk_removal"],
+    quotedTotalCents: 12345,
+  });
+  assert.equal(manualBooking["ok"], true);
+  assert.equal(manualBooking["instantQuoteId"], null);
+  const [bookedJob] = await db<
+    { contact_id: string; quoted_total_cents: number }[]
+  >`
+    select contact_id,quoted_total_cents from appointments where id=${id(manualBooking["appointmentId"])}`;
+  assert.equal(bookedJob?.contact_id, recipientIds[0]);
+  assert.equal(bookedJob?.quoted_total_cents, 12345);
+  pass(
+    "Normal staff booking succeeds without an instant quote despite active 30%/40% offers and preserves the staff-entered price",
+  );
   const proof = {
     fictionalOnly: true,
     delegatedFive: fiveReceipts,
