@@ -83,7 +83,7 @@ export async function invokeAgentRoute(
       if (value !== undefined && value !== null)
         form.append(
           key,
-          typeof value === "object" ? JSON.stringify(value) : String(value),
+          typeof value === "string" ? value : JSON.stringify(value),
         );
     }
     let bytes = 0;

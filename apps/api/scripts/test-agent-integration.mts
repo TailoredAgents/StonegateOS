@@ -415,18 +415,18 @@ try {
   assert.equal(expenseRow?.n, 1);
   const posted = (await check("owner_api_write", {
     operation: "POST /api/admin/expenses/[expenseId]/post",
-    params: { expenseId: expenseRow!.id },
-    expectedVersion: String(expenseRow!.version),
+    params: { expenseId: expenseRow.id },
+    expectedVersion: String(expenseRow.version),
     requestKey: `owner-post-${randomUUID()}`,
   })) as { status: string };
   assert.equal(posted.status, "succeeded", JSON.stringify(posted));
   const [postedRow] = await sql<
     { lifecycle_status: string }[]
-  >`select lifecycle_status from expenses where id=${expenseRow!.id}`;
+  >`select lifecycle_status from expenses where id=${expenseRow.id}`;
   assert.equal(postedRow?.lifecycle_status, "posted");
   const [audit] = await sql<
     { actor_type: string; actor_label: string }[]
-  >`select actor_type,actor_label from audit_logs where entity_id=${expenseRow!.id} and action='expense.posted'`;
+  >`select actor_type,actor_label from audit_logs where entity_id=${expenseRow.id} and action='expense.posted'`;
   assert.equal(audit?.actor_type, "worker");
   assert(audit?.actor_label.includes(grant.id));
   const csv = (await check("owner_api_read", {

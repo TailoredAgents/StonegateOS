@@ -48,9 +48,7 @@ export const AGENT_CATALOG: CatalogTool[] = [
     permissions: [],
     approval: false,
     ownerApi: true,
-    load: async () => {
-      throw new Error("Select an owner API operation");
-    },
+    load: () => Promise.reject(new Error("Select an owner API operation")),
   },
   {
     name: "owner_api_write",
@@ -61,9 +59,7 @@ export const AGENT_CATALOG: CatalogTool[] = [
     permissions: [],
     approval: true,
     ownerApi: true,
-    load: async () => {
-      throw new Error("Select an owner API operation");
-    },
+    load: () => Promise.reject(new Error("Select an owner API operation")),
   },
   tool(
     "promotional_sms_import",
@@ -465,7 +461,10 @@ export const ToolInputSchema = z
               .string()
               .min(1)
               .max(240)
-              .regex(/^[^\\/\x00-\x1f]+$/),
+              .regex(/^[^\\/]+$/)
+              .refine((value) =>
+                [...value].every((char) => char.charCodeAt(0) >= 32),
+              ),
             contentType: z
               .string()
               .max(120)

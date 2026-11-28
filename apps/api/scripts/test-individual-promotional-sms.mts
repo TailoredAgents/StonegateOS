@@ -681,7 +681,7 @@ try {
     action: "import",
     reviewHash: fiveDry["reviewHash"],
   });
-  const initialProviderCount = providerCalls.length;
+  const initialProviderCount = Number(providerCalls.length);
   await delegatedWrite("campaigns_command", {
     action: "test",
     campaignId: delegatedCampaignId,

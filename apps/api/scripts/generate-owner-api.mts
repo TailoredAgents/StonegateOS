@@ -83,24 +83,26 @@ for (const file of files) {
         : null;
     if (!absolute || !fs.existsSync(absolute)) continue;
     const imported = fs.readFileSync(absolute, "utf8").replaceAll("\r\n", "\n");
-    const module = ts.createSourceFile(
+    const importedSource = ts.createSourceFile(
       absolute,
       imported,
       ts.ScriptTarget.Latest,
       true,
     );
-    const pieces = module.statements.filter(
+    const pieces = importedSource.statements.filter(
       (n) =>
         (ts.isVariableStatement(n) &&
-          /Schema|QUERY_KEYS|ALLOWED_|MAX_|MIN_/.test(n.getText(module))) ||
+          /Schema|QUERY_KEYS|ALLOWED_|MAX_|MIN_/.test(
+            n.getText(importedSource),
+          )) ||
         ((ts.isFunctionDeclaration(n) ||
           ts.isTypeAliasDeclaration(n) ||
           ts.isInterfaceDeclaration(n)) &&
           /^(parse|validate)|Schema|Input$|Query$/.test(
-            n.name?.getText(module) ?? "",
+            n.name?.getText(importedSource) ?? "",
           )),
     );
-    const reference = pieces.map((n) => n.getText(module)).join("\n\n");
+    const reference = pieces.map((n) => n.getText(importedSource)).join("\n\n");
     if (reference) contracts[specifier] = reference;
   }
   references[apiPath] = { source, validation: contracts };
