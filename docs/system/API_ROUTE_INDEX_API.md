@@ -1,8 +1,8 @@
 # API Route Index (apps/api)
 
-Generated from source. Fingerprint: `60173bccf8bc6289`.
+Generated from source. Fingerprint: `b3160ad0fba13d28`.
 
-Routes discovered: 496
+Routes discovered: 497
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -305,6 +305,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST, OPTIONS | `/api/junk-quote/book` | `apps/api/app/api/junk-quote/book/route.ts` |
 | POST, OPTIONS | `/api/junk-quote/hold` | `apps/api/app/api/junk-quote/hold/route.ts` |
 | POST, OPTIONS | `/api/junk-quote` | `apps/api/app/api/junk-quote/route.ts` |
+| POST | `/api/mcp/download` | `apps/api/app/api/mcp/download/route.ts` |
 | GET | `/api/mcp/media/[messageId]/[index]` | `apps/api/app/api/mcp/media/[messageId]/[index]/route.ts` |
 | GET | `/api/mcp/recordings/[id]` | `apps/api/app/api/mcp/recordings/[id]/route.ts` |
 | GET, POST | `/api/mcp` | `apps/api/app/api/mcp/route.ts` |

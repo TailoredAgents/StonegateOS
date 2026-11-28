@@ -1,6 +1,6 @@
 # Outbox Event Index
 
-Generated from production TypeScript sources. Fingerprint: `7cb78c0686601b20`.
+Generated from production TypeScript sources. Fingerprint: `34789db6fd7747ae`.
 
 Literal event types discovered: 80
 
@@ -18,7 +18,7 @@ Outbox events are durable asynchronous jobs stored in `outbox_events`. This inde
 | `contact.alert` | `apps/api/src/lib/inbox.ts:463` | `apps/api/src/lib/outbox-processor.ts:5718` |
 | `crm.reminder.sms` | `apps/api/app/api/admin/crm/reminders/[taskId]/route.ts:371`<br>`apps/api/app/api/admin/crm/reminders/route.ts:335`<br>`apps/api/app/api/admin/outbound/bulk/route.ts:118` | `apps/api/src/lib/outbox-processor.ts:6243` |
 | `estimate.reminder` | `apps/api/src/lib/notifications.ts:645`<br>`apps/api/src/lib/outbox-processor.ts:3372` | `apps/api/src/lib/outbox-processor.ts:6762` |
-| `estimate.requested` | `apps/api/app/api/admin/booking/book/route.ts:784`<br>`apps/api/src/lib/quote-scheduling.ts:1151` | `apps/api/src/lib/outbox-processor.ts:4836` |
+| `estimate.requested` | `apps/api/app/api/admin/booking/book/route.ts:778`<br>`apps/api/src/lib/quote-scheduling.ts:1151` | `apps/api/src/lib/outbox-processor.ts:4836` |
 | `estimate.rescheduled` | `apps/api/app/api/web/appointments/[id]/reschedule/route.ts:423` | `apps/api/src/lib/outbox-processor.ts:5018` |
 | `estimate.status_changed` | `apps/api/app/api/appointments/[id]/convert/route.ts:1073`<br>`apps/api/app/api/appointments/[id]/status/route.ts:1688`<br>`apps/api/app/api/portal/v2/jobs/[jobId]/cancel/route.ts:758` | `apps/api/src/lib/outbox-processor.ts:5186` |
 | `expense.receipt.analyze` | `apps/api/src/lib/expense-receipt-captures.ts:686` | `apps/api/src/lib/outbox-processor.ts:4085` |
@@ -72,7 +72,7 @@ Outbox events are durable asynchronous jobs stored in `outbox_events`. This inde
 | `partner.payment.settled` | Not found by literal scan | `apps/api/src/lib/outbox-processor.ts:3888` |
 | `partner.proof.prepare` | `apps/api/app/api/portal/v2/jobs/[jobId]/proof/packages/route.ts:153`<br>`apps/api/src/lib/partner-document-scan.ts:232`<br>`apps/api/src/lib/partner-job-lifecycle.ts:164` | `apps/api/src/lib/outbox-processor.ts:3836` |
 | `partner.proof.ready` | `apps/api/src/lib/partner-completion-record.ts:439` | `apps/api/src/lib/outbox-processor.ts:3891` |
-| `pipeline.auto_stage_change` | `apps/api/app/api/admin/booking/book/route.ts:816`<br>`apps/api/app/api/appointments/[id]/convert/route.ts:1036`<br>`apps/api/app/api/brush-quote/route.ts:818` | Not found by literal scan |
+| `pipeline.auto_stage_change` | `apps/api/app/api/admin/booking/book/route.ts:810`<br>`apps/api/app/api/appointments/[id]/convert/route.ts:1036`<br>`apps/api/app/api/brush-quote/route.ts:818` | Not found by literal scan |
 | `quote.accepted_and_booked.v2` | `apps/api/src/lib/quote-v2-scheduling-service.ts:1659`<br>`apps/api/src/lib/quote-v2-scheduling-service.ts:1664` | `apps/api/src/lib/outbox-processor.ts:5133`<br>`apps/api/src/lib/quote-v2-outbox-worker.ts:709` |
 | `quote.change_requested` | `apps/api/app/api/public/quotes/[token]/changes/route.ts:368` | Not found by literal scan |
 | `quote.change_requested.v2` | `apps/api/src/lib/quote-v2-public-service.ts:1128`<br>`apps/api/src/lib/quote-v2-public-service.ts:673`<br>`apps/api/src/lib/quote-v2-public-service.ts:907` | `apps/api/src/lib/outbox-processor.ts:5130`<br>`apps/api/src/lib/quote-v2-outbox-worker.ts:683` |
