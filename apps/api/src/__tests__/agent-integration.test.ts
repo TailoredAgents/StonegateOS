@@ -16,8 +16,78 @@ import {
   bindIntegrationContext,
 } from "@/lib/agent-integration-context";
 import { normalizedMatchPhone, RecordsSchema } from "@/lib/agent-records";
+import { discoverOwnerApi, OwnerApiDiscoverSchema } from "@/lib/owner-api";
+import { resolvePermissionContext } from "@/lib/permissions";
 
 describe("agent integration boundaries", () => {
+  it("discovers owner financial operations and routes reads/writes only to registered handlers", () => {
+    const discovered = discoverOwnerApi(
+      OwnerApiDiscoverSchema.parse({ search: "expenses" }),
+    );
+    expect("total" in discovered && discovered.total).toBeGreaterThan(20);
+    const read = catalogTool(
+      "owner_api_read",
+      ToolInputSchema.parse({ operation: "GET /api/revenue/summary" }),
+    );
+    expect(read.path).toBe("/api/revenue/summary");
+    expect(read.ownerApi).toBe(true);
+    expect(() =>
+      catalogTool(
+        "owner_api_read",
+        ToolInputSchema.parse({ operation: "POST /api/admin/expenses" }),
+      ),
+    ).toThrow();
+    expect(() =>
+      catalogTool(
+        "owner_api_write",
+        ToolInputSchema.parse({
+          operation: "POST /api/admin/agent-integrations",
+        }),
+      ),
+    ).toThrow();
+    expect(() =>
+      catalogTool(
+        "owner_api_read",
+        ToolInputSchema.parse({ operation: "GET https://example.com" }),
+      ),
+    ).toThrow();
+    expect(() =>
+      catalogTool(
+        "owner_api_read",
+        ToolInputSchema.parse({
+          operation: "GET /api/admin/expenses/[expenseId]/receipt",
+        }),
+      ),
+    ).toThrow();
+    expect(() =>
+      catalogTool(
+        "owner_api_read",
+        ToolInputSchema.parse({
+          operation: "GET /api/revenue/summary",
+          params: { extra: "untrusted" },
+        }),
+      ),
+    ).toThrow();
+  });
+  it("preserves owner delegation without pretending the agent is a human session", async () => {
+    const request = new NextRequest("https://example.test/api/admin/expenses");
+    bindIntegrationContext(request, {
+      integrationId: "fixture",
+      ownerId: "owner",
+      label: "finance agent",
+      permissions: ["expenses.read"],
+      mutationAllowed: false,
+      ownerDelegated: true,
+    });
+    const context = await resolvePermissionContext(request);
+    expect(context).toMatchObject({
+      source: "service",
+      role: "owner",
+      principalId: "owner",
+      permissions: ["expenses.read"],
+      sessionId: null,
+    });
+  });
   it("preserves timestamps when serializing database records", () => {
     expect(
       sanitizeAgentResult({ createdAt: new Date("2026-11-16T12:00:00Z") }),

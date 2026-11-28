@@ -15,6 +15,7 @@ export const ALL_AGENT_TOOLS = [
   "records",
   "match_contact",
   "coverage",
+  "owner_api_discover",
 ];
 const Command = z.discriminatedUnion("action", [
   z

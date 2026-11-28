@@ -191,6 +191,15 @@ try {
   );
   await check("coverage");
   console.log("PASS all record schemas, pagination, matching and coverage");
+  assert.equal(
+    (
+      await client.callTool({
+        name: "owner_api_read",
+        arguments: { operation: "GET /api/revenue/summary" },
+      })
+    ).isError,
+    true,
+  );
   await sql`insert into sms_marketing_consents(contact_id,phone,status,source,evidence,time_zone,captured_at,recorded_by) values(${contact!["id"]},${contact!["phone_e164"]},'granted','synthetic test','Synthetic permission evidence only','America/New_York',now(),${member!["id"]})`;
   for (const audience of ["past_customers", "customers_and_leads"]) {
     const created = CampaignSchema.parse(
@@ -335,6 +344,158 @@ try {
       })
     ).status,
     409,
+  );
+  // The expanded business connector executes as the attributed owner delegate.
+  // All data and writes below remain in the isolated fictional database.
+  await sql`update team_members set permissions_grant=ARRAY['expenses.approve','financials.read','ad_spend.write'] where id=${member!["id"]}`;
+  assert.equal(
+    (await owner({ action: "enable_owner_delegation", id: grant.id })).status,
+    200,
+  );
+  const discovered = (await check("owner_api_discover", {
+    search: "expenses",
+    limit: 100,
+  })) as { total: number };
+  assert(discovered.total > 20);
+  const contract = (await check("owner_api_discover", {
+    operation: "POST /api/admin/expenses",
+  })) as { contract: unknown };
+  assert(JSON.stringify(contract.contract).includes("amountCents"));
+  for (const operation of [
+    "GET /api/revenue/summary",
+    "GET /api/admin/expenses",
+    "GET /api/admin/expenses/summary",
+    "GET /api/admin/commissions/payroll-summary",
+    "GET /api/admin/commissions/payout-runs",
+    "GET /api/admin/partner-management/v1/accounts",
+    "GET /api/admin/partner-management/v1/owner-alerts/settings",
+    "GET /api/admin/policy",
+  ]) {
+    const read = (await check("owner_api_read", { operation })) as {
+      status: number;
+    };
+    assert.equal(read.status, 200, operation + " " + JSON.stringify(read));
+  }
+  const monday = new Date();
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  const overview = (await check("owner_api_read", {
+    operation: "GET /api/admin/expenses/overview",
+    query: { weekStart: monday.toISOString().slice(0, 10) },
+  })) as { status: number };
+  assert.equal(overview.status, 200, JSON.stringify(overview));
+  console.log(
+    "PASS real MCP owner finance, payroll, P&L, Partner and policy reads",
+  );
+  const fixtureVendor = `Fictional MCP test ${suffix}`;
+  const draftArgs = {
+    operation: "POST /api/admin/expenses",
+    requestKey: `owner-expense-${randomUUID()}`,
+    encoding: "multipart",
+    body: {
+      amountCents: 12345,
+      category: "Fuel",
+      vendor: fixtureVendor,
+      paidAt: new Date().toISOString(),
+      method: "cash",
+    },
+  };
+  const expense = (await check("owner_api_write", draftArgs)) as {
+    operationId: string;
+    status: string;
+    result: { body: { data: { expenseId: string; id: string } } };
+  };
+  assert.equal(expense.status, "succeeded", JSON.stringify(expense));
+  const expenseRetry = (await check("owner_api_write", draftArgs)) as {
+    operationId: string;
+  };
+  assert.equal(expenseRetry.operationId, expense.operationId);
+  const [expenseRow] = await sql<
+    { id: string; version: number; n: number }[]
+  >`select id,version,count(*) over()::int n from expenses where vendor=${fixtureVendor}`;
+  assert.equal(expenseRow?.n, 1);
+  const posted = (await check("owner_api_write", {
+    operation: "POST /api/admin/expenses/[expenseId]/post",
+    params: { expenseId: expenseRow!.id },
+    expectedVersion: String(expenseRow!.version),
+    requestKey: `owner-post-${randomUUID()}`,
+  })) as { status: string };
+  assert.equal(posted.status, "succeeded", JSON.stringify(posted));
+  const [postedRow] = await sql<
+    { lifecycle_status: string }[]
+  >`select lifecycle_status from expenses where id=${expenseRow!.id}`;
+  assert.equal(postedRow?.lifecycle_status, "posted");
+  const [audit] = await sql<
+    { actor_type: string; actor_label: string }[]
+  >`select actor_type,actor_label from audit_logs where entity_id=${expenseRow!.id} and action='expense.posted'`;
+  assert.equal(audit?.actor_type, "worker");
+  assert(audit?.actor_label.includes(grant.id));
+  const csv = (await check("owner_api_read", {
+    operation: "GET /api/admin/expenses/export",
+  })) as { status: number; body: { text: string } };
+  assert.equal(csv.status, 200);
+  assert(csv.body.text.includes(fixtureVendor));
+  const downloaded = await fetch(`${base}/api/mcp/download`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${grant.token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ operation: "GET /api/admin/expenses/export" }),
+  });
+  assert.equal(downloaded.status, 200);
+  assert((await downloaded.text()).includes(fixtureVendor));
+  assert.equal(
+    (await fetch(`${base}/api/mcp/download`, { method: "POST", body: "{}" }))
+      .status,
+    401,
+  );
+  const invalidUpload = (await check("owner_api_write", {
+    ...draftArgs,
+    requestKey: `invalid-upload-${randomUUID()}`,
+    files: [
+      {
+        field: "receiptFile",
+        filename: "fake.pdf",
+        contentType: "application/pdf",
+        base64: Buffer.from("invalid receipt").toString("base64"),
+      },
+    ],
+  })) as { status: string; result: { status: number } };
+  assert.equal(invalidUpload.status, "failed", JSON.stringify(invalidUpload));
+  assert.equal(invalidUpload.result.status, 422);
+  assert.equal(
+    (
+      await client.callTool({
+        name: "owner_api_read",
+        arguments: { operation: "POST /api/admin/expenses" },
+      })
+    ).isError,
+    true,
+  );
+  assert.equal(
+    (
+      await client.callTool({
+        name: "owner_api_write",
+        arguments: {
+          operation: "POST /api/admin/agent-integrations",
+          requestKey: `self-grant-${randomUUID()}`,
+        },
+      })
+    ).isError,
+    true,
+  );
+  await sql`update team_members set permissions_deny=ARRAY['expenses.read'] where id=${member!["id"]}`;
+  assert.equal(
+    (
+      (await check("owner_api_read", {
+        operation: "GET /api/admin/expenses",
+      })) as { status: number }
+    ).status,
+    403,
+  );
+  await sql`update team_members set permissions_deny=ARRAY[]::text[] where id=${member!["id"]}`;
+  console.log(
+    "PASS owner expense creation/posting, exact retry, export, worker attribution and current permission checks",
   );
   assert.equal((await owner({ action: "revoke", id: grant.id })).status, 200);
   const revoked = await fetch(`${base}/api/mcp`, {

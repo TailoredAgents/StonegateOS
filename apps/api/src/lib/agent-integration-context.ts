@@ -1,11 +1,10 @@
 import type { NextRequest } from "next/server";
-import type { TeamPermission } from "@myst-os/sdk";
 
 export type IntegrationContext = {
   integrationId: string;
   ownerId: string;
   label: string;
-  permissions: TeamPermission[];
+  permissions: string[];
   mutationAllowed: boolean;
   ownerDelegated?: boolean;
 };

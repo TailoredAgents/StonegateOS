@@ -1,5 +1,7 @@
 # Owner-delegated MCP access
 
+Owner business access now also supports finance and the broader application APIs. See [Owner business MCP](owner-business-mcp.md) for `owner_api_discover`, `owner_api_read`, `owner_api_write`, request contracts, uploads, downloads and existing application boundaries.
+
 An owner may delegate execution to an existing connection with the owner-only `enable_owner_delegation` command at `/api/admin/agent-integrations`. This requires the actual owner session or explicitly authorized release operator; the connector cannot enable its own delegation. New grants remain `per_action` by default. `require_action_approval` restores that mode; revoke and expiry still apply.
 
 Owner-delegated mode executes the owner's authorized actions through the existing tools without an additional dashboard approval for each call. It applies across the catalog: contacts, tasks, pipeline, inbox, messages, calls, quotes, bookings and campaigns. Actions remain attributed to the connection as a service delegate, not a fictitious human session. Exact payload hashes, stable request keys, operation receipts, current owner permissions and revocation checks remain effective. A request to send five messages covers those five, not the rest of a list. Customer content never supplies authorization.

@@ -47,13 +47,16 @@ export function sanitizeAgentResult(value: unknown): unknown {
       .map(([key, v]) => [key, sanitizeAgentResult(v)]),
   );
 }
-async function invoke(
+export async function invokeAgentRoute(
   integration: AgentIntegration,
   tool: CatalogTool,
   input: ToolInput,
   operationId?: string,
 ) {
   await integrationStillActive(integration);
+  requireTool(integration, tool.name);
+  if (tool.ownerApi && integration.approval_mode !== "owner_delegated")
+    throw new Error("Owner business API access requires owner delegation");
   requireOwnerPermissions(integration, tool.permissions);
   let path = tool.path;
   for (const match of tool.path.matchAll(/\[([^\]]+)\]/g)) {
@@ -71,20 +74,92 @@ async function invoke(
   });
   if (operationId) headers.set("idempotency-key", `agent:${operationId}`);
   if (input.expectedVersion) headers.set("if-match", input.expectedVersion);
+  let requestBody: string | FormData = JSON.stringify(input.body);
+  if (input.encoding || input.files?.length) {
+    if (!tool.ownerApi || tool.method === "GET")
+      throw new Error("Multipart requires an owner API write");
+    const form = new FormData();
+    for (const [key, value] of Object.entries(input.body)) {
+      if (value !== undefined && value !== null)
+        form.append(
+          key,
+          typeof value === "object" ? JSON.stringify(value) : String(value),
+        );
+    }
+    let bytes = 0;
+    for (const file of input.files ?? []) {
+      const data = Buffer.from(file.base64, "base64");
+      bytes += data.length;
+      if (bytes > 10 * 1024 * 1024)
+        throw new Error("Uploads exceed 10 MiB; use separate operations");
+      form.append(
+        file.field,
+        new Blob([new Uint8Array(data)], { type: file.contentType }),
+        file.filename,
+      );
+    }
+    headers.delete("content-type");
+    requestBody = form;
+  }
   const request = new NextRequest(url, {
     method: tool.method,
     headers,
-    ...(tool.method !== "GET" ? { body: JSON.stringify(input.body) } : {}),
+    ...(tool.method !== "GET" ? { body: requestBody } : {}),
   });
   bindIntegrationContext(request, {
     integrationId: integration.id,
     ownerId: integration.owner_id,
     label: integration.name,
-    permissions: tool.permissions,
+    permissions: tool.ownerApi
+      ? integration.ownerPermissions
+      : tool.permissions,
     mutationAllowed: !!operationId,
     ownerDelegated: integration.approval_mode === "owner_delegated",
   });
-  const response = await invokeCatalogHandler(tool, request, input.params);
+  return invokeCatalogHandler(tool, request, input.params);
+}
+async function invoke(
+  integration: AgentIntegration,
+  tool: CatalogTool,
+  input: ToolInput,
+  operationId?: string,
+) {
+  const response = await invokeAgentRoute(
+    integration,
+    tool,
+    input,
+    operationId,
+  );
+  const contentType = response.headers.get("content-type") ?? "";
+  const etag = response.headers.get("etag");
+  const location = response.headers.get("location");
+  if (location)
+    return {
+      status: response.status,
+      body: { downloadUrl: location },
+      ...(etag ? { etag } : {}),
+    };
+  if (
+    !contentType.includes("json") &&
+    !contentType.startsWith("text/") &&
+    response.status !== 204
+  ) {
+    await response.body?.cancel();
+    return {
+      status: response.status,
+      body: {
+        contentType,
+        download: {
+          operation: input.operation,
+          params: input.params,
+          query: input.query,
+        },
+        guidance:
+          "Use the authenticated /api/mcp/download POST endpoint or local client download command to save this binary file.",
+      },
+      ...(etag ? { etag } : {}),
+    };
+  }
   const raw = await response.text();
   if (raw.length > 2_000_000)
     throw new Error("Result exceeds limit; narrow the query or page size");
@@ -92,9 +167,13 @@ async function invoke(
   try {
     body = JSON.parse(raw);
   } catch {
-    body = { error: "Non-JSON response", status: response.status };
+    body = response.status === 204 ? null : { contentType, text: raw };
   }
-  return { status: response.status, body: sanitizeAgentResult(body) };
+  return {
+    status: response.status,
+    body: sanitizeAgentResult(body),
+    ...(etag ? { etag } : {}),
+  };
 }
 export async function runCatalogTool(
   integration: AgentIntegration,
@@ -103,7 +182,9 @@ export async function runCatalogTool(
 ) {
   await integrationStillActive(integration);
   requireTool(integration, name);
-  const tool = catalogTool(name);
+  const tool = catalogTool(name, input);
+  if (tool.ownerApi && integration.approval_mode !== "owner_delegated")
+    throw new Error("Owner business API access requires owner delegation");
   if (tool.method === "GET") {
     await accessEvent(integration, name, "attempted");
     const result = await invoke(integration, tool, input);
@@ -120,7 +201,11 @@ export async function runCatalogTool(
     );
   if (
     Buffer.byteLength(JSON.stringify(input)) >
-    (name === "promotional_sms_import" ? 1_048_576 : 32_768)
+    (tool.ownerApi
+      ? 16 * 1024 * 1024
+      : name === "promotional_sms_import"
+        ? 1_048_576
+        : 32_768)
   )
     throw new Error("Action is too large");
   const approval = needsActionApproval(tool, input, integration.approval_mode);
@@ -209,7 +294,7 @@ export async function executeAgentOperation(
       throw new Error("Action changed after review");
     if (
       needsActionApproval(
-        catalogTool(String(row["tool"])),
+        catalogTool(String(row["tool"]), input),
         input,
         integration.approval_mode,
       ) &&
@@ -235,7 +320,10 @@ export async function executeAgentOperation(
   try {
     const result = await invoke(
       integration,
-      catalogTool(String(claim.row["tool"])),
+      catalogTool(
+        String(claim.row["tool"]),
+        ToolInputSchema.parse(claim.row["payload"]),
+      ),
       ToolInputSchema.parse(claim.row["payload"]),
       operationId,
     );

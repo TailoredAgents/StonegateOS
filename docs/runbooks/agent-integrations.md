@@ -1,5 +1,7 @@
 # Stonegate agent connections
 
+Current owner-delegated behavior is documented in [Owner delegation](agent-owner-delegation.md) and [Owner business MCP](owner-business-mcp.md). Those sections supersede the original per-action dashboard-approval limitations below for an owner-delegated connection.
+
 The customer-operations connector runs in the Stonegate API at `/api/mcp`. It uses MCP Streamable HTTP with a dedicated revocable bearer credential. This release supports the owner's local Codex client; it does not advertise OAuth discovery or universal hosted-client compatibility.
 
 ## Owner controls

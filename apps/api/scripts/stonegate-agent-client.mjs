@@ -17,7 +17,32 @@ if (
 )
   throw new Error("Invalid Stonegate connection configuration");
 const [command, tool, arg, destination] = process.argv.slice(2);
-if (command === "recording" || command === "media") {
+if (command === "download") {
+  if (!tool || !arg) throw new Error("Usage: download INPUT_JSON OUTPUT_FILE");
+  const input = JSON.parse(await readFile(resolve(tool), "utf8"));
+  let response = await fetch(`${config.url}/download`, {
+    method: "POST",
+    redirect: "manual",
+    headers: {
+      Authorization: `Bearer ${config.token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(input),
+    signal: AbortSignal.timeout(60_000),
+  });
+  if ([302, 303, 307, 308].includes(response.status)) {
+    const location = new URL(response.headers.get("location"));
+    if (location.protocol !== "https:")
+      throw new Error("Invalid download destination");
+    // Signed storage links do not receive the Stonegate bearer credential.
+    response = await fetch(location, { signal: AbortSignal.timeout(60_000) });
+  }
+  if (!response.ok)
+    throw new Error(`Download unavailable (${response.status})`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  await writeFile(resolve(arg), bytes, { flag: "wx", mode: 0o600 });
+  console.log(JSON.stringify({ saved: resolve(arg), bytes: bytes.length }));
+} else if (command === "recording" || command === "media") {
   const output = command === "media" ? destination : arg;
   if (
     !/^[a-f0-9-]{36}$/i.test(tool ?? "") ||
@@ -64,7 +89,7 @@ if (command === "recording" || command === "media") {
       if (result.isError) process.exitCode = 1;
     } else
       throw new Error(
-        "Usage: list | call TOOL JSON | call-file TOOL JSON_FILE | recording CALL_UUID OUTPUT_FILE | media MESSAGE_UUID INDEX OUTPUT_FILE",
+        "Usage: list | call TOOL JSON | call-file TOOL JSON_FILE | download INPUT_JSON OUTPUT_FILE | recording CALL_UUID OUTPUT_FILE | media MESSAGE_UUID INDEX OUTPUT_FILE",
       );
   } finally {
     await client.close();

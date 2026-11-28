@@ -380,14 +380,14 @@ export async function resolvePermissionContext(
       type: "worker",
       id: integration.ownerId,
       label: `agent:${integration.integrationId}:${integration.label}`,
-      role: null,
+      role: integration.ownerDelegated ? "owner" : null,
       sessionId: null,
       authMethod: "service",
     });
     return {
       authenticated: true,
       source: "service",
-      role: null,
+      role: integration.ownerDelegated ? "owner" : null,
       permissions: integration.permissions,
       principalId: integration.ownerId,
       principalLabel: `agent:${integration.integrationId}:${integration.label}`,

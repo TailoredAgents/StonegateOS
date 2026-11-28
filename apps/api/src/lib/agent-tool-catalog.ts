@@ -1,12 +1,15 @@
 import { z } from "zod";
 import type { NextRequest } from "next/server";
 import type { TeamPermission } from "@myst-os/sdk";
+import { resolveOwnerApiTool } from "./owner-api";
 
 type Handler = (
   request: NextRequest,
   context: { params: Promise<Record<string, string>> },
 ) => Promise<Response>;
-type Module = Partial<Record<"GET" | "POST" | "PATCH" | "DELETE", Handler>>;
+type Module = Partial<
+  Record<"GET" | "POST" | "PUT" | "PATCH" | "DELETE", Handler>
+>;
 export type CatalogTool = {
   name: string;
   description: string;
@@ -15,6 +18,7 @@ export type CatalogTool = {
   permissions: TeamPermission[];
   approval: boolean;
   load: () => Promise<unknown>;
+  ownerApi?: boolean;
 };
 const tool = (
   name: string,
@@ -35,6 +39,32 @@ const tool = (
 });
 // Every target is static and reviewed. There is no user-supplied URL or method.
 export const AGENT_CATALOG: CatalogTool[] = [
+  {
+    name: "owner_api_read",
+    description:
+      "Read any registered Stonegate owner business API: finances, revenue, expenses, receipts, payroll, commissions, payments, Partner accounts/jobs/billing, reports, policies and operations. First use owner_api_discover for exact operation and inputs. Supply operation, params and query. Requires owner-delegated connection; uses the owner's current permissions.",
+    path: "",
+    method: "GET",
+    permissions: [],
+    approval: false,
+    ownerApi: true,
+    load: async () => {
+      throw new Error("Select an owner API operation");
+    },
+  },
+  {
+    name: "owner_api_write",
+    description:
+      "Operate Stonegate as the owner's attributed delegate without additional dashboard approvals: expense ledger, financial records, payroll workflow, Partner management, bookings, CRM, reports and business settings. First discover the exact operation and contract. Supply operation, params, query, body, stable requestKey and expectedVersion when required. Existing validation and financial integrity apply; retries return the original receipt. Does not grant itself access or authenticate external accounts.",
+    path: "",
+    method: "POST",
+    permissions: [],
+    approval: true,
+    ownerApi: true,
+    load: async () => {
+      throw new Error("Select an owner API operation");
+    },
+  },
   tool(
     "promotional_sms_import",
     "Import existing exact texts; never rewrite. body: {action: dry_run or import,campaignId,sourceHash: SHA256 of source,records:[{contactId,body,sourceReference}],reviewHash?: returned by dry_run}. Run dry_run first, inspect every issue, then import same records/reviewHash with a new stable requestKey. Up to 2000 records, 1 MiB. Requires owner-delegated access; no dashboard upload needed.",
@@ -423,9 +453,35 @@ export const AGENT_CATALOG: CatalogTool[] = [
 
 export const ToolInputSchema = z
   .object({
-    params: z.record(z.string().uuid()).default({}),
+    params: z.record(z.string().regex(/^[A-Za-z0-9_-]{1,200}$/)).default({}),
+    operation: z.string().max(300).optional(),
+    encoding: z.literal("multipart").optional(),
+    files: z
+      .array(
+        z
+          .object({
+            field: z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,79}$/),
+            filename: z
+              .string()
+              .min(1)
+              .max(240)
+              .regex(/^[^\\/\x00-\x1f]+$/),
+            contentType: z
+              .string()
+              .max(120)
+              .regex(/^[a-zA-Z0-9.+-]+\/[a-zA-Z0-9.+-]+$/),
+            base64: z
+              .string()
+              .max(14_000_000)
+              .regex(/^[A-Za-z0-9+/]*={0,2}$/)
+              .refine((v) => v.length % 4 === 0),
+          })
+          .strict(),
+      )
+      .max(5)
+      .optional(),
     query: z
-      .record(z.union([z.string().max(500), z.number().finite(), z.boolean()]))
+      .record(z.union([z.string().max(2000), z.number().finite(), z.boolean()]))
       .default({}),
     body: z.record(z.unknown()).default({}),
     requestKey: z
@@ -436,7 +492,9 @@ export const ToolInputSchema = z
   })
   .strict();
 export type ToolInput = z.infer<typeof ToolInputSchema>;
-export function catalogTool(name: string) {
+export function catalogTool(name: string, input?: ToolInput) {
+  if (input && (name === "owner_api_read" || name === "owner_api_write"))
+    return resolveOwnerApiTool(name, input);
   const found = AGENT_CATALOG.find((t) => t.name === name);
   if (!found) throw new Error("Unknown tool");
   return found;
