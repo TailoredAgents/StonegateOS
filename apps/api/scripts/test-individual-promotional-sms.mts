@@ -244,6 +244,7 @@ try {
     phone_e164: i < 12 ? `+120255501${String(i + 1).padStart(2, "0")}` : null,
   }));
   await db`insert into contacts ${db(contacts, "id", "first_name", "last_name", "phone", "phone_e164")}`;
+  await db`insert into contact_contexts(contact_id,kind) select id,'residential' from contacts where id=any(${recipientIds}::uuid[])`;
   const now = new Date();
   const zone = [
     "America/New_York",
@@ -396,7 +397,8 @@ try {
     testThread = randomUUID(),
     testMessage = randomUUID();
   await db`insert into contacts(id,first_name,last_name,phone,phone_e164) values(${testContact},'Fictional','Owner test','+12025550199','+12025550199')`;
-  await db`insert into conversation_threads(id,contact_id,channel) values(${testThread},${testContact},'sms')`;
+  await db`insert into contact_contexts(contact_id,kind) values(${testContact},'residential')`;
+  await db`insert into conversation_threads(id,contact_id,channel,inbox_segment) values(${testThread},${testContact},'sms','residential')`;
   await db`insert into conversation_messages(id,thread_id,channel,direction,body,delivery_status,metadata) values(${testMessage},${testThread},'sms','outbound','Fictional prior owner test','sent',${db.json({ campaignTestFingerprint: campaignTestFingerprint(storedCampaign!.terms, "+12025550100") })})`;
   await db`insert into sms_campaign_recipients(campaign_id,contact_id,phone,name,body,message_id,is_test) values(${campaignId},${testContact},'+12025550199','Fictional owner test','Fictional prior owner test',${testMessage},true)`;
   const selection = (index: number) => {
@@ -639,6 +641,7 @@ try {
   for (const [i, row] of five.entries()) {
     const phone = `+1202555018${i}`;
     await db`insert into contacts(id,first_name,last_name,phone,phone_e164) values(${row.contactId},'Fictional','Delegated five',${phone},${phone})`;
+    await db`insert into contact_contexts(contact_id,kind) values(${row.contactId},'residential')`;
     await delegatedWrite("outreach_qualification_record", {
       contactId: row.contactId,
       expectedVersion: 0,

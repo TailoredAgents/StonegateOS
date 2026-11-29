@@ -939,7 +939,7 @@ export function InboxView({
                     latestAiDraftAt={aiDraft?.createdAt ?? null}
                   />
                 ) : null}
-                {detail?.thread.inboxSegment === "unassigned" ? (
+                {canSend && detail?.thread.inboxSegment === "unassigned" ? (
                   <InboxContextAssignment
                     key={detail.thread.id}
                     threadId={detail.thread.id}
@@ -948,7 +948,11 @@ export function InboxView({
                     mobile={input.surface === "mobile"}
                   />
                 ) : null}
-                {detail?.thread.inboxSegment !== "unassigned" ? (
+                {!canSend && !canDraft ? (
+                  <p className="text-sm text-[color:var(--team-text-muted)]">
+                    You have read-only access to this conversation.
+                  </p>
+                ) : detail?.thread.inboxSegment !== "unassigned" ? (
                   <InboxComposerClient
                     segment={detail?.thread.inboxSegment ?? filters.segment}
                     accountId={detail?.thread.partnerAccountId ?? null}

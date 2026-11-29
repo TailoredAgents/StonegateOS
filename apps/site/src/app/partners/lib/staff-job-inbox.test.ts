@@ -85,7 +85,8 @@ void test("staff desktop and mobile open direct partner threads with explicit re
   assert.match(composer, /Internal note/u);
   assert.match(
     mobile,
-    /isPartnerJob=\{Boolean\(selectedThread\.thread\.partnerJob\)\}/u,
+    /<InboxSection[\s\S]{0,150}surface="mobile"/u,
   );
-  assert.match(mobile, /threadId=\{selectedThread\.thread\.id\}/u);
+  assert.match(mobile, /threadId=\{threadId \|\| undefined\}/u);
+  assert.match(view, /threadId=\{selectedThreadId\}/u);
 });

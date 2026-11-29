@@ -4707,7 +4707,12 @@
         "body": "Could you help with a garage cleanout?",
         "createdAt": "2026-11-28T14:00:00.000Z",
         "status": "received",
-        "attachments": []
+        "attachments": [],
+        "subject": null,
+        "mediaUrls": [],
+        "deliveryStatus": "received",
+        "participantName": null,
+        "metadata": null
       }
     ],
     "messagePage": {
@@ -4779,7 +4784,12 @@
         "body": "Could you help with a garage cleanout?",
         "createdAt": "2026-11-28T14:00:00.000Z",
         "status": "received",
-        "attachments": []
+        "attachments": [],
+        "subject": null,
+        "mediaUrls": [],
+        "deliveryStatus": "received",
+        "participantName": null,
+        "metadata": null
       }
     ],
     "snapshot": {

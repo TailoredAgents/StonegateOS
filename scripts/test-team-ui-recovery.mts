@@ -358,11 +358,52 @@ try {
         "receipt.png",
       );
     });
+    await check("read-only-inbox-has-no-writing-tools", async (p) => {
+      const original = await readFile(dir + "/fixtures.json", "utf8");
+      try {
+        const fixture = JSON.parse(original);
+        fixture["/api/public/team/session"] = {
+          ok: true,
+          sessionId: "fixture-readonly",
+          authMethod: "team_session",
+          teamMember: {
+            id: "00000000-0000-4000-8000-000000000001",
+            name: "Fixture reader",
+            email: "reader@example.invalid",
+            roleSlug: "read_only",
+            passwordSet: true,
+            permissions: ["messages.read", "contacts.read"],
+          },
+        };
+        await writeFile(dir + "/fixtures.json", JSON.stringify(fixture));
+        await go(
+          p,
+          "/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+        );
+        await expect(
+          p.getByText("You have read-only access to this conversation.", {
+            exact: true,
+          }),
+        ).toBeVisible();
+        await expect(
+          p.getByRole("button", { name: "Attach", exact: true }),
+        ).toHaveCount(0);
+        await expect(
+          p.getByRole("button", { name: "Press and hold to speak" }),
+        ).toHaveCount(0);
+        await expect(
+          p.getByRole("textbox", { name: "Message", exact: true }),
+        ).toHaveCount(0);
+        await expect(
+          p.getByRole("button", { name: "Send", exact: true }),
+        ).toHaveCount(0);
+      } finally {
+        await writeFile(dir + "/fixtures.json", original);
+      }
+    });
     await check("automation-modes-are-readable-and-consistent", async (p) => {
       await go(p, "/team/admin/automation");
-      await expect(p.locator('select[name="mode"]')).toHaveValue(
-        "automatic",
-      );
+      await expect(p.locator('select[name="mode"]')).toHaveValue("automatic");
       await expect(p.getByText("Current mode:").locator("..")).toContainText(
         "Automatic",
       );
