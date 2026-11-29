@@ -112,9 +112,7 @@ describe("modern Team shell accessibility contract", () => {
     expect(shell).toContain(
       "props.quickItems.slice(0, MAX_MOBILE_DAILY_ANCHORS)",
     );
-    expect(shell).toContain(
-      "gridTemplateColumns: `repeat(${mobileNavItems.length}, minmax(0, 1fr))`",
-    );
+    expect(shell).toContain("min-w-0 flex-auto flex-col");
     expect(shell).toContain("mobileNavItems.length > 0");
   });
 

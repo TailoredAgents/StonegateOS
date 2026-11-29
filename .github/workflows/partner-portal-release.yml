@@ -14,6 +14,43 @@ on:
       - ".github/workflows/partner-portal-release.yml"
 
 jobs:
+  commercial-and-calling-postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: portal_test
+          POSTGRES_PASSWORD: portal_local_only
+          POSTGRES_DB: commercial_calling_test
+        ports: ["55443:5432"]
+        options: >-
+          --health-cmd "pg_isready -U portal_test -d commercial_calling_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      NODE_ENV: test
+      DOTENV_CONFIG_PATH: /dev/null
+      DATABASE_URL: postgresql://portal_test:portal_local_only@127.0.0.1:55443/commercial_calling_test
+      DATABASE_SSL: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Apply all production migrations to the disposable database
+        run: pnpm --filter api exec tsx scripts/migrate-to-target.ts latest
+      - name: Commercial contact and calling database regressions
+        run: |
+          pnpm test:commercial:postgres
+          pnpm test:calls:postgres
+
   partner-portal-production:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -80,10 +117,7 @@ jobs:
           pnpm --filter api exec node scripts/run-jest-partitions.cjs --runInBand --runTestsByPath src/__tests__/calendar-conflict-safety.test.ts src/__tests__/appointment-convert-atomicity-contract.test.ts src/__tests__/appointment-status-final-total.test.ts
           pnpm exec tsx --test scripts/test-staff-schedule-resources.mts scripts/test-schedule-capacity-actions.mts scripts/test-mobile-booking-actions.mjs
       - name: Portal PostgreSQL integration tests
-        run: |
-          pnpm test:partner-portal:postgres
-          pnpm test:commercial:postgres
-          pnpm test:calls:postgres
+        run: pnpm test:partner-portal:postgres
       - name: Prepare trusted loopback TLS for browser uploads
         run: pnpm exec tsx scripts/run-partner-access-https.mts --prepare
       - name: Build production API

@@ -1469,12 +1469,7 @@ export function TeamAppShell(props: {
             aria-label="Quick team navigation"
             className="fixed inset-x-0 bottom-0 z-40 border-t border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-2 pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)] pt-2 shadow-[0_-12px_30px_var(--team-card-shadow)] lg:hidden"
           >
-            <div
-              className="grid gap-1"
-              style={{
-                gridTemplateColumns: `repeat(${mobileNavItems.length}, minmax(0, 1fr))`,
-              }}
-            >
+            <div className="flex gap-1">
               {mobileNavItems.map((item) => {
                 const active = item.id === props.activeId;
                 return (
@@ -1483,7 +1478,7 @@ export function TeamAppShell(props: {
                     type="button"
                     onClick={() => handleNavigate(item.href)}
                     className={cn(
-                      "flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-0 py-2 text-center text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[color:var(--team-focus-ring)]",
+                      "flex min-h-[60px] min-w-0 flex-auto flex-col items-center justify-center gap-1 rounded-2xl px-0 py-2 text-center text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[color:var(--team-focus-ring)]",
                       active
                         ? "bg-[color:var(--team-nav-active-surface)] text-[color:var(--team-nav-active-text)] shadow-[0_8px_20px_var(--team-nav-active-shadow)]"
                         : "text-[color:var(--team-text)] hover:bg-[color:var(--team-surface)]",
