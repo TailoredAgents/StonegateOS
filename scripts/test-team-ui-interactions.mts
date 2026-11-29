@@ -237,13 +237,13 @@ try {
         );
       }
       await warning(p)
-        .getByRole("button", { name: "Stay", exact: true })
+        .getByRole("button", { name: "Keep editing", exact: true })
         .focus();
       await expect(
-        warning(p).getByRole("button", { name: "Stay", exact: true }),
+        warning(p).getByRole("button", { name: "Keep editing", exact: true }),
       ).toBeFocused();
       await warning(p)
-        .getByRole("button", { name: "Stay", exact: true })
+        .getByRole("button", { name: "Keep editing", exact: true })
         .click();
       await expect(f).toHaveValue("Changed member");
       await f.fill(original);
@@ -286,7 +286,7 @@ try {
         await p.evaluate(() => history.back());
         await expect(warning(p)).toBeVisible();
         await warning(p)
-          .getByRole("button", { name: "Stay", exact: true })
+          .getByRole("button", { name: "Keep editing", exact: true })
           .click();
         await expect(f).toHaveValue("History draft");
         assert(p.url().includes("/admin/" + pageType));
@@ -352,6 +352,24 @@ try {
       }
     });
 
+    await check("new-contact-restores-keyboard-focus", async (p) => {
+      await go(p, "/team/contacts");
+      const trigger = p.getByRole("button", {
+        name: "Add contact",
+        exact: true,
+      });
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await trigger.click();
+        const drawer = p.getByRole("dialog", {
+          name: "New contact",
+          exact: true,
+        });
+        await expect(drawer).toBeVisible();
+        await p.keyboard.press("Escape");
+        await expect(drawer).toHaveCount(0);
+        await expect(trigger).toBeFocused();
+      }
+    });
     await check("contact-errors-pending-and-success", async (p) => {
       await go(p, "/team/contacts");
       await p.getByRole("button", { name: "Add contact", exact: true }).click();
@@ -519,7 +537,7 @@ try {
       await save.click();
       await expect(warning(p)).toContainText("other forms");
       await warning(p)
-        .getByRole("button", { name: "Stay", exact: true })
+        .getByRole("button", { name: "Keep editing", exact: true })
         .click();
       await expect(field).toHaveValue("Two drafts");
       await save.click();
@@ -564,7 +582,7 @@ try {
       await p.evaluate(() => history.forward());
       await expect(warning(p)).toBeVisible();
       await warning(p)
-        .getByRole("button", { name: "Stay", exact: true })
+        .getByRole("button", { name: "Keep editing", exact: true })
         .click();
       await expect(f).toHaveValue("Forward draft");
       let warned = false;

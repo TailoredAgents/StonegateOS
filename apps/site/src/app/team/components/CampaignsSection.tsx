@@ -17,6 +17,7 @@ import {
 } from "./team-ui";
 
 import { IndividualSmsPreparation } from "./IndividualSmsPreparation";
+import { confirmTeamDiscard, useTeamDirtyDraft } from "./TeamUnsavedChanges";
 
 const CAMPAIGN_INPUT = `${TEAM_INPUT} min-w-0 w-full max-w-full`;
 
@@ -87,38 +88,83 @@ export function CampaignsSection() {
   const [timeZone, setTimeZone] = useState("America/New_York");
   const [normalPrice, setNormalPrice] = useState("500");
   const requestRef = useRef<{ body: string; key: string } | null>(null);
+  const pending = useRef(false);
+  const loadSequence = useRef(0);
+  const [loading, setLoading] = useState(false);
+  const current = useRef({ workspace, terms });
+  current.current = { workspace, terms };
+  const clearConsent = () => {
+    setConsentContact("");
+    setConsentEvidence("");
+    setConsentReference("");
+    setConsentSource("");
+    setConsentDate("");
+    setTimeZone("America/New_York");
+  };
   const load = useCallback(
     async (id?: string, q = "", preserveTerms = false) => {
-      const params = new URLSearchParams();
-      if (id) params.set("campaignId", id);
-      if (q) params.set("q", q);
-      const response = await fetch(`/api/team/sms-campaigns?${params}`, {
-        cache: "no-store",
-      });
-      const data = (await response.json()) as CampaignWorkspace & {
-        message?: string;
-        error?: string;
-      };
-      if (!response.ok)
-        throw new Error(
-          data.message ?? data.error ?? "Could not load campaigns.",
+      const sequence = ++loadSequence.current;
+      setLoading(true);
+      try {
+        const params = new URLSearchParams();
+        if (id) params.set("campaignId", id);
+        if (q) params.set("q", q);
+        const response = await fetch(`/api/team/sms-campaigns?${params}`, {
+          cache: "no-store",
+        });
+        const data = (await response.json()) as CampaignWorkspace & {
+          message?: string;
+          error?: string;
+        };
+        if (sequence !== loadSequence.current) return null;
+        if (!response.ok)
+          throw new Error(
+            data.message ?? data.error ?? "Could not load campaigns.",
+          );
+        setWorkspace(data);
+        const previous = current.current.workspace?.campaign;
+        const hasDraft =
+          previous?.id === data.campaign?.id &&
+          JSON.stringify(current.current.terms) !==
+            JSON.stringify(previous?.terms);
+        if (!preserveTerms || !previous || !hasDraft)
+          setTerms(data.campaign?.terms ?? initialTerms);
+        setTestPhone(
+          (current) => current || data.readiness.testNumbers[0] || "",
         );
-      setWorkspace(data);
-      if (!preserveTerms) setTerms(data.campaign?.terms ?? initialTerms);
-      setTestPhone((current) => current || data.readiness.testNumbers[0] || "");
-      return data;
+        return data;
+      } catch (error) {
+        if (sequence !== loadSequence.current) return null;
+        throw error;
+      } finally {
+        if (sequence === loadSequence.current) setLoading(false);
+      }
     },
     [],
   );
   useEffect(() => {
     load().catch((e) => setError(errorText(e)));
+    return () => {
+      ++loadSequence.current;
+    };
   }, [load]);
   const campaign = workspace?.campaign;
   const individual = terms.deliveryMode === "individual_drafts";
   const discountPercent = (terms.discountBasisPoints ?? 4000) / 100;
   const changed =
     !!campaign && JSON.stringify(terms) !== JSON.stringify(campaign.terms);
+  const consentChanged = !!(
+    consentContact ||
+    consentEvidence ||
+    consentReference ||
+    consentSource ||
+    consentDate ||
+    timeZone !== "America/New_York"
+  );
+  useTeamDirtyDraft(changed || consentChanged);
   const execute = async (command: Record<string, unknown>, success: string) => {
+    if (pending.current || loading) return;
+    pending.current = true;
     setBusy(true);
     setError("");
     setNotice("");
@@ -150,7 +196,13 @@ export function CampaignsSection() {
         setSelected([]);
         setCapacity(false);
       }
-      await load(result.data.campaignId ?? campaign?.id, query);
+      if (command["action"] === "consent") clearConsent();
+      if (command["action"] === "create") clearConsent();
+      await load(
+        result.data.campaignId ?? campaign?.id,
+        query,
+        command["action"] !== "save" && command["action"] !== "create",
+      );
       setNotice(success);
     } catch (e) {
       setError(
@@ -159,6 +211,7 @@ export function CampaignsSection() {
           : "Could not reach the campaign service. Retry the same action safely.",
       );
     } finally {
+      pending.current = false;
       setBusy(false);
     }
   };
@@ -184,36 +237,39 @@ export function CampaignsSection() {
   };
   const frozen = !!campaign && campaign.status !== "draft";
   return (
-    <section className="space-y-5" aria-busy={busy}>
+    <section className="space-y-5" aria-busy={busy || loading}>
       <header className={TEAM_CARD_PADDED}>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[color:var(--team-text-muted)]">
-              Customer campaigns
-            </p>
-            <h1 className="mt-2 text-3xl font-semibold">
-              Make room for winter.
-            </h1>
+            <h1 className="mt-2 text-3xl font-semibold">Customer campaigns</h1>
             <p className={TEAM_SECTION_SUBTITLE}>
-              One clear offer. Personal texts. You decide when each batch goes
-              out.
+              Prepare an offer, review recipients, and approve texts before
+              sending.
             </p>
           </div>
           <span className="rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-900">
             {discountPercent}% off all services
           </span>
         </div>
-        <div className="mt-5 flex flex-wrap items-end gap-3">
-          <label className="grid min-w-0 flex-1 gap-1 text-sm">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
+          <label className="grid min-w-0 gap-1 text-sm sm:flex-1">
             Campaign
             <select
-              className={CAMPAIGN_INPUT}
+              className={`${CAMPAIGN_INPUT} overflow-hidden text-ellipsis`}
+              aria-label="Campaign"
               value={campaign?.id ?? ""}
-              disabled={busy}
+              disabled={busy || loading}
               onChange={(e) => {
-                setReview(null);
-                setSelected([]);
-                load(e.target.value).catch((e) => setError(errorText(e)));
+                const id = e.target.value;
+                confirmTeamDiscard(() => {
+                  setReview(null);
+                  setSelected([]);
+                  void load(id)
+                    .then((data) => {
+                      if (data) clearConsent();
+                    })
+                    .catch((error) => setError(errorText(error)));
+                });
               }}
             >
               <option value="" disabled>
@@ -228,11 +284,14 @@ export function CampaignsSection() {
           </label>
           <button
             className={teamButtonClass()}
-            disabled={busy || !workspace}
+            disabled={busy || loading || !workspace}
             onClick={() =>
-              void execute(
-                { action: "create", terms: initialTerms },
-                "Draft created. Nothing has been sent.",
+              confirmTeamDiscard(
+                () =>
+                  void execute(
+                    { action: "create", terms: initialTerms },
+                    "Draft created. Nothing has been sent.",
+                  ),
               )
             }
           >
@@ -240,20 +299,23 @@ export function CampaignsSection() {
           </button>
           <button
             className={teamButtonClass()}
-            disabled={busy || !workspace}
+            disabled={busy || loading || !workspace}
             onClick={() =>
-              void execute(
-                {
-                  action: "create",
-                  terms: {
-                    ...initialTerms,
-                    name: "Individual 30% outreach",
-                    audience: "customers_and_leads",
-                    deliveryMode: "individual_drafts",
-                    discountBasisPoints: 3000,
-                  },
-                },
-                "Individual campaign created. Choose offer dates and save before importing reviewed drafts.",
+              confirmTeamDiscard(
+                () =>
+                  void execute(
+                    {
+                      action: "create",
+                      terms: {
+                        ...initialTerms,
+                        name: "Individual 30% outreach",
+                        audience: "customers_and_leads",
+                        deliveryMode: "individual_drafts",
+                        discountBasisPoints: 3000,
+                      },
+                    },
+                    "Individual campaign created. Choose offer dates and save before importing reviewed drafts.",
+                  ),
               )
             }
           >
@@ -262,7 +324,9 @@ export function CampaignsSection() {
         </div>
       </header>
       {campaign && (
-        <div className="sticky top-20 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-4 py-3 shadow-sm">
+        <div
+          className={`${campaign.status === "active" ? "sticky top-20 z-10 " : ""}flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-4 py-3 shadow-sm`}
+        >
           <p className="text-sm">
             <strong>{campaign.terms.name}</strong>{" "}
             <span className="capitalize">· {campaign.status}</span>
@@ -355,7 +419,7 @@ export function CampaignsSection() {
               <label className="grid min-w-0 gap-1 text-sm">
                 Audience
                 <select
-                  className={CAMPAIGN_INPUT}
+                  className={`${CAMPAIGN_INPUT} overflow-hidden text-ellipsis`}
                   disabled={frozen || busy}
                   value={terms.audience ?? "past_customers"}
                   onChange={(e) => {
@@ -445,7 +509,7 @@ export function CampaignsSection() {
               <label className="grid min-w-0 gap-1 text-sm">
                 Existing quotes
                 <select
-                  className={CAMPAIGN_INPUT}
+                  className={`${CAMPAIGN_INPUT} overflow-hidden text-ellipsis`}
                   disabled={frozen || busy}
                   value={terms.retroactivePolicy}
                   onChange={(e) => {
@@ -469,7 +533,7 @@ export function CampaignsSection() {
               <label className="grid min-w-0 gap-1 text-sm">
                 Other promotions
                 <select
-                  className={CAMPAIGN_INPUT}
+                  className={`${CAMPAIGN_INPUT} overflow-hidden text-ellipsis`}
                   disabled={frozen || busy}
                   value={terms.stackingPolicy}
                   onChange={(e) => {
@@ -550,7 +614,7 @@ export function CampaignsSection() {
               <h2 className={TEAM_SECTION_TITLE}>Service capacity</h2>
               <p className="mt-2 text-sm">
                 {workspace.capacity.hasOpening
-                  ? `${workspace.capacity.availableDates.length} dates have room for a two-hour job plus a 30-minute travel buffer through ${workspace.capacity.through}.`
+                  ? `${workspace.capacity.availableDates.length} ${workspace.capacity.availableDates.length === 1 ? "date has" : "dates have"} room for a two-hour job plus a 30-minute travel buffer through ${workspace.capacity.through}.`
                   : "No standard job opening was found before the service cutoff. Review your calendar before sending."}
               </p>
               <p className="mt-2 text-xs text-[color:var(--team-text-muted)]">
@@ -682,7 +746,6 @@ export function CampaignsSection() {
               Contact.
             </p>
             <form
-              className="mt-4 grid gap-3 sm:grid-cols-2"
               onSubmit={(e) => {
                 e.preventDefault();
                 void execute(
@@ -700,102 +763,108 @@ export function CampaignsSection() {
                 );
               }}
             >
-              <label className="grid min-w-0 gap-1 text-sm">
-                Customer
-                <select
-                  required
-                  className={CAMPAIGN_INPUT}
-                  value={consentContact}
-                  onChange={(e) => setConsentContact(e.target.value)}
-                >
-                  <option value="">Choose a customer</option>
-                  {workspace.audience.map((r) => (
-                    <option key={r.contactId} value={r.contactId}>
-                      {r.name} — {r.phone}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="grid min-w-0 gap-1 text-sm">
-                Evidence source
-                <input
-                  required
-                  className={CAMPAIGN_INPUT}
-                  value={consentSource}
-                  onChange={(e) => setConsentSource(e.target.value)}
-                  placeholder="Signed form, website checkbox…"
-                />
-              </label>
-              <label className="grid min-w-0 gap-1 text-sm">
-                Consent captured (your local time)
-                <input
-                  type="datetime-local"
-                  required
-                  className={CAMPAIGN_INPUT}
-                  value={consentDate}
-                  onChange={(e) => setConsentDate(e.target.value)}
-                />
-              </label>
-              <label className="grid min-w-0 gap-1 text-sm">
-                Verified recipient timezone
-                <input
-                  required
-                  className={CAMPAIGN_INPUT}
-                  value={timeZone}
-                  onChange={(e) => setTimeZone(e.target.value)}
-                />
-              </label>
-              <label className="grid gap-1 text-sm sm:col-span-2">
-                Secure external evidence reference (optional)
-                <input
-                  className={CAMPAIGN_INPUT}
-                  value={consentReference}
-                  onChange={(e) => setConsentReference(e.target.value)}
-                  placeholder="Private evidence record ID or secure document reference"
-                />
-              </label>
-              <label className="grid gap-1 text-sm sm:col-span-2">
-                Permission summary
-                <textarea
-                  minLength={10}
-                  required
-                  rows={3}
-                  className={CAMPAIGN_INPUT}
-                  value={consentEvidence}
-                  onChange={(e) => setConsentEvidence(e.target.value)}
-                />
-              </label>
-              <button className={teamButtonClass()} disabled={busy}>
-                Save consent evidence
-              </button>
-              <button
-                type="button"
-                className={teamButtonClass("danger")}
-                disabled={
-                  busy ||
-                  !consentContact ||
-                  consentEvidence.length < 10 ||
-                  consentSource.length < 3 ||
-                  !consentDate
-                }
-                onClick={() =>
-                  void execute(
-                    {
-                      action: "consent",
-                      contactId: consentContact,
-                      status: "revoked",
-                      source: consentSource,
-                      evidence: consentEvidence,
-                      evidenceReference: consentReference || undefined,
-                      capturedAt: new Date(consentDate).toISOString(),
-                      timeZone,
-                    },
-                    "Marketing consent revoked. Pending promotional sends are suppressed.",
-                  )
-                }
+              <fieldset
+                disabled={busy || loading}
+                className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2"
               >
-                Record withdrawal
-              </button>
+                <label className="grid min-w-0 gap-1 text-sm">
+                  Customer
+                  <select
+                    required
+                    className={`${CAMPAIGN_INPUT} overflow-hidden text-ellipsis`}
+                    aria-label="Customer"
+                    value={consentContact}
+                    onChange={(e) => setConsentContact(e.target.value)}
+                  >
+                    <option value="">Choose a customer</option>
+                    {workspace.audience.map((r) => (
+                      <option key={r.contactId} value={r.contactId}>
+                        {r.name} — {r.phone}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="grid min-w-0 gap-1 text-sm">
+                  Evidence source
+                  <input
+                    required
+                    className={CAMPAIGN_INPUT}
+                    value={consentSource}
+                    onChange={(e) => setConsentSource(e.target.value)}
+                    placeholder="Signed form, website checkbox…"
+                  />
+                </label>
+                <label className="grid min-w-0 gap-1 text-sm">
+                  Consent captured (your local time)
+                  <input
+                    type="datetime-local"
+                    required
+                    className={CAMPAIGN_INPUT}
+                    value={consentDate}
+                    onChange={(e) => setConsentDate(e.target.value)}
+                  />
+                </label>
+                <label className="grid min-w-0 gap-1 text-sm">
+                  Verified recipient timezone
+                  <input
+                    required
+                    className={CAMPAIGN_INPUT}
+                    value={timeZone}
+                    onChange={(e) => setTimeZone(e.target.value)}
+                  />
+                </label>
+                <label className="grid gap-1 text-sm sm:col-span-2">
+                  Secure external evidence reference (optional)
+                  <input
+                    className={CAMPAIGN_INPUT}
+                    value={consentReference}
+                    onChange={(e) => setConsentReference(e.target.value)}
+                    placeholder="Private evidence record ID or secure document reference"
+                  />
+                </label>
+                <label className="grid gap-1 text-sm sm:col-span-2">
+                  Permission summary
+                  <textarea
+                    minLength={10}
+                    required
+                    rows={3}
+                    className={CAMPAIGN_INPUT}
+                    value={consentEvidence}
+                    onChange={(e) => setConsentEvidence(e.target.value)}
+                  />
+                </label>
+                <button className={teamButtonClass()} disabled={busy}>
+                  Save consent evidence
+                </button>
+                <button
+                  type="button"
+                  className={teamButtonClass("danger")}
+                  disabled={
+                    busy ||
+                    !consentContact ||
+                    consentEvidence.length < 10 ||
+                    consentSource.length < 3 ||
+                    !consentDate
+                  }
+                  onClick={() =>
+                    void execute(
+                      {
+                        action: "consent",
+                        contactId: consentContact,
+                        status: "revoked",
+                        source: consentSource,
+                        evidence: consentEvidence,
+                        evidenceReference: consentReference || undefined,
+                        capturedAt: new Date(consentDate).toISOString(),
+                        timeZone,
+                      },
+                      "Marketing consent revoked. Pending promotional sends are suppressed.",
+                    )
+                  }
+                >
+                  Record withdrawal
+                </button>
+              </fieldset>
             </form>
           </details>
           <div className={TEAM_CARD_PADDED}>
@@ -804,11 +873,11 @@ export function CampaignsSection() {
               Only configured test numbers are available. Tests appear
               separately from customer results.
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <label className="grid min-w-0 flex-1 gap-1 text-sm">
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <label className="grid min-w-0 gap-1 text-sm sm:flex-1">
                 Test phone
                 <select
-                  className={CAMPAIGN_INPUT}
+                  className={`${CAMPAIGN_INPUT} overflow-hidden text-ellipsis`}
                   value={testPhone}
                   onChange={(e) => setTestPhone(e.target.value)}
                 >
@@ -974,7 +1043,7 @@ export function CampaignsSection() {
                 ["Submitted", workspace.metrics.submitted],
                 ["Delivered", workspace.metrics.delivered],
                 ["Failed", workspace.metrics.failed],
-                ["Needs reconciliation", workspace.metrics.uncertain],
+                ["Needs status review", workspace.metrics.uncertain],
                 ["Replied", workspace.metrics.replied],
                 ["Suppressed", workspace.metrics.suppressed],
                 ["Opted out", workspace.metrics.optedOut],

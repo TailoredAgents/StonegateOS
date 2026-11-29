@@ -21,6 +21,7 @@ function exportedMethodBody(source: string, method: "GET" | "POST"): string {
 
 describe("Twilio webhook route authentication manifest", () => {
   const expected = {
+    "call-session/[event]": ["POST"],
     "call-status": ["POST"],
     connect: ["GET", "POST"],
     "dial-action": ["POST"],
@@ -31,10 +32,19 @@ describe("Twilio webhook route authentication manifest", () => {
   } as const;
 
   it("accounts for every Twilio route and every exported HTTP method", () => {
-    const routeNames = readdirSync(WEBHOOK_ROOT, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name)
-      .sort();
+    function routes(directory: string, prefix = ""): string[] {
+      return readdirSync(directory, { withFileTypes: true }).flatMap(
+        (entry) => {
+          if (entry.isDirectory())
+            return routes(
+              join(directory, entry.name),
+              prefix + entry.name + "/",
+            );
+          return entry.name === "route.ts" ? [prefix.slice(0, -1)] : [];
+        },
+      );
+    }
+    const routeNames = routes(WEBHOOK_ROOT).sort();
     expect(routeNames).toEqual(Object.keys(expected).sort());
 
     for (const [routeName, methods] of Object.entries(expected)) {

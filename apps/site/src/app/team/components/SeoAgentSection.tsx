@@ -145,7 +145,9 @@ function Pill({
   );
 }
 
-function statusTone(status: EditorialStatus): "good" | "warn" | "bad" | "neutral" {
+function statusTone(
+  status: EditorialStatus,
+): "good" | "warn" | "bad" | "neutral" {
   if (status === "published") return "good";
   if (status === "review") return "warn";
   if (status === "failed") return "bad";
@@ -219,7 +221,10 @@ function SeoPostCard({
         </p>
       ) : null}
       {post.lastError ? (
-        <p className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-900" role="alert">
+        <p
+          className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-900"
+          role="alert"
+        >
           {post.lastError}
         </p>
       ) : null}
@@ -318,16 +323,13 @@ export async function SeoAgentSection(): Promise<React.ReactElement> {
       payload = (await response.json()) as SeoStatusPayload;
     }
   } catch {
-    error = "SEO status unavailable. Try again after checking the API.";
+    error = "SEO status could not be loaded. Refresh to try again.";
   }
 
   const status = payload?.status ?? null;
   const nowIso = status?.now ?? new Date().toISOString();
   const resultMeta = describeResult(status?.lastResult ?? null);
-  const relativeRun = fmtRelativeMinutes(
-    nowIso,
-    status?.lastAttemptAt ?? null,
-  );
+  const relativeRun = fmtRelativeMinutes(nowIso, status?.lastAttemptAt ?? null);
 
   return (
     <section className="space-y-4" aria-labelledby="seo-workspace-title">
@@ -379,7 +381,10 @@ export async function SeoAgentSection(): Promise<React.ReactElement> {
                   <SubmitButton
                     className={teamButtonClass("primary")}
                     pendingLabel="Generating..."
-                    disabled={Boolean(status?.disabled) || status?.openaiConfigured === false}
+                    disabled={
+                      Boolean(status?.disabled) ||
+                      status?.openaiConfigured === false
+                    }
                   >
                     Generate draft
                   </SubmitButton>
@@ -393,7 +398,8 @@ export async function SeoAgentSection(): Promise<React.ReactElement> {
             ) : null}
             {status?.openaiConfigured === false ? (
               <p className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-900">
-                Draft generation is unavailable because the AI provider is not configured.
+                Draft generation is unavailable because the AI provider is not
+                configured.
               </p>
             ) : null}
           </section>
@@ -412,7 +418,9 @@ export async function SeoAgentSection(): Promise<React.ReactElement> {
               <div>
                 <dt className="inline font-semibold">Next generation: </dt>
                 <dd className="inline">
-                  {status ? fmtDate(status.nextGenerationEligibleAt) : "Unavailable"}
+                  {status
+                    ? fmtDate(status.nextGenerationEligibleAt)
+                    : "Unavailable"}
                 </dd>
               </div>
               <div>
@@ -464,7 +472,10 @@ export async function SeoAgentSection(): Promise<React.ReactElement> {
         <section className="mt-4" aria-labelledby="seo-posts-title">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 id="seo-posts-title" className="text-lg font-semibold text-[color:var(--team-text)]">
+              <h3
+                id="seo-posts-title"
+                className="text-lg font-semibold text-[color:var(--team-text)]"
+              >
                 Editorial queue
               </h3>
               <p className="mt-1 text-sm text-[color:var(--team-text-muted)]">

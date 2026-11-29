@@ -1,8 +1,8 @@
 # API Route Index (apps/site)
 
-Generated from source. Fingerprint: `d6b62163109503e0`.
+Generated from source. Fingerprint: `6d0bfb6b25c30216`.
 
-Routes discovered: 131
+Routes discovered: 134
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -71,6 +71,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/team/appointments/status` | `apps/site/src/app/api/team/appointments/status/route.ts` |
 | GET | `/api/team/audit/export` | `apps/site/src/app/api/team/audit/export/route.ts` |
 | GET | `/api/team/automation/lead` | `apps/site/src/app/api/team/automation/lead/route.ts` |
+| GET, POST | `/api/team/calling/[...path]` | `apps/site/src/app/api/team/calling/[...path]/route.ts` |
 | DELETE | `/api/team/calls/coaching/[callRecordId]` | `apps/site/src/app/api/team/calls/coaching/[callRecordId]/route.ts` |
 | GET | `/api/team/calls/operations/[operationId]` | `apps/site/src/app/api/team/calls/operations/[operationId]/route.ts` |
 | POST | `/api/team/calls/start` | `apps/site/src/app/api/team/calls/start/route.ts` |
@@ -80,6 +81,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET | `/api/team/commissions/payout-runs/[payoutRunId]/report` | `apps/site/src/app/api/team/commissions/payout-runs/[payoutRunId]/report/route.ts` |
 | POST | `/api/team/commissions/payout-runs` | `apps/site/src/app/api/team/commissions/payout-runs/route.ts` |
 | POST | `/api/team/commissions/settings` | `apps/site/src/app/api/team/commissions/settings/route.ts` |
+| GET, POST | `/api/team/companies` | `apps/site/src/app/api/team/companies/route.ts` |
 | POST | `/api/team/contacts/assignee` | `apps/site/src/app/api/team/contacts/assignee/route.ts` |
 | POST | `/api/team/contacts/contact` | `apps/site/src/app/api/team/contacts/contact/route.ts` |
 | GET, POST | `/api/team/contacts/media-analysis` | `apps/site/src/app/api/team/contacts/media-analysis/route.ts` |
@@ -104,6 +106,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET | `/api/team/expenses/export` | `apps/site/src/app/api/team/expenses/export/route.ts` |
 | POST | `/api/team/expenses` | `apps/site/src/app/api/team/expenses/route.ts` |
 | GET, POST | `/api/team/flash/clear` | `apps/site/src/app/api/team/flash/clear/route.ts` |
+| POST | `/api/team/inbox/context` | `apps/site/src/app/api/team/inbox/context/route.ts` |
 | POST | `/api/team/inbox/export` | `apps/site/src/app/api/team/inbox/export/route.ts` |
 | GET, HEAD | `/api/team/inbox/media/[messageId]/[index]` | `apps/site/src/app/api/team/inbox/media/[messageId]/[index]/route.ts` |
 | GET | `/api/team/inbox/threads/[threadId]` | `apps/site/src/app/api/team/inbox/threads/[threadId]/route.ts` |

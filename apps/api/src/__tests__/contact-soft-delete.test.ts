@@ -40,20 +40,14 @@ describe("contact soft-delete lifecycle", () => {
     const contact = { deletedAt, purgeEligibleAt: recoveryUntil };
 
     expect(
-      planContactSoftDelete(
-        contact,
-        new Date("2026-08-16T12:00:00.000Z"),
-      ),
+      planContactSoftDelete(contact, new Date("2026-08-16T12:00:00.000Z")),
     ).toEqual({
       kind: "already_deleted",
       deletedAt,
       purgeEligibleAt: recoveryUntil,
     });
     expect(
-      planContactSoftDelete(
-        contact,
-        new Date("2026-08-20T12:00:00.000Z"),
-      ),
+      planContactSoftDelete(contact, new Date("2026-08-20T12:00:00.000Z")),
     ).toEqual({
       kind: "already_deleted",
       deletedAt,
@@ -161,9 +155,7 @@ describe("contact retention source contracts", () => {
   );
   const contactsRoute = source("app/api/admin/contacts/route.ts");
   const pipelineRoute = source("app/api/admin/crm/pipeline/route.ts");
-  const omniRoute = source(
-    "app/api/admin/contacts/[contactId]/omni/route.ts",
-  );
+  const omniRoute = source("app/api/admin/contacts/[contactId]/omni/route.ts");
   const omniContext = source("src/lib/omni-lead-context.ts");
   const photoRoute = source(
     "app/api/admin/contacts/[contactId]/instant-quote-photos/route.ts",
@@ -174,9 +166,7 @@ describe("contact retention source contracts", () => {
   const directMessageRoute = source(
     "app/api/admin/inbox/threads/[threadId]/messages/route.ts",
   );
-  const directThreadRoute = source(
-    "app/api/admin/inbox/threads/route.ts",
-  );
+  const directThreadRoute = source("app/api/admin/inbox/threads/route.ts");
   const retryMessageRoute = source(
     "app/api/admin/inbox/messages/[messageId]/retry/route.ts",
   );
@@ -207,18 +197,16 @@ describe("contact retention source contracts", () => {
     expect(deleteRoute).toContain("settleTeamMutationIdempotencyFailure(");
     expect(deleteRoute).toContain('deletionMode: "soft"');
     expect(deleteRoute).toContain("linkedRecordsPreserved: true");
-    expect(deleteRoute).toContain(
-      ".from(salesEscalationCallOperations)",
-    );
+    expect(deleteRoute).toContain(".from(salesEscalationCallOperations)");
     expect(deleteRoute).toContain(
       "isNull(salesEscalationCallOperations.guardReleasedAt)",
     );
     expect(deleteRoute).toContain(
       "A sales escalation call is still in flight or awaiting reconciliation",
     );
-    expect(
-      deleteRoute.indexOf("const [unresolvedEscalation]"),
-    ).toBeLessThan(deleteRoute.indexOf("const deletionPlan"));
+    expect(deleteRoute.indexOf("const [unresolvedEscalation]")).toBeLessThan(
+      deleteRoute.indexOf("const deletionPlan"),
+    );
     expect(deleteRoute).toContain(".update(leadAutomationStates)");
     expect(deleteRoute).toContain('followupState: "contact_deleted"');
     expect(deleteRoute).toContain(
@@ -263,7 +251,9 @@ describe("contact retention source contracts", () => {
       "deletedOnly ? isNotNull(contacts.deletedAt) : isNull(contacts.deletedAt)",
     );
     expect(contactsRoute).toContain('searchParams.get("deleted") === "only"');
-    expect(contactsRoute).toContain('requirePermission(\n      request,\n      "contacts.restore"');
+    expect(contactsRoute).toContain(
+      'requirePermission(\n      request,\n      "contacts.restore"',
+    );
     expect(deleteRoute.match(/isNull\(contacts\.deletedAt\)/gu)?.length).toBe(
       3,
     );
@@ -271,13 +261,13 @@ describe("contact retention source contracts", () => {
     expect(pipelineRoute).toContain("isNull(contacts.deletedAt)");
     expect(pipelineRoute).toContain(".where(pageWhere)");
     expect(omniRoute).toContain("isNull(contacts.deletedAt)");
-    expect(omniContext).toContain(
-      "and(eq(contacts.id, contactId), isNull(contacts.deletedAt))",
+    expect(omniContext).toMatch(
+      /and\(\s*eq\(contacts\.id, contactId\),\s*isNull\(contacts\.deletedAt\),\s*residentialContactCondition\(\),?\s*\)/u,
     );
     expect(photoRoute).toContain("isNull(contacts.deletedAt)");
-    expect(webPersistence.match(/isNull\(contacts\.deletedAt\)/gu)?.length).toBe(
-      5,
-    );
+    expect(
+      webPersistence.match(/isNull\(contacts\.deletedAt\)/gu)?.length,
+    ).toBe(5);
   });
 
   it("registers migration 0068 after property associations and grants stored owner restore", () => {
@@ -300,9 +290,7 @@ describe("contact retention source contracts", () => {
     expect(migration).toContain(
       'ADD COLUMN IF NOT EXISTS "deleted_at" timestamp with time zone',
     );
-    expect(migration).toContain(
-      'ADD COLUMN IF NOT EXISTS "deleted_by" uuid',
-    );
+    expect(migration).toContain('ADD COLUMN IF NOT EXISTS "deleted_by" uuid');
     expect(migration).toContain(
       'ADD COLUMN IF NOT EXISTS "purge_eligible_at" timestamp with time zone',
     );
@@ -316,9 +304,7 @@ describe("contact retention source contracts", () => {
     expect(migration).toMatch(
       /outbox_quarantined_contact_fk[\s\S]*ON DELETE RESTRICT/iu,
     );
-    expect(migration).toContain(
-      "enforce_deleted_contact_automation_pause",
-    );
+    expect(migration).toContain("enforce_deleted_contact_automation_pause");
     expect(migration).toContain("lead_automation_deleted_contact_pause");
     expect(migration).toContain("ARRAY['contacts.restore']::text[]");
     expect(migration).toContain("lower(trim(\"slug\")) = 'owner'");
@@ -331,17 +317,13 @@ describe("contact retention source contracts", () => {
     );
     const batchSource = outboxProcessor.slice(batchStart);
     expect(batchSource).toContain("isNull(outboxEvents.quarantinedAt)");
-    expect(batchSource).toContain(
-      "await resolveContactForOutboxEvent(event)",
-    );
+    expect(batchSource).toContain("await resolveContactForOutboxEvent(event)");
     expect(batchSource).toContain(
       "await quarantineOutboxEventForDeletedContact(",
     );
     expect(batchSource).toContain("contactScope.contactId");
     expect(batchSource).toContain("contact_dispatch_guard_failed");
-    expect(batchSource).toContain(
-      'event.type !== "sales.escalation.call"',
-    );
+    expect(batchSource).toContain('event.type !== "sales.escalation.call"');
     expect(batchSource.indexOf("resolveContactForOutboxEvent")).toBeLessThan(
       batchSource.indexOf("handleOutboxEvent(event)"),
     );
@@ -393,7 +375,9 @@ describe("contact retention source contracts", () => {
     expect(deletedGuard).toBeGreaterThan(-1);
     expect(deletedGuard).toBeLessThan(messageSource.indexOf("sendDmTyping("));
     expect(deletedGuard).toBeLessThan(messageSource.indexOf("sendSmsMessage("));
-    expect(deletedGuard).toBeLessThan(messageSource.indexOf("sendEmailMessage("));
+    expect(deletedGuard).toBeLessThan(
+      messageSource.indexOf("sendEmailMessage("),
+    );
     expect(deletedGuard).toBeLessThan(messageSource.indexOf("sendDmMessage("));
   });
 
@@ -467,9 +451,7 @@ describe("contact retention source contracts", () => {
     expect(reconciliationCatch).toContain(
       "quarantineOutboxEventForFinalizationReconciliation(",
     );
-    expect(reconciliationCatch).not.toContain(
-      "Date.now() + 15 * 60_000",
-    );
+    expect(reconciliationCatch).not.toContain("Date.now() + 15 * 60_000");
     expect(reconciliationHelper).toContain("db.transaction(async (tx)");
     expect(reconciliationHelper).toContain(
       "planContactScopedOutboxReconciliation(",
@@ -478,7 +460,9 @@ describe("contact retention source contracts", () => {
     expect(reconciliationHelper).toContain(
       'action: "contact.outbox_reconciliation_required"',
     );
-    expect(reconciliationHelper).toContain("isNull(outboxEvents.quarantinedAt)");
+    expect(reconciliationHelper).toContain(
+      "isNull(outboxEvents.quarantinedAt)",
+    );
   });
 
   it("rejects authoritative direct sends under the shared deletion lock", () => {
@@ -511,16 +495,21 @@ describe("contact retention source contracts", () => {
       "This message is quarantined for review",
     );
 
-    expect(etaAgent.indexOf("requireActiveContactForDirectOutbound(")).toBeLessThan(
-      etaAgent.indexOf(".insert(conversationMessages)", etaAgent.indexOf("export async function sendEtaDraft")),
+    expect(
+      etaAgent.indexOf("requireActiveContactForDirectOutbound("),
+    ).toBeLessThan(
+      etaAgent.indexOf(
+        ".insert(conversationMessages)",
+        etaAgent.indexOf("export async function sendEtaDraft"),
+      ),
     );
-    expect(etaSendRoute).toContain('{ status: 409 }');
-    expect(quoteSendRoute.indexOf("requireActiveContactForDirectOutbound(")).toBeLessThan(
-      quoteSendRoute.indexOf(".update(quotes)"),
-    );
-    expect(systemOutbound.indexOf("requireActiveContactForDirectOutbound(")).toBeLessThan(
-      systemOutbound.indexOf(".insert(conversationMessages)"),
-    );
+    expect(etaSendRoute).toContain("{ status: 409 }");
+    expect(
+      quoteSendRoute.indexOf("requireActiveContactForDirectOutbound("),
+    ).toBeLessThan(quoteSendRoute.indexOf(".update(quotes)"));
+    expect(
+      systemOutbound.indexOf("requireActiveContactForDirectOutbound("),
+    ).toBeLessThan(systemOutbound.indexOf(".insert(conversationMessages)"));
   });
 
   it("resolves all current CRM outbox entity reference keys", () => {

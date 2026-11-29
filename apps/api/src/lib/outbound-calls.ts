@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { randomUUID, createHmac } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import {
@@ -6,7 +7,6 @@ import {
   contacts,
   companyNotes,
   teamCallOperations,
-  teamCallOperationTaskIntents,
 } from "@/db";
 import {
   type TeamMutationTransaction as Tx,
@@ -322,7 +322,7 @@ export async function saveCallOutcome(
       "Choose a call from your current session.",
     );
   const [session] = await tx.execute(
-    sql`select * from outbound_call_sessions where id=${String(identity["calling_session_id"])}::uuid and member_id=${memberId}::uuid for update`,
+    sql`select * from outbound_call_sessions where id=${z.string().uuid().parse(identity["calling_session_id"])}::uuid and member_id=${memberId}::uuid for update`,
   );
   if (!session || session["current_operation_id"] !== input.operationId)
     throw new TeamMutationFailure(
@@ -396,10 +396,10 @@ export async function saveCallOutcome(
         dueAt: plan.callbackAt ?? new Date(),
         title:
           plan.nextStep === "quote"
-            ? `Prepare quote — ${h["business"]}`
+            ? `Prepare quote — ${z.string().parse(h["business"])}`
             : plan.nextStep === "meeting"
-              ? `Arrange meeting — ${h["business"]}`
-              : `Call ${h["business"]}`,
+              ? `Arrange meeting — ${z.string().parse(h["business"])}`
+              : `Call ${z.string().parse(h["business"])}`,
         notes: plan.nextStep
           ? `kind=owner_next_step\nstep=${plan.nextStep}\n${input.notes}`
           : `kind=outbound\ncampaign=batchdialer\n${input.notes}`,
@@ -420,17 +420,15 @@ export async function saveCallOutcome(
       sql`update crm_tasks set status='completed',updated_at=now() where id in(select task_id from outbound_call_handoffs where contact_id=${operation.contactId}::uuid)`,
     );
     if (h["source_id"])
-      await tx
-        .insert(crmTasks)
-        .values({
-          contactId: operation.contactId,
-          partnerAccountId: String(h["company_id"]),
-          assignedTo: memberId,
-          title: `Update BatchDialer DNC — ${h["business"]}`,
-          status: "open",
-          dueAt: new Date(),
-          notes: `kind=owner_next_step\nstep=batch_dnc\nBatchDialer contact ${h["source_id"]}. Mark Do not contact. Automatic write-back remains disabled until field-preserving updates have been verified.`,
-        });
+      await tx.insert(crmTasks).values({
+        contactId: operation.contactId,
+        partnerAccountId: String(h["company_id"]),
+        assignedTo: memberId,
+        title: `Update BatchDialer DNC — ${z.string().parse(h["business"])}`,
+        status: "open",
+        dueAt: new Date(),
+        notes: `kind=owner_next_step\nstep=batch_dnc\nBatchDialer contact ${z.string().parse(h["source_id"])}. Mark Do not contact. Automatic write-back remains disabled until field-preserving updates have been verified.`,
+      });
   }
   if (input.disposition === "wrong_number")
     await tx.execute(
@@ -446,13 +444,11 @@ export async function saveCallOutcome(
   await tx.execute(
     sql`update team_call_operation_task_intents set effect='completed',effect_at=now() where call_operation_id=${operation.id}::uuid and task_id=${taskId}::uuid and effect='pending'`,
   );
-  await tx
-    .insert(companyNotes)
-    .values({
-      accountId: String(h["company_id"]),
-      authorId: memberId,
-      body: `Call: ${input.disposition.replace(/_/g, " ")}${input.nextStep ? " · " + input.nextStep : ""}\n${input.notes}`,
-    });
+  await tx.insert(companyNotes).values({
+    accountId: String(h["company_id"]),
+    authorId: memberId,
+    body: `Call: ${input.disposition.replace(/_/g, " ")}${input.nextStep ? " · " + input.nextStep : ""}\n${input.notes}`,
+  });
   const sessionState =
     session["agent_joined_at"] &&
     session["state"] !== "paused" &&
@@ -473,7 +469,7 @@ export async function stopSessionAudio(session: CallingSessionRow) {
     );
     if (op?.["provider_operation_id"]) {
       const stopped = await inspectOrEndTwilioCall(
-        String(op["provider_operation_id"]),
+        z.string().parse(op["provider_operation_id"]),
         true,
       );
       if (!stopped.ok) return stopped;

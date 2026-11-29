@@ -4,7 +4,7 @@ import { getSafeRedirectUrl } from "@/app/api/team/redirects";
 import { callAdminApiAs } from "@/app/team/lib/api";
 import {
   buildExpenseFormBody,
-  expenseFlashRedirect,
+  expenseFormResponse,
   readExpenseMutationResponse,
   readIdempotencyKey,
 } from "./form-utils";
@@ -23,7 +23,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   const form = await request.formData();
   const idempotencyKey = readIdempotencyKey(form);
   if (!idempotencyKey) {
-    return expenseFlashRedirect(
+    return expenseFormResponse(
+      request,
       redirectTo,
       "This form expired. Refresh Expenses and try again.",
       false,
@@ -31,7 +32,13 @@ export async function POST(request: NextRequest): Promise<Response> {
   }
   const parsed = buildExpenseFormBody(form);
   if (!parsed.ok) {
-    return expenseFlashRedirect(redirectTo, parsed.message, false);
+    return expenseFormResponse(
+      request,
+      redirectTo,
+      parsed.message,
+      false,
+      parsed.fieldErrors,
+    );
   }
 
   try {
@@ -49,9 +56,17 @@ export async function POST(request: NextRequest): Promise<Response> {
       "Expense draft saved. Review it, then post it to include it in totals.",
       { actorId: auth.principal.memberId },
     );
-    return expenseFlashRedirect(redirectTo, outcome.message, outcome.ok);
+    return expenseFormResponse(
+      request,
+      redirectTo,
+      outcome.message,
+      outcome.ok,
+      undefined,
+      apiResponse.status >= 400 ? apiResponse.status : 502,
+    );
   } catch {
-    return expenseFlashRedirect(
+    return expenseFormResponse(
+      request,
       redirectTo,
       "The expense service could not be reached. Nothing was reported as saved; retry with the same form.",
       false,

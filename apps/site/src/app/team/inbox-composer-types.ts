@@ -98,7 +98,9 @@ export function isInboxPreparedMessage(
         payload["expectedContactId"] === input["contactId"] &&
         (payload["expectedSegment"] === undefined ||
           ["residential", "partners"].includes(
-            String(payload["expectedSegment"]),
+            typeof payload["expectedSegment"] === "string"
+              ? payload["expectedSegment"]
+              : "",
           )) &&
         (payload["expectedAccountId"] === undefined ||
           payload["expectedAccountId"] === null ||

@@ -47,7 +47,11 @@ const api = createServer(async (req, res) => {
   const entry =
     fixtures[method + " " + path] ??
     (method === "GET" ? fixtures[path] : undefined);
-  if (entry) return send(entry.body ?? entry, entry.status ?? 200);
+  if (entry)
+    return send(
+      typeof entry.status === "number" ? entry.body : entry,
+      typeof entry.status === "number" ? entry.status : 200,
+    );
   if (method === "GET" && path === "/api/public/team/session")
     return send({
       ok: true,

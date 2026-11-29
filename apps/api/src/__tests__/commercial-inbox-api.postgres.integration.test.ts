@@ -25,29 +25,32 @@ const mockModule = jest.unstable_mockModule as unknown as (
   factory: () => Record<string, unknown>,
 ) => void;
 mockModule("@/lib/permissions", () => ({
-  requirePermission: async (request: NextRequest) => {
-    if (!allowed) return Response.json({ error: "forbidden" }, { status: 403 });
+  requirePermission: (request: NextRequest) => {
+    if (!allowed)
+      return Promise.resolve(
+        Response.json({ error: "forbidden" }, { status: 403 }),
+      );
     setVerifiedRequestActor(request, {
       type: "human",
       id: memberId,
       authMethod: "team_session",
       sessionId: "test",
     });
-    return null;
+    return Promise.resolve(null);
   },
 }));
 mockModule("../../app/api/web/admin", () => ({ isAdminRequest: () => true }));
 mockModule("@/lib/team-mutation", () => ({
   ...actualMutation,
-  beginTeamMutation: async (
+  beginTeamMutation: (
     request: NextRequest,
     policy: TeamMutationContext["policy"],
   ) => {
     if (!allowed)
-      return {
+      return Promise.resolve({
         ok: false,
         response: Response.json({ error: "forbidden" }, { status: 403 }),
-      };
+      });
     const mutation = {
       actor: { id: memberId, type: "human", authMethod: "team_session" },
       principalType: "human",
@@ -78,7 +81,7 @@ mockModule("@/lib/team-mutation", () => ({
         },
       },
     } as TeamMutationContext;
-    return { ok: true, mutation };
+    return Promise.resolve({ ok: true, mutation });
   },
 }));
 const list = await import("../../app/api/admin/inbox/threads/route");
@@ -226,7 +229,7 @@ it("defaults old clients to residential and scopes searches, counters and timeli
     req(`/api/admin/inbox/threads?contactId=${contactId}`),
   );
   expect(r.status).toBe(200);
-  const p = await r.json();
+  const p = (await r.json()) as { threads: Array<{ id: string }> };
   expect(p.threads.map((t: { id: string }) => t.id)).toContain(residential);
   expect(
     p.threads.some((t: { id: string }) =>
@@ -237,7 +240,10 @@ it("defaults old clients to residential and scopes searches, counters and timeli
     req(`/api/admin/inbox/threads?segment=partners&accountId=${accountId}`),
   );
   expect(partner.status).toBe(200);
-  const pp = await partner.json();
+  const pp = (await partner.json()) as {
+    threads: Array<{ id: string }>;
+    segmentCounts: { partners: number };
+  };
   expect(pp.threads.map((t: { id: string }) => t.id)).toContain(commercial);
   expect(pp.threads.map((t: { id: string }) => t.id)).not.toContain(billing);
   expect(pp.segmentCounts.partners).toBeGreaterThan(0);
@@ -379,7 +385,7 @@ it("assigns selected messages without losing identities, attachments, delivery o
     req("/api/admin/inbox/context", body, key),
   );
   expect(response.status).toBe(200);
-  const payload = await response.json();
+  const payload = (await response.json()) as { data: { threadId: string } };
   const target = payload.data.threadId;
   expect(target).not.toBe(unassigned);
   const [m] = await getDb()
@@ -403,7 +409,9 @@ it("assigns selected messages without losing identities, attachments, delivery o
     req("/api/admin/inbox/context", body, key),
   );
   expect(replay.status).toBe(200);
-  expect((await replay.json()).data.threadId).toBe(target);
+  expect(
+    ((await replay.json()) as { data: { threadId: string } }).data.threadId,
+  ).toBe(target);
   expect(
     (
       await getDb()
@@ -453,8 +461,10 @@ it("replays a company creation retry with the same company identity", async () =
     req("/api/admin/partner-management/v1/companies", body, key),
   );
   expect(replay.status).toBe(200);
-  expect((await replay.json()).data.accountId).toBe(
-    (await first.json()).data.accountId,
+  expect(
+    ((await replay.json()) as { data: { accountId: string } }).data.accountId,
+  ).toBe(
+    ((await first.json()) as { data: { accountId: string } }).data.accountId,
   );
 });
 it("queues a normal commercial SMS without portal messaging or residential follow-ups", async () => {

@@ -679,9 +679,9 @@ export function SimulatedChatSection(): React.ReactElement {
                 }}
                 className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
               >
-                <option value="shadow">Shadow test</option>
-                <option value="assist">Assist test</option>
-                <option value="auto">Auto test</option>
+                <option value="shadow">Preview only</option>
+                <option value="assist">Prepare suggestions</option>
+                <option value="auto">Simulate automatic actions</option>
                 <option value="off">Off</option>
               </select>
             </label>

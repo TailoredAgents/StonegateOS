@@ -9,6 +9,10 @@ import { AGENT_CATALOG } from "@/lib/agent-tool-catalog";
 import { getIntegrationContext } from "@/lib/agent-integration-context";
 import { getAuditActorFromRequest } from "@/lib/audit";
 import {
+  operationSubjectIds,
+  presentAgentOperation,
+} from "@/lib/agent-operation-presentation";
+import {
   defaultAgentTools,
   updateFinancialTools,
   isAgentFinancialTool,
@@ -81,8 +85,139 @@ export async function GET(request: NextRequest) {
   const activity = await db.execute(
     sql`select e.tool,e.outcome,e.operation_id,e.created_at,i.name from agent_access_events e join agent_integrations i on i.id=e.integration_id where i.owner_id=${ownerId}::uuid order by e.created_at desc limit 100`,
   );
+  const operationRows = Array.from(operations) as Array<
+    Record<string, unknown> & { tool: string; payload: unknown }
+  >;
+  const ids = operationRows.map(operationSubjectIds);
+  const unique = (values: Array<string | null>) => [
+    ...new Set(values.filter((id): id is string => !!id)),
+  ];
+  const contactIds = unique(ids.map((id) => id.contactId));
+  const appointmentIds = unique(ids.map((id) => id.appointmentId));
+  const accountIds = unique(ids.map((id) => id.accountId));
+  const threadIds = unique(ids.map((id) => id.threadId));
+  const quoteIds = unique(ids.map((id) => id.quoteId));
+  const subjects = {
+    contacts: new Map<string, string>(),
+    appointments: new Map<string, string>(),
+    companies: new Map<string, string>(),
+    threads: new Map<string, string>(),
+    quotes: new Map<string, string>(),
+  };
+  // Labels are display-only. Resolve them under the caller's current read permissions.
+  if (!(await requirePermission(request, "contacts.read"))) {
+    if (contactIds.length) {
+      const rows = await db.execute(
+        sql`select id, first_name, last_name from contacts where id in (${sql.join(
+          contactIds.map((id) => sql`${id}::uuid`),
+          sql`, `,
+        )})`,
+      );
+      for (const row of rows)
+        if (typeof row["id"] === "string")
+          subjects.contacts.set(
+            row["id"],
+            [row["first_name"], row["last_name"]]
+              .filter((value): value is string => typeof value === "string")
+              .join(" ")
+              .trim() || "Unnamed customer",
+          );
+    }
+    if (
+      appointmentIds.length &&
+      !(await requirePermission(request, "appointments.read"))
+    ) {
+      const rows = await db.execute(
+        sql`select a.id, c.first_name, c.last_name from appointments a left join contacts c on c.id=a.contact_id where a.id in (${sql.join(
+          appointmentIds.map((id) => sql`${id}::uuid`),
+          sql`, `,
+        )})`,
+      );
+      for (const row of rows)
+        if (typeof row["id"] === "string")
+          subjects.appointments.set(
+            row["id"],
+            "Appointment for " +
+              ([row["first_name"], row["last_name"]]
+                .filter((value): value is string => typeof value === "string")
+                .join(" ")
+                .trim() || "unnamed customer"),
+          );
+    }
+  }
+  if (
+    threadIds.length &&
+    !(await requirePermission(request, ["messages.read", "contacts.read"], {
+      mode: "all",
+    }))
+  ) {
+    const rows = await db.execute(
+      sql`select t.id, t.channel, c.first_name, c.last_name from conversation_threads t join contacts c on c.id=t.contact_id where t.id in (${sql.join(
+        threadIds.map((id) => sql`${id}::uuid`),
+        sql`, `,
+      )})`,
+    );
+    for (const row of rows)
+      if (typeof row["id"] === "string")
+        subjects.threads.set(
+          row["id"],
+          [row["first_name"], row["last_name"]]
+            .filter((value): value is string => typeof value === "string")
+            .join(" ")
+            .trim() || "Unnamed customer",
+        );
+  }
+  if (
+    quoteIds.length &&
+    !(await requirePermission(request, ["quotes.read", "contacts.read"], {
+      mode: "all",
+    }))
+  ) {
+    const rows = await db.execute(
+      sql`select q.id, q.quote_number, c.first_name, c.last_name from quotes q join contacts c on c.id=q.contact_id where q.id in (${sql.join(
+        quoteIds.map((id) => sql`${id}::uuid`),
+        sql`, `,
+      )})`,
+    );
+    for (const row of rows)
+      if (typeof row["id"] === "string")
+        subjects.quotes.set(
+          row["id"],
+          "Quote" +
+            (typeof row["quote_number"] === "string"
+              ? " " + row["quote_number"]
+              : "") +
+            " for " +
+            ([row["first_name"], row["last_name"]]
+              .filter((value): value is string => typeof value === "string")
+              .join(" ")
+              .trim() || "unnamed customer"),
+        );
+  }
+  if (
+    accountIds.length &&
+    !(await requirePermission(request, "partners.accounts.read"))
+  ) {
+    const rows = await db.execute(
+      sql`select id, name from partner_accounts where id in (${sql.join(
+        accountIds.map((id) => sql`${id}::uuid`),
+        sql`, `,
+      )})`,
+    );
+    for (const row of rows)
+      if (typeof row["name"] === "string" && typeof row["id"] === "string")
+        subjects.companies.set(row["id"], row["name"]);
+  }
   return NextResponse.json(
-    { integrations, operations, activity, tools: ALL_AGENT_TOOLS },
+    {
+      integrations,
+      operations: operationRows.map((operation) => ({
+        ...operation,
+        presentation: presentAgentOperation(operation, subjects),
+      })),
+      activity,
+      tools: ALL_AGENT_TOOLS,
+    },
     { headers: { "Cache-Control": "private, no-store" } },
   );
 }

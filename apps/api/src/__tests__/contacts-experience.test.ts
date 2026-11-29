@@ -37,7 +37,7 @@ describe("Contacts experience contract", () => {
   });
 
   it("keeps narrow-screen list/detail navigation and recovery access explicit", () => {
-    expect(SECTION).toContain('className="lg:hidden"');
+    expect(SECTION).toContain('className="xl:hidden"');
     expect(SECTION).toContain("Back to contacts");
     expect(SECTION).toContain("Recovery access required");
     expect(SECTION).toContain("Return to active contacts");

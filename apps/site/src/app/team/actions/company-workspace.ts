@@ -3,6 +3,7 @@ import {
   hasTeamPermission,
   requireCurrentTeamPrincipal,
 } from "@/lib/team-principal";
+import { responseRecord, responseMessage } from "../lib/response-detail";
 import { callAdminApiAs } from "../lib/api";
 export async function openCompanyConversation(
   accountId: string,
@@ -34,10 +35,15 @@ export async function openCompanyConversation(
         }),
       },
     );
-    const payload = await response.json();
-    return response.ok && typeof payload.threadId === "string"
-      ? { threadId: payload.threadId }
-      : { error: payload.error ?? "The conversation could not be opened." };
+    const payload = responseRecord(await response.json());
+    return response.ok && typeof payload["threadId"] === "string"
+      ? { threadId: payload["threadId"] }
+      : {
+          error: responseMessage(
+            payload,
+            "The conversation could not be opened.",
+          ),
+        };
   } catch {
     return { error: "The conversation could not be opened. Please retry." };
   }

@@ -117,7 +117,7 @@ const SALES_AGENT_AUTOSEND_ACTIONS = [
 const SALES_AGENT_LIVE_REPLY_ACTIONS = [
   {
     value: "handle_price_objection",
-    label: "Price objection save (Automatic only)",
+    label: "Answer price concerns (Automatic only)",
   },
   { value: "reply_now", label: "Immediate reply (Automatic only)" },
 ] as const;
@@ -140,9 +140,9 @@ const CLOSE_LOOP_FOLLOWUP_ACTIONS = [
 const CLOSE_LOOP_LIVE_REPLY_ACTIONS = [
   {
     value: "appointment_support",
-    label: "Booked-job support or reschedule save",
+    label: "Booking questions and rescheduling",
     detail:
-      "Handles low-risk timing, logistics, and light reschedule-save conversations on booked jobs.",
+      "Answer timing and logistics questions, and help with rescheduling booked jobs.",
   },
 ] as const;
 
@@ -153,13 +153,13 @@ const AUTOPILOT_MODE_OPTIONS = [
 ] as const;
 
 const FACEBOOK_READINESS_LABELS: Record<keyof FacebookReadiness, string> = {
-  facebookWebhookConfigured: "Facebook webhook configured",
-  messengerTokenConfigured: "Messenger token configured",
-  outboxWorkerConfigured: "Outbox worker running",
-  openAiKeyConfigured: "OpenAI key configured",
-  bookingEndpointReachable: "Booking endpoint reachable",
-  calendarConfigured: "Calendar configured",
-  serviceAreaPolicyConfigured: "Service-area policy configured",
+  facebookWebhookConfigured: "Facebook message connection",
+  messengerTokenConfigured: "Messenger access",
+  outboxWorkerConfigured: "Message delivery service",
+  openAiKeyConfigured: "AI service connection",
+  bookingEndpointReachable: "Booking service",
+  calendarConfigured: "Calendar connection",
+  serviceAreaPolicyConfigured: "Service area settings",
 };
 
 function centsToDollars(cents: number): string {
@@ -206,7 +206,17 @@ export async function AutomationSection(): Promise<React.ReactElement> {
     : null;
   const autopilot =
     autopilotPayload?.publicPolicy ?? autopilotPayload?.policy ?? null;
-  if (!autopilot) {
+  if (
+    !autopilot ||
+    !AUTOPILOT_MODE_OPTIONS.some((option) => option.value === autopilot.mode) ||
+    !["sms", "email", "dm"].every((channel) =>
+      AUTOPILOT_MODE_OPTIONS.some(
+        (option) =>
+          option.value ===
+          autopilot.channelModes?.[channel as "sms" | "email" | "dm"],
+      ),
+    )
+  ) {
     return (
       <section className="space-y-4" aria-labelledby="automation-heading">
         <header className="rounded-3xl border border-slate-200 bg-white p-6">
@@ -225,9 +235,9 @@ export async function AutomationSection(): Promise<React.ReactElement> {
           role="alert"
           className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
         >
-          Sales Autopilot could not be loaded ({autopilotResponse.status}).
-          Refresh to retry. If this continues, leave automation in its current
-          state and contact an administrator.
+          Sales Autopilot settings could not be read. Refresh to retry. If this
+          continues, leave automation in its current state and contact an
+          administrator.
         </div>
       </section>
     );
@@ -266,8 +276,9 @@ export async function AutomationSection(): Promise<React.ReactElement> {
           Messaging Automation
         </h2>
         <p className="mt-1 text-sm text-slate-600">
-          Use one clear model everywhere: Off, Assist, or Automatic. Safety
-          rules always take priority over the selected mode.
+          Choose Off, Assist, or Automatic to control whether the assistant
+          prepares work for review or handles approved tasks automatically.
+          Safety rules apply in every mode.
         </p>
         <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-700">
           <span className="font-semibold">Current mode:</span>{" "}
@@ -446,87 +457,89 @@ export async function AutomationSection(): Promise<React.ReactElement> {
               </label>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <label className="flex flex-col gap-1">
-                <span>DM to SMS fallback after (minutes)</span>
-                <input
-                  name="dmSmsFallbackAfterMinutes"
-                  type="number"
-                  min={15}
-                  max={1440}
-                  defaultValue={autopilot.dmSmsFallbackAfterMinutes}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span>Min DM silence before SMS (minutes)</span>
-                <input
-                  name="dmMinSilenceBeforeSmsMinutes"
-                  type="number"
-                  min={5}
-                  max={720}
-                  defaultValue={autopilot.dmMinSilenceBeforeSmsMinutes}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span>DM missing-info delay (minutes)</span>
-                <input
-                  name="dmMissingInfoFollowupDelayMinutes"
-                  type="number"
-                  min={5}
-                  max={1440}
-                  defaultValue={autopilot.dmMissingInfoFollowupDelayMinutes}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span>DM quote follow-up delay (minutes)</span>
-                <input
-                  name="dmQuoteFollowupDelayMinutes"
-                  type="number"
-                  min={15}
-                  max={4320}
-                  defaultValue={autopilot.dmQuoteFollowupDelayMinutes}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span>DM objection / hesitation delay (minutes)</span>
-                <input
-                  name="dmObjectionFollowupDelayMinutes"
-                  type="number"
-                  min={15}
-                  max={7200}
-                  defaultValue={autopilot.dmObjectionFollowupDelayMinutes}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                />
-              </label>
-            </div>
+            <details className="rounded-xl border border-slate-200 p-4">
+              <summary className="cursor-pointer font-semibold">
+                Messenger follow-up timing
+              </summary>
+              <p className="my-3 text-xs text-slate-600">
+                Adjust when Messenger follow-ups and fallback texts become
+                eligible.
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <label className="flex flex-col gap-1">
+                  <span>DM to SMS fallback after (minutes)</span>
+                  <input
+                    name="dmSmsFallbackAfterMinutes"
+                    type="number"
+                    min={15}
+                    max={1440}
+                    defaultValue={autopilot.dmSmsFallbackAfterMinutes}
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span>Min DM silence before SMS (minutes)</span>
+                  <input
+                    name="dmMinSilenceBeforeSmsMinutes"
+                    type="number"
+                    min={5}
+                    max={720}
+                    defaultValue={autopilot.dmMinSilenceBeforeSmsMinutes}
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span>DM missing-info delay (minutes)</span>
+                  <input
+                    name="dmMissingInfoFollowupDelayMinutes"
+                    type="number"
+                    min={5}
+                    max={1440}
+                    defaultValue={autopilot.dmMissingInfoFollowupDelayMinutes}
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span>DM quote follow-up delay (minutes)</span>
+                  <input
+                    name="dmQuoteFollowupDelayMinutes"
+                    type="number"
+                    min={15}
+                    max={4320}
+                    defaultValue={autopilot.dmQuoteFollowupDelayMinutes}
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span>DM objection / hesitation delay (minutes)</span>
+                  <input
+                    name="dmObjectionFollowupDelayMinutes"
+                    type="number"
+                    min={15}
+                    max={7200}
+                    defaultValue={autopilot.dmObjectionFollowupDelayMinutes}
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                  />
+                </label>
+              </div>
+            </details>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
               <div className="space-y-1">
                 <h4 className="text-sm font-semibold text-slate-900">
-                  Planner follow-up auto-send
+                  Automatic follow-ups
                 </h4>
                 <p className="text-xs text-slate-500">
-                  Controls the newer Sales HQ and Inbox planner drafts for
-                  scheduled follow-up behavior. Assist keeps drafts waiting for
-                  approval. Automatic may send eligible follow-ups. Off blocks
-                  automatic work.
+                  Choose which scheduled follow-ups can send automatically.
+                  Assist requires approval; Off stops automatic sending.
                 </p>
                 <p className="text-xs text-slate-500">
-                  Appointment check-ins use the same planner path. They are
-                  separate from the core transactional confirmations and
-                  reminders, so you can keep those working while deciding
-                  whether the agent is allowed to send extra pre-appointment
-                  reassurance touches.
+                  Appointment check-ins are optional extra messages. These
+                  settings do not change booking confirmations or reminders.
                 </p>
                 <p className="text-xs text-slate-500">
-                  Post-job check-ins also stay separate from the existing
-                  review-request automation. Use them if you want the agent to
-                  send a human-style satisfaction follow-up without replacing
-                  the current Google review request flow.
+                  Post-job check-ins ask about satisfaction. Google review
+                  requests keep their separate settings.
                 </p>
               </div>
 
@@ -538,7 +551,7 @@ export async function AutomationSection(): Promise<React.ReactElement> {
                     defaultChecked={autopilot.plannerAutoSendEnabled}
                     className="h-4 w-4 rounded border-slate-300"
                   />
-                  Enable planner auto-send
+                  Enable automatic follow-ups
                 </label>
 
                 <label className="flex max-w-xs flex-col gap-1">
@@ -604,13 +617,11 @@ export async function AutomationSection(): Promise<React.ReactElement> {
                 <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-4">
                   <div className="space-y-1">
                     <h5 className="text-sm font-semibold text-slate-900">
-                      Close-loop follow-up actions
+                      Appointment and post-job follow-ups
                     </h5>
                     <p className="text-xs text-slate-600">
-                      These are the post-booking and post-job planner touches.
-                      They still use the same autosend path above, but this
-                      grouping makes it easier to turn appointment and after-job
-                      behavior on intentionally.
+                      Choose whether to send extra check-ins before appointments
+                      or after completed jobs.
                     </p>
                   </div>
 
@@ -646,18 +657,16 @@ export async function AutomationSection(): Promise<React.ReactElement> {
               <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
                 <div className="space-y-1">
                   <h4 className="text-sm font-semibold text-slate-900">
-                    Live reply autonomy
+                    Automatic replies
                   </h4>
                   <p className="text-xs text-slate-600">
-                    This is the Phase 7 gate for true autonomous salesperson
-                    behavior. Keep this off while you tune the system in suggest
-                    mode. Even in Automatic, live inbound replies stay
-                    approval-only until this block is enabled and scoped.
+                    Allow the assistant to reply to incoming customer messages
+                    on the channels and topics selected below. When disabled,
+                    replies require human approval.
                   </p>
                   <p className="text-xs text-slate-600">
-                    This still runs through the same planner autosend worker
-                    above, so if planner auto-send is off, live replies will not
-                    send even if this block is enabled.
+                    Automatic follow-ups must also be enabled for automatic
+                    replies to send.
                   </p>
                 </div>
 
@@ -669,7 +678,7 @@ export async function AutomationSection(): Promise<React.ReactElement> {
                       defaultChecked={autopilot.liveReplyAutonomyEnabled}
                       className="h-4 w-4 rounded border-slate-300"
                     />
-                    Enable live reply autonomy
+                    Enable automatic replies
                   </label>
 
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -723,12 +732,11 @@ export async function AutomationSection(): Promise<React.ReactElement> {
                   <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-4">
                     <div className="space-y-1">
                       <h5 className="text-sm font-semibold text-slate-900">
-                        Close-loop live-reply actions
+                        Replies about booked appointments
                       </h5>
                       <p className="text-xs text-slate-600">
-                        This is the booked-job side of autonomy. Keep it off
-                        until you trust the agent with real appointment timing
-                        and light reschedule-save conversations.
+                        Allow replies about appointment timing, logistics, and
+                        simple rescheduling requests.
                       </p>
                     </div>
 
@@ -787,11 +795,10 @@ export async function AutomationSection(): Promise<React.ReactElement> {
                     value={autopilot.facebookCloser.mode}
                   />
                   <span className="block font-semibold text-slate-800">
-                    Facebook compatibility behavior
+                    Facebook mode
                   </span>
                   <span className="block text-slate-500">
-                    Preserved internally and governed by the Off, Assist, or
-                    Automatic settings above.
+                    Uses the global and channel settings above.
                   </span>
                 </div>
                 <label className="flex flex-col gap-1">
@@ -1174,7 +1181,7 @@ export async function AutomationSection(): Promise<React.ReactElement> {
 
         <div className="rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-xl shadow-slate-200/50 backdrop-blur">
           <h3 className="text-base font-semibold text-slate-900">
-            Lead-level kill switches
+            Customer automation controls
           </h3>
           <p className="text-xs text-slate-500">
             Pause follow-ups, mark Do Not Contact, or force human takeover for a

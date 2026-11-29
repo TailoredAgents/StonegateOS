@@ -1,8 +1,8 @@
 # API Route Index (apps/api)
 
-Generated from source. Fingerprint: `6bd636e3fa6586f4`.
+Generated from source. Fingerprint: `fa361f9ee41c255e`.
 
-Routes discovered: 498
+Routes discovered: 509
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -19,6 +19,10 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/admin/booking/assist` | `apps/api/app/api/admin/booking/assist/route.ts` |
 | POST | `/api/admin/booking/book` | `apps/api/app/api/admin/booking/book/route.ts` |
 | GET | `/api/admin/calendar/feed` | `apps/api/app/api/admin/calendar/feed/route.ts` |
+| POST | `/api/admin/call-sessions/[id]/actions` | `apps/api/app/api/admin/call-sessions/[id]/actions/route.ts` |
+| POST | `/api/admin/call-sessions/[id]/draft` | `apps/api/app/api/admin/call-sessions/[id]/draft/route.ts` |
+| POST | `/api/admin/call-sessions/[id]/token` | `apps/api/app/api/admin/call-sessions/[id]/token/route.ts` |
+| GET, POST | `/api/admin/call-sessions` | `apps/api/app/api/admin/call-sessions/route.ts` |
 | DELETE | `/api/admin/calls/coaching/[callRecordId]` | `apps/api/app/api/admin/calls/coaching/[callRecordId]/route.ts` |
 | GET | `/api/admin/calls/coaching` | `apps/api/app/api/admin/calls/coaching/route.ts` |
 | GET | `/api/admin/calls/operations/[operationId]` | `apps/api/app/api/admin/calls/operations/[operationId]/route.ts` |
@@ -104,6 +108,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET | `/api/admin/google/ads/status` | `apps/api/app/api/admin/google/ads/status/route.ts` |
 | GET | `/api/admin/google/ads/summary` | `apps/api/app/api/admin/google/ads/summary/route.ts` |
 | POST | `/api/admin/google/ads/sync` | `apps/api/app/api/admin/google/ads/sync/route.ts` |
+| POST | `/api/admin/inbox/context` | `apps/api/app/api/admin/inbox/context/route.ts` |
 | POST, PUT | `/api/admin/inbox/export/jsonl` | `apps/api/app/api/admin/inbox/export/jsonl/route.ts` |
 | POST | `/api/admin/inbox/facebook/backfill-names` | `apps/api/app/api/admin/inbox/facebook/backfill-names/route.ts` |
 | GET | `/api/admin/inbox/failed-sends` | `apps/api/app/api/admin/inbox/failed-sends/route.ts` |
@@ -122,6 +127,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/admin/inbox/uploads` | `apps/api/app/api/admin/inbox/uploads/route.ts` |
 | GET, DELETE | `/api/admin/instant-quotes/[id]` | `apps/api/app/api/admin/instant-quotes/[id]/route.ts` |
 | GET | `/api/admin/instant-quotes` | `apps/api/app/api/admin/instant-quotes/route.ts` |
+| GET, POST | `/api/admin/integrations/batchdialer` | `apps/api/app/api/admin/integrations/batchdialer/route.ts` |
 | GET | `/api/admin/merge-recovery/[ledgerId]/assessment` | `apps/api/app/api/admin/merge-recovery/[ledgerId]/assessment/route.ts` |
 | GET, PATCH | `/api/admin/merge-suggestions/[suggestionId]` | `apps/api/app/api/admin/merge-suggestions/[suggestionId]/route.ts` |
 | GET | `/api/admin/merge-suggestions` | `apps/api/app/api/admin/merge-suggestions/route.ts` |
@@ -132,6 +138,9 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET | `/api/admin/openai/ads/status` | `apps/api/app/api/admin/openai/ads/status/route.ts` |
 | POST | `/api/admin/outbound/accounts/backfill` | `apps/api/app/api/admin/outbound/accounts/backfill/route.ts` |
 | POST | `/api/admin/outbound/bulk` | `apps/api/app/api/admin/outbound/bulk/route.ts` |
+| POST | `/api/admin/outbound/calls/[taskId]/outcome` | `apps/api/app/api/admin/outbound/calls/[taskId]/outcome/route.ts` |
+| POST | `/api/admin/outbound/calls/manage` | `apps/api/app/api/admin/outbound/calls/manage/route.ts` |
+| GET | `/api/admin/outbound/calls` | `apps/api/app/api/admin/outbound/calls/route.ts` |
 | POST | `/api/admin/outbound/disposition` | `apps/api/app/api/admin/outbound/disposition/route.ts` |
 | POST | `/api/admin/outbound/draft` | `apps/api/app/api/admin/outbound/draft/route.ts` |
 | POST | `/api/admin/outbound/import/preview` | `apps/api/app/api/admin/outbound/import/preview/route.ts` |
@@ -171,6 +180,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET | `/api/admin/partner-management/v1/change-requests/[requestId]` | `apps/api/app/api/admin/partner-management/v1/change-requests/[requestId]/route.ts` |
 | GET | `/api/admin/partner-management/v1/change-requests` | `apps/api/app/api/admin/partner-management/v1/change-requests/route.ts` |
 | GET | `/api/admin/partner-management/v1/commercial` | `apps/api/app/api/admin/partner-management/v1/commercial/route.ts` |
+| GET, POST | `/api/admin/partner-management/v1/companies` | `apps/api/app/api/admin/partner-management/v1/companies/route.ts` |
 | PATCH | `/api/admin/partner-management/v1/domains/[domainId]/revoke` | `apps/api/app/api/admin/partner-management/v1/domains/[domainId]/revoke/route.ts` |
 | PATCH | `/api/admin/partner-management/v1/domains/[domainId]/verify` | `apps/api/app/api/admin/partner-management/v1/domains/[domainId]/verify/route.ts` |
 | GET, POST | `/api/admin/partner-management/v1/domains` | `apps/api/app/api/admin/partner-management/v1/domains/route.ts` |
@@ -499,6 +509,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/webhooks/email` | `apps/api/app/api/webhooks/email/route.ts` |
 | GET, POST | `/api/webhooks/facebook` | `apps/api/app/api/webhooks/facebook/route.ts` |
 | POST | `/api/webhooks/square` | `apps/api/app/api/webhooks/square/route.ts` |
+| POST | `/api/webhooks/twilio/call-session/[event]` | `apps/api/app/api/webhooks/twilio/call-session/[event]/route.ts` |
 | POST | `/api/webhooks/twilio/call-status` | `apps/api/app/api/webhooks/twilio/call-status/route.ts` |
 | GET, POST | `/api/webhooks/twilio/connect` | `apps/api/app/api/webhooks/twilio/connect/route.ts` |
 | POST | `/api/webhooks/twilio/dial-action` | `apps/api/app/api/webhooks/twilio/dial-action/route.ts` |

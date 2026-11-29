@@ -1,3 +1,7 @@
+import {
+  responseRecord,
+  responseMessage,
+} from "@/app/team/lib/response-detail";
 export type CallItem = {
   id: string;
   taskId: string;
@@ -85,16 +89,17 @@ export async function callingApi<T>(
           },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
-  const result = await response
-    .json()
-    .catch(() => ({
+  const result = responseRecord(
+    await response.json().catch(() => ({
+      ok: false,
       message: "The response could not be read. Refresh before retrying.",
-    }));
-  if (!response.ok || result.ok === false)
+    })),
+  );
+  if (!response.ok || result["ok"] === false)
     throw new Error(
-      result.message ?? result.error ?? "The operation could not be completed.",
+      responseMessage(result, "The operation could not be completed."),
     );
-  return (result.data ?? result) as T;
+  return (result["data"] ?? result) as T;
 }
 export function easternInput(iso: string) {
   const parts = new Intl.DateTimeFormat("sv-SE", {

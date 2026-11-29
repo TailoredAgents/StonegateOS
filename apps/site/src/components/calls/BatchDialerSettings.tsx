@@ -1,4 +1,5 @@
 "use client";
+import { caughtMessage } from "@/app/team/lib/response-detail";
 import { useEffect, useState } from "react";
 import { callingApi, callTime } from "./calls-client";
 type Config = {
@@ -94,7 +95,7 @@ export function BatchDialerSettings({ onUpdated }: { onUpdated: () => void }) {
     });
   }
   useEffect(() => {
-    void load().catch((e) => setMessage(e.message));
+    void load().catch((e) => setMessage(caughtMessage(e)));
   }, []);
   async function run(work: () => Promise<void>) {
     setBusy(true);

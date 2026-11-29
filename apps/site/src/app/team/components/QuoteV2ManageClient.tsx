@@ -858,9 +858,6 @@ export default function QuoteV2ManageClient({
       >
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--team-link)]">
-              Versioned proposals
-            </p>
             <h3
               id="quote-v2-manage-title"
               className="mt-1 text-xl font-semibold"
@@ -868,8 +865,7 @@ export default function QuoteV2ManageClient({
               Quote management
             </h3>
             <p className="mt-1 text-sm text-[color:var(--team-text-muted)]">
-              Work from the next required action; open history only when it
-              helps.
+              Review drafts, send quotes, and track customer decisions.
             </p>
           </div>
           <form
@@ -958,9 +954,7 @@ export default function QuoteV2ManageClient({
 
       <section className={TEAM_CARD_PADDED} aria-busy={loading}>
         {rows.length === 0 && !loading ? (
-          <div className={TEAM_EMPTY_STATE}>
-            No quotes match these server-side filters.
-          </div>
+          <div className={TEAM_EMPTY_STATE}>No quotes match these filters.</div>
         ) : (
           <ul
             className="divide-y divide-[color:var(--team-border)]"

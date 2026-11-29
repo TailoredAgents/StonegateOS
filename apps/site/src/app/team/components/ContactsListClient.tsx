@@ -1,4 +1,5 @@
 "use client";
+import { PropertyFormClient } from "./PropertyFormClient";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -1411,10 +1412,10 @@ function ContactCard({
                       </div>
                     </div>
                     {editingPropertyId === property.id ? (
-                      <form
-                        action={updatePropertyAction}
+                      <PropertyFormClient
+                        save={updatePropertyAction}
                         className="mt-3 grid grid-cols-1 gap-3 text-xs text-slate-600 sm:grid-cols-2"
-                        onSubmit={() => setEditingPropertyId(null)}
+                        onSaved={() => setEditingPropertyId(null)}
                       >
                         <input
                           type="hidden"
@@ -1488,16 +1489,16 @@ function ContactCard({
                             Cancel
                           </button>
                         </div>
-                      </form>
+                      </PropertyFormClient>
                     ) : null}
                   </div>
                 ))}
               </div>
               {addingProperty ? (
-                <form
-                  action={addPropertyAction}
+                <PropertyFormClient
+                  save={addPropertyAction}
                   className="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-dashed border-slate-300 bg-white/70 p-4 text-xs text-slate-600 shadow-inner sm:grid-cols-2"
-                  onSubmit={() => setAddingProperty(false)}
+                  onSaved={() => setAddingProperty(false)}
                 >
                   <input
                     type="hidden"
@@ -1561,7 +1562,7 @@ function ContactCard({
                       Cancel
                     </button>
                   </div>
-                </form>
+                </PropertyFormClient>
               ) : null}
             </div>
           </div>

@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         message:
-          "Integration setup is unavailable. Check the database migration.",
+          "Integration settings could not be loaded. Refresh to try again.",
       },
       { status: 503 },
     );
@@ -236,7 +236,7 @@ export async function POST(request: NextRequest) {
       return { ...snapshot, previewId: String(saved!["id"]) };
     },
     afterCommit: async (data) => {
-      const result = data as Record<string, unknown>;
+      const result = data;
       const parsed = batchConfigSchema.safeParse(result["config"]);
       if (!parsed.success) return;
       const ids = Array.isArray(result["processIds"])

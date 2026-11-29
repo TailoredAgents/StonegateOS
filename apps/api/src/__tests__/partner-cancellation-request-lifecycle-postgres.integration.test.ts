@@ -4,6 +4,7 @@ import {
   appointments,
   closeDbForTests,
   contacts,
+  contactContexts,
   getDb,
   outboxEvents,
   partnerAccountMemberships,
@@ -345,6 +346,9 @@ async function deleteFixture(fixture: Fixture): Promise<void> {
       })
       .where(eq(contacts.id, fixture.contactId));
     await tx
+      .delete(contactContexts)
+      .where(eq(contactContexts.partnerAccountId, fixture.accountId));
+    await tx
       .delete(partnerAccounts)
       .where(eq(partnerAccounts.id, fixture.accountId));
     await tx
@@ -415,6 +419,9 @@ describeWithDatabase(
           .delete(partnerAccountMemberships)
           .where(eq(partnerAccountMemberships.id, foreignMembershipId));
         await tx.delete(partnerUsers).where(eq(partnerUsers.id, foreignUserId));
+        await tx
+          .delete(contactContexts)
+          .where(eq(contactContexts.partnerAccountId, foreignAccountId));
         await tx
           .delete(partnerAccounts)
           .where(eq(partnerAccounts.id, foreignAccountId));

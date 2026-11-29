@@ -241,6 +241,12 @@ export const TEAM_SERVER_ACTION_POLICIES = {
     true,
     "team_action.reconcileSalesEscalationCallAction",
   ),
+  openCompanyConversation: humanAction(
+    ["messages.write", "partners.accounts.read"],
+    "normal",
+    true,
+    "team_action.openCompanyConversation",
+  ),
   openContactThreadAction: humanAction(
     ["messages.write"],
     "normal",

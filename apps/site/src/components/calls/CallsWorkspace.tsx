@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { caughtMessage } from "@/app/team/lib/response-detail";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Device } from "@twilio/voice-sdk";
 import {
@@ -85,14 +87,14 @@ export function CallsWorkspace({
           filter: filter === "next_steps" ? "due" : filter,
           assigneeId: assignee,
           offset: String(offset),
-        }),
+        }).toString(),
     );
     dataRef.current = fresh;
     setData(fresh);
     return fresh;
   }, [filter, assignee, offset]);
   useEffect(() => {
-    void load().catch((e) => setError(e.message));
+    void load().catch((e) => setError(caughtMessage(e)));
   }, [load]);
   useEffect(() => {
     const timer = setInterval(
@@ -286,7 +288,7 @@ export function CallsWorkspace({
     notesRef.current = value;
     if (draftTimer.current) clearTimeout(draftTimer.current);
     draftTimer.current = setTimeout(() => {
-      void flushDraft().catch((e) => setError(e.message));
+      void flushDraft().catch((e) => setError(caughtMessage(e)));
     }, 800);
   }
   async function save(advance: boolean) {
@@ -459,10 +461,10 @@ export function CallsWorkspace({
         <p className="calls-notice">
           {session.last_error}
           {session.state === "attention" && data?.operation ? (
-            <a href="/team/sales/hq#sales-hq-call-reconciliation">
+            <Link href="/team/sales/hq#sales-hq-call-reconciliation">
               {" "}
               Review call status
-            </a>
+            </Link>
           ) : null}
         </p>
       ) : null}

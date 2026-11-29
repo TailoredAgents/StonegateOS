@@ -20,7 +20,6 @@ import { isMobileBookingCardsV2Enabled } from "./lib/booking-card-feature";
 import {
   mobileBookingHref,
   mobileServiceCategory,
-  readMobileBookingReturn,
   type MobilePartnerAffiliation,
 } from "./lib/booking-presentation";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -54,11 +53,9 @@ import {
   addMobileContactNoteAction,
   addMobileAppointmentNoteAction,
   bookMobileAppointmentAction,
-  closeMobileThreadAction,
   convertMobileQuoteToJobAction,
   createMobileQuoteAction,
   createMobileTeamMemberAction,
-  markMobileThreadHandledAction,
   openMobileContactThreadAction,
   runMobilePayoutAction,
   sendMobileTeamInviteAction,
@@ -72,9 +69,6 @@ import {
 } from "./actions";
 import { formatDayKey, TEAM_TIME_ZONE } from "../team/lib/timezone";
 import { OfflineBanner } from "./OfflineBanner";
-import { InboxRefresh } from "./InboxRefresh";
-import { MobileInboxMediaGallery } from "./MobileInboxMediaGallery";
-import { MobileThreadConversation } from "./MobileThreadConversation";
 import { MobileAppointmentPricingFields } from "./MobileAppointmentPricingFields";
 import { MobileBookingAddressFields } from "./MobileBookingAddressFields";
 import { MobileAppointmentCard } from "./MobileAppointmentCard";
@@ -97,7 +91,6 @@ import {
 import type { AppointmentBookingDetails } from "../team/lib/booking-details";
 import { isQuoteV2StaffFeatureEnabled } from "../team/lib/quote-v2-staff-feature";
 import { quoteWorkspaceHref } from "../team/quotes-workspace";
-import { teamSurfaceHref } from "../team/surface-registry";
 
 const navItems: Array<{
   id: string;
@@ -165,81 +158,6 @@ function labelForRole(role: string | null): string {
   if (role === "office") return "Office";
   return "Team";
 }
-
-type ThreadSummary = {
-  id: string;
-  status: string;
-  state?: string;
-  channel: string;
-  subject: string | null;
-  sourceFamily?: string | null;
-  lastMessagePreview: string | null;
-  lastMessageAt: string | null;
-  lastInboundAt?: string | null;
-  lastOutboundAt?: string | null;
-  waitingSince?: string | null;
-  attentionReason?: string | null;
-  needsAttention?: boolean;
-  priorityScore?: number;
-  closedReason?: string | null;
-  closedAt?: string | null;
-  doNotContact?: boolean;
-  mediaCount?: number;
-  contact: {
-    id: string;
-    name: string;
-    email: string | null;
-    phone: string | null;
-  } | null;
-  property: {
-    id: string;
-    addressLine1: string;
-    addressLine2?: string | null;
-    city: string;
-    state: string;
-    postalCode: string;
-    outOfArea?: boolean | null;
-  } | null;
-  messageCount: number;
-};
-
-type MessageDetail = {
-  id: string;
-  direction: string;
-  channel: string;
-  body: string;
-  mediaUrls?: string[];
-  deliveryStatus: string;
-  participantName: string | null;
-  createdAt: string;
-};
-
-type ThreadDetail = {
-  partnerJob?: { accountId: string; jobId: string } | null;
-  id: string;
-  status: string;
-  state?: string;
-  channel: string;
-  subject: string | null;
-  lastMessageAt: string | null;
-  lastInboundAt?: string | null;
-  attentionHandledAt?: string | null;
-  closedReason?: string | null;
-  closedAt?: string | null;
-  doNotContact?: boolean;
-  doNotContactReason?: string | null;
-  contact: ThreadSummary["contact"];
-  property: ThreadSummary["property"];
-};
-
-type ThreadsResponse = {
-  threads?: ThreadSummary[];
-};
-
-type ThreadResponse = {
-  thread?: ThreadDetail;
-  messages?: MessageDetail[];
-};
 
 type ContactSummary = {
   id: string;
@@ -416,13 +334,6 @@ type TeamDirectoryMember = Pick<TeamMemberSummary, "id" | "name"> & {
 type AccessResponse = {
   roles?: RoleSummary[];
   members?: TeamMemberSummary[];
-};
-
-type DetectedAddress = {
-  addressLine1: string;
-  city: string;
-  state: string;
-  postalCode: string;
 };
 
 const quoteStatusFilters = [
@@ -823,46 +734,6 @@ function formatQuoteDelivery(value: string | null | undefined): string {
   }
 }
 
-function formatChannel(value: string): string {
-  if (value === "sms") return "SMS";
-  if (value === "dm") return "Messenger";
-  if (value === "email") return "Email";
-  if (value === "call") return "Call";
-  return value || "Thread";
-}
-
-function sourceBadgeClass(value: string | null | undefined): string {
-  if (value === "Google")
-    return "border-emerald-300/30 bg-emerald-300/10 text-emerald-100";
-  if (value === "Facebook")
-    return "border-sky-300/30 bg-sky-300/10 text-sky-100";
-  if (value === "Missed Call")
-    return "border-amber-300/30 bg-amber-300/10 text-amber-100";
-  if (value === "Website")
-    return "border-cyan-300/30 bg-cyan-300/10 text-cyan-100";
-  if (value === "Partner")
-    return "border-violet-300/30 bg-violet-300/10 text-violet-100";
-  return "border-white/10 bg-slate-800 text-slate-200";
-}
-
-function attentionLabel(thread: ThreadSummary): string {
-  if (thread.doNotContact) return "DNC";
-  if (thread.closedReason === "lost") return "Lost";
-  if (thread.status === "closed") return "Closed";
-  if (thread.attentionReason === "follow_up_due") return "Follow-up due";
-  if (thread.attentionReason === "needs_reply") return "Needs reply";
-  if (thread.attentionReason === "new_lead") return "New";
-  if (thread.state === "booked") return "Booked";
-  return thread.lastOutboundAt ? "Waiting" : formatStage(thread.state);
-}
-
-function attentionBadgeClass(thread: ThreadSummary): string {
-  if (thread.doNotContact || thread.status === "closed")
-    return "bg-slate-800 text-slate-300";
-  if (thread.needsAttention) return "bg-cyan-300 text-slate-950";
-  return "bg-slate-800 text-slate-300";
-}
-
 function formatProviderLabel(value: string): string {
   return value
     .split("_")
@@ -884,30 +755,6 @@ function isQuoteOnlyAppointmentType(value: string | null | undefined): boolean {
   return (
     normalized === "in_person_quote" || normalized === "in_person_estimate"
   );
-}
-
-function detectAddressFromMessages(
-  messages: MessageDetail[] | undefined,
-): DetectedAddress | null {
-  if (!Array.isArray(messages)) return null;
-  const statePattern =
-    "AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY";
-  const addressPattern = new RegExp(
-    `\\b(\\d{1,6}\\s+[A-Za-z0-9.'#\\-\\s]+?)\\s*,\\s*([A-Za-z.'\\-\\s]+?)\\s*,\\s*(${statePattern})\\s+(\\d{5}(?:-\\d{4})?)\\b`,
-    "i",
-  );
-
-  for (const message of [...messages].reverse()) {
-    const match = addressPattern.exec(message.body);
-    if (!match) continue;
-    return {
-      addressLine1: match[1]?.replace(/\s+/g, " ").trim() ?? "",
-      city: match[2]?.replace(/\s+/g, " ").trim() ?? "",
-      state: (match[3] ?? "").toUpperCase(),
-      postalCode: match[4] ?? "",
-    };
-  }
-  return null;
 }
 
 function MobileCompleteAppointmentForm({
@@ -1998,7 +1845,6 @@ export default async function MobileHomePage({
         ? "inbox"
         : (session.allowedScreens[0] ?? "settings");
   const selectedJobId = params.jobId?.trim() ?? "";
-  const bookingReturn = readMobileBookingReturn(params.bookingReturn);
   const requestedScreen =
     typeof params.screen === "string"
       ? params.screen
@@ -2059,10 +1905,6 @@ export default async function MobileHomePage({
     requestedInboxView === "attention" || requestedInboxView === "google"
       ? requestedInboxView
       : "all";
-  const inboxStatus =
-    typeof params.status === "string" && params.status.trim()
-      ? params.status.trim()
-      : "";
   const inboxQuery = typeof params.q === "string" ? params.q.trim() : "";
   const calendarDay =
     typeof params.date === "string" && params.date.trim()

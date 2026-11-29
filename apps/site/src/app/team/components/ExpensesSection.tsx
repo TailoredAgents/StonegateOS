@@ -1,3 +1,4 @@
+import { ExpenseFormClient } from "./ExpenseFormClient";
 import { randomUUID } from "node:crypto";
 import React from "react";
 import Link from "next/link";
@@ -558,7 +559,7 @@ function ExpenseActions({
           <summary className="min-h-11 cursor-pointer py-2 font-semibold text-[color:var(--team-text)]">
             Edit draft
           </summary>
-          <form
+          <ExpenseFormClient
             action={`/api/team/expenses/${encodeURIComponent(expense.id)}`}
             method="post"
             encType="multipart/form-data"
@@ -573,7 +574,7 @@ function ExpenseActions({
             >
               Save draft changes
             </button>
-          </form>
+          </ExpenseFormClient>
         </details>
       </div>
     );
@@ -587,10 +588,10 @@ function ExpenseActions({
           Correct expense
         </summary>
         <p className="mb-3 text-xs text-[color:var(--team-text-muted)]">
-          Creates a linked reversal and replacement atomically. The original
-          receipt and values remain available as evidence.
+          Replaces this expense with a corrected entry. The original amount and
+          receipt stay in the expense history.
         </p>
-        <form
+        <ExpenseFormClient
           action={`/api/team/expenses/${encodeURIComponent(expense.id)}/correct`}
           method="post"
           className="space-y-4"
@@ -636,7 +637,7 @@ function ExpenseActions({
           <button type="submit" className={teamButtonClass("primary", "sm")}>
             Create correction
           </button>
-        </form>
+        </ExpenseFormClient>
       </details>
       <details className="rounded-xl border border-rose-200 bg-rose-50 p-3">
         <summary className="min-h-11 cursor-pointer py-2 font-semibold text-rose-900">
@@ -884,7 +885,7 @@ export async function ExpensesSection({
           <p className="mt-1 text-sm text-[color:var(--team-text-muted)]">
             Drafts are editable and excluded from totals until you post them.
           </p>
-          <form
+          <ExpenseFormClient
             action="/api/team/expenses"
             method="post"
             encType="multipart/form-data"
@@ -896,7 +897,7 @@ export async function ExpensesSection({
             <button type="submit" className={teamButtonClass("primary")}>
               Save draft
             </button>
-          </form>
+          </ExpenseFormClient>
         </div>
       ) : activeView === "summary" ? (
         <div id="expense-summary" className={TEAM_CARD_PADDED}>

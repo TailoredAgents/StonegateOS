@@ -33,10 +33,7 @@ import {
   callingCustomerTwiml,
   callingStatus,
 } from "@/lib/outbound-call-webhooks";
-import {
-  claimTeamMutationIdempotency,
-  type TeamMutationIdempotencyClaim,
-} from "@/lib/team-mutation-idempotency";
+import { claimTeamMutationIdempotency } from "@/lib/team-mutation-idempotency";
 import type { TeamMutationContext } from "@/lib/team-mutation";
 const member = randomUUID(),
   run = String(Date.now());
@@ -135,7 +132,7 @@ async function prepare(
   const args = {
     db: getDb(),
     mutation: m,
-    claim: claimed.claim as TeamMutationIdempotencyClaim,
+    claim: claimed.claim,
     contactId: String(h["contact_id"]),
     taskId: String(h["task_id"]),
     requestedAgentMemberId: member,
@@ -439,25 +436,32 @@ it("persists a page before advancing its cursor and resumes safely after throttl
   const realFetch = globalThis.fetch;
   process.env["BATCHDIALER_API_KEY"] = "fixture";
   process.env["BATCHDIALER_INTAKE_ENABLED"] = "true";
-  globalThis.fetch = async (input) => {
-    const u = new URL(String(input));
+  globalThis.fetch = (input) => {
+    const u = new URL(input instanceof Request ? input.url : input.toString());
     if (u.pathname.endsWith("/v2/cdrs")) {
       if (u.searchParams.get("next_page") === "page2") {
         secondPage = true;
         if (throttled)
-          return new Response("{}", {
-            status: 429,
-            headers: { "Retry-After": "120" },
-          });
-        return Response.json({ items: [raw], nextPage: null });
+          return Promise.resolve(
+            new Response("{}", {
+              status: 429,
+              headers: { "Retry-After": "120" },
+            }),
+          );
+        return Promise.resolve(Response.json({ items: [raw], nextPage: null }));
       }
-      return Response.json({ items: [raw], nextPage: "page2" });
+      return Promise.resolve(
+        Response.json({ items: [raw], nextPage: "page2" }),
+      );
     }
-    if (u.pathname.endsWith("/contacts")) return Response.json([]);
-    return Response.json({
-      id: h.sourceContactId,
-      customfields: { company: h.business },
-    });
+    if (u.pathname.endsWith("/contacts"))
+      return Promise.resolve(Response.json([]));
+    return Promise.resolve(
+      Response.json({
+        id: h.sourceContactId,
+        customfields: { company: h.business },
+      }),
+    );
   };
   try {
     await getDb().execute(

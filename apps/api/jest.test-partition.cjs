@@ -68,14 +68,24 @@ function requiresNativeEsm(file, visiting = new Set()) {
 }
 
 function testMatchFor(moduleMode) {
-  return testFiles(testsRoot)
-    .filter((file) => {
-      const nativeEsm = requiresNativeEsm(file);
-      return moduleMode === "esm" ? nativeEsm : !nativeEsm;
-    })
-    .map(
-      (file) => `<rootDir>/${relative(__dirname, file).replaceAll("\\", "/")}`,
-    );
+  return (
+    testFiles(testsRoot)
+      // These suites require the disposable database guard in their dedicated configs.
+      .filter(
+        (file) =>
+          !/(?:commercial-[^/]+|outbound-calls[^/]*)\.postgres\.integration\.test\.ts$/u.test(
+            file,
+          ),
+      )
+      .filter((file) => {
+        const nativeEsm = requiresNativeEsm(file);
+        return moduleMode === "esm" ? nativeEsm : !nativeEsm;
+      })
+      .map(
+        (file) =>
+          `<rootDir>/${relative(__dirname, file).replaceAll("\\", "/")}`,
+      )
+  );
 }
 
 module.exports = { testMatchFor };

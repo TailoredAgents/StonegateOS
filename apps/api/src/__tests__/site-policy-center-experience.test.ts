@@ -75,11 +75,16 @@ describe("Policy Center experience contract", () => {
     expect(
       SECTION.match(/<PolicyExpectedVersionField setting=/gu),
     ).toHaveLength(14);
-    expect(WORKSPACE).toContain("onInputCapture={markDirty}");
+    expect(WORKSPACE).toContain("useTeamDirtyForms(articleRef, canWrite)");
     expect(WORKSPACE).toContain("Revert unsaved changes");
     expect(WORKSPACE).toContain("form.reset()");
     expect(WORKSPACE).toContain("No unsaved changes");
-    expect(WORKSPACE).toContain('window.addEventListener("beforeunload"');
+    expect(
+      readFileSync(
+        join(ROOT, "apps/site/src/app/team/components/TeamUnsavedChanges.tsx"),
+        "utf8",
+      ),
+    ).toContain('window.addEventListener("beforeunload"');
     expect(WORKSPACE).toContain("Concurrent edits are protected");
     expect(WORKSPACE).toContain("your stale change is rejected and your input");
     expect(SECTION).toContain('name="expectedVersion"');

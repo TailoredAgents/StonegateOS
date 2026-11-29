@@ -18,7 +18,9 @@ export async function POST(
     form = verified.formData;
   const key =
     request.nextUrl.searchParams.get("requestKey") ??
-    String(form.get("requestKey") ?? "");
+    (typeof form.get("requestKey") === "string"
+      ? (form.get("requestKey") as string)
+      : "");
   const leg = request.nextUrl.searchParams.get("leg") ?? "agent";
   if (
     !z.string().uuid().safeParse(key).success ||

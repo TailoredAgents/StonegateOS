@@ -4125,140 +4125,86 @@ export async function restoreContactAction(formData: FormData) {
   revalidatePath("/team");
 }
 
-export async function addPropertyAction(formData: FormData) {
-  const principal = await requireCurrentTeamPrincipal();
-  const jar = await cookies();
-  const contactId = formData.get("contactId");
-  if (typeof contactId !== "string" || contactId.trim().length === 0) {
-    jar.set({
-      name: "myst-flash-error",
-      value: "Contact ID missing",
-      path: "/",
-    });
-    revalidatePath("/team");
-    return;
-  }
-
-  const addressLine1 = formData.get("addressLine1");
-  const addressLine2 = formData.get("addressLine2");
-  const city = formData.get("city");
-  const state = formData.get("state");
-  const postalCode = formData.get("postalCode");
-
-  if (
-    typeof addressLine1 !== "string" ||
-    addressLine1.trim().length === 0 ||
-    typeof city !== "string" ||
-    city.trim().length === 0 ||
-    typeof state !== "string" ||
-    state.trim().length === 0 ||
-    typeof postalCode !== "string" ||
-    postalCode.trim().length === 0
-  ) {
-    jar.set({
-      name: "myst-flash-error",
-      value: "Property details are required",
-      path: "/",
-    });
-    revalidatePath("/team");
-    return;
-  }
-
-  const response = await callAdminApiAs(
-    principal,
-    `/api/admin/contacts/${contactId}/properties`,
-    {
-      method: "POST",
-      body: JSON.stringify({
-        addressLine1: addressLine1.trim(),
-        addressLine2:
-          typeof addressLine2 === "string" && addressLine2.trim().length
-            ? addressLine2.trim()
-            : undefined,
-        city: city.trim(),
-        state: state.trim(),
-        postalCode: postalCode.trim(),
-      }),
-    },
-  );
-
-  if (!response.ok) {
-    const message = await readErrorMessage(response, "Unable to add property");
-    jar.set({ name: "myst-flash-error", value: message, path: "/" });
-    revalidatePath("/team");
-    return;
-  }
-
-  jar.set({ name: "myst-flash", value: "Property added", path: "/" });
-  revalidatePath("/team");
+export async function addPropertyAction(
+  formData: FormData,
+): Promise<TeamMutationFeedback> {
+  return saveProperty(formData, false);
 }
 
-export async function updatePropertyAction(formData: FormData) {
+export async function updatePropertyAction(
+  formData: FormData,
+): Promise<TeamMutationFeedback> {
+  return saveProperty(formData, true);
+}
+
+async function saveProperty(
+  formData: FormData,
+  editing: boolean,
+): Promise<TeamMutationFeedback> {
   const principal = await requireCurrentTeamPrincipal();
-  const jar = await cookies();
   const contactId = formData.get("contactId");
   const propertyId = formData.get("propertyId");
+  const uuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
   if (
     typeof contactId !== "string" ||
-    contactId.trim().length === 0 ||
-    typeof propertyId !== "string" ||
-    propertyId.trim().length === 0
+    !uuid.test(contactId) ||
+    (editing && (typeof propertyId !== "string" || !uuid.test(propertyId)))
   ) {
-    jar.set({
-      name: "myst-flash-error",
-      value: "Property details missing",
-      path: "/",
-    });
-    revalidatePath("/team");
-    return;
+    return {
+      ok: false,
+      message:
+        "The customer or address could not be identified. Reopen the customer and try again.",
+    };
   }
-
-  const payload: Record<string, unknown> = {};
-  const updates: Array<[string, FormDataEntryValue | null]> = [
-    ["addressLine1", formData.get("addressLine1")],
-    ["addressLine2", formData.get("addressLine2")],
-    ["city", formData.get("city")],
-    ["state", formData.get("state")],
-    ["postalCode", formData.get("postalCode")],
-  ];
-
-  for (const [key, value] of updates) {
-    if (typeof value === "string") {
-      payload[key] = value.trim();
-    }
+  const payload: Record<string, string> = {};
+  for (const field of [
+    "addressLine1",
+    "addressLine2",
+    "city",
+    "state",
+    "postalCode",
+  ]) {
+    const value = formData.get(field);
+    if (typeof value === "string") payload[field] = value.trim();
   }
-
-  if (Object.keys(payload).length === 0) {
-    jar.set({
-      name: "myst-flash-error",
-      value: "No property changes to apply",
-      path: "/",
-    });
-    revalidatePath("/team");
-    return;
+  if (
+    ["addressLine1", "city", "state", "postalCode"].some(
+      (field) => !payload[field],
+    )
+  ) {
+    return {
+      ok: false,
+      message:
+        "Enter the street, city, state, and postal code. Your entries are still here.",
+    };
   }
-
-  const response = await callAdminApiAs(
-    principal,
-    `/api/admin/contacts/${contactId}/properties/${propertyId}`,
-    {
-      method: "PATCH",
-      body: JSON.stringify(payload),
-    },
-  );
-
-  if (!response.ok) {
-    const message = await readErrorMessage(
-      response,
-      "Unable to update property",
+  try {
+    const response = await callAdminApiAs(
+      principal,
+      `/api/admin/contacts/${encodeURIComponent(contactId)}/properties${editing ? `/${encodeURIComponent(typeof propertyId === "string" ? propertyId : "")}` : ""}`,
+      { method: editing ? "PATCH" : "POST", body: JSON.stringify(payload) },
     );
-    jar.set({ name: "myst-flash-error", value: message, path: "/" });
+    if (!response.ok)
+      return {
+        ok: false,
+        message: await readErrorMessage(
+          response,
+          "The address could not be saved. Your entries are still here.",
+        ),
+      };
+    const message = editing ? "Address updated." : "Address added.";
+    await setMutationFlash({ ok: true, message });
     revalidatePath("/team");
-    return;
+    revalidatePath("/team/contacts");
+    return { ok: true, message };
+  } catch {
+    return {
+      ok: false,
+      message:
+        "The address save could not be confirmed. Your entries are still here. Check the saved addresses before retrying.",
+    };
   }
-
-  jar.set({ name: "myst-flash", value: "Property updated", path: "/" });
-  revalidatePath("/team");
 }
 
 export async function deletePropertyAction(formData: FormData) {

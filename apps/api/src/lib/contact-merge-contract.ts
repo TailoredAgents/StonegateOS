@@ -219,6 +219,26 @@ export type MergeDependencyRule = {
  */
 export const CONTACT_MERGE_DEPENDENCY_RULES = [
   {
+    key: "contact_contexts.contact_id",
+    label: "customer contexts",
+    disposition: "deduplicate_target_wins",
+  },
+  {
+    key: "batchdialer_contact_links.contact_id",
+    label: "linked BatchDialer contact requires review",
+    disposition: "block",
+  },
+  {
+    key: "outbound_call_handoffs.contact_id",
+    label: "calling handoffs require review",
+    disposition: "block",
+  },
+  {
+    key: "outbound_phone_restrictions.contact_id",
+    label: "calling restrictions require review",
+    disposition: "block",
+  },
+  {
     key: "properties.contact_id",
     label: "property compatibility owners",
     disposition: "move",

@@ -1,5 +1,7 @@
 "use client";
 import * as React from "react";
+import { responseMessage, caughtMessage } from "../lib/response-detail";
+import { readCompanyItems } from "../lib/company-response";
 import Link from "next/link";
 import type { Route } from "next";
 import { TeamWorkflowDrawer } from "./TeamWorkflowDrawer";
@@ -36,13 +38,15 @@ export function CompanyMessageRecipients({
         cache: "no-store",
       })
         .then(async (r) => {
-          const p = await r.json();
+          const p: unknown = await r.json();
           if (!r.ok)
-            throw new Error(p.error ?? "Companies could not be loaded.");
-          setItems(p.items ?? []);
+            throw new Error(
+              responseMessage(p, "Companies could not be loaded."),
+            );
+          if (!controller.signal.aborted) setItems(readCompanyItems(p));
         })
         .catch((e) => {
-          if (!controller.signal.aborted) setError(e.message);
+          if (!controller.signal.aborted) setError(caughtMessage(e));
         })
         .finally(() => {
           if (!controller.signal.aborted) setLoading(false);
@@ -60,10 +64,13 @@ export function CompanyMessageRecipients({
       const response = await fetch(`/api/team/companies?accountId=${id}`, {
         cache: "no-store",
       });
-      const payload = await response.json();
-      if (!response.ok || !payload.items?.[0])
-        throw new Error(payload.error ?? "Contacts could not be loaded.");
-      setCompany(payload.items[0]);
+      const payload: unknown = await response.json();
+      const items = readCompanyItems(payload);
+      if (!response.ok || !items[0])
+        throw new Error(
+          responseMessage(payload, "Contacts could not be loaded."),
+        );
+      setCompany(items[0]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Please retry.");
     } finally {

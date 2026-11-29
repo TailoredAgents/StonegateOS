@@ -210,7 +210,7 @@ describe("Contacts subview source contract", () => {
   });
 
   it("retains mobile list recovery and 44px interactive targets", () => {
-    expect(section).toContain('className="lg:hidden"');
+    expect(section).toContain('className="xl:hidden"');
     expect(section).toContain("Back to contacts");
     expect(section).toContain("min-h-11");
     expect(detail).toContain("min-h-11");

@@ -4,7 +4,7 @@ import { getSafeRedirectUrl } from "@/app/api/team/redirects";
 import { callAdminApiAs } from "@/app/team/lib/api";
 import {
   buildExpenseFormBody,
-  expenseFlashRedirect,
+  expenseFormResponse,
   readExpenseMutationResponse,
   readExpectedVersion,
   readIdempotencyKey,
@@ -27,7 +27,8 @@ export async function POST(
   const version = readExpectedVersion(form);
   const idempotencyKey = readIdempotencyKey(form);
   if (!version || !idempotencyKey) {
-    return expenseFlashRedirect(
+    return expenseFormResponse(
+      request,
       redirectTo,
       "This expense form is stale. Refresh and try again.",
       false,
@@ -35,7 +36,13 @@ export async function POST(
   }
   const parsed = buildExpenseFormBody(form);
   if (!parsed.ok) {
-    return expenseFlashRedirect(redirectTo, parsed.message, false);
+    return expenseFormResponse(
+      request,
+      redirectTo,
+      parsed.message,
+      false,
+      parsed.fieldErrors,
+    );
   }
   const { expenseId } = await context.params;
 
@@ -57,9 +64,17 @@ export async function POST(
       "Expense draft updated.",
       { actorId: auth.principal.memberId, expenseId },
     );
-    return expenseFlashRedirect(redirectTo, outcome.message, outcome.ok);
+    return expenseFormResponse(
+      request,
+      redirectTo,
+      outcome.message,
+      outcome.ok,
+      undefined,
+      apiResponse.status >= 400 ? apiResponse.status : 502,
+    );
   } catch {
-    return expenseFlashRedirect(
+    return expenseFormResponse(
+      request,
       redirectTo,
       "The expense service could not be reached. The draft was not reported as updated.",
       false,

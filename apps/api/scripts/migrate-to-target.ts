@@ -1,5 +1,6 @@
 import "dotenv/config";
 
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -428,6 +429,43 @@ async function main(): Promise<void> {
         `[db:migrate] ${target.tag} is already applied; no changes made`,
       );
       return;
+    }
+
+    const pendingCompanyMigration = definitions
+      .slice(appliedIndex + 1, target.idx + 1)
+      .some((entry) => entry.tag === "0188_commercial_company_inboxes");
+    const previousRelease = definitions.findIndex(
+      (entry) => entry.tag === "0187_agent_owner_delegation",
+    );
+    if (
+      pendingCompanyMigration &&
+      previousRelease >= 0 &&
+      appliedIndex >= previousRelease
+    ) {
+      // Run the migration's required read-only classification report inside the
+      // deployment boundary. Keep customer identifiers out of build logs.
+      const report = execFileSync(
+        process.execPath,
+        [
+          "--import",
+          "tsx",
+          fileURLToPath(
+            new URL(
+              "../../../scripts/commercial-context-report.mts",
+              import.meta.url,
+            ),
+          ),
+          "--summary-only",
+        ],
+        {
+          encoding: "utf8",
+          timeout: 60_000,
+          maxBuffer: 1024 * 1024,
+        },
+      );
+      console.log(
+        "[db:migrate] commercial context preflight: " + report.trim(),
+      );
     }
 
     const selectedEntries = journal.entries.slice(0, target.idx + 1);

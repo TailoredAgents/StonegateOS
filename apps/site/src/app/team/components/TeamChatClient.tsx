@@ -321,7 +321,7 @@ const TEAM_SUGGESTIONS: string[] = [
   "Send a good reply text to this contact.",
   "Send a text that says “On my way — see you soon.”",
   "Summarize recent notes for a lead.",
-  "Share tips for handling a tough stain.",
+  "Help me prepare for a junk removal estimate.",
 ];
 
 function fallbackResponse(message: string): string {

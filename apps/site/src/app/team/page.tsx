@@ -70,8 +70,12 @@ type SystemHealthApiResponse = {
 export default async function TeamPage({
   searchParams,
   requestedPath,
+  workspaceContent,
+  workspaceTitle,
 }: {
   requestedPath?: string;
+  workspaceContent?: React.ReactNode;
+  workspaceTitle?: string;
   searchParams: Promise<{
     segment?: string;
     accountId?: string;
@@ -833,7 +837,9 @@ export default async function TeamPage({
       <React.Suspense
         fallback={<TeamSkeletonCard title={TEAM_SURFACE_LOADING_TITLES[tab]} />}
       >
-        <TeamSurfaceWorkspace surfaceId={tab} context={surfaceContext} />
+        {workspaceContent ?? (
+          <TeamSurfaceWorkspace surfaceId={tab} context={surfaceContext} />
+        )}
       </React.Suspense>
     </>
   );
@@ -990,7 +996,7 @@ export default async function TeamPage({
   return (
     <TeamAppShell
       activeId={tab}
-      title={activeTab?.label ?? "Team Console"}
+      title={workspaceTitle ?? activeTab?.label ?? "Team Console"}
       quickItems={quickItems}
       utilityItems={utilityItems}
       groups={groups}

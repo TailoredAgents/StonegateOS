@@ -20,9 +20,15 @@ const environment = {
 };
 it("records only the individual customer leg and binds all callbacks to its operation", async () => {
   let sent: URLSearchParams | null = null;
-  const fetchImpl: typeof fetch = async (_url, init) => {
-    sent = new URLSearchParams(String(init?.body));
-    return Response.json({ sid }, { status: 201 });
+  const fetchImpl: typeof fetch = (_url, init) => {
+    sent = new URLSearchParams(
+      init?.body instanceof URLSearchParams
+        ? init.body.toString()
+        : typeof init?.body === "string"
+          ? init.body
+          : "",
+    );
+    return Promise.resolve(Response.json({ sid }, { status: 201 }));
   };
   const url = (event: string) =>
     `http://127.0.0.1:3001/api/webhooks/twilio/call-session/${event}?requestKey=${key}&leg=customer`;
@@ -42,16 +48,23 @@ it("records only the individual customer leg and binds all callbacks to its oper
 });
 it("inspects the exact call and can terminate it while new calls are disabled", async () => {
   const requests: Array<{ url: string; method: string; body: string }> = [];
-  const fetchImpl: typeof fetch = async (url, init) => {
+  const fetchImpl: typeof fetch = (url, init) => {
     requests.push({
-      url: String(url),
+      url: url instanceof Request ? url.url : url.toString(),
       method: init?.method ?? "GET",
-      body: String(init?.body ?? ""),
+      body:
+        init?.body instanceof URLSearchParams
+          ? init.body.toString()
+          : typeof init?.body === "string"
+            ? init.body
+            : "",
     });
-    return Response.json({
-      sid,
-      status: init?.method === "POST" ? "completed" : "in-progress",
-    });
+    return Promise.resolve(
+      Response.json({
+        sid,
+        status: init?.method === "POST" ? "completed" : "in-progress",
+      }),
+    );
   };
   expect(
     await inspectOrEndTwilioCall(sid, false, { environment, fetchImpl }),
@@ -87,7 +100,16 @@ it("issues a short-lived headset credential bound to the signed-in member", () =
       agent_request_key: key,
     } as CallingSessionRow);
     const [header, payload, signature] = token.token.split(".");
-    const claims = JSON.parse(Buffer.from(payload!, "base64url").toString());
+    const claims = JSON.parse(
+      Buffer.from(payload!, "base64url").toString(),
+    ) as {
+      exp: number;
+      iat: number;
+      grants: {
+        identity: string;
+        voice: { outgoing: { application_sid: string } };
+      };
+    };
     expect(signature).toBe(
       createHmac("sha256", "test-secret")
         .update(header + "." + payload)

@@ -184,12 +184,13 @@ export async function queueSystemOutboundMessage(input: {
     );
     if (rows[0]) {
       explicitPurpose = true;
-      context = rows[0]["partner_account_id"]
-        ? {
-            inboxSegment: "partners",
-            partnerAccountId: String(rows[0]["partner_account_id"]),
-          }
-        : { inboxSegment: "residential", partnerAccountId: null };
+      context =
+        typeof rows[0]["partner_account_id"] === "string"
+          ? {
+              inboxSegment: "partners",
+              partnerAccountId: rows[0]["partner_account_id"],
+            }
+          : { inboxSegment: "residential", partnerAccountId: null };
     }
   }
   if (!input.context && typeof input.metadata?.["appointmentId"] === "string") {
@@ -198,12 +199,13 @@ export async function queueSystemOutboundMessage(input: {
     );
     if (rows[0]) {
       explicitPurpose = true;
-      context = rows[0]["account_id"]
-        ? {
-            inboxSegment: "partners",
-            partnerAccountId: String(rows[0]["account_id"]),
-          }
-        : { inboxSegment: "residential", partnerAccountId: null };
+      context =
+        typeof rows[0]["account_id"] === "string"
+          ? {
+              inboxSegment: "partners",
+              partnerAccountId: rows[0]["account_id"],
+            }
+          : { inboxSegment: "residential", partnerAccountId: null };
     }
   }
   if (!explicitPurpose) {

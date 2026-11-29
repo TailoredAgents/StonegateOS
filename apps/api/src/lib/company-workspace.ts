@@ -233,7 +233,7 @@ export async function writeCompany(
   const [account] = await tx
     .select()
     .from(partnerAccounts)
-    .where(eq(partnerAccounts.id, accountId!))
+    .where(eq(partnerAccounts.id, accountId))
     .for("update")
     .limit(1);
   if (!account || account.portalLifecycleStatus === "merged")

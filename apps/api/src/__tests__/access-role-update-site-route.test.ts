@@ -12,7 +12,12 @@ jest.mock("@/app/api/team/auth", () => ({
 
 jest.mock("@/app/team/lib/api", () => ({ callAdminApiAs: mockCallAdminApiAs }));
 
-import { POST } from "../../../site/src/app/api/team/access/roles/[roleId]/route";
+import { POST as rolePost } from "../../../site/src/app/api/team/access/roles/[roleId]/route";
+
+const POST = rolePost as (
+  request: NextRequest,
+  context: { params: Promise<{ roleId: string }> },
+) => Promise<Response>;
 
 const ROLE_ID = "11111111-1111-4111-8111-111111111111";
 const ACTOR_ID = "22222222-2222-4222-8222-222222222222";

@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import { CompanyWorkspaceSection } from "./CompanyWorkspaceSection";
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
@@ -1580,7 +1581,7 @@ export async function PartnerAdministrationSection({
           ].map(([label, key]) => (
             <Link
               key={key}
-              href={`/team/partners?p_admin=${key}` as import("next").Route}
+              href={`/team/partners?p_admin=${key}` as Route}
               aria-current={key === "accounts" ? "page" : undefined}
               className={`inline-flex min-h-11 items-center justify-center rounded-xl px-1 text-xs sm:px-4 sm:text-sm ${key === "accounts" ? "bg-[color:var(--team-surface-muted)] font-semibold" : ""}`}
             >

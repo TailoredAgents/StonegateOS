@@ -13,9 +13,12 @@ const permissions: string[][] = [];
     factory: () => Record<string, unknown>,
   ) => void
 )("@/lib/permissions", () => ({
-  requirePermission: async (req: NextRequest, required: string | string[]) => {
+  requirePermission: (req: NextRequest, required: string | string[]) => {
     permissions.push(Array.isArray(required) ? required : [required]);
-    if (denied) return Response.json({ error: "forbidden" }, { status: 403 });
+    if (denied)
+      return Promise.resolve(
+        Response.json({ error: "forbidden" }, { status: 403 }),
+      );
     setVerifiedRequestActor(req, {
       type: "human",
       id: memberId,
@@ -23,7 +26,7 @@ const permissions: string[][] = [];
       authMethod: "team_session",
       sessionId: randomUUID(),
     });
-    return null;
+    return Promise.resolve(null);
   },
 }));
 const sessions = await import("../../app/api/admin/call-sessions/route");
@@ -92,8 +95,8 @@ it("replays the same durable session start without a second session", async () =
   expect(first.status).toBe(200);
   const second = await sessions.POST(request({ mode: "browser" }, key));
   expect(second.status).toBe(200);
-  const one = await first.json(),
-    two = await second.json();
+  const one = (await first.json()) as { data: { id: string } },
+    two = (await second.json()) as { data: { id: string } };
   expect(two.data.id).toBe(one.data.id);
   const rows = await getDb().execute(
     sql`select id from outbound_call_sessions where member_id=${memberId}::uuid`,

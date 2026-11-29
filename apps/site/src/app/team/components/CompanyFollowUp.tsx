@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { responseRecord, responseMessage } from "../lib/response-detail";
 import { isTeamMutationSuccessEnvelope } from "../lib/mutation-feedback";
 import { Bookmark, Check } from "lucide-react";
 export const COMPANY_FOLLOWUP_EVENT = "stonegate:company-followup";
@@ -27,7 +28,9 @@ export function CompanyFollowUp({
       channel.current = c;
       c.onmessage = (event) =>
         window.dispatchEvent(
-          new CustomEvent(COMPANY_FOLLOWUP_EVENT, { detail: event.data }),
+          new CustomEvent(COMPANY_FOLLOWUP_EVENT, {
+            detail: event.data as unknown,
+          }),
         );
       return () => {
         c.close();
@@ -47,9 +50,13 @@ export function CompanyFollowUp({
   }, [scope]);
   React.useEffect(() => {
     const listener = (event: Event) => {
-      const detail = (event as CustomEvent).detail;
-      if (detail?.accountId === accountId && detail?.employeeId === employeeId)
-        setValue(detail.marked);
+      const detail = responseRecord((event as CustomEvent<unknown>).detail);
+      if (
+        detail["accountId"] === accountId &&
+        detail["employeeId"] === employeeId &&
+        typeof detail["marked"] === "boolean"
+      )
+        setValue(detail["marked"]);
     };
     window.addEventListener(COMPANY_FOLLOWUP_EVENT, listener);
     return () => window.removeEventListener(COMPANY_FOLLOWUP_EVENT, listener);
@@ -74,7 +81,7 @@ export function CompanyFollowUp({
         },
         body: JSON.stringify({ action: "followup", accountId, marked: next }),
       });
-      const result = await response.json();
+      const result: unknown = await response.json();
       if (
         !response.ok ||
         !isTeamMutationSuccessEnvelope<{ followUp: boolean }>(result) ||
@@ -82,7 +89,7 @@ export function CompanyFollowUp({
         result.data?.followUp !== next
       )
         throw new Error(
-          result.message ?? result.error ?? "Follow up could not be saved.",
+          responseMessage(result, "Follow up could not be saved."),
         );
       if (currentScope.current === scope) setValue(next);
       if (operation.current?.key === operationKey) operation.current = null;

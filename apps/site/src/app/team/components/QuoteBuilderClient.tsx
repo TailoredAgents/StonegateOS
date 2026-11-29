@@ -436,7 +436,7 @@ export function QuoteBuilderClient({
           <input type="hidden" name="zoneId" value={zoneId} />
           <input type="hidden" name="contactId" value={contactId} />
 
-          <div className="grid gap-5 xl:grid-cols-[minmax(280px,0.95fr)_minmax(0,1.35fr)]">
+          <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)]">
             <section className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
               <div>
                 <h3 className="text-sm font-semibold text-slate-800">
@@ -446,13 +446,13 @@ export function QuoteBuilderClient({
                   Search by name, phone, email, or property address.
                 </p>
               </div>
-              <label className="flex flex-col gap-2 text-sm text-slate-600">
+              <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
                 <span className="sr-only">Search clients</span>
                 <input
                   value={contactSearch}
                   onChange={(event) => setContactSearch(event.target.value)}
                   placeholder="Search clients"
-                  className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                  className="w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
                 />
               </label>
               <div className="max-h-[22rem] space-y-2 overflow-y-auto pr-1">
@@ -516,13 +516,13 @@ export function QuoteBuilderClient({
                 </div>
               </div>
 
-              <label className="flex flex-col gap-2 text-sm text-slate-600">
+              <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
                 <span>Property</span>
                 <select
                   name="propertyId"
                   value={propertyId}
                   onChange={(event) => setPropertyId(event.target.value)}
-                  className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                  className="w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
                   disabled={propertyOptions.length === 0}
                 >
                   {propertyOptions.length === 0 ? (
@@ -646,13 +646,13 @@ export function QuoteBuilderClient({
           </fieldset>
 
           <div className="grid gap-4 lg:grid-cols-3">
-            <label className="flex flex-col gap-2 text-sm text-slate-600">
+            <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
               <span>Job duration</span>
               <select
                 name="jobDurationMinutes"
                 value={jobDurationMinutes}
                 onChange={(event) => setJobDurationMinutes(event.target.value)}
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                className="w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
               >
                 <option value="60">1 hour</option>
                 <option value="120">2 hours</option>
@@ -661,13 +661,13 @@ export function QuoteBuilderClient({
                 <option value="480">Full day</option>
               </select>
             </label>
-            <label className="flex flex-col gap-2 text-sm text-slate-600">
+            <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
               <span>Deposit terms</span>
               <select
                 name="depositRate"
                 value={depositRate}
                 onChange={(event) => setDepositRate(event.target.value)}
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                className="w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
               >
                 <option value="0">No deposit</option>
                 <option value="0.1">10% deposit listed</option>
@@ -679,7 +679,7 @@ export function QuoteBuilderClient({
                 enabled.
               </span>
             </label>
-            <label className="flex flex-col gap-2 text-sm text-slate-600">
+            <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
               <span>Quote validity</span>
               <input
                 name="expiresInDays"
@@ -687,7 +687,7 @@ export function QuoteBuilderClient({
                 min="1"
                 max="90"
                 defaultValue="7"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                className="w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
               />
             </label>
           </div>
@@ -702,14 +702,14 @@ export function QuoteBuilderClient({
                 review/edit before sending.
               </p>
             </div>
-            <label className="flex flex-col gap-2 text-sm text-slate-600">
+            <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
               <span>Rough notes for AI draft</span>
               <textarea
                 value={scopeNotes}
                 onChange={(event) => setScopeNotes(event.target.value)}
                 rows={3}
                 placeholder="Example: garage cleanout, appliances included, driveway access is clear..."
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                className="w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
               />
             </label>
             <button
@@ -723,7 +723,7 @@ export function QuoteBuilderClient({
             {scopeDraftError ? (
               <p className="text-xs text-rose-600">{scopeDraftError}</p>
             ) : null}
-            <label className="flex flex-col gap-2 text-sm text-slate-600">
+            <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
               <span>Scope shown to customer</span>
               <textarea
                 name="clientScope"
@@ -731,7 +731,7 @@ export function QuoteBuilderClient({
                 onChange={(event) => setClientScope(event.target.value)}
                 rows={5}
                 placeholder="This scope appears on the public quote page."
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                className="w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
               />
             </label>
           </div>
@@ -816,14 +816,14 @@ export function QuoteBuilderClient({
             )}
           </div>
 
-          <label className="flex flex-col gap-2 text-sm text-slate-600">
+          <label className="flex min-w-0 flex-col gap-2 text-sm text-slate-600">
             <span>Internal notes</span>
             <textarea
               name="notes"
               rows={4}
               defaultValue={instantQuotePrefill?.notes ?? ""}
               placeholder="Optional details for the homeowner or crew"
-              className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+              className="w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
             />
           </label>
 

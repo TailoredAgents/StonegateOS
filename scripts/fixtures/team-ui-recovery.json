@@ -1,0 +1,4798 @@
+{
+  "/api/admin/calendar/feed": {
+    "ok": true,
+    "appointments": [
+      {
+        "id": "00000000-0000-4000-8000-000000000900",
+        "title": "Casey Customer \u2014 Garage cleanout",
+        "source": "db",
+        "start": "2026-11-28T15:00:00.000Z",
+        "end": "2026-11-28T17:00:00.000Z",
+        "appointmentId": "00000000-0000-4000-8000-000000000900",
+        "contactName": "Casey Customer",
+        "address": "123 Example Street, Atlanta, GA",
+        "status": "confirmed",
+        "quotedTotalCents": 35000,
+        "version": "1",
+        "crewMemberIds": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "crewNames": [
+          "Fixture Office"
+        ]
+      }
+    ],
+    "externalEvents": [],
+    "conflicts": [],
+    "googleCalendarState": "disabled"
+  },
+  "/api/calendar/status": {
+    "connected": false,
+    "enabled": false
+  },
+  "/api/admin/system/health": {
+    "ok": true,
+    "blockers": [],
+    "warnings": [],
+    "generatedAt": "2026-11-28T14:00:00.000Z"
+  },
+  "/api/admin/team/sessions/self": {
+    "ok": true,
+    "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "total": 1,
+    "limit": 100,
+    "truncated": false,
+    "activeOtherCount": 0,
+    "sessions": [
+      {
+        "current": true,
+        "authMethod": "team_session",
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "lastSeenAt": "2026-11-28T14:00:00.000Z",
+        "expiresAt": "2026-12-28T14:00:00.000Z",
+        "revokedAt": null,
+        "status": "active"
+      }
+    ]
+  },
+  "/api/admin/team/members": {
+    "members": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Fixture Office",
+        "active": true,
+        "email": "fixture@example.invalid",
+        "roleSlug": "owner",
+        "role": {
+          "slug": "owner",
+          "name": "Owner"
+        },
+        "permissionsGrant": [],
+        "permissionsDeny": [],
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "updatedAt": "2026-11-28T14:00:00.000Z"
+      }
+    ]
+  },
+  "/api/admin/team/sessions": {
+    "sessions": [],
+    "total": 0,
+    "truncated": false
+  },
+  "/api/admin/roles": {
+    "roles": [
+      {
+        "id": "00000000-0000-4000-8000-000000000050",
+        "slug": "owner",
+        "name": "Owner",
+        "permissions": [
+          "*"
+        ],
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "updatedAt": "2026-11-28T14:00:00.000Z"
+      }
+    ]
+  },
+  "/api/admin/sales/settings": {
+    "defaultAssigneeMemberId": null
+  },
+  "/api/admin/expenses": {
+    "ok": true,
+    "expenses": [],
+    "page": {
+      "limit": 25,
+      "hasMore": false,
+      "hasPrevious": false,
+      "previousCursor": null,
+      "nextCursor": null
+    }
+  },
+  "/api/admin/expenses/summary": {
+    "ok": true,
+    "currency": "USD",
+    "windows": {
+      "weekToDate": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      },
+      "last30Days": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      },
+      "monthToDate": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      },
+      "yearToDate": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      }
+    },
+    "dailyTotals": []
+  },
+  "/api/revenue/summary": {
+    "ok": true,
+    "currency": "USD",
+    "timezone": "America/New_York",
+    "windows": {
+      "weekToDate": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      },
+      "samePaceLastWeek": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      },
+      "fullLastWeek": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      },
+      "last30Days": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      },
+      "monthToDate": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      },
+      "yearToDate": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      },
+      "allTime": {
+        "totalCents": 0,
+        "count": 0,
+        "startsAt": "2026-11-28T14:00:00.000Z",
+        "endsAt": "2026-11-28T14:00:00.000Z",
+        "jobs": []
+      }
+    }
+  },
+  "/api/admin/policy": {
+    "settings": []
+  },
+  "/api/admin/automation": {
+    "channels": []
+  },
+  "/api/admin/commissions/payout-runs": {
+    "ok": true,
+    "payoutRuns": []
+  },
+  "/api/admin/commissions/crew-pool-overrides": {
+    "ok": true,
+    "days": []
+  },
+  "/api/admin/merge-suggestions": {
+    "suggestions": []
+  },
+  "/api/admin/audit": {
+    "events": [],
+    "retention": {
+      "onlineDisposition": "indefinite",
+      "mutationProtection": "append_only_database_trigger",
+      "archiveWorkflow": "not_configured",
+      "legalHoldWorkflow": "not_configured"
+    },
+    "pagination": {
+      "limit": 50,
+      "hasMore": false,
+      "nextCursor": null
+    }
+  },
+  "/api/admin/partner-management/v1/companies": {
+    "ok": true,
+    "items": [
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "name": "Oakridge Property Management",
+        "revision": 1,
+        "relationshipActive": false,
+        "archivedAt": null,
+        "ownerId": "00000000-0000-4000-8000-000000000001",
+        "lastActivityAt": "2026-11-28T14:00:00.000Z",
+        "followUp": false,
+        "contacts": [
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "Casey Customer",
+            "firstName": "Casey",
+            "lastName": "Customer",
+            "phone": "+12025550123",
+            "email": "casey@example.invalid",
+            "primary": true,
+            "general": false,
+            "updatedAt": "2026-11-28T14:00:00.000Z"
+          }
+        ],
+        "portalEnabled": false,
+        "portalSetupStarted": false,
+        "portalSetupStatus": "rates_required",
+        "portalLifecycle": "active",
+        "invitationPending": false,
+        "portalAccepted": false
+      }
+    ],
+    "page": {
+      "offset": 0,
+      "nextOffset": null
+    }
+  },
+  "/api/admin/google/ads/status": {
+    "ok": true,
+    "configured": false,
+    "advertisingChangesDisabled": true,
+    "lastSuccessAt": null,
+    "lastFailureAt": null,
+    "lastFailureDetail": null,
+    "lastFetchedAt": null,
+    "lastFetchedDate": null
+  },
+  "/api/admin/google/ads/summary": {
+    "ok": true,
+    "rangeDays": 7,
+    "since": "2026-11-28T14:00:00.000Z",
+    "totals": {
+      "impressions": 0,
+      "clicks": 0,
+      "cost": "0",
+      "conversions": "0",
+      "conversionValue": "0",
+      "days": 0
+    },
+    "topCampaigns": [],
+    "topSearchTerms": []
+  },
+  "/api/admin/google/ads/analyst/reports": {
+    "ok": true,
+    "reports": []
+  },
+  "/api/admin/instant-quotes": {
+    "quotes": [],
+    "summary": {
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "totalQuotes": 0,
+      "bookedQuotes": 0,
+      "mediaInformed": {
+        "quotes": 0,
+        "bookedQuotes": 0,
+        "bookRate": 0,
+        "highConfidence": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "lowConfidence": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "missingViews": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "weakQuotes": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "tightenedAfterMoreMedia": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "unresolvedWeakMedia": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        }
+      },
+      "standard": {
+        "quotes": 0,
+        "bookedQuotes": 0,
+        "bookRate": 0
+      }
+    },
+    "appointmentPreservationSummary": {
+      "attempts": 0,
+      "preserved": 0,
+      "preservedRate": 0,
+      "completed": 0,
+      "completedRate": 0,
+      "canceled": 0,
+      "canceledRate": 0,
+      "noShows": 0,
+      "noShowRate": 0,
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byKind": {
+        "requested": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "rescheduled": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "reminder": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "other": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        }
+      },
+      "byAppointmentType": {
+        "estimate": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "in_person_quote": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "job": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "other": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        }
+      },
+      "byServiceFamily": {
+        "junk": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "demo": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "brush": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "unknown": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        }
+      },
+      "bySourceFamily": {
+        "facebook": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "public_site": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "other": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "unknown": {
+          "attempts": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "canceled": 0,
+          "canceledRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        }
+      },
+      "learned": {
+        "strongestTouchKind": null,
+        "needsHumanBackup": false
+      }
+    },
+    "appointmentReminderSummary": {
+      "attempts": 0,
+      "acknowledged": 0,
+      "acknowledgedRate": 0,
+      "confirmedReplies": 0,
+      "confirmRate": 0,
+      "rescheduleRequests": 0,
+      "rescheduleRequestRate": 0,
+      "rescheduled": 0,
+      "rescheduleSaveRate": 0,
+      "activeAppointments": 0,
+      "activeRate": 0,
+      "completed": 0,
+      "completedRate": 0,
+      "noShows": 0,
+      "noShowRate": 0,
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byWindow": {
+        "24h": {
+          "attempts": 0,
+          "acknowledged": 0,
+          "acknowledgedRate": 0,
+          "confirmedReplies": 0,
+          "confirmRate": 0,
+          "rescheduleRequests": 0,
+          "rescheduleRequestRate": 0,
+          "rescheduled": 0,
+          "rescheduleSaveRate": 0,
+          "activeAppointments": 0,
+          "activeRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "2h": {
+          "attempts": 0,
+          "acknowledged": 0,
+          "acknowledgedRate": 0,
+          "confirmedReplies": 0,
+          "confirmRate": 0,
+          "rescheduleRequests": 0,
+          "rescheduleRequestRate": 0,
+          "rescheduled": 0,
+          "rescheduleSaveRate": 0,
+          "activeAppointments": 0,
+          "activeRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        },
+        "other": {
+          "attempts": 0,
+          "acknowledged": 0,
+          "acknowledgedRate": 0,
+          "confirmedReplies": 0,
+          "confirmRate": 0,
+          "rescheduleRequests": 0,
+          "rescheduleRequestRate": 0,
+          "rescheduled": 0,
+          "rescheduleSaveRate": 0,
+          "activeAppointments": 0,
+          "activeRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "noShows": 0,
+          "noShowRate": 0
+        }
+      },
+      "learned": {
+        "preferredWindow": null,
+        "confirmationLoopHealthy": false,
+        "rescheduleSavesWorking": false
+      }
+    },
+    "channelHandoffSummary": {
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "attempts": 0,
+      "reopened": 0,
+      "reopenRate": 0,
+      "transitionedToSms": 0,
+      "smsTransitionRate": 0,
+      "stayedInDm": 0,
+      "stayDmRate": 0,
+      "booked": 0,
+      "bookRate": 0,
+      "learned": {
+        "worthHandoff": false,
+        "keepLighter": false,
+        "smsTransitionHealthy": false
+      }
+    },
+    "closeLoopSummary": {
+      "attempts": 0,
+      "replied": 0,
+      "replyRate": 0,
+      "preserved": 0,
+      "preservedRate": 0,
+      "completed": 0,
+      "completedRate": 0,
+      "rescheduled": 0,
+      "rescheduleRate": 0,
+      "repeatBooked": 0,
+      "repeatBookRate": 0,
+      "byAction": {
+        "appointment_checkin": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0
+        },
+        "appointment_support": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0
+        },
+        "post_job_checkin": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0
+        }
+      },
+      "learned": {
+        "appointmentCheckinWorthwhile": false,
+        "appointmentSupportWorthwhile": false,
+        "appointmentSupportNeedsLightTouch": false,
+        "postJobCheckinWorthwhile": false
+      },
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byServiceFamily": {
+        "junk": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0,
+          "byAction": {
+            "appointment_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "appointment_support": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "post_job_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            }
+          },
+          "learned": {
+            "appointmentCheckinWorthwhile": false,
+            "appointmentSupportWorthwhile": false,
+            "appointmentSupportNeedsLightTouch": false,
+            "postJobCheckinWorthwhile": false
+          }
+        },
+        "demo": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0,
+          "byAction": {
+            "appointment_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "appointment_support": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "post_job_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            }
+          },
+          "learned": {
+            "appointmentCheckinWorthwhile": false,
+            "appointmentSupportWorthwhile": false,
+            "appointmentSupportNeedsLightTouch": false,
+            "postJobCheckinWorthwhile": false
+          }
+        },
+        "brush": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0,
+          "byAction": {
+            "appointment_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "appointment_support": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "post_job_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            }
+          },
+          "learned": {
+            "appointmentCheckinWorthwhile": false,
+            "appointmentSupportWorthwhile": false,
+            "appointmentSupportNeedsLightTouch": false,
+            "postJobCheckinWorthwhile": false
+          }
+        },
+        "unknown": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0,
+          "byAction": {
+            "appointment_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "appointment_support": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "post_job_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            }
+          },
+          "learned": {
+            "appointmentCheckinWorthwhile": false,
+            "appointmentSupportWorthwhile": false,
+            "appointmentSupportNeedsLightTouch": false,
+            "postJobCheckinWorthwhile": false
+          }
+        }
+      },
+      "bySourceFamily": {
+        "facebook": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0,
+          "byAction": {
+            "appointment_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "appointment_support": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "post_job_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            }
+          },
+          "learned": {
+            "appointmentCheckinWorthwhile": false,
+            "appointmentSupportWorthwhile": false,
+            "appointmentSupportNeedsLightTouch": false,
+            "postJobCheckinWorthwhile": false
+          }
+        },
+        "public_site": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0,
+          "byAction": {
+            "appointment_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "appointment_support": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "post_job_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            }
+          },
+          "learned": {
+            "appointmentCheckinWorthwhile": false,
+            "appointmentSupportWorthwhile": false,
+            "appointmentSupportNeedsLightTouch": false,
+            "postJobCheckinWorthwhile": false
+          }
+        },
+        "other": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0,
+          "byAction": {
+            "appointment_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "appointment_support": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "post_job_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            }
+          },
+          "learned": {
+            "appointmentCheckinWorthwhile": false,
+            "appointmentSupportWorthwhile": false,
+            "appointmentSupportNeedsLightTouch": false,
+            "postJobCheckinWorthwhile": false
+          }
+        },
+        "unknown": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "preserved": 0,
+          "preservedRate": 0,
+          "completed": 0,
+          "completedRate": 0,
+          "rescheduled": 0,
+          "rescheduleRate": 0,
+          "repeatBooked": 0,
+          "repeatBookRate": 0,
+          "byAction": {
+            "appointment_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "appointment_support": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            },
+            "post_job_checkin": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "preserved": 0,
+              "preservedRate": 0,
+              "completed": 0,
+              "completedRate": 0,
+              "rescheduled": 0,
+              "rescheduleRate": 0,
+              "repeatBooked": 0,
+              "repeatBookRate": 0
+            }
+          },
+          "learned": {
+            "appointmentCheckinWorthwhile": false,
+            "appointmentSupportWorthwhile": false,
+            "appointmentSupportNeedsLightTouch": false,
+            "postJobCheckinWorthwhile": false
+          }
+        }
+      }
+    },
+    "firstResponseSummary": {
+      "attempts": 0,
+      "replied": 0,
+      "replyRate": 0,
+      "booked": 0,
+      "bookRate": 0,
+      "byChannel": {
+        "sms": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "dm": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "email": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        }
+      },
+      "byTiming": {
+        "fast": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "delayed": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        }
+      },
+      "byStyle": {
+        "short": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "long": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "single_ask": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "multi_ask": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "photo_ask": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "booking_ask": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        }
+      },
+      "learned": {
+        "preferredChannel": null,
+        "preferFast": false,
+        "keepShort": false,
+        "keepSingleAsk": false,
+        "openWithPhotoAsk": false,
+        "avoidHardBookingAsk": false
+      },
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byServiceFamily": {
+        "junk": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "demo": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "brush": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "unknown": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        }
+      },
+      "bySourceFamily": {
+        "facebook": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "public_site": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "other": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "unknown": {
+          "attempts": 0,
+          "replied": 0,
+          "replyRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "attempts": 0,
+              "replied": 0,
+              "replyRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        }
+      }
+    },
+    "missingInfoSummary": {
+      "attempts": 0,
+      "resolved": 0,
+      "resolutionRate": 0,
+      "resolvedWithMedia": 0,
+      "mediaResolutionRate": 0,
+      "resolvedWithText": 0,
+      "textResolutionRate": 0,
+      "booked": 0,
+      "bookRate": 0,
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byChannel": {
+        "sms": {
+          "attempts": 0,
+          "resolved": 0,
+          "resolutionRate": 0,
+          "resolvedWithMedia": 0,
+          "mediaResolutionRate": 0,
+          "resolvedWithText": 0,
+          "textResolutionRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "dm": {
+          "attempts": 0,
+          "resolved": 0,
+          "resolutionRate": 0,
+          "resolvedWithMedia": 0,
+          "mediaResolutionRate": 0,
+          "resolvedWithText": 0,
+          "textResolutionRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "email": {
+          "attempts": 0,
+          "resolved": 0,
+          "resolutionRate": 0,
+          "resolvedWithMedia": 0,
+          "mediaResolutionRate": 0,
+          "resolvedWithText": 0,
+          "textResolutionRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        }
+      },
+      "learned": {
+        "preferredChannel": null,
+        "keepSingleAsk": false,
+        "leanIntoRequests": false
+      }
+    },
+    "objectionSummary": {
+      "attempts": 0,
+      "reopened": 0,
+      "reopenRate": 0,
+      "booked": 0,
+      "bookRate": 0,
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byChannel": {
+        "sms": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "dm": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "email": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        }
+      },
+      "byType": {
+        "price": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "keepSofter": false
+          }
+        },
+        "comparison_shopping": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "keepSofter": false
+          }
+        },
+        "decision_maker": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "keepSofter": false
+          }
+        },
+        "timing": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "byChannel": {
+            "sms": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "attempts": 0,
+              "reopened": 0,
+              "reopenRate": 0,
+              "booked": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "keepSofter": false
+          }
+        }
+      },
+      "learned": {
+        "preferredChannel": null,
+        "keepSofter": false
+      }
+    },
+    "quoteAccuracySummary": {
+      "attempts": 0,
+      "withinRange": 0,
+      "withinRangeRate": 0,
+      "aboveRange": 0,
+      "aboveRangeRate": 0,
+      "belowRange": 0,
+      "belowRangeRate": 0,
+      "averageOutsideByCents": 0,
+      "byConfidence": {
+        "high": {
+          "quotes": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0
+        },
+        "medium": {
+          "quotes": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0
+        },
+        "low": {
+          "quotes": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0
+        },
+        "unknown": {
+          "quotes": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0
+        }
+      },
+      "learned": {
+        "lowConfidenceNeedsTightening": false,
+        "keepQuoteProvisional": false,
+        "tendsAboveRange": false,
+        "highConfidenceTrustworthy": false
+      },
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byServiceFamily": {
+        "junk": {
+          "attempts": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0,
+          "byConfidence": {
+            "high": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "medium": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "low": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "unknown": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            }
+          },
+          "learned": {
+            "lowConfidenceNeedsTightening": false,
+            "keepQuoteProvisional": false,
+            "tendsAboveRange": false,
+            "highConfidenceTrustworthy": false
+          }
+        },
+        "demo": {
+          "attempts": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0,
+          "byConfidence": {
+            "high": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "medium": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "low": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "unknown": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            }
+          },
+          "learned": {
+            "lowConfidenceNeedsTightening": false,
+            "keepQuoteProvisional": false,
+            "tendsAboveRange": false,
+            "highConfidenceTrustworthy": false
+          }
+        },
+        "brush": {
+          "attempts": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0,
+          "byConfidence": {
+            "high": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "medium": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "low": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "unknown": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            }
+          },
+          "learned": {
+            "lowConfidenceNeedsTightening": false,
+            "keepQuoteProvisional": false,
+            "tendsAboveRange": false,
+            "highConfidenceTrustworthy": false
+          }
+        },
+        "unknown": {
+          "attempts": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0,
+          "byConfidence": {
+            "high": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "medium": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "low": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "unknown": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            }
+          },
+          "learned": {
+            "lowConfidenceNeedsTightening": false,
+            "keepQuoteProvisional": false,
+            "tendsAboveRange": false,
+            "highConfidenceTrustworthy": false
+          }
+        }
+      },
+      "bySourceFamily": {
+        "facebook": {
+          "attempts": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0,
+          "byConfidence": {
+            "high": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "medium": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "low": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "unknown": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            }
+          },
+          "learned": {
+            "lowConfidenceNeedsTightening": false,
+            "keepQuoteProvisional": false,
+            "tendsAboveRange": false,
+            "highConfidenceTrustworthy": false
+          }
+        },
+        "public_site": {
+          "attempts": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0,
+          "byConfidence": {
+            "high": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "medium": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "low": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "unknown": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            }
+          },
+          "learned": {
+            "lowConfidenceNeedsTightening": false,
+            "keepQuoteProvisional": false,
+            "tendsAboveRange": false,
+            "highConfidenceTrustworthy": false
+          }
+        },
+        "other": {
+          "attempts": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0,
+          "byConfidence": {
+            "high": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "medium": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "low": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "unknown": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            }
+          },
+          "learned": {
+            "lowConfidenceNeedsTightening": false,
+            "keepQuoteProvisional": false,
+            "tendsAboveRange": false,
+            "highConfidenceTrustworthy": false
+          }
+        },
+        "unknown": {
+          "attempts": 0,
+          "withinRange": 0,
+          "withinRangeRate": 0,
+          "aboveRange": 0,
+          "aboveRangeRate": 0,
+          "belowRange": 0,
+          "belowRangeRate": 0,
+          "averageOutsideByCents": 0,
+          "byConfidence": {
+            "high": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "medium": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "low": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            },
+            "unknown": {
+              "quotes": 0,
+              "withinRange": 0,
+              "withinRangeRate": 0,
+              "aboveRange": 0,
+              "aboveRangeRate": 0,
+              "belowRange": 0,
+              "belowRangeRate": 0,
+              "averageOutsideByCents": 0
+            }
+          },
+          "learned": {
+            "lowConfidenceNeedsTightening": false,
+            "keepQuoteProvisional": false,
+            "tendsAboveRange": false,
+            "highConfidenceTrustworthy": false
+          }
+        }
+      }
+    },
+    "quoteHotWindowSummary": {
+      "quotes": 0,
+      "bookedQuotes": 0,
+      "bookRate": 0,
+      "byWindow": {
+        "under_6h": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "same_day": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "day_1_3": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "after_3d": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        }
+      },
+      "learned": {
+        "hotWindow": null,
+        "urgencyDecayFast": false,
+        "sameDayStillStrong": false
+      },
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byServiceFamily": {
+        "junk": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0,
+          "byWindow": {
+            "under_6h": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "same_day": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "day_1_3": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "after_3d": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "hotWindow": null,
+            "urgencyDecayFast": false,
+            "sameDayStillStrong": false
+          }
+        },
+        "demo": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0,
+          "byWindow": {
+            "under_6h": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "same_day": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "day_1_3": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "after_3d": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "hotWindow": null,
+            "urgencyDecayFast": false,
+            "sameDayStillStrong": false
+          }
+        },
+        "brush": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0,
+          "byWindow": {
+            "under_6h": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "same_day": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "day_1_3": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "after_3d": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "hotWindow": null,
+            "urgencyDecayFast": false,
+            "sameDayStillStrong": false
+          }
+        },
+        "unknown": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0,
+          "byWindow": {
+            "under_6h": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "same_day": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "day_1_3": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "after_3d": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "hotWindow": null,
+            "urgencyDecayFast": false,
+            "sameDayStillStrong": false
+          }
+        }
+      },
+      "bySourceFamily": {
+        "facebook": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0,
+          "byWindow": {
+            "under_6h": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "same_day": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "day_1_3": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "after_3d": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "hotWindow": null,
+            "urgencyDecayFast": false,
+            "sameDayStillStrong": false
+          }
+        },
+        "public_site": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0,
+          "byWindow": {
+            "under_6h": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "same_day": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "day_1_3": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "after_3d": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "hotWindow": null,
+            "urgencyDecayFast": false,
+            "sameDayStillStrong": false
+          }
+        },
+        "other": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0,
+          "byWindow": {
+            "under_6h": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "same_day": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "day_1_3": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "after_3d": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "hotWindow": null,
+            "urgencyDecayFast": false,
+            "sameDayStillStrong": false
+          }
+        },
+        "unknown": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0,
+          "byWindow": {
+            "under_6h": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "same_day": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "day_1_3": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "after_3d": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "hotWindow": null,
+            "urgencyDecayFast": false,
+            "sameDayStillStrong": false
+          }
+        }
+      }
+    },
+    "quoteCloseSummary": {
+      "attempts": 0,
+      "booked": 0,
+      "bookRate": 0,
+      "lost": 0,
+      "lostRate": 0,
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byChannel": {
+        "sms": {
+          "attempts": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "lost": 0,
+          "lostRate": 0
+        },
+        "dm": {
+          "attempts": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "lost": 0,
+          "lostRate": 0
+        },
+        "email": {
+          "attempts": 0,
+          "booked": 0,
+          "bookRate": 0,
+          "lost": 0,
+          "lostRate": 0
+        }
+      },
+      "learned": {
+        "preferredChannel": null,
+        "keepSofter": false
+      }
+    },
+    "followupSummary": {
+      "quotesWithFollowup": 0,
+      "bookedQuotes": 0,
+      "byChannel": {
+        "sms": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "dm": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "email": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        }
+      },
+      "byTiming": {
+        "fast": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "delayed": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        }
+      },
+      "byDepth": {
+        "first": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "second": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "third_plus": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        }
+      },
+      "byStyle": {
+        "short": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "long": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "single_ask": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "multi_ask": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "photo_ask": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        },
+        "booking_ask": {
+          "quotes": 0,
+          "bookedQuotes": 0,
+          "bookRate": 0
+        }
+      },
+      "learned": {
+        "preferredChannel": null,
+        "preferFast": false,
+        "secondTouchStillWorthwhile": false,
+        "thirdPlusWorthwhile": false,
+        "keepDepthLight": false,
+        "keepShort": false,
+        "keepSingleAsk": false,
+        "openWithPhotoAsk": false,
+        "avoidHardBookingAsk": false
+      },
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byServiceFamily": {
+        "junk": {
+          "quotesWithFollowup": 0,
+          "bookedQuotes": 0,
+          "byChannel": {
+            "sms": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byDepth": {
+            "first": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "second": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "third_plus": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "secondTouchStillWorthwhile": false,
+            "thirdPlusWorthwhile": false,
+            "keepDepthLight": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "demo": {
+          "quotesWithFollowup": 0,
+          "bookedQuotes": 0,
+          "byChannel": {
+            "sms": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byDepth": {
+            "first": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "second": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "third_plus": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "secondTouchStillWorthwhile": false,
+            "thirdPlusWorthwhile": false,
+            "keepDepthLight": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "brush": {
+          "quotesWithFollowup": 0,
+          "bookedQuotes": 0,
+          "byChannel": {
+            "sms": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byDepth": {
+            "first": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "second": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "third_plus": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "secondTouchStillWorthwhile": false,
+            "thirdPlusWorthwhile": false,
+            "keepDepthLight": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "unknown": {
+          "quotesWithFollowup": 0,
+          "bookedQuotes": 0,
+          "byChannel": {
+            "sms": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byDepth": {
+            "first": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "second": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "third_plus": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "secondTouchStillWorthwhile": false,
+            "thirdPlusWorthwhile": false,
+            "keepDepthLight": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        }
+      },
+      "bySourceFamily": {
+        "facebook": {
+          "quotesWithFollowup": 0,
+          "bookedQuotes": 0,
+          "byChannel": {
+            "sms": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byDepth": {
+            "first": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "second": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "third_plus": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "secondTouchStillWorthwhile": false,
+            "thirdPlusWorthwhile": false,
+            "keepDepthLight": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "public_site": {
+          "quotesWithFollowup": 0,
+          "bookedQuotes": 0,
+          "byChannel": {
+            "sms": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byDepth": {
+            "first": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "second": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "third_plus": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "secondTouchStillWorthwhile": false,
+            "thirdPlusWorthwhile": false,
+            "keepDepthLight": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "other": {
+          "quotesWithFollowup": 0,
+          "bookedQuotes": 0,
+          "byChannel": {
+            "sms": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byDepth": {
+            "first": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "second": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "third_plus": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "secondTouchStillWorthwhile": false,
+            "thirdPlusWorthwhile": false,
+            "keepDepthLight": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        },
+        "unknown": {
+          "quotesWithFollowup": 0,
+          "bookedQuotes": 0,
+          "byChannel": {
+            "sms": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "dm": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "email": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byTiming": {
+            "fast": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "delayed": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byDepth": {
+            "first": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "second": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "third_plus": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "byStyle": {
+            "short": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "long": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "single_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "multi_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "photo_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            },
+            "booking_ask": {
+              "quotes": 0,
+              "bookedQuotes": 0,
+              "bookRate": 0
+            }
+          },
+          "learned": {
+            "preferredChannel": null,
+            "preferFast": false,
+            "secondTouchStillWorthwhile": false,
+            "thirdPlusWorthwhile": false,
+            "keepDepthLight": false,
+            "keepShort": false,
+            "keepSingleAsk": false,
+            "openWithPhotoAsk": false,
+            "avoidHardBookingAsk": false
+          }
+        }
+      }
+    },
+    "reactivationSummary": {
+      "attempts": 0,
+      "reopened": 0,
+      "reopenRate": 0,
+      "booked": 0,
+      "bookRate": 0,
+      "windowStart": "2026-11-28T14:00:00.000Z",
+      "byChannel": {
+        "sms": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "dm": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "email": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        }
+      },
+      "byDormancy": {
+        "day_1_3": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        },
+        "day_3_plus": {
+          "attempts": 0,
+          "reopened": 0,
+          "reopenRate": 0,
+          "booked": 0,
+          "bookRate": 0
+        }
+      },
+      "learned": {
+        "preferredChannel": null,
+        "keepSofter": false,
+        "worthReactivating": false
+      }
+    }
+  },
+  "/api/admin/contacts": {
+    "contacts": [
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Casey Customer",
+        "firstName": "Casey",
+        "lastName": "Customer",
+        "email": "casey@example.invalid",
+        "phone": "+12025550123",
+        "phoneE164": "+12025550123",
+        "salespersonMemberId": null,
+        "source": "Website",
+        "deletedAt": null,
+        "recoverableUntil": null,
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "updatedAt": "2026-11-28T14:00:00.000Z",
+        "lastActivityAt": "2026-11-28T14:00:00.000Z",
+        "pipeline": {
+          "stage": "new",
+          "notes": null,
+          "updatedAt": "2026-11-28T14:00:00.000Z"
+        },
+        "properties": [
+          {
+            "id": "00000000-0000-4000-8000-000000000020",
+            "addressLine1": "123 Example Street",
+            "addressLine2": null,
+            "city": "Atlanta",
+            "state": "GA",
+            "postalCode": "30303",
+            "createdAt": "2026-11-28T14:00:00.000Z"
+          }
+        ],
+        "notes": [],
+        "notesCount": 0,
+        "reminders": [],
+        "remindersCount": 0,
+        "stats": {
+          "appointments": 1,
+          "quotes": 1
+        }
+      }
+    ],
+    "pagination": {
+      "limit": 25,
+      "offset": 0,
+      "total": 1,
+      "nextOffset": null
+    }
+  },
+  "/api/quotes": {
+    "quotes": [],
+    "nextCursor": null
+  },
+  "/api/admin/commissions/summary": {
+    "ok": true,
+    "timezone": "America/New_York",
+    "periodStart": "2026-11-28T14:00:00.000Z",
+    "periodEnd": "2026-11-28T14:00:00.000Z",
+    "scheduledPayoutAt": "2026-11-28T14:00:00.000Z",
+    "cardTipsCents": 0,
+    "totalsCents": {
+      "sales": 0,
+      "marketing": 0,
+      "crew": 0,
+      "adjustments": 0,
+      "total": 0
+    }
+  },
+  "/api/admin/appointments/source-summary": {
+    "ok": true,
+    "rangeDays": 7,
+    "since": "2026-11-28T14:00:00.000Z",
+    "through": "2026-11-28T14:00:00.000Z",
+    "countedStatuses": [
+      "confirmed"
+    ],
+    "excludedAppointmentTypes": [],
+    "totalBookedJobs": 0,
+    "sources": [],
+    "facebook": {
+      "source": "facebook",
+      "label": "Facebook",
+      "count": 0,
+      "estimatedRevenueCents": 0
+    },
+    "google": {
+      "source": "google",
+      "label": "Google",
+      "count": 0,
+      "estimatedRevenueCents": 0
+    },
+    "highlightedJobs": [],
+    "recentJobs": []
+  },
+  "/api/admin/sales/autopilot": {
+    "policy": {
+      "mode": "full",
+      "channelModes": {
+        "sms": "full",
+        "email": "full",
+        "dm": "full"
+      },
+      "enabled": true,
+      "emergencyStop": false,
+      "dailyAutomaticSendCap": 100,
+      "autoSendAfterMinutes": 15,
+      "activityWindowMinutes": 15,
+      "retryDelayMinutes": 2,
+      "dmSmsFallbackAfterMinutes": 120,
+      "dmMinSilenceBeforeSmsMinutes": 45,
+      "dmMissingInfoFollowupDelayMinutes": 90,
+      "dmQuoteFollowupDelayMinutes": 180,
+      "dmObjectionFollowupDelayMinutes": 360,
+      "agentDisplayName": "Devon",
+      "plannerAutoSendEnabled": false,
+      "plannerAutoSendMinDraftAgeMinutes": 10,
+      "plannerAutoSendChannels": [
+        "sms"
+      ],
+      "plannerAutoSendActions": [
+        "missed_call_recovery",
+        "dm_sms_handoff",
+        "follow_up_quote",
+        "collect_missing_info"
+      ],
+      "liveReplyAutonomyEnabled": false,
+      "liveReplyAutonomyChannels": [],
+      "liveReplyAutonomyActions": [],
+      "facebookCloser": {
+        "mode": "shadow",
+        "allowedServices": [
+          "junk_removal"
+        ],
+        "maxAutoBookTotalCents": 85000,
+        "minConfidence": "medium",
+        "requireCustomerConfirmation": true,
+        "requirePhotosAboveCents": 35000,
+        "allowDmSmsFallback": true,
+        "emergencyStop": false,
+        "messengerResponseWindowHours": 24
+      },
+      "facebookCoaching": {
+        "enabled": true,
+        "tone": "friendly",
+        "playbook": "Stay short, friendly, and practical. Ask for photos before confident pricing when the job is unclear. Escalate non-standard items, angry customers, and anything that feels outside normal junk removal.",
+        "requirePhotosBeforeQuote": false,
+        "requireHumanReviewBeforeBooking": false,
+        "humanReviewKeywords": [
+          "hot tub",
+          "hazmat",
+          "paint",
+          "shed",
+          "demolition",
+          "commercial cleanout"
+        ],
+        "blockedAutoReplyKeywords": [
+          "angry",
+          "complaint",
+          "refund",
+          "lawsuit"
+        ]
+      }
+    },
+    "metadata": {
+      "version": "2026-11-28T14:00:00.000Z",
+      "concurrencyControl": "if-match",
+      "idempotencyReceipts": "durable",
+      "updatedAt": "2026-11-28T14:00:00.000Z",
+      "updatedBy": null
+    },
+    "publicPolicy": {
+      "mode": "automatic",
+      "channelModes": {
+        "sms": "automatic",
+        "email": "automatic",
+        "dm": "automatic"
+      },
+      "enabled": true,
+      "emergencyStop": false,
+      "dailyAutomaticSendCap": 100,
+      "autoSendAfterMinutes": 15,
+      "activityWindowMinutes": 15,
+      "retryDelayMinutes": 2,
+      "dmSmsFallbackAfterMinutes": 120,
+      "dmMinSilenceBeforeSmsMinutes": 45,
+      "dmMissingInfoFollowupDelayMinutes": 90,
+      "dmQuoteFollowupDelayMinutes": 180,
+      "dmObjectionFollowupDelayMinutes": 360,
+      "agentDisplayName": "Devon",
+      "plannerAutoSendEnabled": false,
+      "plannerAutoSendMinDraftAgeMinutes": 10,
+      "plannerAutoSendChannels": [
+        "sms"
+      ],
+      "plannerAutoSendActions": [
+        "missed_call_recovery",
+        "dm_sms_handoff",
+        "follow_up_quote",
+        "collect_missing_info"
+      ],
+      "liveReplyAutonomyEnabled": false,
+      "liveReplyAutonomyChannels": [],
+      "liveReplyAutonomyActions": [],
+      "facebookCloser": {
+        "mode": "shadow",
+        "allowedServices": [
+          "junk_removal"
+        ],
+        "maxAutoBookTotalCents": 85000,
+        "minConfidence": "medium",
+        "requireCustomerConfirmation": true,
+        "requirePhotosAboveCents": 35000,
+        "allowDmSmsFallback": true,
+        "emergencyStop": false,
+        "messengerResponseWindowHours": 24
+      },
+      "facebookCoaching": {
+        "enabled": true,
+        "tone": "friendly",
+        "playbook": "Stay short, friendly, and practical. Ask for photos before confident pricing when the job is unclear. Escalate non-standard items, angry customers, and anything that feels outside normal junk removal.",
+        "requirePhotosBeforeQuote": false,
+        "requireHumanReviewBeforeBooking": false,
+        "humanReviewKeywords": [
+          "hot tub",
+          "hazmat",
+          "paint",
+          "shed",
+          "demolition",
+          "commercial cleanout"
+        ],
+        "blockedAutoReplyKeywords": [
+          "angry",
+          "complaint",
+          "refund",
+          "lawsuit"
+        ]
+      }
+    }
+  },
+  "/api/admin/commissions/settings": {
+    "ok": true,
+    "settings": {
+      "key": "default",
+      "timezone": "America/New_York",
+      "payoutWeekday": 5,
+      "payoutHour": 17,
+      "payoutMinute": 0,
+      "salesRateBps": 500,
+      "marketingRateBps": 500,
+      "crewPoolRateBps": 2000,
+      "marketingMemberId": null,
+      "managementReady": false,
+      "managementSplits": []
+    }
+  },
+  "/api/admin/web/analytics/summary": {
+    "ok": true,
+    "rangeDays": 7,
+    "since": "2026-11-28T14:00:00.000Z",
+    "timeframe": {
+      "timezone": "America/New_York",
+      "since": "2026-11-28T14:00:00.000Z",
+      "through": "2026-11-28T14:00:00.000Z",
+      "generatedAt": "2026-11-28T14:00:00.000Z",
+      "comparison": {
+        "kind": "previous_equal_period",
+        "since": "2026-11-28T14:00:00.000Z",
+        "through": "2026-11-28T14:00:00.000Z"
+      }
+    },
+    "totals": {
+      "visits": 0,
+      "pageViews": 0,
+      "callClicks": 0,
+      "bookStep1Views": 0,
+      "bookStep1Submits": 0,
+      "bookQuoteSuccess": 0,
+      "bookBookingSuccess": 0,
+      "bookedAnyChannel": 0,
+      "days": 7
+    },
+    "topPages": [],
+    "topSources": []
+  },
+  "/api/admin/web/analytics/funnel": {
+    "ok": true,
+    "rangeDays": 7,
+    "since": "2026-11-28T14:00:00.000Z",
+    "timeframe": {
+      "timezone": "America/New_York",
+      "since": "2026-11-28T14:00:00.000Z",
+      "through": "2026-11-28T14:00:00.000Z",
+      "generatedAt": "2026-11-28T14:00:00.000Z",
+      "comparison": {
+        "kind": "previous_equal_period",
+        "since": "2026-11-28T14:00:00.000Z",
+        "through": "2026-11-28T14:00:00.000Z"
+      }
+    },
+    "totals": {
+      "step1Views": 0,
+      "step2Views": 0,
+      "step1Submits": 0,
+      "quoteSuccess": 0,
+      "bookingSuccess": 0
+    },
+    "byBucket": []
+  },
+  "/api/admin/web/analytics/errors": {
+    "ok": true,
+    "rangeDays": 7,
+    "since": "2026-11-28T14:00:00.000Z",
+    "timeframe": {
+      "timezone": "America/New_York",
+      "since": "2026-11-28T14:00:00.000Z",
+      "through": "2026-11-28T14:00:00.000Z",
+      "generatedAt": "2026-11-28T14:00:00.000Z",
+      "comparison": {
+        "kind": "previous_equal_period",
+        "since": "2026-11-28T14:00:00.000Z",
+        "through": "2026-11-28T14:00:00.000Z"
+      }
+    },
+    "items": []
+  },
+  "/api/admin/web/analytics/vitals": {
+    "ok": true,
+    "rangeDays": 7,
+    "since": "2026-11-28T14:00:00.000Z",
+    "timeframe": {
+      "timezone": "America/New_York",
+      "since": "2026-11-28T14:00:00.000Z",
+      "through": "2026-11-28T14:00:00.000Z",
+      "generatedAt": "2026-11-28T14:00:00.000Z",
+      "comparison": {
+        "kind": "previous_equal_period",
+        "since": "2026-11-28T14:00:00.000Z",
+        "through": "2026-11-28T14:00:00.000Z"
+      }
+    },
+    "items": []
+  },
+  "/api/admin/seo/status": {
+    "ok": true,
+    "posts": [],
+    "status": {
+      "now": "2026-11-28T14:00:00.000Z",
+      "lastAttemptAt": null,
+      "lastResult": null,
+      "invokedBy": null,
+      "codeVersion": null,
+      "disabled": true,
+      "openaiConfigured": false,
+      "brainModel": null,
+      "brainModelUsed": null,
+      "voiceModel": null,
+      "lastGeneratedAt": null,
+      "generatedLast7Days": 0,
+      "nextGenerationEligibleAt": null,
+      "lastPublishedAt": null,
+      "publishedLast7Days": 0,
+      "nextEligibleAt": null
+    }
+  },
+  "/api/admin/outbound/calls": {
+    "ok": true,
+    "items": [],
+    "session": null,
+    "current": null,
+    "operation": null,
+    "nextEligible": null,
+    "nextOffset": null,
+    "counts": {
+      "due": 0,
+      "scheduled": 0,
+      "review": 0
+    },
+    "nextSteps": [],
+    "history": [],
+    "members": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Fixture Office",
+        "active": true,
+        "email": "fixture@example.invalid",
+        "roleSlug": "owner",
+        "role": {
+          "slug": "owner",
+          "name": "Owner"
+        },
+        "permissionsGrant": [],
+        "permissionsDeny": [],
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "updatedAt": "2026-11-28T14:00:00.000Z"
+      }
+    ],
+    "health": {
+      "error": null,
+      "review": 0
+    },
+    "features": {
+      "intake": true,
+      "phone": true,
+      "browser": true
+    },
+    "suggestedCallbackAt": "2026-11-28T14:00:00Z"
+  },
+  "/api/admin/sms-campaigns": {
+    "campaigns": [
+      {
+        "id": "00000000-0000-4000-8000-000000009001",
+        "version": 1,
+        "status": "draft",
+        "terms": {
+          "name": "Winter cleanout sale",
+          "expiresAt": "2026-12-15T04:59:59Z",
+          "serviceThrough": "2026-12-20",
+          "introduction": "Our winter cleanout sale is here!",
+          "retroactivePolicy": "new_quotes_only",
+          "stackingPolicy": "no_stacking"
+        },
+        "createdAt": "2026-11-28T12:00:00Z",
+        "updatedAt": "2026-11-28T12:00:00Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000009002",
+        "version": 1,
+        "status": "draft",
+        "terms": {
+          "name": "Individual winter messages",
+          "expiresAt": "2026-12-15T04:59:59Z",
+          "serviceThrough": "2026-12-20",
+          "introduction": "Our winter cleanout sale is here!",
+          "retroactivePolicy": "new_quotes_only",
+          "stackingPolicy": "no_stacking",
+          "deliveryMode": "individual_drafts",
+          "discountBasisPoints": 3000
+        },
+        "createdAt": "2026-11-28T12:00:00Z",
+        "updatedAt": "2026-11-28T12:00:00Z"
+      }
+    ],
+    "campaign": {
+      "id": "00000000-0000-4000-8000-000000009001",
+      "version": 1,
+      "status": "draft",
+      "terms": {
+        "name": "Winter cleanout sale",
+        "expiresAt": "2026-12-15T04:59:59Z",
+        "serviceThrough": "2026-12-20",
+        "introduction": "Our winter cleanout sale is here!",
+        "retroactivePolicy": "new_quotes_only",
+        "stackingPolicy": "no_stacking"
+      },
+      "createdAt": "2026-11-28T12:00:00Z",
+      "updatedAt": "2026-11-28T12:00:00Z"
+    },
+    "readiness": {
+      "sendsEnabled": false,
+      "sender": "+12025550100",
+      "blockers": [
+        "Live sends are disabled in this local audit."
+      ],
+      "segmentPrice": 0.01,
+      "testNumbers": [
+        "+12025550123"
+      ]
+    },
+    "audience": [
+      {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "name": "Casey Customer",
+        "phone": "+12025550123",
+        "reason": null,
+        "consentId": "fixture-consent",
+        "timeZone": "America/New_York",
+        "body": "Hi Casey, our winter cleanout sale is here. Reply STOP to opt out.",
+        "segments": 1
+      }
+    ],
+    "audienceTotal": 1,
+    "audienceTruncated": false,
+    "recipients": [],
+    "metrics": {
+      "released": 0,
+      "queued": 0,
+      "submitted": 0,
+      "delivered": 0,
+      "failed": 0,
+      "uncertain": 0,
+      "suppressed": 0,
+      "replied": 0,
+      "optedOut": 0
+    },
+    "outcomes": null,
+    "resultsTruncated": false,
+    "capacity": {
+      "checkedAt": "2026-11-29T12:00:00Z",
+      "availableDates": [
+        "2026-12-02"
+      ],
+      "through": "2026-12-20",
+      "hasOpening": true
+    }
+  },
+  "/api/admin/agent-integrations": {
+    "integrations": [
+      {
+        "id": "00000000-0000-4000-8000-000000009100",
+        "name": "Office assistant",
+        "tools": [
+          "contact_search"
+        ],
+        "expires_at": "2026-12-20T12:00:00Z",
+        "revoked_at": null,
+        "last_used_at": null
+      }
+    ],
+    "operations": [
+      {
+        "id": "00000000-0000-4000-8000-000000009101",
+        "name": "Office assistant",
+        "tool": "contact_update",
+        "payload": {
+          "params": {
+            "contactId": "00000000-0000-4000-8000-000000000002"
+          },
+          "body": {
+            "notes": "Fixture proposed update for UI review only"
+          }
+        },
+        "payload_hash": "fixture-hash",
+        "status": "pending",
+        "expires_at": "2026-12-20T12:00:00Z",
+        "result": null,
+        "presentation": {
+          "title": "Update customer details",
+          "subject": "Casey Customer",
+          "summary": "These are the proposed values. Approving authorizes this exact action.",
+          "changes": [
+            {
+              "label": "Notes",
+              "value": "Fixture proposed update for UI review only"
+            }
+          ],
+          "requiresDetails": false
+        }
+      }
+    ],
+    "activity": [
+      {
+        "tool": "contact_search",
+        "outcome": "success",
+        "name": "Office assistant",
+        "created_at": "2026-11-29T12:00:00Z"
+      }
+    ]
+  },
+  "POST /api/admin/contacts/00000000-0000-4000-8000-000000000002/properties": {
+    "status": 503,
+    "body": {
+      "error": "Address could not be saved. Please try again."
+    }
+  },
+  "/api/admin/expenses/capabilities": {
+    "ok": true,
+    "capabilities": {
+      "manualEntry": true,
+      "receiptCapture": false,
+      "reimbursement": false,
+      "dailyAdSpend": false,
+      "overview": false,
+      "fixedCosts": false,
+      "dumpTickets": false,
+      "exactDuplicateReview": false
+    }
+  },
+  "/api/admin/inbox/threads": {
+    "ok": true,
+    "threads": [
+      {
+        "id": "00000000-0000-4000-8000-000000000100",
+        "contact": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Casey Customer",
+          "firstName": "Casey",
+          "lastName": "Customer",
+          "email": "casey@example.invalid",
+          "phone": "+12025550123",
+          "phoneE164": "+12025550123",
+          "properties": [],
+          "source": null
+        },
+        "channel": "sms",
+        "status": "open",
+        "state": "new",
+        "subject": null,
+        "property": null,
+        "inboxSegment": "residential",
+        "partnerAccountId": null,
+        "conversationKind": "contact",
+        "companyName": null,
+        "lastMessageAt": "2026-11-28T14:00:00.000Z",
+        "lastMessagePreview": "Could you help with a garage cleanout?",
+        "messageCount": 1,
+        "failedMessageCount": 0
+      }
+    ],
+    "queueCounts": {
+      "all": 1,
+      "needsReply": 1,
+      "waiting": 0,
+      "failed": 0
+    },
+    "snapshot": {
+      "signature": "fixture-inbox"
+    },
+    "pagination": {
+      "limit": 50,
+      "offset": 0,
+      "total": 1,
+      "nextOffset": null
+    }
+  },
+  "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100": {
+    "ok": true,
+    "thread": {
+      "id": "00000000-0000-4000-8000-000000000100",
+      "contact": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Casey Customer",
+        "firstName": "Casey",
+        "lastName": "Customer",
+        "email": "casey@example.invalid",
+        "phone": "+12025550123",
+        "phoneE164": "+12025550123",
+        "properties": [],
+        "source": null
+      },
+      "channel": "sms",
+      "status": "open",
+      "state": "new",
+      "subject": null,
+      "property": null,
+      "inboxSegment": "residential",
+      "partnerAccountId": null,
+      "conversationKind": "contact",
+      "companyName": null,
+      "lastMessageAt": "2026-11-28T14:00:00.000Z",
+      "lastMessagePreview": "Could you help with a garage cleanout?",
+      "messageCount": 1,
+      "failedMessageCount": 0
+    },
+    "participants": [],
+    "messages": [
+      {
+        "id": "00000000-0000-4000-8000-000000000101",
+        "threadId": "00000000-0000-4000-8000-000000000100",
+        "direction": "inbound",
+        "channel": "sms",
+        "body": "Could you help with a garage cleanout?",
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "status": "received",
+        "attachments": []
+      }
+    ],
+    "messagePage": {
+      "version": 1,
+      "state": "available",
+      "complete": true,
+      "order": "oldest_to_newest",
+      "position": "newest",
+      "limit": 50,
+      "returned": 1,
+      "snapshot": {
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "id": "00000000-0000-4000-8000-000000000101"
+      },
+      "hasOlder": false,
+      "hasNewer": false,
+      "olderCursor": null,
+      "newerCursor": null
+    }
+  },
+  "/api/admin/inbox/timeline": {
+    "ok": true,
+    "contact": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Casey Customer",
+      "firstName": "Casey",
+      "lastName": "Customer",
+      "email": "casey@example.invalid",
+      "phone": "+12025550123",
+      "phoneE164": "+12025550123",
+      "properties": [],
+      "source": null
+    },
+    "threads": [
+      {
+        "id": "00000000-0000-4000-8000-000000000100",
+        "contact": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Casey Customer",
+          "firstName": "Casey",
+          "lastName": "Customer",
+          "email": "casey@example.invalid",
+          "phone": "+12025550123",
+          "phoneE164": "+12025550123",
+          "properties": [],
+          "source": null
+        },
+        "channel": "sms",
+        "status": "open",
+        "state": "new",
+        "subject": null,
+        "property": null,
+        "inboxSegment": "residential",
+        "partnerAccountId": null,
+        "conversationKind": "contact",
+        "companyName": null,
+        "lastMessageAt": "2026-11-28T14:00:00.000Z",
+        "lastMessagePreview": "Could you help with a garage cleanout?",
+        "messageCount": 1,
+        "failedMessageCount": 0
+      }
+    ],
+    "messages": [
+      {
+        "id": "00000000-0000-4000-8000-000000000101",
+        "threadId": "00000000-0000-4000-8000-000000000100",
+        "direction": "inbound",
+        "channel": "sms",
+        "body": "Could you help with a garage cleanout?",
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "status": "received",
+        "attachments": []
+      }
+    ],
+    "snapshot": {
+      "signature": "fixture-timeline",
+      "messageCount": 1
+    }
+  },
+  "/api/admin/contacts/00000000-0000-4000-8000-000000000002/sales-agent-next-action": {
+    "ok": true,
+    "nextAction": null
+  },
+  "POST /api/admin/inbox/threads/00000000-0000-4000-8000-000000000100/suggest": {
+    "ok": true,
+    "created": false
+  }
+}

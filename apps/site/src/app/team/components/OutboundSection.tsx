@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CallsWorkspace } from "@/components/calls/CallsWorkspace";
 import { randomUUID } from "node:crypto";
 import {
@@ -218,11 +219,13 @@ export async function OutboundSection({
           aria-label="Other outbound tools"
           className="flex flex-wrap gap-4 text-sm"
         >
-          <a href="/team/sales/outbound?view=queue">All outbound follow-ups</a>
+          <Link href="/team/sales/outbound?view=queue">
+            All outbound follow-ups
+          </Link>
           {canImport ? (
-            <a href="/team/sales/outbound?view=import">Import contacts</a>
+            <Link href="/team/sales/outbound?view=import">Import contacts</Link>
           ) : null}
-          {canPartners ? <a href="/team/partners">Partners</a> : null}
+          {canPartners ? <Link href="/team/partners">Partners</Link> : null}
         </nav>
       </div>
     );

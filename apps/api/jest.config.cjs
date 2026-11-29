@@ -13,6 +13,8 @@ const config = {
     "^@/app/team/access-role-page$":
       "<rootDir>/../site/src/app/team/access-role-page.ts",
     "^@/app/team/lib/api$": "<rootDir>/../site/src/app/team/lib/api.ts",
+    "^@/app/team/lib/access-form-response$":
+      "<rootDir>/../site/src/app/team/lib/access-form-response.ts",
     "^@/app/team/lib/conversation-export$":
       "<rootDir>/../site/src/app/team/lib/conversation-export.ts",
     "^@/app/team/pipeline-presets$":

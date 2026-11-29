@@ -1,5 +1,7 @@
 "use client";
 import * as React from "react";
+import { responseMessage, caughtMessage } from "../lib/response-detail";
+import { readCompanyItems } from "../lib/company-response";
 import { MoreHorizontal } from "lucide-react";
 import { TeamWorkflowDrawer } from "./TeamWorkflowDrawer";
 import { useRouter } from "next/navigation";
@@ -36,13 +38,15 @@ export function InboxContextAssignment({
         signal: controller.signal,
       })
         .then(async (r) => {
-          const p = await r.json();
+          const p: unknown = await r.json();
           if (!r.ok)
-            throw new Error(p.error ?? "Companies could not be loaded.");
-          setCompanies(p.items ?? []);
+            throw new Error(
+              responseMessage(p, "Companies could not be loaded."),
+            );
+          if (!controller.signal.aborted) setCompanies(readCompanyItems(p));
         })
         .catch((e) => {
-          if (!controller.signal.aborted) setError(e.message);
+          if (!controller.signal.aborted) setError(caughtMessage(e));
         });
     }, 200);
     return () => {
@@ -71,10 +75,10 @@ export function InboxContextAssignment({
         },
         body,
       });
-      const p = await r.json();
+      const p: unknown = await r.json();
       if (!r.ok || !isTeamMutationSuccessEnvelope<{ threadId: string }>(p))
         throw new Error(
-          p.message ?? p.error ?? "Assignment could not be confirmed.",
+          responseMessage(p, "Assignment could not be confirmed."),
         );
       router.push(
         `${mobile ? "/mobile?screen=inbox&" : "/team/inbox?"}segment=${segment}&threadId=${p.data.threadId}` as Route,

@@ -55,6 +55,16 @@ export function TeamWorkflowDrawer({
       document.body.style.overflow = previousBodyOverflow;
       if (dialog.open) dialog.close();
       if (previouslyFocused?.isConnected) previouslyFocused.focus();
+      // WebKit can finish removing the native modal after React's cleanup.
+      // Restore focus once that removal is painted, without disturbing a new dialog.
+      requestAnimationFrame(() => {
+        if (
+          !dialog.isConnected &&
+          previouslyFocused?.isConnected &&
+          !document.querySelector("dialog[open]")
+        )
+          previouslyFocused.focus();
+      });
     };
   }, []);
 

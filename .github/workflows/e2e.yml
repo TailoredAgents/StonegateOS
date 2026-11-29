@@ -232,6 +232,15 @@ jobs:
       - name: Verify generated system documentation
         run: pnpm docs:check
 
+      - name: Verify Team UI layout and save recovery
+        env:
+          TEAM_UI_ARTIFACT_DIR: ${{ github.workspace }}/artifacts/team-ui
+        run: |
+          pnpm test:team-ui-repairs
+          pnpm test:team-ui-interactions
+          pnpm test:team-ui-recovery
+          node --test scripts/test-team-api-release.mjs
+
       - name: Run API unit tests
         id: api-unit-tests
         continue-on-error: true
@@ -377,6 +386,7 @@ jobs:
           path: |
             artifacts/e2e
             artifacts/team-crm-audit
+            artifacts/team-ui
 
       - name: Cleanup e2e data
         if: always()

@@ -34,7 +34,7 @@ export default async function TeamLoginPage({
   const principal = await resolveTeamPrincipalFromCookies();
   if (principal) {
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50">
+      <main className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50">
         <h1 className="text-xl font-semibold text-slate-900">
           You are already signed in.
         </h1>
@@ -48,7 +48,7 @@ export default async function TeamLoginPage({
           </Link>
           .
         </p>
-      </div>
+      </main>
     );
   }
 
@@ -102,13 +102,13 @@ export default async function TeamLoginPage({
   })();
 
   return (
-    <div className="space-y-5">
+    <main className="space-y-5">
       <header className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50">
         <h1 className="text-2xl font-semibold text-slate-900">
           Stonegate Team Console
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Sign in with your work email (magic link) or password.
+          Sign in with a secure email or text link, or use your password.
         </p>
         {sent ? (
           <div
@@ -132,7 +132,9 @@ export default async function TeamLoginPage({
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50">
-          <h2 className="text-lg font-semibold text-slate-900">Magic link</h2>
+          <h2 className="text-lg font-semibold text-slate-900">
+            Email or text link
+          </h2>
           <p className="mt-1 text-sm text-slate-600">
             We&apos;ll send a secure link via email or SMS (if your phone is on
             file).
@@ -205,9 +207,8 @@ export default async function TeamLoginPage({
         <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950 shadow-sm">
           <h2 className="font-semibold">Existing recovery session</h2>
           <p className="mt-1">
-            A temporary legacy recovery session was found in this browser. You
-            can exchange it once for a short-lived, revocable Team Console
-            session. This does not make the legacy cookie a Team credential.
+            This browser has a previous sign-in that may help restore your
+            access. You can use it once to sign in.
           </p>
           <form action={exchangeLegacyTeamSessionAction} className="mt-4">
             <input type="hidden" name="returnTo" value={returnTo ?? ""} />
@@ -218,11 +219,10 @@ export default async function TeamLoginPage({
         <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900 shadow-sm">
           <h2 className="font-semibold">Need account recovery?</h2>
           <p className="mt-1">
-            Contact an active owner to restore access. Legacy shared owner and
-            crew keys do not directly authorize the Team Console.
+            Contact an owner to restore access to your account.
           </p>
         </section>
       )}
-    </div>
+    </main>
   );
 }

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { inspectOrEndTwilioCall } from "./twilio-provider";
@@ -38,7 +39,7 @@ export async function sweepCallingSessions() {
   for (const op of pending) {
     if (!op["provider_operation_id"]) continue;
     const call = await inspectOrEndTwilioCall(
-      String(op["provider_operation_id"]),
+      z.string().parse(op["provider_operation_id"]),
     );
     if (
       call.ok &&
@@ -49,7 +50,7 @@ export async function sweepCallingSessions() {
       await handleCallingCustomerStatus({
         db,
         requestKey: String(op["provider_request_key"]),
-        callSid: String(op["provider_operation_id"]),
+        callSid: z.string().parse(op["provider_operation_id"]),
         status: call.status,
         duration: null,
       });

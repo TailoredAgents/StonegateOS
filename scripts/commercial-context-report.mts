@@ -52,7 +52,19 @@ OR EXISTS(SELECT 1 FROM quotes q JOIN quote_versions v ON v.quote_id=q.id WHERE 
       };
     },
   );
-  const output = JSON.stringify(report, null, 2) + "\n";
+  const outputReport = process.argv.includes("--summary-only")
+    ? {
+        ...report,
+        classification: report.classification.map((row) => ({
+          segment: row["segment"],
+          staffScope: row["staff_scope"],
+          threads: row["threads"],
+          messages: row["messages"],
+        })),
+        note: "Read-only preflight. Counts only; no customer identifiers or content exported.",
+      }
+    : report;
+  const output = JSON.stringify(outputReport, null, 2) + "\n";
   const index = process.argv.indexOf("--output");
   if (index >= 0 && process.argv[index + 1])
     await writeFile(process.argv[index + 1]!, output, { mode: 0o600 });

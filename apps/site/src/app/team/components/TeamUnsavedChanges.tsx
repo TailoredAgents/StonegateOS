@@ -24,8 +24,28 @@ function values(form: HTMLFormElement): string {
   );
 }
 const readers = new Map<HTMLElement, () => HTMLFormElement[]>();
+const draftReaders = new Map<symbol, () => boolean>();
 function changedForms(): HTMLFormElement[] {
   return [...readers.values()].flatMap((read) => read());
+}
+function changedDrafts(): boolean {
+  return [...draftReaders.values()].some((read) => read());
+}
+function hasUnsavedChanges(): boolean {
+  return changedDrafts() || changedForms().length > 0;
+}
+
+/** Register controlled drafts that do not serialize into a native form. */
+export function useTeamDirtyDraft(dirty: boolean): void {
+  const latest = React.useRef(dirty);
+  latest.current = dirty;
+  React.useEffect(() => {
+    const key = Symbol("team-draft");
+    draftReaders.set(key, () => latest.current);
+    return () => {
+      draftReaders.delete(key);
+    };
+  }, []);
 }
 
 export function useTeamDirtyForms<T extends HTMLElement>(
@@ -86,6 +106,15 @@ type Confirmation = { proceed: () => void; saving?: boolean };
 let requestConfirmation: ((confirmation: Confirmation) => void) | null = null;
 let leaving = false;
 
+/** Also used for in-page actions that replace the current draft. */
+export function confirmTeamDiscard(proceed: () => void): void {
+  if (!hasUnsavedChanges()) {
+    proceed();
+    return;
+  }
+  if (requestConfirmation) requestConfirmation({ proceed });
+}
+
 export function finishTeamFormNavigation(href: string): void {
   leaving = true;
   window.location.assign(href);
@@ -98,11 +127,11 @@ export function navigateTeamSafely(href: string, proceed: () => void): void {
     destination.pathname === location.pathname &&
     destination.search === location.search &&
     destination.origin === location.origin;
-  if (samePage || !changedForms().length || !requestConfirmation) {
+  if (samePage || !hasUnsavedChanges()) {
     proceed();
     return;
   }
-  requestConfirmation({ proceed });
+  confirmTeamDiscard(proceed);
 }
 
 const HISTORY_KEY = "__stonegateTeamPosition";
@@ -146,7 +175,7 @@ export function TeamUnsavedChangesProvider({
         leaving = false;
         return;
       }
-      if (changedForms().length) {
+      if (hasUnsavedChanges()) {
         event.preventDefault();
         event.returnValue = "";
       }
@@ -177,7 +206,7 @@ export function TeamUnsavedChangesProvider({
         destination.search === location.search
       )
         return;
-      if (!changedForms().length) return;
+      if (!hasUnsavedChanges()) return;
       event.preventDefault();
       event.stopPropagation();
       ask({ proceed: () => finishTeamFormNavigation(anchor.href) });
@@ -196,7 +225,7 @@ export function TeamUnsavedChangesProvider({
         });
         return;
       }
-      if (changedForms().some((other) => other !== form)) {
+      if (changedDrafts() || changedForms().some((other) => other !== form)) {
         event.preventDefault();
         event.stopPropagation();
         const submitter = event.submitter;
@@ -269,7 +298,7 @@ export function TeamUnsavedChangesProvider({
       const samePage =
         destination.pathname === current.pathname &&
         destination.search === current.search;
-      if (approvedPop || samePage || !changedForms().length) {
+      if (approvedPop || samePage || !hasUnsavedChanges()) {
         approvedPop = false;
         if (target?.session === session) index = target.index;
         currentUrl = location.href;
@@ -359,7 +388,7 @@ export function TeamUnsavedChangesProvider({
               <p id="team-unsaved-description" className="mt-2 text-sm">
                 {confirmation.saving
                   ? "Saving this form will leave this page and discard changes in other forms."
-                  : "You have unsaved changes. Leaving this page will discard them."}
+                  : "This action will discard your unsaved changes."}
               </p>
               <div className="mt-5 flex flex-wrap justify-end gap-2">
                 <button
@@ -368,7 +397,7 @@ export function TeamUnsavedChangesProvider({
                   className={teamButtonClass("secondary")}
                   onClick={close}
                 >
-                  Stay
+                  Keep editing
                 </button>
                 <button
                   type="button"

@@ -20,57 +20,19 @@ import { openCompanyConversation } from "../actions/company-workspace";
 import { PartnerRelationshipSetup } from "./PartnerRelationshipSetup";
 import { isTeamMutationSuccessEnvelope } from "../lib/mutation-feedback";
 
-type Contact = {
-  id: string;
-  name: string;
-  email: string | null;
-  phone: string | null;
-  primary: boolean;
-  general: boolean;
-  updatedAt: string;
-};
-type Company = {
-  id: string;
-  name: string;
-  revision: number;
-  relationshipActive: boolean;
-  archivedAt: string | null;
-  ownerId: string | null;
-  lastActivityAt: string | null;
-  followUp: boolean;
-  contacts: Contact[];
-  portalAccepted: boolean;
-  portalSetupStarted: boolean;
-  portalEnabled: boolean;
-  portalSetupStatus: string;
-  portalLifecycle: string;
-  invitationPending: boolean;
-};
-type CompanyData = {
-  owners?: Array<{ id: string; name: string }>;
-  outbound?: Array<{
-    id: string;
-    title: string;
-    body: string;
-    createdAt: string;
-  }>;
-  items: Company[];
-  page: { offset: number; nextOffset: number | null };
-  notes?: Array<{
-    id: string;
-    body: string;
-    createdAt: string;
-    author: string | null;
-  }>;
-  threads?: Array<{
-    id: string;
-    subject: string | null;
-    channel: string;
-    preview: string | null;
-    createdAt: string | null;
-    kind: string;
-  }>;
-};
+import {
+  readCompanyData,
+  readCompanyItems,
+  type Company,
+  type CompanyData,
+  type CompanyContact as Contact,
+} from "../lib/company-response";
+import {
+  responseRecord,
+  responseMessage,
+  caughtMessage,
+} from "../lib/response-detail";
+
 type Access = {
   calls?: boolean;
   manage: boolean;
@@ -200,9 +162,12 @@ export function CompanyWorkspace({
       cache: "no-store",
     })
       .then(async (response) => {
-        const payload = await response.json();
-        if (!response.ok || !Array.isArray(payload.items))
-          throw new Error(payload.error ?? "Companies could not be loaded.");
+        const raw: unknown = await response.json();
+        if (!response.ok)
+          throw new Error(
+            responseMessage(raw, "Companies could not be loaded."),
+          );
+        const payload = readCompanyData(raw);
         if (
           accountId &&
           !payload.items.some((item: Company) => item.id === accountId)
@@ -214,7 +179,7 @@ export function CompanyWorkspace({
       })
       .catch((e) => {
         if (!controller.signal.aborted)
-          setError(e.message ?? "Companies could not be loaded.");
+          setError(caughtMessage(e, "Companies could not be loaded."));
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -269,8 +234,11 @@ export function CompanyWorkspace({
       fetch(`/api/team/companies?q=${encodeURIComponent(formName.trim())}`, {
         signal: controller.signal,
       })
-        .then((r) => r.json())
-        .then((p) => setSuggestions((p.items ?? []).slice(0, 3)))
+        .then(async (r) => {
+          if (!r.ok) throw new Error("Company suggestions unavailable");
+          const items = readCompanyItems(await r.json());
+          if (!controller.signal.aborted) setSuggestions(items.slice(0, 3));
+        })
         .catch(() => {});
     }, 300);
     return () => {
@@ -289,7 +257,9 @@ export function CompanyWorkspace({
             ) ?? 0,
           ),
         );
-      } catch {}
+      } catch {
+        /* Storage may be unavailable in private browsing. */
+      }
     }
   }, [loading, accountId, query, offset, archived, mobile, memberId]);
   function rememberScroll() {
@@ -298,7 +268,9 @@ export function CompanyWorkspace({
         `companies:${memberId}:${mobile}:${query}:${offset}:${archived}`,
         String(window.scrollY),
       );
-    } catch {}
+    } catch {
+      /* Storage may be unavailable in private browsing. */
+    }
   }
   async function mutate(body: Record<string, unknown>) {
     const payload = {
@@ -323,24 +295,35 @@ export function CompanyWorkspace({
       },
       body: JSON.stringify(payload),
     });
-    const result = await response.json();
-    if (!response.ok || !isTeamMutationSuccessEnvelope(result)) {
-      if (result.fieldErrors?.version) {
+    const result: unknown = await response.json();
+    if (
+      !response.ok ||
+      !isTeamMutationSuccessEnvelope<{ accountId: string }>(result)
+    ) {
+      const fields = responseRecord(responseRecord(result)["fieldErrors"]);
+      if (fields["version"]) {
         operation.current = null;
         refresh();
       }
       setDuplicate({
-        contactId: result.fieldErrors?.existingContactId,
-        accountId: result.fieldErrors?.existingAccountId,
+        contactId:
+          typeof fields["existingContactId"] === "string"
+            ? fields["existingContactId"]
+            : undefined,
+        accountId:
+          typeof fields["existingAccountId"] === "string"
+            ? fields["existingAccountId"]
+            : undefined,
       });
       throw new Error(
-        result.message ??
-          result.error ??
+        responseMessage(
+          result,
           "This change could not be confirmed. Please retry.",
+        ),
       );
     }
     operation.current = null;
-    return result.data as { accountId: string };
+    return result.data;
   }
   async function action(body: Record<string, unknown>) {
     if (busy) return;
@@ -657,7 +640,47 @@ export function CompanyWorkspace({
           </div>
           <div className="my-5 flex flex-wrap gap-2">
             {contact?.phone ? (
-              access.calls ? <button className={button} disabled={busy} onClick={() => { void (async () => { setBusy(true); setError(""); try { await callingApi("outbound/calls/manage", {action:"schedule",companyId:company.id,contactId:contact.id,reason:"Owner follow-up"}); router.push((mobile ? "/mobile?screen=calls" : "/team/sales/outbound?view=calls") as Route); } catch(e) { setError(e instanceof Error ? e.message : "The call could not be scheduled."); } finally { setBusy(false); } })(); }}><Phone size={16} />Add to Calls</button> : <a className={button} href={`tel:${contact.phone}`}><Phone size={16} />Call</a>
+              access.calls ? (
+                <button
+                  className={button}
+                  disabled={busy}
+                  onClick={() => {
+                    void (async () => {
+                      setBusy(true);
+                      setError("");
+                      try {
+                        await callingApi("outbound/calls/manage", {
+                          action: "schedule",
+                          companyId: company.id,
+                          contactId: contact.id,
+                          reason: "Owner follow-up",
+                        });
+                        router.push(
+                          (mobile
+                            ? "/mobile?screen=calls"
+                            : "/team/sales/outbound?view=calls") as Route,
+                        );
+                      } catch (e) {
+                        setError(
+                          e instanceof Error
+                            ? e.message
+                            : "The call could not be scheduled.",
+                        );
+                      } finally {
+                        setBusy(false);
+                      }
+                    })();
+                  }}
+                >
+                  <Phone size={16} />
+                  Add to Calls
+                </button>
+              ) : (
+                <a className={button} href={`tel:${contact.phone}`}>
+                  <Phone size={16} />
+                  Call
+                </a>
+              )
             ) : (
               <button
                 className={button}
@@ -906,7 +929,7 @@ export function CompanyWorkspace({
                   </article>
                 ))}
                 {data?.threads?.length ? (
-                  data!.threads!.map((t) => (
+                  data.threads.map((t) => (
                     <Link
                       key={t.id}
                       href={inboxHref(t.id) as Route}
@@ -1009,7 +1032,9 @@ export function CompanyWorkspace({
         </div>
         <form
           aria-labelledby="company-form-title"
-          onSubmit={saveForm}
+          onSubmit={(event) => {
+            void saveForm(event);
+          }}
           className="space-y-4 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
           key={`${form}:${accountId}`}
         >

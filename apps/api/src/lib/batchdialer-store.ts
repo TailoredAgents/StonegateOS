@@ -534,7 +534,7 @@ export async function runBatchDialerSync() {
         : batchPage(value).items;
       for (const contact of items) {
         const linked = await db.execute(
-          sql`select source_id from batchdialer_contact_links where source_id=${String(contact["id"] ?? "")} limit 1`,
+          sql`select source_id from batchdialer_contact_links where source_id=${typeof contact["id"] === "string" || typeof contact["id"] === "number" ? String(contact["id"]) : ""} limit 1`,
         );
         const campaigns = Array.isArray(contact["campaignids"])
           ? contact["campaignids"].map(String)
@@ -559,10 +559,12 @@ export async function runBatchDialerSync() {
               );
           }
         await db.execute(
-          sql`update batchdialer_events set state='pending' where contact_source_id=${String(contact["id"] ?? "")} and state='review'`,
+          sql`update batchdialer_events set state='pending' where contact_source_id=${typeof contact["id"] === "string" || typeof contact["id"] === "number" ? String(contact["id"]) : ""} and state='review'`,
         );
         // A changed old call may lie outside the normal two-day overlap.
-        const date = String(contact["calldate"] ?? "").slice(0, 10);
+        const date = (
+          typeof contact["calldate"] === "string" ? contact["calldate"] : ""
+        ).slice(0, 10);
         if (
           /^\d{4}-\d{2}-\d{2}$/.test(date) &&
           date < yesterday &&

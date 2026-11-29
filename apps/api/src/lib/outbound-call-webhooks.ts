@@ -9,7 +9,10 @@ const hangup = "<Response><Hangup/></Response>";
 const sidValid = (v: string) => /^CA[\da-f]{32}$/i.test(v);
 const terminal = (v: string) =>
   ["completed", "busy", "failed", "no-answer", "canceled"].includes(v);
-const text = (form: FormData, key: string) => String(form.get(key) ?? "");
+const text = (form: FormData, key: string) => {
+  const value = form.get(key);
+  return typeof value === "string" ? value : "";
+};
 export async function callingAgentTwiml(key: string, form: FormData) {
   const db = getDb(),
     sid = text(form, "CallSid");

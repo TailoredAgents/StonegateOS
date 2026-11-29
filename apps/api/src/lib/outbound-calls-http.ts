@@ -54,6 +54,11 @@ export async function callsAtomic<T extends z.ZodTypeAny, R extends object>(
   const mutation = boundary.mutation;
   let claim: TeamMutationIdempotencyClaim | null = null;
   try {
+    if (
+      options.entityId &&
+      !z.string().uuid().safeParse(options.entityId).success
+    )
+      throw new TeamMutationFailure("invalid", "Invalid call record.");
     const parsed = options.schema.safeParse(
       await readBoundedJsonRequest(request, {
         maximumBytes: 131072,
@@ -76,7 +81,7 @@ export async function callsAtomic<T extends z.ZodTypeAny, R extends object>(
       return teamMutationIdempotencyReplayResponse(claimed.replay);
     claim = claimed.claim;
     const { result, data } = await getDb().transaction(async (tx) => {
-      const data = await options.work(tx, parsed.data, mutation);
+      const data = await options.work(tx, parsed.data as z.infer<T>, mutation);
       const audit = await mutation.audit.insertSuccess(tx, {
         entityType: "outbound_call",
         entityId: options.entityId ?? mutation.actor.id!,

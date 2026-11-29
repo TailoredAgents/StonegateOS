@@ -1,4 +1,5 @@
 "use client";
+import { PropertyFormClient } from "./PropertyFormClient";
 
 import React from "react";
 import dynamic from "next/dynamic";
@@ -1266,10 +1267,10 @@ export function ContactsDetailsPaneClient({
                   </div>
 
                   {capabilities.canWriteProperties && isEditing ? (
-                    <form
-                      action={updatePropertyAction}
+                    <PropertyFormClient
+                      save={updatePropertyAction}
                       className="mt-3 grid grid-cols-1 gap-3 text-xs text-slate-600 sm:grid-cols-2"
-                      onSubmit={() => setEditingPropertyId(null)}
+                      onSaved={() => setEditingPropertyId(null)}
                     >
                       <input
                         type="hidden"
@@ -1343,17 +1344,17 @@ export function ContactsDetailsPaneClient({
                           Cancel
                         </button>
                       </div>
-                    </form>
+                    </PropertyFormClient>
                   ) : null}
                 </div>
               );
             })}
 
             {addingProperty && capabilities.canWriteProperties ? (
-              <form
-                action={addPropertyAction}
+              <PropertyFormClient
+                save={addPropertyAction}
                 className="grid grid-cols-1 gap-3 rounded-2xl border border-dashed border-slate-300 bg-white p-3 text-xs text-slate-600 sm:grid-cols-2"
-                onSubmit={() => setAddingProperty(false)}
+                onSaved={() => setAddingProperty(false)}
               >
                 <input type="hidden" name="contactId" value={contact.id} />
                 <label className="flex flex-col gap-1 sm:col-span-2">
@@ -1413,7 +1414,7 @@ export function ContactsDetailsPaneClient({
                     Cancel
                   </button>
                 </div>
-              </form>
+              </PropertyFormClient>
             ) : null}
 
             {!addingProperty && (contact.properties ?? []).length === 0 ? (

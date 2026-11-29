@@ -535,13 +535,87 @@ function partnerDelegatedGuard(routeMethod: RouteMethodSource): {
   };
 }
 
+function callsDelegatedGuard(routeMethod: RouteMethodSource) {
+  const permissionsByRoute: Record<string, string[]> = {
+    "app/api/admin/call-sessions/[id]/draft/route.ts": ["outbound.write"],
+    "app/api/admin/call-sessions/route.ts": ["calls.place", "outbound.write"],
+    "app/api/admin/integrations/batchdialer/route.ts": ["outbound.import"],
+    "app/api/admin/outbound/calls/[taskId]/outcome/route.ts": [
+      "outbound.write",
+    ],
+    "app/api/admin/outbound/calls/manage/route.ts": ["outbound.write"],
+  };
+  const permissions = permissionsByRoute[routeMethod.route];
+  if (routeMethod.method !== "POST" || !permissions) return null;
+  const index = routeMethod.methodSource.indexOf("callsAtomic(request,");
+  return {
+    index,
+    permissions,
+    verify: () => {
+      expect(index).toBeGreaterThanOrEqual(0);
+      expect(routeMethod.fileSource).toContain(
+        'import { callsAtomic } from "@/lib/outbound-calls-http"',
+      );
+      // The only work permitted before delegation is extracting path parameters.
+      const before = routeMethod.methodSource.slice(0, index);
+      expect(before).not.toMatch(
+        /getDb|fetch|request\.(?:json|text|nextUrl|url)|safeParse/u,
+      );
+      expect(
+        before.replace(/const \{ (?:id|taskId) \} = await params;/u, ""),
+      ).not.toMatch(/\bawait\b/u);
+      const call = functionCalls(routeMethod.methodSource, "callsAtomic(")[0]!;
+      const permissionOption = /permission:\s*(\[[^\]]+\]|"[^"]+")/u.exec(
+        call,
+      )?.[1];
+      expect(
+        permissionOption
+          ? [...permissionOption.matchAll(PERMISSION_LITERAL_PATTERN)].map(
+              (m) => m[1],
+            )
+          : ["outbound.write"],
+      ).toEqual(permissions);
+      expect(call).toContain('action: "');
+      expect(call.includes("external: true")).toBe(
+        routeMethod.route === "app/api/admin/call-sessions/route.ts",
+      );
+      const helper = fs.readFileSync(
+        path.join(API_ROOT, "src/lib/outbound-calls-http.ts"),
+        "utf8",
+      );
+      const boundary = helper.indexOf("await beginTeamMutation(");
+      expect(boundary).toBeGreaterThan(0);
+      for (const marker of [
+        "readBoundedJsonRequest(request",
+        "getDb()",
+        "options.work(",
+      ])
+        expect(boundary).toBeLessThan(helper.indexOf(marker));
+      expect(helper).toContain("if (!boundary.ok) return boundary.response;");
+      expect(helper).toContain('principalTypes: ["human"]');
+      expect(helper).toContain('options.permission ?? "outbound.write"');
+      expect(helper).toContain("Array.isArray(options.permission)");
+      expect(helper).toContain(
+        'risk: options.external ? "external" : "normal"',
+      );
+      expect(helper).toContain("requiresIdempotency: true");
+      expect(helper).toContain(
+        'auditAction: "outbound.calls." + options.action',
+      );
+      expect(helper).toContain("claimTeamMutationIdempotency(");
+      expect(helper).toContain("mutation.audit.insertSuccess(");
+    },
+  };
+}
+
 function findEffectiveGuard(routeMethod: RouteMethodSource): {
   index: number;
   permissions: string[];
   helperSource: string | null;
   verifyDelegated?: () => void;
 } | null {
-  const delegated = partnerDelegatedGuard(routeMethod);
+  const delegated =
+    callsDelegatedGuard(routeMethod) ?? partnerDelegatedGuard(routeMethod);
   if (delegated) {
     return {
       index: delegated.index,

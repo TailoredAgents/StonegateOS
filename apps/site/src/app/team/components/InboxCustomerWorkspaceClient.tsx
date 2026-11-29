@@ -620,7 +620,11 @@ export function InboxCustomerWorkspaceClient({
                   isPending={isPending}
                   onSubmit={(formData) => {
                     startTransition(async () => {
-                      await addPropertyAction(formData);
+                      const result = await addPropertyAction(formData);
+                      if (!result.ok) {
+                        setNotice(result.message);
+                        return;
+                      }
                       setDrawer(null);
                       setNotice("Address saved.");
                       void loadWorkspace();

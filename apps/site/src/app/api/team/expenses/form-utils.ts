@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { isTeamMutationSuccessEnvelope } from "@/app/team/lib/mutation-feedback";
 
 const MAX_EXPENSE_CENTS = 100_000_000;
@@ -16,7 +16,7 @@ const ALLOWED_METHODS = new Set([
 
 type ExpenseFormResult =
   | { ok: true; body: FormData }
-  | { ok: false; message: string };
+  | { ok: false; message: string; fieldErrors?: Record<string, string> };
 
 export function parseMoneyToCents(
   value: FormDataEntryValue | null,
@@ -124,6 +124,9 @@ export function buildExpenseFormBody(
     return {
       ok: false,
       message: "Coverage end must be on or after coverage start.",
+      fieldErrors: {
+        coverageEndDate: "Coverage end must be on or after coverage start.",
+      },
     };
   }
 
@@ -216,6 +219,41 @@ export function expenseFlashRedirect(
     sameSite: "lax",
     secure: redirectTo.protocol === "https:",
   });
+  return response;
+}
+
+/** Progressive JSON feedback keeps the browser's original form and File alive. */
+export function expenseFormResponse(
+  request: NextRequest,
+  redirectTo: URL,
+  message: string,
+  ok: boolean,
+  fieldErrors?: Record<string, string>,
+  status = 400,
+): NextResponse {
+  if (!request.headers.get("accept")?.includes("application/json"))
+    return expenseFlashRedirect(redirectTo, message, ok);
+  const response = NextResponse.json(
+    {
+      ok,
+      message,
+      ...(fieldErrors ? { fieldErrors } : {}),
+      ...(ok ? { redirectTo: redirectTo.href } : {}),
+    },
+    {
+      status: ok ? 200 : fieldErrors ? 422 : status,
+      headers: { "Cache-Control": "private, no-store" },
+    },
+  );
+  if (ok)
+    response.cookies.set({
+      name: "myst-flash",
+      value: message.slice(0, 500),
+      path: "/",
+      httpOnly: true,
+      sameSite: "lax",
+      secure: redirectTo.protocol === "https:",
+    });
   return response;
 }
 

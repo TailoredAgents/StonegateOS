@@ -554,6 +554,7 @@ export function PartnerRequestInbox({
           ref={listRef}
           tabIndex={-1}
           aria-label="Request list"
+          role="region"
           className={`min-w-0 space-y-3 outline-none ${requestKey ? "hidden" : ""}`}
         >
           {busy && !data ? <p role="status">Loading requests…</p> : null}

@@ -8,6 +8,7 @@ import {
   closeDbForTests,
   contactProperties,
   contacts,
+  contactContexts,
   getDb,
   outboxEvents,
   partnerAccountCancellationPolicies,
@@ -735,6 +736,9 @@ async function cleanupFixture(fixture: Fixture): Promise<void> {
     await tx
       .delete(scheduleResourcePools)
       .where(eq(scheduleResourcePools.key, fixture.poolKey));
+    await tx
+      .delete(contactContexts)
+      .where(eq(contactContexts.partnerAccountId, fixture.accountId));
     await tx
       .delete(partnerAccounts)
       .where(eq(partnerAccounts.id, fixture.accountId));

@@ -665,6 +665,18 @@ async function readMergeDependencyStateUsing(
       SELECT 'contact_properties.contact_id', p."id"::text, p."contact_id"::text, to_jsonb(p)
       FROM "contact_properties" p WHERE p."contact_id" IN (${sourceContactId}::uuid, ${targetContactId}::uuid)
       UNION ALL
+      SELECT 'contact_contexts.contact_id', c.id::text, c.contact_id::text, to_jsonb(c)
+      FROM contact_contexts c WHERE c.contact_id IN (${sourceContactId}::uuid, ${targetContactId}::uuid)
+      UNION ALL
+      SELECT 'batchdialer_contact_links.contact_id', c.source_id::text, c.contact_id::text, to_jsonb(c)
+      FROM batchdialer_contact_links c WHERE c.contact_id IN (${sourceContactId}::uuid, ${targetContactId}::uuid)
+      UNION ALL
+      SELECT 'outbound_call_handoffs.contact_id', c.id::text, c.contact_id::text, to_jsonb(c)
+      FROM outbound_call_handoffs c WHERE c.contact_id IN (${sourceContactId}::uuid, ${targetContactId}::uuid)
+      UNION ALL
+      SELECT 'outbound_phone_restrictions.contact_id', c.id::text, c.contact_id::text, to_jsonb(c)
+      FROM outbound_phone_restrictions c WHERE c.contact_id IN (${sourceContactId}::uuid, ${targetContactId}::uuid)
+      UNION ALL
       SELECT 'crm_pipeline.contact_id', p."contact_id"::text, p."contact_id"::text, to_jsonb(p)
       FROM "crm_pipeline" p WHERE p."contact_id" IN (${sourceContactId}::uuid, ${targetContactId}::uuid)
       UNION ALL
@@ -925,6 +937,11 @@ function dependencyBlockers(
     if (row.ownerContactId !== sourceContactId) continue;
     const rule = mergeDependencyRule(row.dependencyKey);
     if (rule?.disposition === "block") blockers.add(rule.label);
+    if (
+      row.dependencyKey === "contact_contexts.contact_id" &&
+      row.snapshot["kind"] === "partners"
+    )
+      blockers.add("company associations require review before merging");
   }
   for (const blocker of dependencyOperationSafetyBlockers(
     state,
@@ -1702,6 +1719,15 @@ export async function mergeContactsInTransaction(
     await (hasTarget ? remove() : move());
     return 1;
   };
+  await tx.execute(sql`
+    DELETE FROM contact_contexts source
+    WHERE source.contact_id=${sourceContactId}::uuid AND source.kind='residential'
+      AND EXISTS (SELECT 1 FROM contact_contexts target WHERE target.contact_id=${targetContactId}::uuid AND target.kind='residential')
+  `);
+  await tx.execute(
+    sql`UPDATE contact_contexts SET contact_id=${targetContactId}::uuid WHERE contact_id=${sourceContactId}::uuid AND kind='residential'`,
+  );
+
   const agentMemoryCount = await moveUniqueContactRecord(
     "sales_agent_memories.contact_id",
     () =>
@@ -1908,6 +1934,16 @@ export async function mergeContactsInTransaction(
         (candidate) =>
           candidate.dependencyKey === row.dependencyKey &&
           candidate.ownerContactId === targetContactId,
+      );
+    }
+    if (row.dependencyKey === "contact_contexts.contact_id") {
+      return dependencyState.rows.find(
+        (candidate) =>
+          candidate.dependencyKey === row.dependencyKey &&
+          candidate.ownerContactId === targetContactId &&
+          candidate.snapshot["kind"] === row.snapshot["kind"] &&
+          candidate.snapshot["partner_account_id"] ===
+            row.snapshot["partner_account_id"],
       );
     }
     if (row.dependencyKey === "contact_properties.contact_id") {

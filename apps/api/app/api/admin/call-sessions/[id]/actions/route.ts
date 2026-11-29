@@ -126,7 +126,7 @@ export async function POST(
           );
           if (op?.["provider_operation_id"]) {
             const result = await inspectOrEndTwilioCall(
-              String(op["provider_operation_id"]),
+              z.string().parse(op["provider_operation_id"]),
               true,
             );
             if (!result.ok)

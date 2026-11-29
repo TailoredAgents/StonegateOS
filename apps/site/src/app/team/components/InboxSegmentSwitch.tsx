@@ -30,9 +30,11 @@ export function InboxSegmentSwitch({
       if (!params.get("threadId"))
         sessionStorage.setItem(
           `stonegate:inbox-view:${employeeId}:${mobile}:${segment}`,
-          `${pathname}?${params}`,
+          `${pathname}?${params.toString()}`,
         );
-    } catch {}
+    } catch {
+      /* Storage may be unavailable in private browsing. */
+    }
   }, [segment, employeeId, mobile, pathname, params]);
   function switchTo(event: React.MouseEvent<HTMLAnchorElement>, next: string) {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -44,7 +46,9 @@ export function InboxSegmentSwitch({
       );
       if (remembered?.startsWith(mobile ? "/mobile?" : "/team/inbox?"))
         destination = remembered;
-    } catch {}
+    } catch {
+      /* Storage may be unavailable in private browsing. */
+    }
     router.push(destination as Route, { scroll: false });
   }
   return (

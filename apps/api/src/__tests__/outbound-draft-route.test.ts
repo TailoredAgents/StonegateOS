@@ -108,8 +108,7 @@ function matches(condition: unknown, row: Row): boolean {
   return true;
 }
 
-const mockDb = {
-  transaction: async (fn: any) => fn(mockDb),
+const mockDataAccess = {
   select: jest.fn((projection: Record<string, string>) => ({
     from: (source: Table) => {
       let selectedRows = rows.get(source) ?? [];
@@ -174,6 +173,12 @@ const mockDb = {
   }),
 };
 
+const mockDb = {
+  ...mockDataAccess,
+  transaction: <T>(fn: (db: typeof mockDataAccess) => Promise<T>): Promise<T> =>
+    fn(mockDataAccess),
+};
+
 jest.mock("drizzle-orm", () => ({
   and: (...values: unknown[]) => ({ kind: "and", values }),
   or: (...values: unknown[]) => ({ kind: "or", values }),
@@ -198,7 +203,14 @@ jest.mock("@/lib/audit", () => ({
   recordAuditEvent: mockAudit,
 }));
 jest.mock("@/lib/inbox", () => ({
-  ensureInboxThreadForContactChannel: async (_db: any, input: any) => {
+  ensureInboxThreadForContactChannel: async (
+    _db: unknown,
+    input: {
+      contactId: string;
+      channel: string;
+      context: { inboxSegment: string; partnerAccountId: string };
+    },
+  ) => {
     const thread = (rows.get(threadTable) ?? []).find(
       (row) =>
         row[threadTable.contactId!] === input.contactId &&

@@ -3,6 +3,7 @@ import { and, eq, sql } from "drizzle-orm";
 import {
   closeDbForTests,
   contacts,
+  contactContexts,
   getDb,
   partnerAccountLocations,
   partnerAccountMemberships,
@@ -243,6 +244,11 @@ async function deleteFixture(fixture: Fixture): Promise<void> {
       .delete(partnerAccountMemberships)
       .where(
         sql`${partnerAccountMemberships.partnerAccountId} IN (${fixture.accountId}, ${fixture.otherAccountId})`,
+      );
+    await tx
+      .delete(contactContexts)
+      .where(
+        sql`${contactContexts.partnerAccountId} IN (${fixture.accountId}, ${fixture.otherAccountId})`,
       );
     await tx
       .delete(partnerAccounts)

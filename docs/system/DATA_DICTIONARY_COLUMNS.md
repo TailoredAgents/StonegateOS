@@ -1,8 +1,8 @@
 # Data Dictionary (Generated Columns)
 
-Generated from `apps/api/src/db/schema.ts`. Fingerprint: `52eda8b918852dbd`.
+Generated from `apps/api/src/db/schema.ts`. Fingerprint: `e5f464c6177f462c`.
 
-Parsed tables: 231
+Parsed tables: 242
 
 This is a structural inventory, not a relationship or data-retention specification. Use `DATA_DICTIONARY.md` for curated domain guidance and verify both against schema and migrations before operational changes.
 
@@ -273,6 +273,71 @@ Columns (4):
 - `updatedBy`
 - `updatedAt`
 
+## batchdialer_contact_links
+
+Schema export: `batchDialerContactLinks`
+
+Columns (4):
+
+- `sourceId`
+- `contactId`
+- `companyId`
+- `createdAt`
+
+## batchdialer_events
+
+Schema export: `batchDialerEvents`
+
+Columns (12):
+
+- `id`
+- `contactSourceId`
+- `campaignId`
+- `payload`
+- `payloadHash`
+- `sourceHash`
+- `state`
+- `error`
+- `handoffId`
+- `firstSeenAt`
+- `updatedAt`
+- `processedAt`
+
+## batchdialer_integration
+
+Schema export: `batchDialerIntegration`
+
+Columns (13):
+
+- `id`
+- `config`
+- `version`
+- `verifiedAt`
+- `cursor`
+- `leaseToken`
+- `leaseUntil`
+- `nextPollAt`
+- `lastScanAt`
+- `lastProcessedAt`
+- `lastError`
+- `createdAt`
+- `updatedAt`
+
+## batchdialer_previews
+
+Schema export: `batchDialerPreviews`
+
+Columns (8):
+
+- `id`
+- `memberId`
+- `configVersion`
+- `samples`
+- `kind`
+- `createdAt`
+- `expiresAt`
+- `appliedAt`
+
 ## blog_posts
 
 Schema export: `blogPosts`
@@ -340,8 +405,10 @@ Columns (12):
 
 Schema export: `callRecords`
 
-Columns (25):
+Columns (27):
 
+- `callingCompanyId`
+- `callingOperationId`
 - `id`
 - `callSid`
 - `parentCallSid`
@@ -455,6 +522,42 @@ Columns (12):
 - `updatedBy`
 - `createdAt`
 - `updatedAt`
+
+## company_follow_ups
+
+Schema export: `companyFollowUps`
+
+Columns (3):
+
+- `memberId`
+- `accountId`
+- `createdAt`
+
+## company_notes
+
+Schema export: `companyNotes`
+
+Columns (5):
+
+- `id`
+- `accountId`
+- `authorId`
+- `body`
+- `createdAt`
+
+## contact_contexts
+
+Schema export: `contactContexts`
+
+Columns (7):
+
+- `id`
+- `contactId`
+- `kind`
+- `partnerAccountId`
+- `isPrimary`
+- `isGeneralContact`
+- `createdAt`
 
 ## contact_merge_recovery_entries
 
@@ -597,7 +700,7 @@ Columns (9):
 
 Schema export: `conversationThreads`
 
-Columns (24):
+Columns (26):
 
 - `id`
 - `salesOpportunityId`
@@ -606,6 +709,8 @@ Columns (24):
 - `propertyId`
 - `partnerAccountId`
 - `partnerBookingId`
+- `inboxSegment`
+- `conversationKind`
 - `staffScope`
 - `portalVisible`
 - `status`
@@ -1537,6 +1642,85 @@ Columns (10):
 - `createdAt`
 - `updatedAt`
 
+## outbound_call_handoffs
+
+Schema export: `outboundCallHandoffs`
+
+Columns (17):
+
+- `id`
+- `taskId`
+- `companyId`
+- `contactId`
+- `phoneE164`
+- `sourceId`
+- `campaignId`
+- `campaignName`
+- `vaName`
+- `reason`
+- `kind`
+- `state`
+- `reviewReason`
+- `unansweredAttempts`
+- `version`
+- `createdAt`
+- `updatedAt`
+
+## outbound_call_outcomes
+
+Schema export: `outboundCallOutcomes`
+
+Columns (10):
+
+- `id`
+- `operationId`
+- `handoffId`
+- `taskId`
+- `memberId`
+- `disposition`
+- `notes`
+- `nextStep`
+- `nextTaskId`
+- `createdAt`
+
+## outbound_call_sessions
+
+Schema export: `outboundCallSessions`
+
+Columns (18):
+
+- `id`
+- `memberId`
+- `mode`
+- `state`
+- `version`
+- `agentRequestKey`
+- `agentCallSid`
+- `agentDispatchedAt`
+- `agentJoinedAt`
+- `currentHandoffId`
+- `currentOperationId`
+- `skippedIds`
+- `draftNotes`
+- `draftVersion`
+- `lastError`
+- `lastActivityAt`
+- `createdAt`
+- `endedAt`
+
+## outbound_phone_restrictions
+
+Schema export: `outboundPhoneRestrictions`
+
+Columns (6):
+
+- `id`
+- `phoneE164`
+- `contactId`
+- `reason`
+- `source`
+- `createdAt`
+
 ## outbox_events
 
 Schema export: `outboxEvents`
@@ -1831,7 +2015,7 @@ Columns (15):
 
 Schema export: `partnerAccounts`
 
-Columns (61):
+Columns (64):
 
 - `id`
 - `name`
@@ -1842,6 +2026,9 @@ Columns (61):
 - `subsegment`
 - `status`
 - `source`
+- `relationshipActive`
+- `directoryArchivedAt`
+- `companyRevision`
 - `sourceCampaign`
 - `sourceListName`
 - `externalCompanyId`
@@ -4677,7 +4864,7 @@ Columns (10):
 
 Schema export: `teamCallOperations`
 
-Columns (49):
+Columns (52):
 
 - `id`
 - `mutationClaimId`
@@ -4688,6 +4875,9 @@ Columns (49):
 - `actorLabel`
 - `actorRole`
 - `sessionId`
+- `callingSessionId`
+- `callingCompanyId`
+- `customerPhoneE164`
 - `authMethod`
 - `correlationId`
 - `idempotencyKeyHash`

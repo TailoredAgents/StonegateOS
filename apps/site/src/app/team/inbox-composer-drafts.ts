@@ -170,7 +170,9 @@ export function readInboxComposerDraft(
       try {
         sessionStorage.setItem(key, JSON.stringify(draft));
         sessionStorage.removeItem(legacyKey);
-      } catch {}
+      } catch {
+        /* Storage may be unavailable in private browsing. */
+      }
     }
   }
   if (scope.threadId && scope.contactId) {
