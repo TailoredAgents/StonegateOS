@@ -32,9 +32,15 @@ export async function createLocalCompanyForPortal(
     .getByLabel("Email (optional)", { exact: true })
     .fill(input.administratorEmail);
   await company.getByLabel("Note (optional)", { exact: true }).fill(input.note);
-  await company
-    .getByRole("button", { name: "Save company", exact: true })
-    .click();
+  const [saved] = await Promise.all([
+    page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === "/api/team/companies" &&
+        response.request().method() === "POST",
+    ),
+    company.getByRole("button", { name: "Save company", exact: true }).click(),
+  ]);
+  assert(saved.ok(), `Company save failed (${saved.status()}): ${await saved.text()}`);
   await expect(company).toBeHidden();
   await page.waitForURL((url) => Boolean(url.searchParams.get("p_company")));
   await page

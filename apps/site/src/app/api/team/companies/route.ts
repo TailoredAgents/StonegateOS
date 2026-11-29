@@ -20,6 +20,13 @@ async function forward(request: NextRequest) {
     if (value) params.set(key, value);
   }
   try {
+    const mutationHeaders = new Headers();
+    for (const name of ["Idempotency-Key", "If-Match"]) {
+      const value = request.headers.get(name);
+      // An absent version means creation; an empty version is invalid.
+      // Preserve that distinction, including explicitly malformed headers.
+      if (value !== null) mutationHeaders.set(name, value);
+    }
     const result = await callAdminApiAs(
       auth.principal,
       `/api/admin/partner-management/v1/companies?${params}`,
@@ -28,10 +35,7 @@ async function forward(request: NextRequest) {
         ...(request.method === "POST"
           ? {
               body: await request.text(),
-              headers: {
-                "Idempotency-Key": request.headers.get("idempotency-key") ?? "",
-                "If-Match": request.headers.get("if-match") ?? "",
-              },
+              headers: mutationHeaders,
             }
           : {}),
       },
