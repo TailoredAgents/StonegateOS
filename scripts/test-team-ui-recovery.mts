@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { chromium, webkit, expect, type Page } from "@playwright/test";
 import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
 import { setTimeout as delay } from "node:timers/promises";
+const { navigatePartnerBrowserPage, reloadPartnerBrowserPage } = createRequire(import.meta.url)(
+  "./lib/partner-browser-navigation",
+) as typeof import("./lib/partner-browser-navigation");
 const dir =
   process.env.TEAM_UI_ARTIFACT_DIR ??
   process.cwd() + "/output/team-ui-recovery";
@@ -67,7 +71,12 @@ try {
       const p = await c.newPage();
       p.setDefaultTimeout(12000);
       const errors: string[] = [];
-      p.on("pageerror", (e) => errors.push(e.message));
+      const failedRequests: Array<{ url: string; error: string | null }> = [];
+      p.on("pageerror", (e) => errors.push(e.stack ?? e.message));
+      p.on("requestfailed", (request) => failedRequests.push({
+        url: request.url(),
+        error: request.failure()?.errorText ?? null,
+      }));
       try {
         await run(p);
         assert.deepEqual(errors, []);
@@ -80,6 +89,7 @@ try {
           passed: false,
           error: String(e),
           errors,
+          failedRequests,
         });
         console.log("FAIL", engine.name(), name, String(e).slice(0, 1200));
         await p.screenshot({
@@ -95,10 +105,8 @@ try {
       }
     }
     async function go(p: Page, path: string) {
-      await p.goto(siteBase + path, {
-        waitUntil: "networkidle",
-        timeout: 90000,
-      });
+      p.setDefaultNavigationTimeout(90000);
+      await navigatePartnerBrowserPage(p, siteBase + path);
       await p.addStyleTag({ content: "nextjs-portal{display:none!important}" });
     }
     const warning = (p: Page) =>
@@ -416,7 +424,7 @@ try {
         invalid["/api/admin/sales/autopilot"].publicPolicy.mode =
           "unknown-mode";
         await writeFile(dir + "/fixtures.json", JSON.stringify(invalid));
-        await p.reload({ waitUntil: "networkidle" });
+        await reloadPartnerBrowserPage(p);
         await expect(
           p.getByRole("alert").filter({ hasText: "could not be read" }),
         ).toBeVisible();
