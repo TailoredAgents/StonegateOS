@@ -39,7 +39,9 @@ export function PolicyCenterWorkspace({
 }): React.ReactElement {
   const [category, setCategory] = useState<PolicyCategoryFilter>("all");
   const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
+    const earlyQuery = searchRef.current?.value ?? "";
     const selectLinkedPolicy = () => {
       const card = POLICY_CARD_DEFINITIONS.find(
         (entry) => entry.id === window.location.hash.slice(1),
@@ -50,6 +52,7 @@ export function PolicyCenterWorkspace({
       }
     };
     selectLinkedPolicy();
+    if (earlyQuery) setQuery(earlyQuery);
     window.addEventListener("hashchange", selectLinkedPolicy);
     return () => window.removeEventListener("hashchange", selectLinkedPolicy);
   }, []);
@@ -101,6 +104,7 @@ export function PolicyCenterWorkspace({
             <div className="mt-1 flex gap-2">
               <input
                 id="policy-center-search"
+                ref={searchRef}
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}

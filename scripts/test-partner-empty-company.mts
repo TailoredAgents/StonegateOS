@@ -10,6 +10,9 @@ const { navigatePartnerBrowserPage, reloadPartnerBrowserPage } = createRequire(
 const { localPartnerRehearsalDatabaseUrl } = createRequire(import.meta.url)(
   "./lib/partner-local-rehearsal",
 ) as typeof import("./lib/partner-local-rehearsal");
+const { createLocalCompanyForPortal } = createRequire(import.meta.url)(
+  "./lib/partner-company-browser-setup",
+) as typeof import("./lib/partner-company-browser-setup");
 const { completeLocalPartnerRateSetup } = createRequire(import.meta.url)(
   "./lib/partner-service-rate-browser-setup",
 ) as typeof import("./lib/partner-service-rate-browser-setup");
@@ -434,44 +437,13 @@ for (const [engine, browserType] of [
         const suffix = randomUUID();
         const email = `first-company-${suffix}@example.test`;
         try {
-          await navigatePartnerBrowserPage(
-            staffPage,
-            `${base}/team/partners?p_admin=accounts`,
-          );
-          const addPartner = staffPage.getByRole("link", {
-            name: "Add partner",
-            exact: true,
+          await createLocalCompanyForPortal(staffPage, {
+            baseURL: base,
+            name: `Local first company ${suffix}`,
+            administratorName: "Local portal administrator",
+            administratorEmail: email,
+            note: "Disposable release test: synthetic company and relationship only.",
           });
-          await expect(addPartner).toBeVisible();
-          await navigatePartnerBrowserPage(
-            staffPage,
-            new URL((await addPartner.getAttribute("href"))!, base).toString(),
-          );
-          await expect(
-            staffPage.getByText("Company details", {
-              exact: true,
-            }),
-          ).toBeVisible({ timeout: 20_000 });
-          await staffPage
-            .getByLabel("Company name", { exact: true })
-            .fill(`Local first company ${suffix}`);
-          await staffPage
-            .getByLabel("Administrator name", { exact: true })
-            .fill("Local portal administrator");
-          await staffPage
-            .getByLabel("Administrator email", { exact: true })
-            .fill(email);
-          await staffPage
-            .getByLabel("Relationship confirmation", { exact: true })
-            .fill(
-              "Disposable release test: synthetic company and relationship only.",
-            );
-          await staffPage
-            .getByRole("button", {
-              name: "Create company and continue",
-              exact: true,
-            })
-            .click();
           await completeLocalPartnerRateSetup(staffPage);
           const invitation = await fixture({ action: "invitation", email });
           try {

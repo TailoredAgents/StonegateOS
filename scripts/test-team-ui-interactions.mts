@@ -102,6 +102,35 @@ try {
     }
     const warning = (p: Page) =>
       p.getByRole("alertdialog", { name: "Unsaved changes" });
+    async function fillBeforeHydration(
+      p: Page,
+      path: string,
+      selector: string,
+      value: string,
+    ) {
+      let release!: () => void;
+      const scriptsReady = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      await p.route("**/_next/**/*.js", async (route) => {
+        await scriptsReady;
+        await route.continue();
+      });
+      const navigation = p.goto(siteBase + path, {
+        waitUntil: "domcontentloaded",
+        timeout: 90000,
+      });
+      const field = p.locator(selector).first();
+      try {
+        await field.waitFor({ state: "visible", timeout: 60000 });
+        await field.fill(value);
+      } finally {
+        release();
+      }
+      await navigation;
+      await expect(field).toHaveValue(value);
+      return field;
+    }
     for (const title of ["Edit contact", "Edit name"])
       await check(title.replaceAll(" ", "-"), async (p) => {
         await go(
@@ -216,27 +245,12 @@ try {
       assert(response.body.fieldErrors.city);
     });
     await check("access-keeps-edits-before-hydration", async (p) => {
-      let release!: () => void;
-      const scriptsReady = new Promise<void>((resolve) => {
-        release = resolve;
-      });
-      await p.route("**/_next/**/*.js", async (route) => {
-        await scriptsReady;
-        await route.continue();
-      });
-      const navigation = p.goto(siteBase + "/team/admin/access", {
-        waitUntil: "domcontentloaded",
-        timeout: 90000,
-      });
-      const field = p.locator('#members input[name="name"]').first();
-      try {
-        await field.waitFor({ state: "visible", timeout: 60000 });
-        await field.fill("Edited before hydration");
-      } finally {
-        release();
-      }
-      await navigation;
-      await expect(field).toHaveValue("Edited before hydration");
+      const field = await fillBeforeHydration(
+        p,
+        "/team/admin/access",
+        '#members input[name="name"]',
+        "Edited before hydration",
+      );
       await expect(p.getByRole("tab", { name: /Members/ })).toContainText(
         "unsaved",
       );
@@ -339,12 +353,30 @@ try {
           await p.locator("#company_profile button[aria-expanded]").click();
         await expect(f).not.toHaveValue("History draft");
       });
+    await check("policy-keeps-search-before-hydration", async (p) => {
+      await fillBeforeHydration(
+        p,
+        "/team/admin/policy",
+        "#policy-center-search",
+        "quiet",
+      );
+      await expect(
+        p.getByRole("button", { name: "Clear", exact: true }),
+      ).toBeVisible();
+      await p.getByRole("button", { name: "Business", exact: true }).click();
+      await expect(
+        p.getByRole("button", { name: "Search all categories" }),
+      ).toBeVisible();
+    });
     await check("policy-search-and-undo", async (p) => {
       await go(p, "/team/admin/policy");
       await expect(
         p.getByRole("button", { name: "All", exact: true }),
       ).toHaveAttribute("aria-pressed", "true");
       await p.getByLabel(/Search policies/).fill("quiet");
+      await expect(
+        p.getByRole("button", { name: "Clear", exact: true }),
+      ).toBeVisible();
       await expect(p.locator("#quiet_hours")).toBeVisible();
       await p.getByRole("button", { name: "Business", exact: true }).click();
       await expect(

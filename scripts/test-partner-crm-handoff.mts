@@ -3,6 +3,9 @@ import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+const { createLocalCompanyForPortal } = createRequire(import.meta.url)(
+  "./lib/partner-company-browser-setup",
+) as typeof import("./lib/partner-company-browser-setup");
 const { completeLocalPartnerRateSetup } = createRequire(import.meta.url)(
   "./lib/partner-service-rate-browser-setup",
 ) as typeof import("./lib/partner-service-rate-browser-setup");
@@ -293,27 +296,13 @@ async function staffRead(page: Page, path: string) {
 
 async function createCompany(staffPage: Page, page: Page, suffix: string) {
   const email = `crm-handoff-${suffix}@example.test`;
-  await staffPage.goto(`${base}/team/partners?p_admin=accounts&p_setup=create`);
-  await staffPage
-    .getByLabel("Company name", { exact: true })
-    .fill(`Local CRM handoff ${suffix}`);
-  await staffPage
-    .getByLabel("Administrator name", { exact: true })
-    .fill("Local facilities administrator");
-  await staffPage
-    .getByLabel("Administrator email", { exact: true })
-    .fill(email);
-  await staffPage
-    .getByLabel("Relationship confirmation", { exact: true })
-    .fill(
-      "Disposable local handoff test: synthetic company and no real service.",
-    );
-  await staffPage
-    .getByRole("button", {
-      name: "Create company and continue",
-      exact: true,
-    })
-    .click();
+  await createLocalCompanyForPortal(staffPage, {
+    baseURL: base,
+    name: `Local CRM handoff ${suffix}`,
+    administratorName: "Local facilities administrator",
+    administratorEmail: email,
+    note: "Disposable local handoff test: synthetic company and no real service.",
+  });
   await completeLocalPartnerRateSetup(staffPage);
   const invitation = await fixture({ action: "invitation", email });
   try {

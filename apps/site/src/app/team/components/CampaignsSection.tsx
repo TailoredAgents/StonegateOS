@@ -19,7 +19,7 @@ import {
 import { IndividualSmsPreparation } from "./IndividualSmsPreparation";
 import { confirmTeamDiscard, useTeamDirtyDraft } from "./TeamUnsavedChanges";
 
-const CAMPAIGN_INPUT = `${TEAM_INPUT} min-w-0 w-full max-w-full`;
+const CAMPAIGN_INPUT = `${TEAM_INPUT} min-w-0 w-full max-w-full overflow-hidden`;
 
 const errorText = (error: unknown) =>
   error instanceof Error
@@ -736,7 +736,7 @@ export function CampaignsSection() {
               </p>
             )}
           </div>
-          <details className={TEAM_CARD_PADDED}>
+          <details className={`${TEAM_CARD_PADDED} [&:not([open])]:overflow-hidden`}>
             <summary className="cursor-pointer font-semibold">
               Record existing consent evidence
             </summary>

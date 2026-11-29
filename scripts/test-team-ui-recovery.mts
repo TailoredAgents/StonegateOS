@@ -467,9 +467,17 @@ try {
       );
     });
     await check("campaign-and-quote-widths", async (p) => {
-      for (const path of ["/team/marketing/campaigns", "/team/quotes/create"]) {
+      for (const { path, consentOpen } of [
+        { path: "/team/marketing/campaigns", consentOpen: false },
+        { path: "/team/marketing/campaigns", consentOpen: true },
+        { path: "/team/quotes/create", consentOpen: false },
+      ]) {
         if (path.includes("campaigns")) await campaign(p);
         else await go(p, path);
+        if (consentOpen)
+          await p
+            .getByText("Record existing consent evidence", { exact: true })
+            .click();
         for (const width of [320, 375, 390, 768, 1024, 1440]) {
           await p.setViewportSize({ width, height: 900 });
           await p.evaluate(
@@ -483,7 +491,7 @@ try {
           const layout = await p.evaluate(() => ({
             width: innerWidth,
             scrollWidth: document.documentElement.scrollWidth,
-            overflow: [...document.querySelectorAll("main *")]
+            overflow: [...document.querySelectorAll("body *")]
               .filter((e) => {
                 const r = e.getBoundingClientRect();
                 return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1);
@@ -497,7 +505,7 @@ try {
           }));
           assert(
             layout.scrollWidth <= width,
-            `${path} overflows at ${width}: ${JSON.stringify(layout)}`,
+            `${path} (consent open=${consentOpen}) overflows at ${width}: ${JSON.stringify(layout)}`,
           );
           const selects = p.locator("main select:visible");
           for (let i = 0; i < (await selects.count()); i++) {
