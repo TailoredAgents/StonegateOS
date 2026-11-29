@@ -466,7 +466,7 @@ test.describe("Mobile appointment quoted work and payments", () => {
     const mobileUrl = `/mobile?screen=calendar&date=${encodeURIComponent(appointmentDay)}`;
 
     await page.goto(mobileUrl);
-    let card = jobSurface(page, appointmentId);
+    const card = jobSurface(page, appointmentId);
     await card.getByRole("button", { name: /E2E Contact/u }).click();
     await openCompletionReview(page, appointmentId);
     await (await editCompletionTotal(page, appointmentId)).fill("475.00");
@@ -474,18 +474,16 @@ test.describe("Mobile appointment quoted work and payments", () => {
     await card.locator('input[name="crewMemberId"]').first().check();
     await submitCompletion(page, appointmentId);
 
-    // Completion refreshes the server-rendered job after showing its receipt.
-    // Wait for that refreshed state before forcing another document navigation;
-    // mobile live-update streams intentionally never reach network idle.
+    // Use the correction action after the completed job has refreshed. This
+    // restores saved values without racing a forced reload against that refresh.
     await expect(
       openedJob(page, appointmentId).locator(
         "[data-mobile-completion] > summary",
       ),
     ).toHaveText("Correct completed job");
-    await page.goto(mobileUrl);
-    card = jobSurface(page, appointmentId);
-    await card.getByRole("button", { name: /E2E Contact/u }).click();
-    await card.locator("[data-mobile-completion] > summary").click();
+    await card
+      .getByRole("button", { name: "Edit completed job", exact: true })
+      .click();
     await expect(card.locator('input[name="finalTotal"]')).toHaveValue(
       "475.00",
     );
