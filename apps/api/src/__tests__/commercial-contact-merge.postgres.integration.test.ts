@@ -7,6 +7,7 @@ import {
   contactContexts,
   partnerAccounts,
   outboundPhoneRestrictions,
+  teamMembers,
 } from "@/db";
 import { getMergePreview, mergeContactsInTransaction } from "@/lib/merge-queue";
 
@@ -25,16 +26,22 @@ async function pair() {
         id: sourceContactId,
         firstName: "Merge fixture",
         lastName: "Source",
+        updatedAt: sql`'2026-11-29T12:00:00.123456Z'::timestamptz`,
       },
       {
         id: targetContactId,
         firstName: "Merge fixture",
         lastName: "Target",
+        updatedAt: sql`'2026-11-29T12:00:00.654321Z'::timestamptz`,
       },
     ]);
   return { sourceContactId, targetContactId };
 }
 async function merge(ids: Awaited<ReturnType<typeof pair>>) {
+  const actorMemberId = randomUUID();
+  await getDb()
+    .insert(teamMembers)
+    .values({ id: actorMemberId, name: "Fixture reviewer" });
   const preview = await getMergePreview(ids);
   expect(preview.unresolvedDependencies).toEqual([]);
   await getDb().transaction((tx) =>
@@ -44,7 +51,7 @@ async function merge(ids: Awaited<ReturnType<typeof pair>>) {
       expectedTargetUpdatedAt: preview.target.updatedAt,
       expectedPreviewHash: preview.previewHash,
       recovery: {
-        actorMemberId: randomUUID(),
+        actorMemberId,
         actorRole: "owner",
         actorLabel: "Fixture reviewer",
         sessionId: randomUUID(),
@@ -108,7 +115,11 @@ it("requires review before merging company associations or calling restrictions"
     accountId = randomUUID();
   await getDb()
     .insert(partnerAccounts)
-    .values({ id: accountId, name: "Merge fixture company" });
+    .values({
+      id: accountId,
+      name: "Merge fixture company",
+      normalizedName: `merge fixture company ${accountId}`,
+    });
   await getDb()
     .insert(contactContexts)
     .values({

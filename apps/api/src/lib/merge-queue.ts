@@ -1299,6 +1299,8 @@ export async function mergeContactsInTransaction(
       sourceValue: contacts.source,
       deletedAt: contacts.deletedAt,
       deletedBy: contacts.deletedBy,
+      // PostgreSQL's original column can retain microseconds beyond JS Date.
+      updatedAtExact: sql<string>`${contacts.updatedAt}::text`,
       purgeEligibleAt: contacts.purgeEligibleAt,
       mergedIntoContactId: contacts.mergedIntoContactId,
       mergeRecoveryLedgerId: contacts.mergeRecoveryLedgerId,
@@ -1481,7 +1483,7 @@ export async function mergeContactsInTransaction(
     .where(
       and(
         eq(contacts.id, sourceContactId),
-        eq(contacts.updatedAt, source.updatedAt),
+        eq(contacts.updatedAt, sql`${source.updatedAtExact}::timestamptz`),
         isNull(contacts.deletedAt),
         isNull(contacts.mergeRecoveryLedgerId),
       ),
@@ -1498,7 +1500,7 @@ export async function mergeContactsInTransaction(
     .where(
       and(
         eq(contacts.id, targetContactId),
-        eq(contacts.updatedAt, target.updatedAt),
+        eq(contacts.updatedAt, sql`${target.updatedAtExact}::timestamptz`),
         isNull(contacts.deletedAt),
       ),
     )
