@@ -1,13 +1,14 @@
 # API Route Index (apps/api)
 
-Generated from source. Fingerprint: `936fe00e4a527ba8`.
+Generated from source. Fingerprint: `6bd636e3fa6586f4`.
 
-Routes discovered: 486
+Routes discovered: 498
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
 | Method(s) | Path | Handler |
 | --- | --- | --- |
+| GET, POST | `/api/admin/agent-integrations` | `apps/api/app/api/admin/agent-integrations/route.ts` |
 | POST | `/api/admin/agent/action-approvals` | `apps/api/app/api/admin/agent/action-approvals/route.ts` |
 | POST | `/api/admin/agent/action-executions` | `apps/api/app/api/admin/agent/action-executions/route.ts` |
 | GET | `/api/admin/appointments/source-summary` | `apps/api/app/api/admin/appointments/source-summary/route.ts` |
@@ -220,6 +221,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET, POST | `/api/admin/partners/staff-notifications/reconciliation` | `apps/api/app/api/admin/partners/staff-notifications/reconciliation/route.ts` |
 | POST | `/api/admin/partners/touch` | `apps/api/app/api/admin/partners/touch/route.ts` |
 | GET, POST, PATCH | `/api/admin/partners/users` | `apps/api/app/api/admin/partners/users/route.ts` |
+| GET | `/api/admin/payments/received` | `apps/api/app/api/admin/payments/received/route.ts` |
 | GET, POST | `/api/admin/payments/reconciliation` | `apps/api/app/api/admin/payments/reconciliation/route.ts` |
 | POST | `/api/admin/plaid/exchange` | `apps/api/app/api/admin/plaid/exchange/route.ts` |
 | POST | `/api/admin/plaid/link-token` | `apps/api/app/api/admin/plaid/link-token/route.ts` |
@@ -249,6 +251,11 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/admin/seo/posts/[postId]/review` | `apps/api/app/api/admin/seo/posts/[postId]/review/route.ts` |
 | POST | `/api/admin/seo/run` | `apps/api/app/api/admin/seo/run/route.ts` |
 | GET | `/api/admin/seo/status` | `apps/api/app/api/admin/seo/status/route.ts` |
+| GET, POST | `/api/admin/sms-campaigns/drafts` | `apps/api/app/api/admin/sms-campaigns/drafts/route.ts` |
+| GET, POST | `/api/admin/sms-campaigns/qualification` | `apps/api/app/api/admin/sms-campaigns/qualification/route.ts` |
+| GET, POST | `/api/admin/sms-campaigns` | `apps/api/app/api/admin/sms-campaigns/route.ts` |
+| GET, POST | `/api/admin/sms-campaigns/single` | `apps/api/app/api/admin/sms-campaigns/single/route.ts` |
+| GET | `/api/admin/sms-campaigns/single/status` | `apps/api/app/api/admin/sms-campaigns/single/status/route.ts` |
 | POST | `/api/admin/stripe/backfill` | `apps/api/app/api/admin/stripe/backfill/route.ts` |
 | GET | `/api/admin/system/health` | `apps/api/app/api/admin/system/health/route.ts` |
 | POST | `/api/admin/team/break-glass/exchange` | `apps/api/app/api/admin/team/break-glass/exchange/route.ts` |
@@ -299,6 +306,10 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST, OPTIONS | `/api/junk-quote/book` | `apps/api/app/api/junk-quote/book/route.ts` |
 | POST, OPTIONS | `/api/junk-quote/hold` | `apps/api/app/api/junk-quote/hold/route.ts` |
 | POST, OPTIONS | `/api/junk-quote` | `apps/api/app/api/junk-quote/route.ts` |
+| POST | `/api/mcp/download` | `apps/api/app/api/mcp/download/route.ts` |
+| GET | `/api/mcp/media/[messageId]/[index]` | `apps/api/app/api/mcp/media/[messageId]/[index]/route.ts` |
+| GET | `/api/mcp/recordings/[id]` | `apps/api/app/api/mcp/recordings/[id]/route.ts` |
+| GET, POST | `/api/mcp` | `apps/api/app/api/mcp/route.ts` |
 | POST | `/api/mobile/offline-media-queue-health` | `apps/api/app/api/mobile/offline-media-queue-health/route.ts` |
 | POST | `/api/payments/[id]/attach` | `apps/api/app/api/payments/[id]/attach/route.ts` |
 | POST | `/api/payments/[id]/detach` | `apps/api/app/api/payments/[id]/detach/route.ts` |
@@ -456,6 +467,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/public/team/request-link` | `apps/api/app/api/public/team/request-link/route.ts` |
 | GET | `/api/public/team/session` | `apps/api/app/api/public/team/session/route.ts` |
 | POST, OPTIONS | `/api/public/web-events` | `apps/api/app/api/public/web-events/route.ts` |
+| GET | `/api/public/winter-sale` | `apps/api/app/api/public/winter-sale/route.ts` |
 | GET | `/api/quote-versions/[id]/acceptance-certificate` | `apps/api/app/api/quote-versions/[id]/acceptance-certificate/route.ts` |
 | GET | `/api/quote-versions/[id]/attachments/[attachmentId]/content` | `apps/api/app/api/quote-versions/[id]/attachments/[attachmentId]/content/route.ts` |
 | DELETE | `/api/quote-versions/[id]/attachments/[attachmentId]` | `apps/api/app/api/quote-versions/[id]/attachments/[attachmentId]/route.ts` |

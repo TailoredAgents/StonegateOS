@@ -10,6 +10,7 @@ import { SiteStructuredData } from "@/components/StructuredData";
 import { WebAnalyticsClient } from "@/components/WebAnalyticsClient";
 import { CommercialBrandFrame } from "@/components/CommercialBrandFrame";
 import styles from "@/components/CommercialTheme.module.css";
+import "@/components/public-site/public-site.css";
 import "../customer-theme.css";
 
 export default function CommercialLayout({
@@ -20,7 +21,7 @@ export default function CommercialLayout({
   const metaPixelId = process.env["NEXT_PUBLIC_META_PIXEL_ID"] ?? null;
 
   return (
-    <div className={`customer-theme ${styles["theme"]}`}>
+    <div className={`public-site customer-theme public-contractor ${styles["theme"]}`}>
       <PublicMarketingTags />
       <MetaPixel pixelId={metaPixelId} />
       <WebAnalyticsClient />

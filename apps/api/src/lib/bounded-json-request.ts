@@ -121,6 +121,8 @@ export async function readBoundedJsonRequest(
     maximumBytes?: number;
     deadlineMs?: number;
     rejectDuplicateObjectKeys?: boolean;
+    /** Authenticated file-upload envelopes only; ordinary JSON remains capped at 1 MiB. */
+    allowLargeAttachments?: boolean;
   } = {},
 ): Promise<unknown> {
   const maximumBytes = options.maximumBytes ?? 8 * 1024;
@@ -128,7 +130,7 @@ export async function readBoundedJsonRequest(
   if (
     !Number.isSafeInteger(maximumBytes) ||
     maximumBytes < 1 ||
-    maximumBytes > 1024 * 1024 ||
+    maximumBytes > (options.allowLargeAttachments ? 16 : 1) * 1024 * 1024 ||
     !Number.isSafeInteger(deadlineMs) ||
     deadlineMs < 1 ||
     deadlineMs > 60_000

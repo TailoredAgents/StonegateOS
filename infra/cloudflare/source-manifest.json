@@ -1,0 +1,57 @@
+{
+  "capturedAt": "2026-11-15",
+  "repository": "TailoredAgents/StonegateOS",
+  "services": {
+    "site": "5a90cf86608c76cd85773dbd2362b7fa07d5019c",
+    "api": "0e66a789ea1c33b297aa5f1324571904c3fa2894",
+    "outbox": "0c0026b4cd0e26d65c93480e1aeb7e62596ffb0b",
+    "discord": "5a90cf86608c76cd85773dbd2362b7fa07d5019c"
+  },
+  "runtime": "24.21.0",
+  "runtimeEvidence": "Candidate Node versions were selected from authenticated Render SSH shell observations. Direct /proc executable checks on 2026-11-16 showed the existing website/API/outbox processes still use Node 20.20.2; candidate runtime is an upgrade covered by native, integration and full regression tests.",
+  "pnpm": "9.15.9",
+  "runtimeByService": {
+    "site": "24.22.1",
+    "api": "24.21.0",
+    "outbox": "24.21.0",
+    "discord": "24.21.0"
+  },
+  "compatibilityPatches": [
+    {
+      "path": "infra/cloudflare/patches/database-tls-servername.patch",
+      "sha256": "ad18beef443666465cd28c7802b9a3c099083be0e81b0309807b276df65b5756",
+      "purpose": "Verify the database certificate identity when the TCP socket terminates at a local authenticated relay; defaults unchanged"
+    },
+    {
+      "path": "infra/cloudflare/patches/outbox-graceful-drain.patch",
+      "sha256": "7604a2f93de983f3d9030193a80c00c47a5bda2171a3582658ff3848a58ca234",
+      "services": ["outbox"],
+      "purpose": "Finish the current event on SIGTERM, admit no next event or scheduler, and release the database pool before exit"
+    },
+    {
+      "path": "infra/cloudflare/patches/inbox-booking-directory.patch",
+      "sha256": "d28776d4d19f65c2f7e0a0a2efbfb5470f79fd68f7263ed8ea47086e60b7d52a",
+      "services": ["site"],
+      "purpose": "Load the authenticated team directory on booking drawer open, with failure and retry states"
+    },
+    {
+      "path": "infra/cloudflare/patches/discord-graceful-drain.patch",
+      "sha256": "00df2305df44707ed7f6050a3fc9793505f747e2fdcadfa9cc408ceaca2f8153",
+      "services": ["discord"],
+      "purpose": "Declare the direct Luxon dependency and drain accepted Discord tasks before gateway/database shutdown"
+    },
+    {
+      "path": "infra/cloudflare/patches/inbound-provider-retry-lock.patch",
+      "sha256": "cc47e3ac230c2dba4b5d5fcfdfdef2ef5b2a8341dcfefeb1eb9f35b6241e6542",
+      "services": ["api"],
+      "purpose": "Serialize concurrent inbound retries of the same provider message ID inside the existing database transaction; avoid duplicate committed messages and side effects during callback replay"
+    }
+  ],
+  "observedSourceProcessRuntimeByService": {
+    "site": "20.20.2",
+    "api": "20.20.2",
+    "outbox": "20.20.2"
+  },
+  "currentProductionRelease": "infra/cloudflare/releases/2026-11-16-agent-access.json",
+  "productionStateNote": "Historical migration source pins remain baseline evidence. API, outbox and PostgreSQL remain on Render; refresh handoff evidence before any further hosting migration."
+}

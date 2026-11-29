@@ -1167,7 +1167,9 @@ export function MobilePaymentPanel({
                       <p className="font-semibold capitalize text-slate-200">
                         {row.legacySource
                           ? "Paid (legacy)"
-                          : row.tenderType || row.provider || "Payment"}
+                          : row.tenderType === "unspecified"
+                            ? "Owner confirmed payment received"
+                            : row.tenderType || row.provider || "Payment"}
                       </p>
                       <p className="mt-1 text-slate-400">
                         {row.cardBrand

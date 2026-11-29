@@ -1273,14 +1273,42 @@
       "idx": 181,
       "version": "7",
       "when": 1796774400000,
-      "tag": "0184_commercial_company_inboxes",
+      "tag": "0184_sms_campaigns",
       "breakpoints": true
     },
     {
       "idx": 182,
       "version": "7",
       "when": 1796860800000,
-      "tag": "0185_outbound_call_sessions",
+      "tag": "0185_agent_integrations",
+      "breakpoints": true
+    },
+    {
+      "idx": 183,
+      "version": "7",
+      "when": 1796947200000,
+      "tag": "0186_individual_promotional_sms",
+      "breakpoints": true
+    },
+    {
+      "idx": 184,
+      "version": "7",
+      "when": 1797033600000,
+      "tag": "0187_agent_owner_delegation",
+      "breakpoints": true
+    },
+    {
+      "idx": 185,
+      "version": "7",
+      "when": 1797120000000,
+      "tag": "0188_commercial_company_inboxes",
+      "breakpoints": true
+    },
+    {
+      "idx": 186,
+      "version": "7",
+      "when": 1797206400000,
+      "tag": "0189_outbound_call_sessions",
       "breakpoints": true
     }
   ]

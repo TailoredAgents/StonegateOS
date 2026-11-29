@@ -1,8 +1,8 @@
 # API Route Index (apps/site)
 
-Generated from source. Fingerprint: `90424e42126ed446`.
+Generated from source. Fingerprint: `d6b62163109503e0`.
 
-Routes discovered: 126
+Routes discovered: 131
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -52,6 +52,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/mobile/offline-media-queue-health` | `apps/site/src/app/api/mobile/offline-media-queue-health/route.ts` |
 | POST | `/api/mobile/owner/payout-runs/refresh` | `apps/site/src/app/api/mobile/owner/payout-runs/refresh/route.ts` |
 | GET | `/api/mobile/owner/summary` | `apps/site/src/app/api/mobile/owner/summary/route.ts` |
+| GET | `/api/mobile/payments/received` | `apps/site/src/app/api/mobile/payments/received/route.ts` |
 | POST | `/api/owner-chat` | `apps/site/src/app/api/owner-chat/route.ts` |
 | GET, POST, PATCH | `/api/partners/onboarding/[...segments]` | `apps/site/src/app/api/partners/onboarding/[...segments]/route.ts` |
 | GET, POST, PUT, PATCH, DELETE | `/api/partners/portal/[...segments]` | `apps/site/src/app/api/partners/portal/[...segments]/route.ts` |
@@ -94,6 +95,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET, POST, PATCH | `/api/team/contacts/sales-agent-next-action` | `apps/site/src/app/api/team/contacts/sales-agent-next-action/route.ts` |
 | GET | `/api/team/contacts/summary` | `apps/site/src/app/api/team/contacts/summary/route.ts` |
 | GET | `/api/team/contacts/workspace` | `apps/site/src/app/api/team/contacts/workspace/route.ts` |
+| GET | `/api/team/directory` | `apps/site/src/app/api/team/directory/route.ts` |
 | POST | `/api/team/expenses/[expenseId]/correct` | `apps/site/src/app/api/team/expenses/[expenseId]/correct/route.ts` |
 | POST | `/api/team/expenses/[expenseId]/post` | `apps/site/src/app/api/team/expenses/[expenseId]/post/route.ts` |
 | GET | `/api/team/expenses/[expenseId]/receipt` | `apps/site/src/app/api/team/expenses/[expenseId]/receipt/route.ts` |
@@ -119,7 +121,10 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/team/sales/touch` | `apps/site/src/app/api/team/sales/touch/route.ts` |
 | POST | `/api/team/settings/sessions/revoke` | `apps/site/src/app/api/team/settings/sessions/revoke/route.ts` |
 | POST | `/api/team/simulated-chat` | `apps/site/src/app/api/team/simulated-chat/route.ts` |
+| GET, POST | `/api/team/sms-campaigns/[operation]` | `apps/site/src/app/api/team/sms-campaigns/[operation]/route.ts` |
+| GET, POST | `/api/team/sms-campaigns` | `apps/site/src/app/api/team/sms-campaigns/route.ts` |
 | POST | `/api/team/stt` | `apps/site/src/app/api/team/stt/route.ts` |
+| GET | `/api/winter-sale` | `apps/site/src/app/api/winter-sale/route.ts` |
 | GET | `/mobile/auth` | `apps/site/src/app/mobile/auth/route.ts` |
 | POST | `/mobile/login/magic-link` | `apps/site/src/app/mobile/login/magic-link/route.ts` |
 | POST | `/mobile/login/password` | `apps/site/src/app/mobile/login/password/route.ts` |

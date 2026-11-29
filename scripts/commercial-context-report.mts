@@ -44,7 +44,7 @@ OR EXISTS(SELECT 1 FROM quotes q JOIN quote_versions v ON v.quote_id=q.id WHERE 
       return {
         generatedAt: new Date().toISOString(),
         mode: "dry-run",
-        migration: "0184_commercial_company_inboxes",
+        migration: "0188_commercial_company_inboxes",
         companies,
         identities,
         classification: classified,

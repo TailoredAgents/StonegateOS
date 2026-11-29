@@ -13,7 +13,7 @@ Companies are saved in `partner_accounts`. The shared Companies workspace runs i
 
 ## Migration and release
 
-The migration is `0184_commercial_company_inboxes.sql`. It adds associations, company notes, personal marks, relationship/archive state, context columns, indexes, constraints, and compatibility triggers. It reuses company/contact identities, backfills explicit contact, task, portal-administrator and residential relationships, classifies explicit partner threads, and leaves uncertain histories for staff review. It does not send invitations or publish old CRM history to the portal.
+The migration is `0188_commercial_company_inboxes.sql`. It adds associations, company notes, personal marks, relationship/archive state, context columns, indexes, constraints, and compatibility triggers. It reuses company/contact identities, backfills explicit contact, task, portal-administrator and residential relationships, classifies explicit partner threads, and leaves uncertain histories for staff review. It does not send invitations or publish old CRM history to the portal.
 
 1. Run the read-only report against the intended target **before** changing its classifications:
 

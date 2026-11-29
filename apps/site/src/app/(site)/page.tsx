@@ -11,7 +11,7 @@ import {
   WashingMachine,
   type LucideIcon,
 } from "lucide-react";
-import { HeroV2 } from "@/components/HeroV2";
+import { HomeQuoteHero as HeroV2 } from "@/components/HomeQuoteHero";
 import { createPageMetadata } from "@/lib/metadata";
 import { DEFAULT_LEAD_SERVICE_OPTIONS } from "@/lib/lead-services";
 import { HOME_TESTIMONIALS } from "@/lib/home-reviews";

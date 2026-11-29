@@ -178,6 +178,14 @@
     },
     {
       "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
       "path": "/api/admin/team/directory"
     },
     {
@@ -231,14 +239,6 @@
     {
       "method": "GET",
       "path": "/api/admin/system/health"
-    },
-    {
-      "method": "GET",
-      "path": "/api/admin/policy"
-    },
-    {
-      "method": "GET",
-      "path": "/api/admin/sales/autopilot"
     },
     {
       "method": "GET",
@@ -470,11 +470,19 @@
     },
     {
       "method": "GET",
-      "path": "/api/public/team/session"
+      "path": "/api/admin/system/health"
     },
     {
       "method": "GET",
-      "path": "/api/admin/system/health"
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
     },
     {
       "method": "GET",
@@ -491,14 +499,6 @@
     {
       "method": "GET",
       "path": "/api/admin/team/sessions"
-    },
-    {
-      "method": "GET",
-      "path": "/api/admin/policy"
-    },
-    {
-      "method": "GET",
-      "path": "/api/admin/sales/autopilot"
     },
     {
       "method": "GET",
@@ -734,14 +734,6 @@
     },
     {
       "method": "GET",
-      "path": "/api/admin/partner-management/v1/request-inbox"
-    },
-    {
-      "method": "GET",
-      "path": "/api/public/team/session"
-    },
-    {
-      "method": "GET",
       "path": "/api/admin/team/directory"
     },
     {
@@ -835,6 +827,30 @@
     {
       "method": "GET",
       "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
     },
     {
       "method": "GET",
@@ -1190,6 +1206,7 @@
     }
   ],
   "unexpected": [
+    "GET /api/admin/partner-management/v1/request-inbox",
     "GET /api/admin/partner-management/v1/request-inbox",
     "GET /api/admin/partner-management/v1/request-inbox",
     "GET /api/admin/partner-management/v1/request-inbox",

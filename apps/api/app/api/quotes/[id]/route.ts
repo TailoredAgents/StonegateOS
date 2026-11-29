@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { activeWinterSale } from "@/lib/winter-sale";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { calculateQuoteBreakdown } from "@myst-os/pricing/src/engine/calculate";
@@ -338,6 +339,16 @@ export async function PATCH(
 
     const selectedServices = body.selectedServices;
 
+    const [saleContact] = await db
+      .select({ contactId: quotes.contactId })
+      .from(quotes)
+      .where(eq(quotes.id, quoteId))
+      .limit(1);
+    if (await activeWinterSale(db, new Date(), saleContact?.contactId))
+      throw new TeamMutationFailure(
+        "invalid",
+        "Revise this legacy offer in the current Quotes workspace to include the winter discount. Existing accepted agreements remain unchanged.",
+      );
     let breakdown: ReturnType<typeof calculateQuoteBreakdown>;
     try {
       breakdown = calculateQuoteBreakdown({

@@ -1,6 +1,6 @@
 import { test, expect } from "../test";
 import type { Locator, Page } from "@playwright/test";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
   createE2EMobileAppointment,
@@ -287,8 +287,8 @@ test.describe("Mobile appointment quoted work and payments", () => {
         /bg-emerald-300\/10/u,
       );
       await expect(card.getByText("Job", { exact: true })).toBeVisible();
-      await expect(card).toHaveClass(/border-white\/10/u);
-      await expect(card).toHaveClass(/bg-slate-900\/90/u);
+      await expect(card).toHaveClass(/border-emerald-300\/30/u);
+      await expect(card).toHaveClass(/bg-emerald-300\/10/u);
       const collapsedScope = card.getByText(quotedScopeText, {
         exact: true,
       });
@@ -2129,7 +2129,9 @@ test.describe("Mobile appointment quoted work and payments", () => {
     await expect(
       page.getByRole("img", { name: "Sectional in garage" }),
     ).toBeVisible();
-    await expect(page.getByText("Customer MMS", { exact: true })).toBeVisible();
+    await expect(
+      page.getByText("Customer MMS · Photo uploaded", { exact: true }),
+    ).toBeVisible();
     await expect(page.getByText("Take photo", { exact: true })).toBeVisible();
     await expect(
       page.getByText("Choose photos", { exact: true }),
@@ -2195,13 +2197,31 @@ test.describe("Mobile appointment quoted work and payments", () => {
           jobTotalCents: 47_500,
           balanceCents: 47_500,
         };
+        const version = new Date().toISOString();
         await route.fulfill({
           status: 200,
           contentType: "application/json",
           body: JSON.stringify({
             ok: true,
-            appointmentId,
-            finalTotalCents: 47_500,
+            data: {
+              appointmentId,
+              finalTotalCents: 47_500,
+              previousFinalTotalCents: 32_500,
+              paidTowardJobCents: 0,
+              paymentLocked: false,
+              changed: true,
+              version,
+            },
+            receipt: {
+              operationId: randomUUID(),
+              correlationId: randomUUID(),
+              actorId: randomUUID(),
+              committedAt: version,
+              auditEventId: randomUUID(),
+              entityType: "appointment",
+              entityId: appointmentId,
+              version,
+            },
           }),
         });
       },
@@ -2231,8 +2251,8 @@ test.describe("Mobile appointment quoted work and payments", () => {
     ).toBeVisible();
     await expect(page.getByText("$475.00 remaining")).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Final job total saved" }),
-    ).toBeDisabled();
+      page.getByRole("button", { name: "Save final job total" }),
+    ).toHaveCount(0);
     await openCompletionReview(page, appointmentId);
     await expect(page.locator('input[name="finalTotal"]')).toHaveValue(
       "475.00",
@@ -2602,9 +2622,9 @@ test.describe("Mobile appointment quoted work and payments", () => {
         "This workflow is covered by the mobile browser projects.",
       );
 
-      const { appointmentId, startAt } = await seededAppointment();
-      let currentSummary = { ...unpaidPaymentSummary };
-      await mockPayments(page, appointmentId, () => currentSummary);
+      const { appointmentId, startAt } = await seededAppointment({
+        finalTotalCents: 32_500,
+      });
 
       let manualPayload: Record<string, unknown> | null = null;
       let manualRequests = 0;
@@ -2616,18 +2636,7 @@ test.describe("Mobile appointment quoted work and payments", () => {
             string,
             unknown
           >;
-          currentSummary = {
-            ...unpaidPaymentSummary,
-            status: "paid",
-            paidTowardJobCents: 32500,
-            tipCents: 1250,
-            balanceCents: 0,
-          };
-          await route.fulfill({
-            status: 200,
-            contentType: "application/json",
-            body: JSON.stringify({ paymentSummary: currentSummary }),
-          });
+          await route.continue();
         },
       );
 
@@ -2687,7 +2696,7 @@ test.describe("Mobile appointment quoted work and payments", () => {
     });
   }
 
-  test("keeps an invalid Square return provisional and explains setup failures", async ({
+  test("requires owner review for an invalid Square return and explains setup failures", async ({
     page,
     isMobile,
   }) => {
@@ -2698,11 +2707,11 @@ test.describe("Mobile appointment quoted work and payments", () => {
 
     await page.goto("/mobile/payment-return?e2e=missing-signed-state");
     await expect(page).toHaveURL(
-      /\/mobile\?screen=myday&payment=pending_verification/u,
+      /\/mobile\?screen=myday&payment=needs_review&paymentError=invalid_square_callback/u,
     );
     await expect(
       page.getByText(
-        "Square returned. StonegateOS is verifying the payment; do not charge again yet.",
+        "Payment needs owner review before another charge is attempted.",
         { exact: true },
       ),
     ).toBeVisible();
@@ -2852,7 +2861,9 @@ test.describe("Mobile appointment quoted work and payments", () => {
       .locator("xpath=..")
       .locator("xpath=..");
     await expect(
-      uploadedPhotoCard.getByText("Staff photo", { exact: true }),
+      uploadedPhotoCard.getByText("Staff photo · Photo uploaded", {
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(page.getByText("blue-chair.jpg", { exact: true })).toHaveCount(
       0,

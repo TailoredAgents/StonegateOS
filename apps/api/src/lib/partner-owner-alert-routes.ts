@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getIntegrationContext } from "./agent-integration-context";
 import { z } from "zod";
 import { getDb } from "@/db";
 import {
@@ -50,7 +51,8 @@ export async function readOwnerAlertSettings(
         { status: 401, headers },
       );
     if (
-      context.source !== "team_session" ||
+      (context.source !== "team_session" &&
+        getIntegrationContext(request)?.ownerDelegated !== true) ||
       !["partners.accounts.read", "appointments.read"].every((p) =>
         context.permissions.some((v) => permissionMatches(v, p)),
       )

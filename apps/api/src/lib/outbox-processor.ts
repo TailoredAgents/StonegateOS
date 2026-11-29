@@ -5,6 +5,7 @@ import {
   checkQueuedMessageContext,
 } from "./commercial-context";
 import { queuePartnerCommittedStatusNotification } from "./partner-job-lifecycle";
+import { hasCampaignConversation } from "./sms-campaign-dispatch";
 import {
   partnerAppointmentBindingSql,
   partnerVisitServiceLabelSql,
@@ -245,6 +246,8 @@ export interface OutboxBatchStats {
 
 export interface ProcessOutboxBatchOptions {
   limit?: number;
+  /** A draining worker finishes its current event but admits no next event. */
+  shouldContinue?: () => boolean;
   /** Optional internal worker/test scope; an explicit empty scope processes nothing. */
   eventTypes?: readonly string[];
 }
@@ -7511,6 +7514,8 @@ async function handleOutboxEvent(
         });
       }
 
+      if (await hasCampaignConversation({ messageId }))
+        return { status: "processed" };
       await handleInboundAutoReply(messageId);
       if (!(await residentialMessageAllowed(messageId)))
         return { status: "processed" };
@@ -7717,6 +7722,29 @@ async function handleOutboxEvent(
         metadata?.["autoFirstTouch"] === true ||
         metadata?.["salesAutopilot"] === true;
       const allowDncOverride = metadata?.["allowDncOverride"] === true;
+      const salesAutomation =
+        metadata?.["autoReply"] === true ||
+        metadata?.["followup"] === true ||
+        metadata?.["salesAutopilot"] === true ||
+        metadata?.["autoFirstTouch"] === true;
+      if (
+        !metadata?.["smsCampaignRecipientId"] &&
+        salesAutomation &&
+        message.contactId &&
+        (await hasCampaignConversation({ contactId: message.contactId }))
+      ) {
+        await db
+          .update(conversationMessages)
+          .set({
+            deliveryStatus: "failed",
+            metadata: {
+              ...metadata,
+              suppressionReason: "campaign_staff_reply_required",
+            },
+          })
+          .where(eq(conversationMessages.id, message.id));
+        return { status: "skipped", error: "campaign_staff_reply_required" };
+      }
       const bypassQuietHours =
         metadata?.["autoReply"] === true ||
         metadata?.["confirmationLoop"] === true ||
@@ -8186,7 +8214,11 @@ export async function processOutboxBatch(
     errors: 0,
   };
 
-  for (const event of events) {
+  for (const [index, event] of events.entries()) {
+    if (options.shouldContinue?.() === false) {
+      stats.skipped += events.length - index;
+      break;
+    }
     const dispatchBlock = getOutboxDispatchBlock(event.type);
     if (dispatchBlock) {
       // Operational containment must not consume the event's retry budget.

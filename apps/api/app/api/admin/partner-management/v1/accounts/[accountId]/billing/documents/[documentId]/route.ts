@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getIntegrationContext } from "@/lib/agent-integration-context";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { getDb, partnerDocuments, partnerDocumentAccessLogs } from "@/db";
@@ -22,7 +23,11 @@ export async function GET(
       { status: 404, headers: HEADERS },
     );
   const actor = await resolvePermissionContext(request);
-  if (actor.source !== "team_session" || !actor.principalId)
+  if (
+    (actor.source !== "team_session" &&
+      getIntegrationContext(request)?.ownerDelegated !== true) ||
+    !actor.principalId
+  )
     return NextResponse.json(
       { ok: false, error: "forbidden" },
       { status: 403, headers: HEADERS },
@@ -56,16 +61,14 @@ export async function GET(
       { status: 404, headers: HEADERS },
     );
   const url = await createMediaReadUrl(document.key, 300);
-  await db
-    .insert(partnerDocumentAccessLogs)
-    .values({
-      partnerAccountId: parsed.data.accountId,
-      partnerDocumentId: parsed.data.documentId,
-      actorType: "staff",
-      actorTeamMemberId: actor.principalId,
-      action: "download",
-      correlationId: readPortalV2CorrelationId(request.headers),
-    });
+  await db.insert(partnerDocumentAccessLogs).values({
+    partnerAccountId: parsed.data.accountId,
+    partnerDocumentId: parsed.data.documentId,
+    actorType: "staff",
+    actorTeamMemberId: actor.principalId,
+    action: "download",
+    correlationId: readPortalV2CorrelationId(request.headers),
+  });
   return NextResponse.json(
     { ok: true, url, expiresAt: new Date(Date.now() + 300_000).toISOString() },
     { headers: HEADERS },

@@ -22,6 +22,7 @@ import { genericInboxThreadScopeCondition } from "@/lib/inbox-staff-scope";
 import { recordAuditEvent } from "@/lib/audit";
 import { isMediaAutoImportEnabled } from "@/lib/feature-flags";
 import { getDefaultSalesAssigneeMemberId } from "@/lib/sales-scorecard";
+import { recordCampaignInbound } from "@/lib/sms-campaign-dispatch";
 
 export type InboundChannel = "sms" | "email" | "dm" | "call" | "web";
 
@@ -785,6 +786,10 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
 
   const result = await db.transaction(async (tx) => {
     if (input.providerMessageId) {
+      // Provider retries can arrive together before either transaction inserts.
+      // Serialize the same identity before reading it; the transaction releases
+      // this lock on commit or rollback, including a crashed API process.
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${`inbound-message:${input.providerMessageId}`}, 0))`);
       const [existing] = await tx
         .select({
           id: conversationMessages.id,
@@ -1046,6 +1051,22 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
         referencedThreadId = reply.id;
       }
     }
+    if (channel === "sms") {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`system-outbound:${contact.id}:sms`},0))`,
+      );
+      // A successful residential promotion establishes reply purpose without
+      // moving a commercial or explicitly referenced conversation.
+      if (!requestedContext && !referencedThreadId) {
+        const [promotionalThread] = await tx.execute<{ thread_id: string }>(
+          sql`select m.thread_id from sms_campaign_recipients r join conversation_messages m on m.id=r.message_id join sms_campaigns c on c.id=r.campaign_id join conversation_threads t on t.id=m.thread_id where r.contact_id=${contact.id}::uuid and r.phone=${resolvedFromAddress} and r.is_test=false and r.draft_id is not null and m.delivery_status in ('sent','delivered') and c.sender=${input.toAddress ?? null} and t.staff_scope='general' and t.contact_id=r.contact_id and t.inbox_segment='residential' and t.partner_account_id is null order by r.created_at desc limit 1`,
+        );
+        if (promotionalThread) {
+          referencedThreadId = promotionalThread.thread_id;
+          requestedContext = { inboxSegment: "residential", partnerAccountId: null };
+        }
+      }
+    }
     const context = await resolveContactContext(
       tx,
       contact.id,
@@ -1172,6 +1193,16 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
 
     if (!message?.id) {
       throw new Error("message_create_failed");
+    }
+
+    if (channel === "sms" && process.env["SMS_CAMPAIGNS_ENABLED"] === "true") {
+      await recordCampaignInbound(
+        tx,
+        resolvedFromAddress,
+        contact.id,
+        body,
+        now,
+      );
     }
 
     await tx

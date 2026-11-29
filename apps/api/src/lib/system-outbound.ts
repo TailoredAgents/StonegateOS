@@ -53,6 +53,7 @@ async function ensureThreadForContactChannel(
     contactId: string;
     channel: SystemOutboundChannel;
     context: CommercialContext;
+    generalThreadOnly?: boolean;
   },
 ): Promise<string | null> {
   const [existing] = await db
@@ -64,6 +65,9 @@ async function ensureThreadForContactChannel(
         contextCondition(input.context),
         eq(conversationThreads.staffScope, "general"),
         eq(conversationThreads.channel, input.channel),
+        input.generalThreadOnly
+          ? eq(conversationThreads.staffScope, "general")
+          : undefined,
       ),
     )
     .orderBy(
@@ -150,6 +154,9 @@ export async function queueSystemOutboundMessage(input: {
   metadata?: Record<string, unknown> | null;
   dedupeKey?: string | null;
   nextAttemptAt?: Date | null;
+  generalThreadOnly?: boolean;
+  /** A reviewed promotional thread must not be replaced by a later thread. */
+  threadId?: string;
 }): Promise<string | null> {
   if (!input.db) {
     const db = getDb();
@@ -248,11 +255,36 @@ export async function queueSystemOutboundMessage(input: {
     if (existing?.id) return existing.id;
   }
 
-  const threadId = await ensureThreadForContactChannel(db, {
-    contactId: input.contactId,
-    channel: input.channel,
-    context,
-  });
+  if (input.threadId) {
+    const [pinned] = await db
+      .select({ id: conversationThreads.id })
+      .from(conversationThreads)
+      .where(
+        and(
+          eq(conversationThreads.id, input.threadId),
+          eq(conversationThreads.contactId, input.contactId),
+          contextCondition(context),
+          eq(conversationThreads.staffScope, "general"),
+          eq(conversationThreads.channel, input.channel),
+          input.generalThreadOnly
+            ? eq(conversationThreads.staffScope, "general")
+            : undefined,
+        ),
+      );
+    if (!pinned)
+      throw new TeamMutationFailure(
+        "conflict",
+        "The reviewed conversation no longer belongs to this contact.",
+      );
+  }
+  const threadId =
+    input.threadId ??
+    (await ensureThreadForContactChannel(db, {
+      contactId: input.contactId,
+      channel: input.channel,
+      context,
+      generalThreadOnly: input.generalThreadOnly,
+    }));
   if (!threadId) return null;
 
   const participantId = await ensureSystemParticipant(db, threadId, now);

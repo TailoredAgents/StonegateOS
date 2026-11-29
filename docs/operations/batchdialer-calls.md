@@ -4,7 +4,7 @@ The shared Calls workspace is available at `/team/sales/outbound` and `/mobile?s
 
 ## Deploy and configure
 
-1. Apply migrations through `0185_outbound_call_sessions` before deploying the API, site, and continuous outbox worker. This is an additive migration; preserve the existing call-operation ledger. Use the repository's normal database backup and deployment process.
+1. Apply migrations through `0189_outbound_call_sessions` before deploying the API, site, and continuous outbox worker. This is an additive migration; preserve the existing call-operation ledger. Use the repository's normal database backup and deployment process.
 2. Add `BATCHDIALER_API_KEY` to the API and worker secret environments. Keep all three enable flags false initially. No BatchDialer key is sent to the browser.
 3. In Calls → Setup, enter permitted campaign IDs, the default assignee, and the exact handoff/DNC result values. Default labels are Ready for owner, Owner callback requested, and Do not contact. In BatchDialer, configure both handoff results with Do not Redial Contact. Owner callbacks are scheduled in Stonegate.
 4. Save settings, create representative test handoffs in BatchDialer, then select Check sample handoffs. Confirm the business, called phone, notes, callback time, campaign, and VA attribution. Confirm mapping only after comparing the preview with the account. Changing configuration invalidates verification.

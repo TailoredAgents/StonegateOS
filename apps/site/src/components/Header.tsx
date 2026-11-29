@@ -166,16 +166,16 @@ export function Header() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-[60] border-b border-neutral-300/50 bg-white/95"
+      className="public-header sticky top-0 z-[60] border-b border-neutral-300/50 bg-white/95"
     >
       <div
         inert={isMenuOpen ? true : undefined}
-        className={`mx-auto flex items-center justify-between px-6 py-3 md:px-10 ${isHome ? "max-w-[1304px]" : "max-w-6xl"}`}
+        className={`public-header-inner mx-auto flex items-center justify-between px-6 py-3 md:px-10 ${isHome ? "max-w-[1304px]" : "max-w-6xl"}`}
       >
         <Link
           href="/"
           prefetch={isBookingLanding ? false : null}
-          className="flex items-center gap-2 text-primary-800"
+          className="public-brand flex items-center gap-2 text-primary-800"
         >
           {isHome && logoPath === FALLBACK_LOGO_PATH ? (
             <span className="flex items-center gap-2" aria-hidden="true">
@@ -196,7 +196,7 @@ export function Header() {
             className="h-12 w-12 object-contain"
             priority
           />}
-          <span className="sr-only">{companyName}</span>
+          <span className={isHome && logoPath === FALLBACK_LOGO_PATH ? "sr-only" : "public-brand-name"}>{companyName}</span>
         </Link>
         {!isBookingLanding ? (
           <nav

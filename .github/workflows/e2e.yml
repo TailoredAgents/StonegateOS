@@ -8,10 +8,31 @@ on:
   schedule:
     - cron: "17 8 * * *"
   workflow_dispatch:
+    inputs:
+      suite:
+        description: Run a specific validation lane
+        type: choice
+        default: all
+        options: [all, database, quote, expense, browser, browser-core]
+      node_version:
+        description: Node runtime for this validation run
+        type: choice
+        default: "24.21.0"
+        options: ["24.21.0", "20"]
+      postgres_version:
+        description: PostgreSQL version for disposable databases
+        type: choice
+        default: "17"
+        options: ["17", "16"]
+      browser_grep:
+        description: Optional Playwright title filter for a focused browser rerun
+        type: string
+        default: ""
 
 jobs:
   quote-v2-postgres:
-    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_dispatch' || inputs.suite == '' || inputs.suite == 'all' || inputs.suite == 'quote' || inputs.suite == 'database'
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       DATABASE_URL: postgres://myst:myst@localhost:5432/mystos
@@ -22,7 +43,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16
+        image: postgres:${{ inputs.postgres_version || '17' }}
         env:
           POSTGRES_DB: mystos
           POSTGRES_USER: myst
@@ -48,7 +69,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ inputs.node_version || '24.21.0' }}
           cache: "pnpm"
 
       - name: Install dependencies
@@ -58,9 +79,14 @@ jobs:
         run: pnpm db:migrate
 
       - name: Typecheck Quote V2 applications
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: |
           pnpm --filter api typecheck
           pnpm --filter site typecheck
+
+      - name: Verify outbox worker signal drain on disposable PostgreSQL
+        run: pnpm exec tsx scripts/migration/outbox-drain-integration.mts
 
       - name: Run mandatory database quote lifecycle test
         run: >-
@@ -78,14 +104,15 @@ jobs:
           test/quote-action-services.test.ts
 
   expense-v2-postgres:
-    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_dispatch' || inputs.suite == '' || inputs.suite == 'all' || inputs.suite == 'expense' || inputs.suite == 'database'
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       DATABASE_URL: postgres://myst:myst@localhost:5432/mystos
 
     services:
       postgres:
-        image: postgres:16
+        image: postgres:${{ inputs.postgres_version || '17' }}
         env:
           POSTGRES_DB: mystos
           POSTGRES_USER: myst
@@ -111,7 +138,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ inputs.node_version || '24.21.0' }}
           cache: "pnpm"
 
       - name: Install dependencies
@@ -151,8 +178,11 @@ jobs:
           src/__tests__/management-commission-rates.integration.test.ts
 
   playwright-e2e:
-    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_dispatch' || inputs.suite == '' || inputs.suite == 'all' || inputs.suite == 'browser' || inputs.suite == 'browser-core'
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
+    env:
+      E2E_POSTGRES_IMAGE: postgres:${{ inputs.postgres_version || '17' }}
 
     steps:
       - name: Checkout repo
@@ -169,14 +199,20 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ inputs.node_version || '24.21.0' }}
           cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps
+        run: |
+          # Avoid slow regional EC2 mirror downloads on hosted runners.
+          sudo sed -E -i 's|https?://[a-z0-9.-]+\.ec2\.archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          pnpm exec playwright install --with-deps
 
       - name: Prepare environment
         run: |
@@ -184,9 +220,13 @@ jobs:
           mkdir -p artifacts/e2e/logs
 
       - name: Typecheck changed applications
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: pnpm typecheck
 
       - name: Enforce lint debt ratchet
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: pnpm lint:ratchet
 
       - name: Verify generated system documentation
@@ -237,7 +277,8 @@ jobs:
       - name: Start production-like stack and run Playwright verification
         env:
           CI: "true"
-          FULL_BROWSER_AUDIT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+          FULL_BROWSER_AUDIT: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.suite != 'browser-core') }}
+          BROWSER_GREP: ${{ inputs.browser_grep }}
         run: |
           wait_for_application_health() {
             services_ready=false
@@ -271,7 +312,11 @@ jobs:
           echo $! > dev-server.pid
           wait_for_application_health
           set +e
-          pnpm test:e2e
+          if [ -n "$BROWSER_GREP" ]; then
+            pnpm exec playwright test --grep "$BROWSER_GREP" --max-failures=8
+          else
+            pnpm test:e2e --max-failures=8
+          fi
           core_status=$?
           quote_status=0
           partner_status=0
@@ -329,7 +374,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: playwright-artifacts
-          path: artifacts/e2e
+          path: |
+            artifacts/e2e
+            artifacts/team-crm-audit
 
       - name: Cleanup e2e data
         if: always()

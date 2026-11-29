@@ -5,7 +5,8 @@ const config = {
   extensionsToTreatAsEsm: [".ts", ".tsx"],
   testMatch: ["**/?(*.)+(test|spec).ts"],
   moduleNameMapper: {
-    "^(\\.{1,2}/.*)\\.js$": "$1",
+    // Preserve packages' real .json.js ESM wrappers (not TypeScript suffixes).
+    "^(\\.{1,2}/.*)(?<!\\.json)\\.js$": "$1",
     "^@/app/api/team/auth$": "<rootDir>/../site/src/app/api/team/auth.ts",
     "^@/app/api/team/redirects$":
       "<rootDir>/../site/src/app/api/team/redirects.ts",

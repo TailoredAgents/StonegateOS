@@ -85,6 +85,7 @@ import type { SavedCrewPayout } from "../team/lib/crew-payout-form";
 import { MobileLogoutForm } from "./MobileLogoutForm";
 import { MobileOfflineRuntime } from "./MobileOfflineRuntime";
 import { MobilePayoutCreateButton } from "./MobilePayoutCreateButton";
+import { MobileReceivedPayments } from "./MobileReceivedPayments";
 import { MobileSpendErrorBoundary } from "./MobileSpendErrorBoundary";
 import { MobileSpendV2 } from "./MobileSpendV2";
 import type { AppointmentMediaSummary } from "./MobileQuotedWorkPanel";
@@ -3936,8 +3937,8 @@ export default async function MobileHomePage({
                   <div>
                     <h2 className="text-base font-semibold">Payment Ledger</h2>
                     <p className="mt-1 text-sm text-slate-300">
-                      Verified collection activity, kept separate from completed
-                      job revenue.
+                      Recorded payments, kept separate from completed job
+                      revenue.
                     </p>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
@@ -3994,6 +3995,13 @@ export default async function MobileHomePage({
                     </div>
                   </div>
                 </div>
+              ) : null}
+
+              {session.isOwner &&
+              canReadPayments &&
+              canCollectPayments &&
+              canManagePayments ? (
+                <MobileReceivedPayments ownerId={session.teamMember.id} />
               ) : null}
 
               <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">

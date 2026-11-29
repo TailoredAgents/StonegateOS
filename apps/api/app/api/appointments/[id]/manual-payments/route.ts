@@ -30,6 +30,11 @@ import { isPaymentLedgerSchemaAvailable } from "@/lib/payment-schema";
 import { reconcilePartnerAppointmentInvoices } from "@/lib/partner-invoice-ledger";
 import { hasUnretiredPartnerHostedInvoice } from "@/lib/partner-hosted-retirement";
 import {
+  ConfirmReceivedPaymentSchema,
+  canConfirmReceivedPayment,
+  isPaymentConfirmationDelegate,
+} from "@/lib/payment-received-confirmation";
+import {
   claimTeamMutationIdempotency,
   completeTeamMutationIdempotency,
   settleTeamMutationIdempotencyFailure,
@@ -54,7 +59,7 @@ const canonicalTender = z
   .string()
   .transform((value) => value.normalize("NFKC").trim().toLowerCase())
   .pipe(z.enum(["cash", "check"]));
-const ManualPaymentSchema = z
+const CashPaymentSchema = z
   .object({
     clientRequestId: canonicalUuid,
     tenderType: canonicalTender,
@@ -62,12 +67,16 @@ const ManualPaymentSchema = z
     note: z.string().max(2_000).optional(),
   })
   .strict();
+const ManualPaymentSchema = z.union([
+  CashPaymentSchema,
+  ConfirmReceivedPaymentSchema,
+]);
 
 type ManualPaymentData = {
   appointmentId: string;
   paymentId: string;
   clientRequestId: string;
-  tenderType: "cash" | "check";
+  tenderType: "cash" | "check" | "unspecified";
   jobAmountCents: number;
   tipCents: number;
   totalAmountCents: number;
@@ -102,7 +111,7 @@ export async function POST(
     auditAction: "payment.manual.recorded",
   } satisfies ActionPolicy);
   if (!boundary.ok) return boundary.response;
-  const mutation = boundary.mutation;
+  let mutation = boundary.mutation;
 
   let database: ReturnType<typeof getDb> | null = null;
   let claim: TeamMutationIdempotencyClaim | null = null;
@@ -110,10 +119,11 @@ export async function POST(
     if (
       !mutation.actor.id ||
       !APPOINTMENT_PAYMENT_ID_PATTERN.test(mutation.actor.id) ||
-      !mutation.actor.sessionId ||
-      !APPOINTMENT_PAYMENT_ID_PATTERN.test(mutation.actor.sessionId) ||
-      (mutation.actor.authMethod !== "team_session" &&
-        mutation.actor.authMethod !== "break_glass")
+      (!isPaymentConfirmationDelegate(request, mutation.actor) &&
+        (!mutation.actor.sessionId ||
+          !APPOINTMENT_PAYMENT_ID_PATTERN.test(mutation.actor.sessionId) ||
+          (mutation.actor.authMethod !== "team_session" &&
+            mutation.actor.authMethod !== "break_glass")))
     ) {
       throw new TeamMutationFailure(
         "internal",
@@ -158,14 +168,44 @@ export async function POST(
     if (!parsed.success) {
       throw new TeamMutationFailure(
         "invalid",
-        "Record cash or check with a valid tip and one client request ID.",
+        "Enter valid payment details or confirm the exact received balance.",
         {
           fieldErrors: {
             clientRequestId: "Use one stable UUID for this manual payment.",
-            tenderType: "Choose cash or check.",
+            tenderType: "Choose cash, check, or an owner-confirmed receipt.",
             tipCents: "Use a whole-cent nonnegative tip.",
           },
         },
+      );
+    }
+    const confirmation =
+      parsed.data.tenderType === "unspecified" ? parsed.data : null;
+    if (confirmation) {
+      const financialBoundary = await beginTeamMutation(request, {
+        principalTypes: ["human"],
+        requiredPermissions: ["payments.collect", "payments.manage"],
+        risk: "financial",
+        requiresIdempotency: true,
+        auditAction: "payment.received.confirmed",
+      } satisfies ActionPolicy);
+      if (!financialBoundary.ok) return financialBoundary.response;
+      mutation = financialBoundary.mutation;
+      if (!canConfirmReceivedPayment(request, mutation.actor)) {
+        throw new TeamMutationFailure(
+          "forbidden",
+          "Only an owner can confirm a previously received payment.",
+        );
+      }
+      if (mutation.expectedVersion !== expectedVersion) {
+        throw new TeamMutationFailure(
+          "invalid",
+          "Refresh the appointment before confirming payment.",
+        );
+      }
+    } else if (mutation.actor.authMethod === "service") {
+      throw new TeamMutationFailure(
+        "forbidden",
+        "This connection can only confirm an owner-reported received payment.",
       );
     }
     const note = canonicalNote(parsed.data.note);
@@ -174,6 +214,12 @@ export async function POST(
       tenderType: parsed.data.tenderType,
       tipCents: parsed.data.tipCents,
       note,
+      ...(confirmation
+        ? {
+            acknowledgeReceived: true as const,
+            expectedBalanceCents: confirmation.expectedBalanceCents,
+          }
+        : {}),
     };
 
     database = getDb();
@@ -249,6 +295,12 @@ export async function POST(
         );
       }
       const currentVersion = appointment.updatedAt.toISOString();
+      if (confirmation && appointment.status !== "completed") {
+        throw new TeamMutationFailure(
+          "conflict",
+          "Complete the job with its final total before confirming payment received.",
+        );
+      }
       if (
         appointment.partnerAccountId &&
         (await hasUnretiredPartnerHostedInvoice(tx, appointmentId))
@@ -355,7 +407,10 @@ export async function POST(
           { reason: "appointment_scope_unavailable" },
         );
       }
-      if (scope.needsScope) {
+      // This owner-only acknowledgement records receipt for completed work;
+      // it cannot collect money or launch a provider transaction. Ordinary
+      // collection still requires the quoted scope.
+      if (scope.needsScope && !confirmation) {
         return completeAppointmentPaymentFailure(
           tx,
           mutation,
@@ -522,6 +577,15 @@ export async function POST(
       }
       const totalAmountCents = summaryBefore.balanceCents + input.tipCents;
       if (
+        confirmation &&
+        input.expectedBalanceCents !== summaryBefore.balanceCents
+      ) {
+        throw new TeamMutationFailure(
+          "conflict",
+          "The outstanding balance changed. Review it before confirming receipt.",
+        );
+      }
+      if (
         !Number.isSafeInteger(totalAmountCents) ||
         totalAmountCents > 2_147_483_647
       ) {
@@ -586,9 +650,18 @@ export async function POST(
             note: input.note,
             operationId: mutation.operationId,
             correlationId: mutation.correlationId,
+            ...(confirmation
+              ? {
+                  receiptConfirmation: "owner_reported",
+                  confirmedAt: committedAt.toISOString(),
+                  paymentMethodKnown: false,
+                  receivedAtKnown: false,
+                  tipDetailsKnown: false,
+                }
+              : {}),
           },
-          paidAt: committedAt,
-          capturedAt: committedAt,
+          paidAt: confirmation ? null : committedAt,
+          capturedAt: confirmation ? null : committedAt,
           createdAt: committedAt,
           updatedAt: committedAt,
         })
@@ -679,6 +752,7 @@ export async function POST(
           jobAmountCents: summaryBefore.balanceCents,
           tipCents: input.tipCents,
           noteProvided: input.note !== null,
+          receiptConfirmation: confirmation ? "owner_reported" : null,
           canceledRetryableAttemptId: retryableAttempt?.id ?? null,
         },
         committedAt,

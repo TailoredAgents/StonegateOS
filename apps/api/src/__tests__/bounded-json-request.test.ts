@@ -16,6 +16,26 @@ function jsonRequest(
 }
 
 describe("bounded public JSON request reader", () => {
+  it("requires an explicit server-side opt-in for authenticated attachment envelopes", async () => {
+    const payload = JSON.stringify({ attachment: "x".repeat(1024 * 1024) });
+    await expect(
+      readBoundedJsonRequest(jsonRequest(payload), {
+        maximumBytes: 2 * 1024 * 1024,
+      }),
+    ).rejects.toThrow(TypeError);
+    await expect(
+      readBoundedJsonRequest(jsonRequest(payload), {
+        maximumBytes: 2 * 1024 * 1024,
+        allowLargeAttachments: true,
+      }),
+    ).resolves.toHaveProperty("attachment");
+    await expect(
+      readBoundedJsonRequest(jsonRequest(payload), {
+        maximumBytes: 1024 * 1024,
+        allowLargeAttachments: true,
+      }),
+    ).rejects.toMatchObject({ status: 413 });
+  });
   it("reads one complete JSON body", async () => {
     await expect(
       readBoundedJsonRequest(jsonRequest('{"email":"a@example.test"}'), {

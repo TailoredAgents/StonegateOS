@@ -1,136 +1,123 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, BadgeCheck, ShieldCheck, Star } from "lucide-react";
-import { getPublicCompanyProfile } from "@/lib/company";
-import { HOME_REVIEWS } from "@/lib/home-reviews";
-import { HomeContactLinks, HomeQuoteStarter } from "./HomeQuoteStarter";
-import styles from "./HomePage.module.css";
+"use client";
 
-function HomeReview({
-  quote,
-  name,
-  isExcerpt = false,
-}: {
-  quote: string;
-  name: string;
-  isExcerpt?: boolean;
-}) {
-  return (
-    <figure className={styles["heroReview"]}>
-      <blockquote>“{quote}”</blockquote>
-      <figcaption>
-        <strong>{name}</strong> · Google review{isExcerpt ? " (excerpt)" : ""}
-      </figcaption>
-    </figure>
-  );
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { useCallback } from "react";
+import { Button, cn } from "@myst-os/ui";
+import { isAnalyticsAllowed, isPublicTrackingPath } from "@/lib/cookie-consent";
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
 }
 
-export function HeroV2({ googleReviewsUrl }: { googleReviewsUrl: string }) {
-  const company = getPublicCompanyProfile();
-  const rating =
-    process.env["NEXT_PUBLIC_GOOGLE_REVIEW_RATING"]?.trim() || "5.0";
-  const reviewCount =
-    process.env["NEXT_PUBLIC_GOOGLE_REVIEW_COUNT"]?.trim() || "15";
+type HeroCtaType = "schedule" | "call" | "text";
+
+const GOOGLE_REVIEW_RATING =
+  process.env["NEXT_PUBLIC_GOOGLE_REVIEW_RATING"]?.trim() || "5.0";
+const GOOGLE_REVIEW_COUNT =
+  process.env["NEXT_PUBLIC_GOOGLE_REVIEW_COUNT"]?.trim() || "15";
+
+function trackHeroEvent(type: HeroCtaType) {
+  try {
+    const gaId = process.env["NEXT_PUBLIC_GA4_ID"]?.trim();
+    if (
+      typeof window === "undefined" ||
+      !isAnalyticsAllowed() ||
+      !isPublicTrackingPath(window.location.pathname) ||
+      !gaId ||
+      !/^G-[A-Z0-9]+$/u.test(gaId) ||
+      gaId === "G-E2ETEST"
+    ) {
+      return;
+    }
+
+    const payload = {
+      event_category: "hero",
+      event_label: `hero_${type}_cta`,
+      send_to: gaId,
+    };
+
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "click", payload);
+    }
+  } catch (error) {
+    console.warn("Hero CTA tracking failed", error);
+  }
+}
+
+export function HeroV2({
+  className,
+  variant = "lean",
+}: {
+  className?: string;
+  variant?: "lean" | "full";
+}) {
+  const handleSchedule = useCallback(() => trackHeroEvent("schedule"), []);
+  const handleCall = useCallback(() => trackHeroEvent("call"), []);
+  const phone = process.env["NEXT_PUBLIC_COMPANY_PHONE_E164"] || "+14047772631";
 
   return (
-    <section className={styles["hero"]} aria-labelledby="home-heading">
-      <div className={styles["heroCopy"]}>
-        <p className={styles["eyebrow"]}>
-          Serving Woodstock &amp; North Metro Atlanta
-        </p>
-        <h1 id="home-heading" className={styles["headline"]}>
-          Junk removal.
+    <section className={cn("public-hero", className)} data-variant={variant}>
+      <div className="public-hero-copy">
+        <p className="public-eyebrow">Junk removal · North Metro Atlanta</p>
+        <h1>
+          Less clutter.
           <br />
-          <em>We do the lifting.</em>
+          <em>More possibility.</em>
         </h1>
-        <p className={styles["intro"]}>
-          Furniture, appliances, and full cleanouts. You approve the final price
-          before we load and haul.
+        <p className="public-hero-description">
+          A garage you can park in. A room you can use again. We do the lifting,
+          loading, and hauling—so you can enjoy your space.
         </p>
-        <a
-          className={styles["reviewLink"]}
-          href={googleReviewsUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Star size={17} fill="currentColor" aria-hidden="true" />
-          <strong>{rating} / 5</strong>
-          <span>· {reviewCount} Google reviews</span>
-          <ArrowRight size={16} aria-hidden="true" />
-        </a>
-        <HomeReview
-          quote={HOME_REVIEWS.sharon.quote}
-          name={HOME_REVIEWS.sharon.name}
-        />
-        <HomeQuoteStarter />
-        <HomeContactLinks
-          phoneE164={company.phoneE164}
-          phoneDisplay={company.phoneDisplay}
-        />
-      </div>
-      <div className={styles["heroProof"]}>
-        <HomeReview
-          quote={HOME_REVIEWS.ashlyn.excerpt}
-          name={HOME_REVIEWS.ashlyn.name}
-          isExcerpt
-        />
-        <figure>
-          <div className={styles["heroComparison"]}>
-            {[
-              {
-                label: "Before",
-                image: "/images/gallery/customer/garage-before-01.jpg",
-                alt: "Garage before pickup, with boxes and household clutter",
-              },
-              {
-                label: "After",
-                image: "/images/gallery/customer/garage-after-01.jpg",
-                alt: "The same garage after Stonegate removed the clutter",
-              },
-            ].map((photo) => (
-              <div className={styles["comparisonImage"]} key={photo.label}>
-                <Image
-                  src={photo.image}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 900px) 700px, 540px"
-                  quality={75}
-                  priority
-                />
-                <span className={styles["photoLabel"]}>{photo.label}</span>
-              </div>
-            ))}
-          </div>
-          <figcaption className={styles["proofCaption"]}>
-            <span>Garage cleanout: before &amp; after.</span>
-            <Link href="#our-work">
-              See our work <ArrowRight size={16} aria-hidden="true" />
+        <div className="public-hero-actions">
+          <Button
+            asChild
+            size="lg"
+            className="public-hero-primary"
+            onClick={handleSchedule}
+          >
+            <Link href="/book">
+              Get my instant quote <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-          </figcaption>
-        </figure>
-        <ul className={styles["trustStrip"]} aria-label="Our commitments">
-          <li>
-            <ShieldCheck aria-hidden="true" />
-            <div>
-              <strong>Licensed &amp; insured</strong>
-              <span>Careful in-home handling.</span>
-            </div>
-          </li>
-          <li>
-            <BadgeCheck aria-hidden="true" />
-            <div>
-              <strong>No-Surprise Pricing</strong>
-              <span>Approved before we haul.</span>
-            </div>
-          </li>
-        </ul>
-        <p className={styles["coverageNote"]}>
-          No travel fees in our core service area. Same-day appointments depend
-          on route capacity and scope.{" "}
-          <Link href="/areas">
-            Check coverage <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </p>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="ghost"
+            className="public-hero-secondary"
+            onClick={handleCall}
+          >
+            <a href={`tel:${phone}`}>Call the crew</a>
+          </Button>
+        </div>
+        <div className="public-hero-rating">
+          <span className="public-stars" aria-label="5 stars">
+            ★★★★★
+          </span>
+          <span>
+            {GOOGLE_REVIEW_RATING} on Google · {GOOGLE_REVIEW_COUNT} reviews
+          </span>
+        </div>
+      </div>
+      <div className="public-hero-image">
+        <Image
+          src="/images/gallery/trailer_16x9.jpg"
+          alt="Stonegate’s junk removal trailer ready for a local pickup"
+          fill
+          priority
+          sizes="(min-width: 768px) 560px, 100vw"
+        />
+        <div className="public-hero-image-note">
+          <ShieldCheck size={28} strokeWidth={1.5} aria-hidden="true" />
+          <div>
+            <strong>Your space. Our care.</strong>
+            <p>Careful pickup. Clear pricing. A fresh start.</p>
+          </div>
+        </div>
       </div>
     </section>
   );
