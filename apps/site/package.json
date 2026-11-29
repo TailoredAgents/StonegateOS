@@ -4,7 +4,7 @@
     "private": true,
     "scripts": {
         "dev": "next dev --turbopack",
-        "build": "next build --turbopack",
+        "build": "next build --turbopack && node ../../infra/render/preserve-site-compatibility.mjs",
         "start": "next start",
         "lint": "eslint",
         "typecheck": "contentlayer build && tsc --project tsconfig.typecheck.json"
