@@ -15,7 +15,6 @@ import {
   appointmentCardTimeClassName,
 } from "../../../apps/site/src/app/mobile/mobile-appointment-card-styles";
 import { isMobileSquarePaymentsEnabled } from "../../../apps/site/src/app/mobile/lib/square-payment-feature";
-import { navigatePartnerBrowserPage } from "../../../scripts/lib/partner-browser-navigation";
 
 type PaymentSummary = {
   status:
@@ -466,7 +465,7 @@ test.describe("Mobile appointment quoted work and payments", () => {
     const appointmentDay = easternDayKey(startAt);
     const mobileUrl = `/mobile?screen=calendar&date=${encodeURIComponent(appointmentDay)}`;
 
-    await navigatePartnerBrowserPage(page, mobileUrl);
+    await page.goto(mobileUrl);
     let card = jobSurface(page, appointmentId);
     await card.getByRole("button", { name: /E2E Contact/u }).click();
     await openCompletionReview(page, appointmentId);
@@ -475,7 +474,15 @@ test.describe("Mobile appointment quoted work and payments", () => {
     await card.locator('input[name="crewMemberId"]').first().check();
     await submitCompletion(page, appointmentId);
 
-    await navigatePartnerBrowserPage(page, mobileUrl);
+    // Completion refreshes the server-rendered job after showing its receipt.
+    // Wait for that refreshed state before forcing another document navigation;
+    // mobile live-update streams intentionally never reach network idle.
+    await expect(
+      openedJob(page, appointmentId).locator(
+        "[data-mobile-completion] > summary",
+      ),
+    ).toHaveText("Correct completed job");
+    await page.goto(mobileUrl);
     card = jobSurface(page, appointmentId);
     await card.getByRole("button", { name: /E2E Contact/u }).click();
     await card.locator("[data-mobile-completion] > summary").click();
