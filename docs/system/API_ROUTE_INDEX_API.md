@@ -1,8 +1,8 @@
 # API Route Index (apps/api)
 
-Generated from source. Fingerprint: `b3160ad0fba13d28`.
+Generated from source. Fingerprint: `6bd636e3fa6586f4`.
 
-Routes discovered: 497
+Routes discovered: 498
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -221,6 +221,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET, POST | `/api/admin/partners/staff-notifications/reconciliation` | `apps/api/app/api/admin/partners/staff-notifications/reconciliation/route.ts` |
 | POST | `/api/admin/partners/touch` | `apps/api/app/api/admin/partners/touch/route.ts` |
 | GET, POST, PATCH | `/api/admin/partners/users` | `apps/api/app/api/admin/partners/users/route.ts` |
+| GET | `/api/admin/payments/received` | `apps/api/app/api/admin/payments/received/route.ts` |
 | GET, POST | `/api/admin/payments/reconciliation` | `apps/api/app/api/admin/payments/reconciliation/route.ts` |
 | POST | `/api/admin/plaid/exchange` | `apps/api/app/api/admin/plaid/exchange/route.ts` |
 | POST | `/api/admin/plaid/link-token` | `apps/api/app/api/admin/plaid/link-token/route.ts` |

@@ -2,6 +2,8 @@ import { z } from "zod";
 import type { NextRequest } from "next/server";
 import type { TeamPermission } from "@myst-os/sdk";
 import { resolveOwnerApiTool } from "./owner-api";
+import { ConfirmReceivedPaymentSchema } from "./payment-received-confirmation";
+import { CompletionCrewMembersSchema } from "./hourly-labor";
 
 type Handler = (
   request: NextRequest,
@@ -19,6 +21,7 @@ export type CatalogTool = {
   approval: boolean;
   load: () => Promise<unknown>;
   ownerApi?: boolean;
+  inputSchema?: z.AnyZodObject;
 };
 const tool = (
   name: string,
@@ -28,6 +31,7 @@ const tool = (
   permissions: TeamPermission[],
   approval: boolean,
   load: () => Promise<unknown>,
+  inputSchema?: z.AnyZodObject,
 ): CatalogTool => ({
   name,
   description,
@@ -36,7 +40,19 @@ const tool = (
   permissions,
   approval,
   load,
+  ...(inputSchema ? { inputSchema } : {}),
 });
+
+const financialInput = (body: z.AnyZodObject) =>
+  z
+    .object({
+      params: z.object({ id: z.string().uuid() }).strict(),
+      query: z.object({}).strict().default({}),
+      body,
+      requestKey: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{15,199}$/),
+      expectedVersion: z.string().datetime(),
+    })
+    .strict();
 // Every target is static and reviewed. There is no user-supplied URL or method.
 export const AGENT_CATALOG: CatalogTool[] = [
   {
@@ -61,6 +77,47 @@ export const AGENT_CATALOG: CatalogTool[] = [
     ownerApi: true,
     load: () => Promise.reject(new Error("Select an owner API operation")),
   },
+  tool(
+    "appointment_confirm_payment",
+    "Record the owner's confirmation that an existing completed job's full outstanding balance was already received. Never charges a customer. Unknown payment method and receipt date stay unspecified. Read appointment_payments and the current appointment version first. body requires clientRequestId, tenderType:unspecified, tipCents:0, acknowledgeReceived:true, expectedBalanceCents, and a factual owner-confirmation note. Never infer receipt from a past appointment. Explicit financial opt-in and a stable requestKey are required.",
+    "/api/appointments/[id]/manual-payments",
+    "POST",
+    ["payments.collect", "payments.manage"],
+    true,
+    () => import("../../app/api/appointments/[id]/manual-payments/route"),
+    financialInput(ConfirmReceivedPaymentSchema),
+  ),
+  tool(
+    "appointment_complete",
+    "Complete an owner-confirmed job with its known final amount, actual completion time, and crew. Preserves proof, reconciliation and locked-payroll checks; cannot send messages or cancel a job. Does not record payment. Requires explicit financial opt-in, current expectedVersion and a stable requestKey.",
+    "/api/appointments/[id]/status",
+    "POST",
+    [
+      "appointments.update",
+      "payments.collect",
+      "payments.manage",
+      "commissions.manage",
+    ],
+    true,
+    () => import("../../app/api/appointments/[id]/status/route"),
+    financialInput(
+      z
+        .object({
+          status: z.literal("completed"),
+          finalTotalCents: z.number().int().nonnegative().max(2_147_483_647),
+          expectedFinalTotalCents: z
+            .number()
+            .int()
+            .nonnegative()
+            .max(2_147_483_647)
+            .nullable(),
+          finalTotalChangeReason: z.string().trim().min(10).max(500).optional(),
+          completedAt: z.string().datetime({ offset: true }),
+          crewMembers: CompletionCrewMembersSchema.optional(),
+        })
+        .strict(),
+    ),
+  ),
   tool(
     "promotional_sms_import",
     "Import existing exact texts; never rewrite. body: {action: dry_run or import,campaignId,sourceHash: SHA256 of source,records:[{contactId,body,sourceReference}],reviewHash?: returned by dry_run}. Run dry_run first, inspect every issue, then import same records/reviewHash with a new stable requestKey. Up to 2000 records, 1 MiB. Requires owner-delegated access; no dashboard upload needed.",

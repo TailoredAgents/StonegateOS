@@ -160,15 +160,17 @@ export async function POST(request: NextRequest) {
           integration.approval_mode === "owner_delegated"
             ? `Owner-delegated connection: execute owner-authorized work directly; no separate dashboard approval is required. ${tool.description}`
             : tool.description,
-        inputSchema: tool.ownerApi
-          ? ToolInputSchema.extend({ operation: z.string().min(1).max(300) })
-          : tool.name === "promotional_sms_import"
-            ? ToolInputSchema.extend({ body: DraftImportSchema })
-            : tool.name === "outreach_qualification_record"
-              ? ToolInputSchema.extend({ body: QualificationSchema })
-              : tool.name === "campaigns_command"
-                ? ToolInputSchema.extend({ body: CampaignCommandSchema })
-                : ToolInputSchema,
+        inputSchema:
+          tool.inputSchema ??
+          (tool.ownerApi
+            ? ToolInputSchema.extend({ operation: z.string().min(1).max(300) })
+            : tool.name === "promotional_sms_import"
+              ? ToolInputSchema.extend({ body: DraftImportSchema })
+              : tool.name === "outreach_qualification_record"
+                ? ToolInputSchema.extend({ body: QualificationSchema })
+                : tool.name === "campaigns_command"
+                  ? ToolInputSchema.extend({ body: CampaignCommandSchema })
+                  : ToolInputSchema),
         annotations: {
           readOnlyHint: tool.method === "GET",
           destructiveHint: tool.method !== "GET",

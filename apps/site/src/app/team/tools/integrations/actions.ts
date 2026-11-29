@@ -18,7 +18,12 @@ export async function integrationAction(
   const command =
     action === "create"
       ? { action, name: field("name"), days: 30 }
-      : action === "revoke" || action === "enable_individual_sms"
+      : [
+            "revoke",
+            "enable_individual_sms",
+            "enable_financial_actions",
+            "disable_financial_actions",
+          ].includes(action)
         ? { action, id: field("id") }
         : {
             action,

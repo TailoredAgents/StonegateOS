@@ -58,6 +58,7 @@ export async function invokeAgentRoute(
   if (tool.ownerApi && integration.approval_mode !== "owner_delegated")
     throw new Error("Owner business API access requires owner delegation");
   requireOwnerPermissions(integration, tool.permissions);
+  if (tool.inputSchema) input = tool.inputSchema.parse(input) as ToolInput;
   let path = tool.path;
   for (const match of tool.path.matchAll(/\[([^\]]+)\]/g)) {
     const key = match[1]!;
@@ -114,6 +115,7 @@ export async function invokeAgentRoute(
       ? integration.ownerPermissions
       : tool.permissions,
     mutationAllowed: !!operationId,
+    toolName: tool.name,
     ownerDelegated: integration.approval_mode === "owner_delegated",
   });
   return invokeCatalogHandler(tool, request, input.params);
@@ -185,6 +187,7 @@ export async function runCatalogTool(
   const tool = catalogTool(name, input);
   if (tool.ownerApi && integration.approval_mode !== "owner_delegated")
     throw new Error("Owner business API access requires owner delegation");
+  if (tool.inputSchema) input = tool.inputSchema.parse(input) as ToolInput;
   if (tool.method === "GET") {
     await accessEvent(integration, name, "attempted");
     const result = await invoke(integration, tool, input);

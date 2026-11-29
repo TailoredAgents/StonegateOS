@@ -2,6 +2,7 @@ import { z } from "zod";
 import { sql } from "drizzle-orm";
 import { getDb, closeDbForWorkerShutdown } from "../src/db/index";
 import { AGENT_CATALOG } from "../src/lib/agent-tool-catalog";
+import { defaultAgentTools } from "../src/lib/agent-financial-capabilities";
 
 // Operator-only bootstrap for a specifically requested owner connection.
 // The private bearer token is generated on the owner's computer. Only its
@@ -14,7 +15,7 @@ z.string()
   .regex(/^[a-f0-9]{64}$/)
   .parse(hash);
 const tools = [
-  ...AGENT_CATALOG.map((t) => t.name),
+  ...defaultAgentTools(AGENT_CATALOG.map((t) => t.name)),
   "records",
   "match_contact",
   "coverage",
@@ -27,7 +28,8 @@ try {
     );
     let matches = owners.filter(
       (o) =>
-        (typeof o["email"] === "string" ? o["email"] : "").toLowerCase() === ownerEmail!.toLowerCase(),
+        (typeof o["email"] === "string" ? o["email"] : "").toLowerCase() ===
+        ownerEmail!.toLowerCase(),
     );
     if (matches.length === 0)
       matches = owners.filter(

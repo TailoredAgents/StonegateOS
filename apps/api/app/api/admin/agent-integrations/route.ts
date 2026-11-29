@@ -8,6 +8,11 @@ import { newIntegrationToken, tokenHash } from "@/lib/agent-integration-auth";
 import { AGENT_CATALOG } from "@/lib/agent-tool-catalog";
 import { getIntegrationContext } from "@/lib/agent-integration-context";
 import { getAuditActorFromRequest } from "@/lib/audit";
+import {
+  defaultAgentTools,
+  updateFinancialTools,
+  isAgentFinancialTool,
+} from "@/lib/agent-financial-capabilities";
 export const dynamic = "force-dynamic";
 
 export const ALL_AGENT_TOOLS = [
@@ -17,6 +22,7 @@ export const ALL_AGENT_TOOLS = [
   "coverage",
   "owner_api_discover",
 ];
+const DEFAULT_AGENT_TOOLS = defaultAgentTools(ALL_AGENT_TOOLS);
 const Command = z.discriminatedUnion("action", [
   z
     .object({
@@ -32,6 +38,8 @@ const Command = z.discriminatedUnion("action", [
         "enable_individual_sms",
         "enable_owner_delegation",
         "require_action_approval",
+        "enable_financial_actions",
+        "disable_financial_actions",
       ]),
       id: z.string().uuid(),
     })
@@ -97,11 +105,24 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid command" }, { status: 422 });
   }
   const db = getDb();
+  if (command.action === "enable_financial_actions") {
+    const permissions = Array.from(
+      new Set(
+        AGENT_CATALOG.filter((tool) => isAgentFinancialTool(tool.name)).flatMap(
+          (tool) => tool.permissions,
+        ),
+      ),
+    );
+    const financialDenied = await requirePermission(request, permissions, {
+      mode: "all",
+    });
+    if (financialDenied) return financialDenied;
+  }
   if (command.action === "create") {
     const token = newIntegrationToken();
     const row = await db.transaction(async (tx) => {
       const [created] = await tx.execute(
-        sql`insert into agent_integrations(name,owner_id,token_hash,tools,expires_at) values(${command.name},${ownerId}::uuid,${tokenHash(token)},${JSON.stringify(ALL_AGENT_TOOLS)}::jsonb,now()+make_interval(days=>${command.days})) returning id,expires_at`,
+        sql`insert into agent_integrations(name,owner_id,token_hash,tools,expires_at) values(${command.name},${ownerId}::uuid,${tokenHash(token)},${JSON.stringify(DEFAULT_AGENT_TOOLS)}::jsonb,now()+make_interval(days=>${command.days})) returning id,expires_at`,
       );
       const actor = getAuditActorFromRequest(request);
       await tx.insert(auditLogs).values({
@@ -130,6 +151,25 @@ export async function POST(request: NextRequest) {
       if (!rows.length)
         return NextResponse.json({ error: "Not found" }, { status: 404 });
     } else if (
+      command.action === "enable_financial_actions" ||
+      command.action === "disable_financial_actions"
+    ) {
+      const [connection] = await tx.execute(
+        sql`select tools from agent_integrations where id=${command.id}::uuid and owner_id=${ownerId}::uuid and revoked_at is null and expires_at>now() for update`,
+      );
+      if (!connection)
+        return NextResponse.json(
+          { error: "Active connection not found" },
+          { status: 404 },
+        );
+      const tools = updateFinancialTools(
+        connection["tools"] as string[],
+        command.action === "enable_financial_actions",
+      );
+      await tx.execute(
+        sql`update agent_integrations set tools=${JSON.stringify(tools)}::jsonb where id=${command.id}::uuid and owner_id=${ownerId}::uuid`,
+      );
+    } else if (
       command.action === "enable_owner_delegation" ||
       command.action === "require_action_approval"
     ) {
@@ -138,7 +178,7 @@ export async function POST(request: NextRequest) {
           ? "owner_delegated"
           : "per_action";
       const rows = await tx.execute(
-        sql`update agent_integrations set approval_mode=${mode},tools=(select jsonb_agg(distinct capability) from jsonb_array_elements(tools || ${JSON.stringify(ALL_AGENT_TOOLS)}::jsonb) capability) where id=${command.id}::uuid and owner_id=${ownerId}::uuid and revoked_at is null and expires_at>now() returning id`,
+        sql`update agent_integrations set approval_mode=${mode},tools=(select jsonb_agg(distinct capability) from jsonb_array_elements(tools || ${JSON.stringify(DEFAULT_AGENT_TOOLS)}::jsonb) capability) where id=${command.id}::uuid and owner_id=${ownerId}::uuid and revoked_at is null and expires_at>now() returning id`,
       );
       if (!rows.length)
         return NextResponse.json(
@@ -185,6 +225,8 @@ export async function POST(request: NextRequest) {
           "enable_individual_sms",
           "enable_owner_delegation",
           "require_action_approval",
+          "enable_financial_actions",
+          "disable_financial_actions",
         ].includes(command.action)
           ? "agent_integration"
           : "agent_operation",

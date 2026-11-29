@@ -82,9 +82,10 @@ export default async function IntegrationPage() {
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="mb-4 text-lg font-semibold">Connect an agent</h2>
           <p className="mb-5 text-sm text-slate-600">
-            Full customer-operations access with recorded activity. External
-            sends and sensitive changes require an approved action. Tokens
-            expire after 30 days and can be revoked immediately.
+            Customer-operations access with recorded activity. External sends
+            and sensitive changes require an approved action. Tokens expire
+            after 30 days and can be revoked immediately. Payment confirmations
+            and job completion require a separate opt-in below.
           </p>
           <IntegrationControl action="create" />
         </section>
@@ -110,6 +111,24 @@ export default async function IntegrationPage() {
               </p>
               {!i.revoked_at && (
                 <IntegrationControl action="revoke" id={i.id} />
+              )}
+              {!i.revoked_at && new Date(i.expires_at) > new Date() && (
+                <div className="mt-4">
+                  <p className="mb-3 text-sm text-slate-600">
+                    Allow this connection to complete jobs and record payments
+                    you confirm were already received. These actions cannot
+                    charge a customer. Existing review and payroll protections
+                    apply.
+                  </p>
+                  <IntegrationControl
+                    action={
+                      i.tools.includes("appointment_confirm_payment")
+                        ? "disable_financial_actions"
+                        : "enable_financial_actions"
+                    }
+                    id={i.id}
+                  />
+                </div>
               )}
               {!i.revoked_at &&
                 new Date(i.expires_at) > new Date() &&

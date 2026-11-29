@@ -18,7 +18,7 @@ export type ManualPaymentMutationData = {
   appointmentId: string;
   paymentId: string;
   clientRequestId: string;
-  tenderType: "cash" | "check";
+  tenderType: "cash" | "check" | "unspecified";
   jobAmountCents: number;
   tipCents: number;
   totalAmountCents: number;
@@ -338,7 +338,8 @@ export function parseManualPaymentMutationResult(
     data["appointmentId"] !== expectedAppointmentId ||
     !isUuid(data["paymentId"]) ||
     !isUuid(data["clientRequestId"]) ||
-    (data["tenderType"] !== "cash" && data["tenderType"] !== "check") ||
+    !["cash", "check", "unspecified"].includes(String(data["tenderType"])) ||
+    (data["tenderType"] === "unspecified" && data["tipCents"] !== 0) ||
     !isNonnegativeInteger(data["jobAmountCents"]) ||
     data["jobAmountCents"] <= 0 ||
     !isNonnegativeInteger(data["tipCents"]) ||

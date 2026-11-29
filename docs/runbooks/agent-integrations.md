@@ -12,6 +12,51 @@ Access does not authorize a particular campaign. Routine notes/tasks, pipeline w
 
 The agent cannot approve its own proposals, write consent evidence, expand permissions, impersonate a human session, query arbitrary SQL, or route to arbitrary URLs. Existing financial, availability, DNC, campaign, provider and outbox controls still apply. Contact merges continue through the attributed human Merge Queue; the connector exposes merge previews rather than pretending its machine identity is a staff session.
 
+## Received payments and completed jobs
+
+Owners can use **Mobile → Owner → Mark payments received** to select completed
+jobs with outstanding balances and confirm receipt together. Selection loads
+every page before enabling confirmation. Active or unresolved card activity is
+blocked for review. Each selected job gets its own audited receipt; failures
+remain selected and retries reuse the same request identity across tabs/reloads.
+
+These confirmations record only the current remaining job balance. They do not
+charge a customer, send a receipt, infer tips, or change completion or payroll.
+The method is `unspecified`; `paidAt` and `capturedAt` remain null. Metadata records
+the actual confirmation time and that the receipt date, method and tip details
+were not provided. Ordinary cash/check recording retains its existing behavior.
+
+Agent financial tools are excluded from new connections, operator bootstrap and
+routine delegation refresh. An authenticated owner can explicitly enable
+**payment confirmations and completion** on a connection in Agent connections.
+The connector cannot enable itself. Disabling removes both tools without changing
+other grants. Existing per-action approval or owner-delegated execution remains
+in effect; active owner permissions and grants are checked again at execution.
+
+- `appointment_confirm_payment`: read the appointment and payment ledger first;
+  provide its exact `expectedVersion`, `params.id`, stable `requestKey`, and body
+  `{clientRequestId, tenderType:"unspecified", tipCents:0, acknowledgeReceived:true,
+  expectedBalanceCents, note}`. Use only with explicit owner evidence of receipt,
+  never just because the job is old or complete. It cannot mark quotes, unfinished
+  jobs, already-paid jobs or ambiguous provider transactions as paid.
+- `appointment_complete`: provide the known final total, expected existing total,
+  actual completion time and applicable crew. Existing proof, commission setup,
+  reconciliation and locked-payroll checks still apply. Completion does not record
+  payment. No customer-send or proof-override fields are accepted by this tool.
+
+No database migration or automatic historical backfill is included. Deploy the
+API and site before enabling a connection's financial actions. After each
+confirmation, verify the returned payment receipt and zero remaining balance;
+reconcile uncertain results before issuing another request identity.
+
+Regression checks: `pnpm --filter api exec tsx --tsconfig tsconfig.json
+scripts/test-received-payments.mts` runs real routes/transactions against only
+`127.0.0.1/stonegate_agent_test` after migrations. It checks replay, concurrency,
+partial payments, unresolved provider attempts, owner-only access, opt-in,
+delegation, completion, revocation and pagination. `pnpm exec tsx --test
+scripts/test-mobile-received-payments.mts` checks the mobile batch flow and lost
+response recovery in Chromium and WebKit at 320px.
+
 ## Connecting the desktop workflow
 
 Use the installed project `.codex/config.toml` entry for `stonegate`. The launcher is `apps/api/scripts/stonegate-mcp-stdio.mjs`; it forwards to the live API and reads the token from `~/.local/share/stonegate-agent/credentials.json`. Keep that file outside source control with local-user-only access. Supported shape:

@@ -260,6 +260,7 @@ export const OWNER_API_OPERATIONS: OwnerApiOperation[] = [
   { operation: "GET /api/admin/partners/users", path: "/api/admin/partners/users", method: "GET", params: [], query: [], load: () => import("../../app/api/admin/partners/users/route") },
   { operation: "PATCH /api/admin/partners/users", path: "/api/admin/partners/users", method: "PATCH", params: [], query: [], load: () => import("../../app/api/admin/partners/users/route") },
   { operation: "POST /api/admin/partners/users", path: "/api/admin/partners/users", method: "POST", params: [], query: [], load: () => import("../../app/api/admin/partners/users/route") },
+  { operation: "GET /api/admin/payments/received", path: "/api/admin/payments/received", method: "GET", params: [], query: [], load: () => import("../../app/api/admin/payments/received/route") },
   { operation: "GET /api/admin/payments/reconciliation", path: "/api/admin/payments/reconciliation", method: "GET", params: [], query: [], load: () => import("../../app/api/admin/payments/reconciliation/route") },
   { operation: "POST /api/admin/payments/reconciliation", path: "/api/admin/payments/reconciliation", method: "POST", params: [], query: [], load: () => import("../../app/api/admin/payments/reconciliation/route") },
   { operation: "GET /api/admin/plaid/status", path: "/api/admin/plaid/status", method: "GET", params: [], query: [], load: () => import("../../app/api/admin/plaid/status/route") },

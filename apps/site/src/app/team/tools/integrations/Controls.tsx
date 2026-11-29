@@ -7,7 +7,14 @@ export function IntegrationControl({
   id,
   payloadHash,
 }: {
-  action: "create" | "approve" | "reject" | "revoke" | "enable_individual_sms";
+  action:
+    | "create"
+    | "approve"
+    | "reject"
+    | "revoke"
+    | "enable_individual_sms"
+    | "enable_financial_actions"
+    | "disable_financial_actions";
   id?: string;
   payloadHash?: string;
 }) {
@@ -39,14 +46,18 @@ export function IntegrationControl({
         {pending
           ? "Saving…"
           : action === "create"
-            ? "Create full-access connection"
+            ? "Create connection"
             : action === "approve"
               ? "Approve this exact action"
               : action === "enable_individual_sms"
                 ? "Enable individual promotional SMS"
-                : action === "reject"
-                  ? "Reject"
-                  : "Revoke access"}
+                : action === "enable_financial_actions"
+                  ? "Enable payment confirmations and completion"
+                  : action === "disable_financial_actions"
+                    ? "Disable financial actions"
+                    : action === "reject"
+                      ? "Reject"
+                      : "Revoke access"}
       </button>
       {state.message && (
         <p role="status" className="text-sm text-slate-700">

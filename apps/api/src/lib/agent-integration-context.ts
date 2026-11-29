@@ -6,6 +6,7 @@ export type IntegrationContext = {
   label: string;
   permissions: string[];
   mutationAllowed: boolean;
+  toolName?: string;
   ownerDelegated?: boolean;
 };
 
