@@ -23,15 +23,15 @@ jobs:
         env:
           POSTGRES_USER: portal_test
           POSTGRES_PASSWORD: portal_local_only
-          POSTGRES_DB: commercial_calling_test
+          POSTGRES_DB: portal_commercial_calling_test
         ports: ["55443:5432"]
         options: >-
-          --health-cmd "pg_isready -U portal_test -d commercial_calling_test"
+          --health-cmd "pg_isready -U portal_test -d portal_commercial_calling_test"
           --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       NODE_ENV: test
       DOTENV_CONFIG_PATH: /dev/null
-      DATABASE_URL: postgresql://portal_test:portal_local_only@127.0.0.1:55443/commercial_calling_test
+      DATABASE_URL: postgresql://portal_test:portal_local_only@127.0.0.1:55443/portal_commercial_calling_test
       DATABASE_SSL: "false"
     steps:
       - uses: actions/checkout@v4
