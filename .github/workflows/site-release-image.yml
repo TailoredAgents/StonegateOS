@@ -1,0 +1,105 @@
+name: Build private website release
+on:
+  workflow_dispatch:
+    inputs:
+      previous_image:
+        description: Currently deployed private image, pinned by sha256
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  site-image:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PRIOR_IMAGE: ${{ inputs.previous_image }}
+      SOURCE_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate temporary private registry access
+        env:
+          REGISTRY_CREDENTIALS: ${{ secrets.STONEGATE_SITE_RELEASE_REGISTRY }}
+        run: |
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process';
+          const credentials=JSON.parse(process.env.REGISTRY_CREDENTIALS);
+          if(credentials.registry_host!=='registry.cloudflare.com' || credentials.account_id!=='78ed83c6e3947c93763acef3a48a5561') throw Error('Unexpected registry');
+          if(!/^registry\.cloudflare\.com\/78ed83c6e3947c93763acef3a48a5561\/[a-z0-9-]+@sha256:[a-f0-9]{64}$/.test(process.env.PRIOR_IMAGE)) throw Error('An exact prior private image is required');
+          execFileSync('docker',['login','registry.cloudflare.com','--username',credentials.username,'--password-stdin'],{input:credentials.password,stdio:['pipe','inherit','inherit']});
+          JS
+      - name: Capture current forms and immutable assets
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/site-compatibility"
+          docker pull "$PRIOR_IMAGE"
+          docker create --name prior-site "$PRIOR_IMAGE"
+          docker cp prior-site:/app/apps/site/.next/server/server-reference-manifest.json "$RUNNER_TEMP/site-compatibility/references.json"
+          docker cp prior-site:/app/apps/site/.next/BUILD_ID "$RUNNER_TEMP/site-compatibility/BUILD_ID"
+          docker cp prior-site:/app/apps/site/.next/static "$RUNNER_TEMP/site-compatibility/static"
+          docker rm prior-site
+          tar -czf "$RUNNER_TEMP/site-compatibility/site-assets.tar.gz" -C "$RUNNER_TEMP/site-compatibility/static" .
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,readdirSync,lstatSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const dir=process.env.RUNNER_TEMP+'/site-compatibility';
+          const refs=JSON.parse(readFileSync(dir+'/references.json','utf8'));
+          const hash=data=>createHash('sha256').update(data).digest('hex');
+          const inventory=[];
+          function visit(relative='') {
+            for(const name of readdirSync(dir+'/static/'+relative)) {
+              const key=relative?relative+'/'+name:name;
+              const path=dir+'/static/'+key,info=lstatSync(path);
+              if(info.isSymbolicLink()) throw Error('Unexpected static symlink');
+              if(info.isDirectory()) visit(key);
+              else if(info.isFile()) {const data=readFileSync(path);inventory.push({key,bytes:data.length,sha256:hash(data)});}
+              else throw Error('Unexpected static object');
+            }
+          }
+          visit();
+          const manifest={actionKey:refs.encryptionKey,actionIds:Object.keys(refs.node??{}),buildId:readFileSync(dir+'/BUILD_ID','utf8').trim(),staticInventory:inventory,staticArchiveSha256:hash(readFileSync(dir+'/site-assets.tar.gz'))};
+          if(!manifest.actionIds.length||Buffer.from(manifest.actionKey,'base64').length!==32||!inventory.length) throw Error('Incomplete compatibility capture');
+          writeFileSync(dir+'/compatibility.json',JSON.stringify(manifest),{mode:0o600});
+          console.log(JSON.stringify({previousBuildId:manifest.buildId,actions:manifest.actionIds.length,assets:inventory.length}));
+          JS
+      - name: Prepare source for private build
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const file='infra/cloudflare/Dockerfile';let source=readFileSync(file,'utf8');
+          if(!source.includes('RUN --mount=type=secret,id=site_build_env case')) throw Error('Docker template changed');
+          source=source.replace('RUN --mount=type=secret,id=site_build_env case','RUN --mount=type=secret,id=site_build_env --mount=type=secret,id=site_compatibility --mount=type=bind,from=legacy_assets,target=/run/legacy_assets case').replace('node infra/cloudflare/build-site.mjs','STONEGATE_PRIVATE_SITE_BUILD=1 node infra/cloudflare/build-private-site.mjs');
+          writeFileSync(file,source);
+          writeFileSync('infra/cloudflare/compatibility-patches.json','[]');
+          writeFileSync('.dockerignore','.git\n**/node_modules\n**/.env*\n**/.dev.vars*\noutput\nartifacts\n');
+          JS
+      - name: Build and verify private image
+        env:
+          SITE_BUILD_ENV: ${{ secrets.STONEGATE_MIGRATION_SITE_PUBLIC_ENV }}
+        run: |
+          set -euo pipefail
+          test -n "$SITE_BUILD_ENV"
+          docker build --secret id=site_build_env,env=SITE_BUILD_ENV --secret "id=site_compatibility,src=$RUNNER_TEMP/site-compatibility/compatibility.json" --build-context "legacy_assets=$RUNNER_TEMP/site-compatibility" --build-arg SERVICE=site --build-arg "SOURCE_REVISION=$SOURCE_REVISION" --build-arg NODE_VERSION=24.21.0 -f infra/cloudflare/Dockerfile -t stonegate-site-release .
+          docker run --rm --network none stonegate-site-release node infra/cloudflare/native-probe.mjs --self-test
+          mkdir release-receipt
+          docker run --rm --network none stonegate-site-release cat /app/infra/cloudflare/site-action-compatibility.json > release-receipt/compatibility.json
+      - name: Publish private image and release receipt
+        run: |
+          set -euo pipefail
+          image="registry.cloudflare.com/78ed83c6e3947c93763acef3a48a5561/stonegate-site-release:$SOURCE_REVISION"
+          docker tag stonegate-site-release "$image"
+          docker push "$image"
+          docker image inspect "$image" --format '{{json .RepoDigests}}' > release-receipt/image-digests.json
+          printf '%s' "$SOURCE_REVISION" > release-receipt/revision.txt
+          cat release-receipt/image-digests.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-release-receipt
+          path: release-receipt
+          retention-days: 14
+      - name: Remove temporary registry login and compatibility files
+        if: always()
+        run: |
+          docker logout registry.cloudflare.com >/dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/site-compatibility"

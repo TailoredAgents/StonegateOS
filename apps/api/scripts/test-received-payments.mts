@@ -4,25 +4,34 @@ import { createRequire } from "node:module";
 import postgres from "postgres";
 import { NextRequest } from "next/server";
 import { z } from "zod";
+import type * as IntegrationRoute from "../app/api/admin/agent-integrations/route";
+import type * as PaymentRoute from "../app/api/appointments/[id]/manual-payments/route";
+import type * as CandidatesRoute from "../app/api/admin/payments/received/route";
+import type * as IntegrationAuth from "../src/lib/agent-integration-auth";
+import type * as AgentOperations from "../src/lib/agent-operations";
+import type * as ToolCatalog from "../src/lib/agent-tool-catalog";
+import type * as Database from "../src/db";
+import type * as PaymentCollectionMutation from "../../site/src/app/mobile/payment-collection-mutation";
+
 // App modules are CommonJS under the Next.js workspace. Use its actual module
 // boundary instead of relying on Node's version-dependent named-export guesses.
 const require = createRequire(import.meta.url);
 const { POST: command } =
-  require("../app/api/admin/agent-integrations/route") as typeof import("../app/api/admin/agent-integrations/route");
+  require("../app/api/admin/agent-integrations/route") as typeof IntegrationRoute;
 const { POST: payment } =
-  require("../app/api/appointments/[id]/manual-payments/route") as typeof import("../app/api/appointments/[id]/manual-payments/route");
+  require("../app/api/appointments/[id]/manual-payments/route") as typeof PaymentRoute;
 const { GET: candidates } =
-  require("../app/api/admin/payments/received/route") as typeof import("../app/api/admin/payments/received/route");
+  require("../app/api/admin/payments/received/route") as typeof CandidatesRoute;
 const { authenticateIntegration } =
-  require("../src/lib/agent-integration-auth") as typeof import("../src/lib/agent-integration-auth");
+  require("../src/lib/agent-integration-auth") as typeof IntegrationAuth;
 const { executeAgentOperation, runCatalogTool } =
-  require("../src/lib/agent-operations") as typeof import("../src/lib/agent-operations");
+  require("../src/lib/agent-operations") as typeof AgentOperations;
 const { ToolInputSchema } =
-  require("../src/lib/agent-tool-catalog") as typeof import("../src/lib/agent-tool-catalog");
+  require("../src/lib/agent-tool-catalog") as typeof ToolCatalog;
 const { closeDbForWorkerShutdown } =
-  require("../src/db") as typeof import("../src/db");
+  require("../src/db") as typeof Database;
 const { parseManualPaymentMutationResult } =
-  require("../../site/src/app/mobile/payment-collection-mutation") as typeof import("../../site/src/app/mobile/payment-collection-mutation");
+  require("../../site/src/app/mobile/payment-collection-mutation") as typeof PaymentCollectionMutation;
 
 const url = new URL(process.env["DATABASE_URL"] ?? "");
 assert(
