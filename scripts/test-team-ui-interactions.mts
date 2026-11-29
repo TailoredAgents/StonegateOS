@@ -215,6 +215,41 @@ try {
       assert.equal(response.body.ok, false);
       assert(response.body.fieldErrors.city);
     });
+    await check("access-keeps-edits-before-hydration", async (p) => {
+      let release!: () => void;
+      const scriptsReady = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      await p.route("**/_next/**/*.js", async (route) => {
+        await scriptsReady;
+        await route.continue();
+      });
+      const navigation = p.goto(siteBase + "/team/admin/access", {
+        waitUntil: "domcontentloaded",
+        timeout: 90000,
+      });
+      const field = p.locator('#members input[name="name"]').first();
+      try {
+        await field.waitFor({ state: "visible", timeout: 60000 });
+        await field.fill("Edited before hydration");
+      } finally {
+        release();
+      }
+      await navigation;
+      await expect(field).toHaveValue("Edited before hydration");
+      await expect(p.getByRole("tab", { name: /Members/ })).toContainText(
+        "unsaved",
+      );
+      await p
+        .locator("aside")
+        .getByRole("button", { name: "Contacts", exact: true })
+        .click();
+      await expect(warning(p)).toBeVisible();
+      await warning(p)
+        .getByRole("button", { name: "Keep editing", exact: true })
+        .click();
+      await expect(field).toHaveValue("Edited before hydration");
+    });
     await check("access-sidebar-and-undo", async (p) => {
       await go(p, "/team/admin/access");
       const f = p.locator('#members input[name="name"]').first();

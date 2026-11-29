@@ -132,7 +132,7 @@ it("requires review before merging company associations or calling restrictions"
     .values({
       contactId: ids.sourceContactId,
       phoneE164: "+12025550101",
-      reason: "do_not_call",
+      reason: "dnc",
       source: "fixture",
     });
   const preview = await getMergePreview(ids);

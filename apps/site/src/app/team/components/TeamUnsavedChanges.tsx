@@ -23,6 +23,13 @@ function values(form: HTMLFormElement): string {
     ),
   );
 }
+function defaultValues(form: HTMLFormElement): string {
+  // A user can type into server-rendered inputs before React hydrates. Read
+  // the rendered defaults, not those early edits, as the initial baseline.
+  const copy = form.cloneNode(true) as HTMLFormElement;
+  HTMLFormElement.prototype.reset.call(copy);
+  return values(copy);
+}
 const readers = new Map<HTMLElement, () => HTMLFormElement[]>();
 const draftReaders = new Map<symbol, () => boolean>();
 function changedForms(): HTMLFormElement[] {
@@ -61,20 +68,23 @@ export function useTeamDirtyForms<T extends HTMLElement>(
     const changed: HTMLFormElement[] = [];
     for (const form of forms) {
       const current = values(form);
-      if (!baselines.current.has(form)) baselines.current.set(form, current);
-      else if (baselines.current.get(form) !== current) changed.push(form);
+      if (!baselines.current.has(form))
+        baselines.current.set(form, defaultValues(form));
+      if (baselines.current.get(form) !== current) changed.push(form);
     }
     return enabled ? changed : [];
   }, [ref, enabled]);
   const recheck = React.useCallback(() => setDirty(scan().length > 0), [scan]);
   const rebase = React.useCallback(() => {
     baselines.current.clear();
+    for (const form of Array.from(ref.current?.querySelectorAll("form") ?? []))
+      baselines.current.set(form, values(form));
     recheck();
-  }, [recheck]);
+  }, [ref, recheck]);
   React.useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    rebase();
+    recheck();
     readers.set(root, scan);
     let timer: ReturnType<typeof setTimeout>;
     const schedule = () => {
@@ -98,7 +108,7 @@ export function useTeamDirtyForms<T extends HTMLElement>(
       for (const event of ["input", "change", "click", "reset"])
         root.removeEventListener(event, schedule);
     };
-  }, [ref, rebase, recheck, scan]);
+  }, [ref, recheck, scan]);
   return { dirty, recheck, rebase };
 }
 
