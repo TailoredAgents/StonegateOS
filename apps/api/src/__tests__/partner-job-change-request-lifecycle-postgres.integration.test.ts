@@ -5,6 +5,7 @@ import {
   auditLogs,
   closeDbForTests,
   contacts,
+  contactContexts,
   getDb,
   partnerAccountMemberships,
   partnerAccountServiceAgreements,
@@ -645,6 +646,9 @@ async function deleteFixture(fixture: Fixture): Promise<void> {
         updatedAt: new Date(),
       })
       .where(eq(contacts.id, fixture.contactId));
+    await tx
+      .delete(contactContexts)
+      .where(eq(contactContexts.partnerAccountId, fixture.accountId));
     await tx
       .delete(partnerAccounts)
       .where(eq(partnerAccounts.id, fixture.accountId));

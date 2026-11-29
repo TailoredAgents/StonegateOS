@@ -963,6 +963,10 @@ async function getMergePreviewUsing(
     throw new MergeQueueError("same_contact", 422);
   }
 
+  // Keep the outer contact qualified inside correlated subqueries. Drizzle
+  // otherwise removes the table name from columns in a single-table select.
+  const outerContactId = sql`${sql.identifier("contacts")}.${sql.identifier("id")}`;
+
   const rows = await db
     .select({
       id: contacts.id,
@@ -987,106 +991,106 @@ async function getMergePreviewUsing(
       createdAt: contacts.createdAt,
       updatedAt: contacts.updatedAt,
       properties: sql<number>`(
-        select count(*)::int from contact_properties p where p.contact_id = ${contacts.id}
+        select count(*)::int from contact_properties p where p.contact_id = ${outerContactId}
       )`.mapWith(Number),
       leads: sql<number>`(
-        select count(*)::int from leads l where l.contact_id = ${contacts.id}
+        select count(*)::int from leads l where l.contact_id = ${outerContactId}
       )`.mapWith(Number),
       opportunities: sql<number>`(
-        select count(*)::int from sales_opportunities o where o.contact_id = ${contacts.id}
+        select count(*)::int from sales_opportunities o where o.contact_id = ${outerContactId}
       )`.mapWith(Number),
       threads: sql<number>`(
-        select count(*)::int from conversation_threads t where t.contact_id = ${contacts.id}
+        select count(*)::int from conversation_threads t where t.contact_id = ${outerContactId}
       )`.mapWith(Number),
       messages: sql<number>`(
         select count(*)::int
         from conversation_messages m
         join conversation_threads t on t.id = m.thread_id
-        where t.contact_id = ${contacts.id}
+        where t.contact_id = ${outerContactId}
       )`.mapWith(Number),
       participants: sql<number>`(
-        select count(*)::int from conversation_participants p where p.contact_id = ${contacts.id}
+        select count(*)::int from conversation_participants p where p.contact_id = ${outerContactId}
       )`.mapWith(Number),
       tasks: sql<number>`(
-        select count(*)::int from crm_tasks t where t.contact_id = ${contacts.id}
+        select count(*)::int from crm_tasks t where t.contact_id = ${outerContactId}
       )`.mapWith(Number),
       appointments: sql<number>`(
-        select count(*)::int from appointments a where a.contact_id = ${contacts.id}
+        select count(*)::int from appointments a where a.contact_id = ${outerContactId}
       )`.mapWith(Number),
       quotes: sql<number>`(
-        select count(*)::int from quotes q where q.contact_id = ${contacts.id}
+        select count(*)::int from quotes q where q.contact_id = ${outerContactId}
       )`.mapWith(Number),
       payments: sql<number>`(
         select count(*)::int
         from payments pay
         join appointments a on a.id = pay.appointment_id
-        where a.contact_id = ${contacts.id}
+        where a.contact_id = ${outerContactId}
       )`.mapWith(Number),
       pipeline: sql<number>`(
-        select count(*)::int from crm_pipeline p where p.contact_id = ${contacts.id}
+        select count(*)::int from crm_pipeline p where p.contact_id = ${outerContactId}
       )`.mapWith(Number),
       partnerUsers: sql<number>`(
-        select count(*)::int from partner_users p where p.org_contact_id = ${contacts.id}
+        select count(*)::int from partner_users p where p.org_contact_id = ${outerContactId}
       )`.mapWith(Number),
       partnerRateCards: sql<number>`(
-        select count(*)::int from partner_rate_cards p where p.org_contact_id = ${contacts.id}
+        select count(*)::int from partner_rate_cards p where p.org_contact_id = ${outerContactId}
       )`.mapWith(Number),
       partnerBookings: sql<number>`(
-        select count(*)::int from partner_bookings p where p.org_contact_id = ${contacts.id}
+        select count(*)::int from partner_bookings p where p.org_contact_id = ${outerContactId}
       )`.mapWith(Number),
       agentMemories: sql<number>`(
-        select count(*)::int from sales_agent_memories m where m.contact_id = ${contacts.id}
+        select count(*)::int from sales_agent_memories m where m.contact_id = ${outerContactId}
       )`.mapWith(Number),
       agentNextActions: sql<number>`(
-        select count(*)::int from sales_agent_next_actions a where a.contact_id = ${contacts.id}
+        select count(*)::int from sales_agent_next_actions a where a.contact_id = ${outerContactId}
       )`.mapWith(Number),
       mediaAnalyses: sql<number>`(
-        select count(*)::int from media_job_analyses a where a.contact_id = ${contacts.id}
+        select count(*)::int from media_job_analyses a where a.contact_id = ${outerContactId}
       )`.mapWith(Number),
       automationSessions: sql<number>`(
-        select count(*)::int from facebook_sales_autopilot_sessions s where s.contact_id = ${contacts.id}
+        select count(*)::int from facebook_sales_autopilot_sessions s where s.contact_id = ${outerContactId}
       )`.mapWith(Number),
       automationActions: sql<number>`(
-        select count(*)::int from facebook_sales_autopilot_actions a where a.contact_id = ${contacts.id}
+        select count(*)::int from facebook_sales_autopilot_actions a where a.contact_id = ${outerContactId}
       )`.mapWith(Number),
       callRecords: sql<number>`(
-        select count(*)::int from call_records c where c.contact_id = ${contacts.id}
+        select count(*)::int from call_records c where c.contact_id = ${outerContactId}
       )`.mapWith(Number),
       mediaAssets: sql<number>`(
-        select count(*)::int from media_assets m where m.contact_id = ${contacts.id}
+        select count(*)::int from media_assets m where m.contact_id = ${outerContactId}
       )`.mapWith(Number),
       appointmentHolds: sql<number>`(
-        select count(*)::int from appointment_holds h where h.contact_id = ${contacts.id}
+        select count(*)::int from appointment_holds h where h.contact_id = ${outerContactId}
       )`.mapWith(Number),
       etaDrafts: sql<number>`(
-        select count(*)::int from eta_message_drafts d where d.contact_id = ${contacts.id}
+        select count(*)::int from eta_message_drafts d where d.contact_id = ${outerContactId}
       )`.mapWith(Number),
       instantQuotes: sql<number>`(
-        select count(*)::int from instant_quotes q where q.contact_id = ${contacts.id}
+        select count(*)::int from instant_quotes q where q.contact_id = ${outerContactId}
       )`.mapWith(Number),
       inboxAcknowledgements: sql<number>`(
-        select count(*)::int from team_inbox_new_lead_acknowledgements a where a.contact_id = ${contacts.id}
+        select count(*)::int from team_inbox_new_lead_acknowledgements a where a.contact_id = ${outerContactId}
       )`.mapWith(Number),
       externalDispatches: sql<number>`(
-        select count(*)::int from external_message_dispatches d where d.contact_id = ${contacts.id}
+        select count(*)::int from external_message_dispatches d where d.contact_id = ${outerContactId}
       )`.mapWith(Number),
       manualCallEvidence: sql<number>`(
-        select count(*)::int from team_call_operations c where c.contact_id = ${contacts.id}
+        select count(*)::int from team_call_operations c where c.contact_id = ${outerContactId}
       )`.mapWith(Number),
       salesCallEvidence: sql<number>`(
-        select count(*)::int from sales_escalation_call_operations c where c.contact_id = ${contacts.id}
+        select count(*)::int from sales_escalation_call_operations c where c.contact_id = ${outerContactId}
       )`.mapWith(Number),
       staffNotificationEvidence: sql<number>`(
-        select count(*)::int from staff_notification_operations n where n.contact_id = ${contacts.id}
+        select count(*)::int from staff_notification_operations n where n.contact_id = ${outerContactId}
       )`.mapWith(Number),
       pendingOutboxOperations: sql<number>`(
         select count(*)::int from outbox_events o
         where o.processed_at is null and o.quarantined_at is null
-          and o.payload->>'contactId' = ${contacts.id}::text
+          and o.payload->>'contactId' = ${outerContactId}::text
       )`.mapWith(Number),
       mergeSuggestionCount: sql<number>`(
         select count(*)::int from merge_suggestions s
-        where s.source_contact_id = ${contacts.id} or s.target_contact_id = ${contacts.id}
+        where s.source_contact_id = ${outerContactId} or s.target_contact_id = ${outerContactId}
       )`.mapWith(Number),
     })
     .from(contacts)

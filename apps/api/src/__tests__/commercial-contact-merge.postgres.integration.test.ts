@@ -25,13 +25,11 @@ async function pair() {
         id: sourceContactId,
         firstName: "Merge fixture",
         lastName: "Source",
-        phone: "2025550101",
       },
       {
         id: targetContactId,
         firstName: "Merge fixture",
         lastName: "Target",
-        phone: "2025550102",
       },
     ]);
   return { sourceContactId, targetContactId };
