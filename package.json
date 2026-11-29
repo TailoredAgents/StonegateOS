@@ -81,7 +81,7 @@
     "quote-v2:engagement-retention": "tsx apps/api/scripts/quote-v2-engagement-retention.ts --execute",
     "expense-receipt:benchmark": "tsx apps/api/scripts/expense-receipt-benchmark.ts",
     "outbox:worker": "tsx scripts/outbox-worker.ts",
-    "outbox:worker:prod": "cross-env NODE_ENV=production tsx scripts/outbox-worker.ts",
+    "outbox:worker:prod": "node infra/render/await-team-api.mjs && cross-env NODE_ENV=production tsx scripts/outbox-worker.ts",
     "discord:agent": "tsx scripts/discord-agent-bot.ts",
     "discord:agent:prod": "cross-env NODE_ENV=production tsx scripts/discord-agent-bot.ts",
     "smoke": "tsx scripts/smoke.ts",

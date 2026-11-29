@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 
-/** The Site may deploy once the API has the additive Team UI contract. */
+/** Dependent services wait until the API has the additive Team UI contract. */
 export async function awaitTeamApi({
   url,
   fetchImpl = fetch,
@@ -25,7 +25,7 @@ export async function awaitTeamApi({
     if (attempt + 1 < attempts) await delay(pauseMs);
   }
   throw new Error(
-    "The API has not released the required Team UI contract. The existing Site remains live; check the API deployment before retrying.",
+    "The API has not released the required Team UI contract. Dependent services must wait; check the API deployment before retrying.",
   );
 }
 
@@ -36,12 +36,12 @@ if (
 ) {
   const url = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.API_BASE_URL;
   if (!url)
-    throw new Error("The Site needs its API base URL before deployment.");
+    throw new Error("An API base URL is required before deployment.");
   console.log(
     "[team-release] Waiting for the API's compatible Team UI release.",
   );
   await awaitTeamApi({ url });
   console.log(
-    "[team-release] API compatibility verified; Site build can be released.",
+    "[team-release] API compatibility verified; dependent service can proceed.",
   );
 }

@@ -36,7 +36,7 @@ test("fails the Site release when the API never becomes compatible", async () =>
         });
       },
     }),
-    /existing Site remains live/,
+    /Dependent services must wait/,
   );
   assert.equal(requests, 2);
 });
