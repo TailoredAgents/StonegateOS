@@ -90,8 +90,17 @@ describe("quote V2 encrypted delivery payload", () => {
         versionId,
       }),
     ).toThrow();
+    expect(() =>
+      decryptQuoteDeliveryProviderPayload({
+        ...encrypted,
+        deliveryId,
+        versionId: "55555555-5555-4555-8555-555555555555",
+      }),
+    ).toThrow();
     const parts = encrypted.encryptedProviderPayload.split(".");
-    parts[3] = `${parts[3]?.slice(0, -1)}A`;
+    const ciphertext = Buffer.from(parts[3]!, "base64url");
+    ciphertext[0] = ciphertext[0]! ^ 1;
+    parts[3] = ciphertext.toString("base64url");
     expect(() =>
       decryptQuoteDeliveryProviderPayload({
         encryptedProviderPayload: parts.join("."),
