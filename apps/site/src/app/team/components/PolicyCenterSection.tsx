@@ -201,7 +201,7 @@ function PolicyCardShell({
       updatedAtLabel={formatUpdatedAt(setting?.updatedAt ?? null)}
       editorLabel={
         metadataUnavailable
-          ? "Not exposed by this endpoint"
+          ? "Editor information unavailable"
           : formatPolicyEditor(
               setting?.updatedBy,
               currentMemberId,

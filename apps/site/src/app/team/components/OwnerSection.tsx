@@ -519,8 +519,8 @@ function OwnerSourceStatus({
             ))}
           </ul>
           <p className="mt-2 text-xs">
-            Snapshot time is when Owner HQ fetched the local system of record;
-            upstream-provider freshness is shown separately when available.
+            Snapshot time shows when this page loaded the saved data. Update
+            times for connected services are shown separately when available.
           </p>
           {unavailable.length > 0 ? (
             <div className="mt-2" role="alert">

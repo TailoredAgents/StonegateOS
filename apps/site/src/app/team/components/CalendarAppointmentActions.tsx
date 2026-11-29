@@ -787,7 +787,7 @@ export function CalendarAppointmentActions({
                         "no_show",
                         "Appointment marked no-show.",
                         "Unable to mark no-show",
-                        "Mark this appointment as a no-show? This changes downstream scheduling and reporting.",
+                  "Mark this appointment as a no-show? This affects scheduling and reports.",
                       );
                     }}
                   >

@@ -741,8 +741,8 @@ export async function WebAnalyticsSection(props: {
         <article id="errors" className={TEAM_CARD_PADDED}>
           <h3 className="text-lg font-semibold text-slate-900">Errors</h3>
           <p className="mt-1 text-sm text-slate-600">
-            Failure events grouped by safe event key and public path. Request
-            payload contents are not stored.
+            Errors are grouped by type and website page. Details submitted by
+            visitors are not stored in this report.
           </p>
           <DataStatus
             resource={errorsResult}

@@ -366,7 +366,7 @@ export function PolicyCard({
         <footer className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-700">
           <div className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-950/60">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              Downstream effect preview
+              What this setting affects
             </p>
             <p className="mt-1 text-xs text-slate-700 dark:text-slate-200">
               A successful save can change:{" "}
@@ -382,7 +382,7 @@ export function PolicyCard({
               </dt>
               <dd>
                 {metadataUnavailable
-                  ? "Not exposed by this endpoint"
+                  ? "Save time unavailable"
                   : updatedAtLabel}
               </dd>
             </div>

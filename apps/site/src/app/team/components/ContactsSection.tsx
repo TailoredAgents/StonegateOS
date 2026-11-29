@@ -55,7 +55,7 @@ function contactsLoadFailureCopy(failure: ContactsLoadFailure): {
       return {
         title: "Contacts service was not found",
         message:
-          "The contacts endpoint is unavailable in this deployment. This is not an empty list.",
+          "Contacts could not be loaded. Your saved contacts are not shown.",
       };
     case "server-error":
       return {
