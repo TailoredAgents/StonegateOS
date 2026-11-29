@@ -1,0 +1,110 @@
+   ▲ Next.js 15.5.24
+   - Local:        http://127.0.0.1:50549
+   - Network:      http://127.0.0.1:50549
+   - Experiments (use with caution):
+     · serverActions
+     · middlewareClientMaxBodySize: "20mb"
+
+ ✓ Starting...
+Contentlayer config change detected. Updating type definitions and data...
+ ✓ Ready in 1424ms
+Generated 23 documents in .contentlayer
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of /Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/@contentlayer+core@0.3.4_esbuild@0.25.10/node_modules/@contentlayer/core/dist/generation/generate-dotpkg.js for build dependencies failed at 'import(filePathJoin(generatedPkgPath, 'generated', 'index.mjs'))'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+ ✓ Compiled /middleware in 252ms (168 modules)
+ ○ Compiling /team/[...workspace] ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 13 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled /team/[...workspace] in 5.6s (1883 modules)
+ GET /team/marketing/seo 200 in 6504ms
+ GET /team/contacts 200 in 7422ms
+ POST /team/contacts 200 in 114ms
+ POST /team/marketing/seo 200 in 116ms
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of /Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/@contentlayer+core@0.3.4_esbuild@0.25.10/node_modules/@contentlayer/core/dist/generation/generate-dotpkg.js for build dependencies failed at 'import(filePathJoin(generatedPkgPath, 'generated', 'index.mjs'))'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+ GET /team/calendar?cal=2026-11-28 200 in 148ms
+ POST /team/calendar?cal=2026-11-28 200 in 46ms
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of /Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/@contentlayer+core@0.3.4_esbuild@0.25.10/node_modules/@contentlayer/core/dist/generation/generate-dotpkg.js for build dependencies failed at 'import(filePathJoin(generatedPkgPath, 'generated', 'index.mjs'))'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+ GET /team/tools/agent 200 in 106ms
+ GET /team/calendar?cal=2026-11-28&calView=month 200 in 195ms
+ GET /team/calendar?cal=2026-11-28&calView=day 200 in 88ms
+ POST /team/tools/agent 200 in 62ms
+ GET /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 356ms
+ POST /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 28ms
+ ○ Compiling /api/team/inbox/threads/[threadId]/suggest ...
+ ✓ Compiled /api/team/inbox/threads/[threadId]/suggest in 1471ms (1880 modules)
+ GET /api/team/inbox/timeline?contactId=00000000-0000-4000-8000-000000000002&segment=residential&snapshot=1 200 in 1642ms
+ GET /api/team/inbox/threads?segment=residential&limit=50&snapshot=1&queue=all 200 in 1643ms
+ GET /api/team/contacts/sales-agent-next-action?contactId=00000000-0000-4000-8000-000000000002 200 in 1645ms
+ POST /api/team/inbox/threads/00000000-0000-4000-8000-000000000100/suggest 200 in 1966ms
+ GET /team/tools/simulator 200 in 1568ms
+ GET /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 186ms
+ POST /team/tools/simulator 200 in 75ms
+ ○ Compiling /api/team/contacts ...
+ ✓ Compiled /api/team/contacts in 657ms (1885 modules)
+ GET /api/team/contacts?limit=12 200 in 654ms
+ GET /api/team/contacts/workspace?contactId=00000000-0000-4000-8000-000000000002 200 in 747ms
+ GET /team/inbox?threadId=00000000-0000-4000-8000-000000000101 200 in 829ms
+ GET /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 381ms
+ POST /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 93ms
+ GET /api/team/contacts/sales-agent-next-action?contactId=00000000-0000-4000-8000-000000000002 200 in 64ms
+ GET /api/team/inbox/timeline?contactId=00000000-0000-4000-8000-000000000002&segment=residential&snapshot=1 200 in 106ms
+ GET /api/team/inbox/threads?segment=residential&limit=50&snapshot=1&queue=all 200 in 110ms
+ POST /api/team/inbox/threads/00000000-0000-4000-8000-000000000100/suggest 200 in 107ms
+ POST /team/inbox?threadId=00000000-0000-4000-8000-000000000101 200 in 119ms
+ GET /api/team/contacts/sales-agent-next-action?contactId=00000000-0000-4000-8000-000000000002 200 in 56ms
+ GET /api/team/inbox/timeline?contactId=00000000-0000-4000-8000-000000000002&segment=residential&snapshot=1 200 in 86ms
+ GET /api/team/inbox/threads?segment=residential&limit=50&snapshot=1&queue=all 200 in 87ms
+ POST /api/team/inbox/threads/00000000-0000-4000-8000-000000000101/suggest 200 in 80ms
+ GET /team/sales/outbound 200 in 114ms
+ GET /api/team/contacts/workspace?contactId=00000000-0000-4000-8000-000000000002 200 in 36ms
+ POST /team/sales/outbound 200 in 28ms
+ ✓ Compiled /api/team/calling/[...path] in 318ms (1888 modules)
+ GET /api/team/calling/outbound/calls?filter=due&assigneeId=00000000-0000-4000-8000-000000000001&offset=0 501 in 842ms
+ GET /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 513ms
+ POST /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 63ms
+ GET /api/team/contacts/sales-agent-next-action?contactId=00000000-0000-4000-8000-000000000002 200 in 67ms
+ GET /api/team/inbox/timeline?contactId=00000000-0000-4000-8000-000000000002&segment=residential&snapshot=1 200 in 106ms
+ GET /api/team/inbox/threads?segment=residential&limit=50&snapshot=1&queue=all 200 in 107ms
+ POST /api/team/inbox/threads/00000000-0000-4000-8000-000000000100/suggest 200 in 98ms
+ GET /api/team/contacts/workspace?contactId=00000000-0000-4000-8000-000000000002 200 in 32ms
+ GET /team/admin/policy 200 in 938ms
+ GET /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 364ms
+ POST /team/admin/policy 200 in 35ms
+ POST /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 55ms
+ GET /api/team/contacts/sales-agent-next-action?contactId=00000000-0000-4000-8000-000000000002 200 in 65ms
+ GET /api/team/inbox/timeline?contactId=00000000-0000-4000-8000-000000000002&segment=residential&snapshot=1 200 in 95ms
+ GET /api/team/inbox/threads?segment=residential&limit=50&snapshot=1&queue=all 200 in 97ms
+ POST /api/team/inbox/threads/00000000-0000-4000-8000-000000000100/suggest 200 in 91ms
+ GET /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 301ms
+ POST /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 91ms
+ GET /api/team/contacts/sales-agent-next-action?contactId=00000000-0000-4000-8000-000000000002 200 in 105ms
+ GET /api/team/inbox/timeline?contactId=00000000-0000-4000-8000-000000000002&segment=residential&snapshot=1 200 in 107ms
+ GET /api/team/inbox/threads?segment=residential&limit=50&snapshot=1&queue=all 200 in 108ms
+ POST /api/team/inbox/threads/00000000-0000-4000-8000-000000000100/suggest 200 in 118ms
+ GET /team/calendar?cal=2026-11-28 200 in 138ms
+ POST /team/calendar?cal=2026-11-28 200 in 47ms
+ GET /team/contacts 200 in 118ms
+ POST /team/contacts 200 in 31ms
+ GET /team/quotes/create 200 in 110ms
+ POST /team/quotes/create 200 in 29ms
+ GET /team/admin/access 200 in 430ms
+ POST /team/admin/access 200 in 88ms
+ GET /team/admin/policy 200 in 234ms
+ POST /team/admin/policy 200 in 33ms
+ GET /team/expenses 307 in 74ms
+ GET /team/expenses?expenseView=ledger 200 in 167ms
+ POST /team/expenses?expenseView=ledger 200 in 32ms
+ GET /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 211ms
+ POST /team/inbox?threadId=00000000-0000-4000-8000-000000000100 200 in 34ms
+ GET /api/team/contacts/sales-agent-next-action?contactId=00000000-0000-4000-8000-000000000002 200 in 73ms
+ POST /api/team/inbox/threads/00000000-0000-4000-8000-000000000100/suggest 200 in 93ms
+ GET /api/team/inbox/timeline?contactId=00000000-0000-4000-8000-000000000002&segment=residential&snapshot=1 200 in 94ms
+ GET /api/team/inbox/threads?segment=residential&limit=50&snapshot=1&queue=all 200 in 95ms
+ GET /team/contacts?q=no-such-customer 200 in 105ms
+ POST /team/contacts?q=no-such-customer 200 in 34ms
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 160ms
+ POST /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 44ms

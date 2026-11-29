@@ -1,3 +1,4 @@
+import { AccessWorkspace, AccessPanel } from "./AccessWorkspaceClient";
 import React from "react";
 import { randomUUID } from "node:crypto";
 import { TEAM_ASSIGNABLE_PERMISSION_CATALOG } from "@myst-os/sdk";
@@ -327,28 +328,8 @@ export async function AccessSection(): Promise<React.ReactElement> {
         </p>
       </header>
 
-      <nav
-        aria-label="Access views"
-        className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2"
-      >
-        {[
-          ["members", "Members"],
-          ["roles", "Roles"],
-          ["routing", "Routing"],
-          ["sessions", "Sessions"],
-        ].map(([id, label]) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            className="inline-flex min-h-[44px] items-center rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div
+      <AccessWorkspace>
+        <AccessPanel
           id="routing"
           className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-xl shadow-slate-200/50 backdrop-blur"
         >
@@ -399,9 +380,9 @@ export async function AccessSection(): Promise<React.ReactElement> {
               </SubmitButton>
             </fieldset>
           </form>
-        </div>
+        </AccessPanel>
 
-        <div
+        <AccessPanel
           id="roles"
           className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-xl shadow-slate-200/50 backdrop-blur"
         >
@@ -455,13 +436,18 @@ export async function AccessSection(): Promise<React.ReactElement> {
               </div>
             ))}
           </div>
-          <RoleCreateForm
-            disabled={Boolean(rolesError)}
-            idempotencyKey={`access-role-create:${randomUUID()}`}
-          />
-        </div>
+          <details className="mt-4 rounded-xl border border-[color:var(--team-border)] p-4">
+            <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-[color:var(--team-link)]">
+              Create role
+            </summary>
+            <RoleCreateForm
+              disabled={Boolean(rolesError)}
+              idempotencyKey={`access-role-create:${randomUUID()}`}
+            />
+          </details>
+        </AccessPanel>
 
-        <div
+        <AccessPanel
           id="members"
           className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-xl shadow-slate-200/50 backdrop-blur"
         >
@@ -539,9 +525,9 @@ export async function AccessSection(): Promise<React.ReactElement> {
                           </p>
                         ) : null}
                       </div>
-                      <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-500">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
                         <span className="font-medium text-slate-600">ID:</span>
-                        <code className="rounded bg-white/70 px-2 py-0.5">
+                        <code className="break-all rounded bg-white/70 px-2 py-0.5">
                           {member.id}
                         </code>
                         <CopyButton value={member.id} label="Copy" />
@@ -604,6 +590,7 @@ export async function AccessSection(): Promise<React.ReactElement> {
                       type="tel"
                       autoComplete="tel"
                       defaultValue={member.phone ?? ""}
+                      aria-label={`SMS phone for ${member.name}`}
                       placeholder="SMS phone (US), e.g. 6785551234"
                       className="w-full flex-1 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 sm:min-w-[240px]"
                     />
@@ -727,6 +714,7 @@ export async function AccessSection(): Promise<React.ReactElement> {
                     >
                       <input
                         name="confirm"
+                        aria-label={`Confirm deletion of ${member.name}`}
                         placeholder='Type "DELETE" to confirm'
                         className="w-full flex-1 rounded-full border border-red-200 bg-white px-3 py-2 text-xs text-slate-700 sm:min-w-[220px]"
                       />
@@ -812,9 +800,9 @@ export async function AccessSection(): Promise<React.ReactElement> {
               </SubmitButton>
             </fieldset>
           </form>
-        </div>
+        </AccessPanel>
 
-        <div
+        <AccessPanel
           id="sessions"
           className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-xl shadow-slate-200/50 backdrop-blur lg:col-span-2"
         >
@@ -1016,8 +1004,8 @@ export async function AccessSection(): Promise<React.ReactElement> {
               </div>
             </details>
           ) : null}
-        </div>
-      </div>
+        </AccessPanel>
+      </AccessWorkspace>
     </section>
   );
 }

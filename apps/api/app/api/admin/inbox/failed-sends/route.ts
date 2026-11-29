@@ -8,6 +8,7 @@ import {
   getDb,
   messageDeliveryEvents,
 } from "@/db";
+import { parseInboxSegment } from "@/lib/commercial-context";
 import { requirePermission } from "@/lib/permissions";
 import { genericInboxThreadScopeCondition } from "@/lib/inbox-staff-scope";
 import { isAdminRequest } from "../../../web/admin";
@@ -45,6 +46,10 @@ export async function GET(request: NextRequest): Promise<Response> {
     eq(conversationMessages.deliveryStatus, "failed"),
     eq(conversationMessages.direction, "outbound"),
     genericInboxThreadScopeCondition(),
+    eq(
+      conversationThreads.inboxSegment,
+      parseInboxSegment(searchParams.get("segment")),
+    ),
     sql`coalesce(${conversationMessages.metadata} ->> 'draft', 'false') <> 'true'`,
   );
   const [totalRow] = await db

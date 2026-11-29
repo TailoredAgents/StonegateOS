@@ -1,0 +1,5 @@
+
+> @myst-os/monorepo@0.1.0 test:team-ui-repairs /Users/jeffreyhacker/StonegateOS
+> tsx scripts/test-team-ui-repairs.mts
+
+{"passed":true,"checks":24,"browsers":["chromium","webkit"],"themes":["light","dark"],"widths":[320,375,390,768,1024,1440]}

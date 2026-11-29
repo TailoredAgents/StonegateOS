@@ -1,0 +1,42 @@
+[
+  {
+    browser: 'chromium',
+    case: 'policy-confirmed-save-clears-dirty',
+    passed: true
+  },
+  {
+    browser: 'chromium',
+    case: 'contact-json-confirmed-create',
+    passed: true
+  },
+  {
+    browser: 'chromium',
+    case: 'access-confirmed-save-clears-dirty',
+    passed: true
+  },
+  {
+    browser: 'chromium',
+    case: 'native-contact-redirect-compatible',
+    passed: true
+  },
+  {
+    browser: 'webkit',
+    case: 'policy-confirmed-save-clears-dirty',
+    passed: true
+  },
+  {
+    browser: 'webkit',
+    case: 'contact-json-confirmed-create',
+    passed: true
+  },
+  {
+    browser: 'webkit',
+    case: 'access-confirmed-save-clears-dirty',
+    passed: true
+  },
+  {
+    browser: 'webkit',
+    case: 'native-contact-redirect-compatible',
+    passed: true
+  }
+]

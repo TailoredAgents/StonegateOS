@@ -73,6 +73,8 @@ export default async function TeamPage({
 }: {
   requestedPath?: string;
   searchParams: Promise<{
+    segment?: string;
+    accountId?: string;
     tab?: string;
     q?: string;
     inbox_q?: string;
@@ -662,6 +664,9 @@ export default async function TeamPage({
   const surfaceContext: TeamSurfaceLoaderContext = {
     calendarSearchParams: params,
     inbox: {
+      segment: typeof params.segment === "string" ? params.segment : undefined,
+      accountId:
+        typeof params.accountId === "string" ? params.accountId : undefined,
       queue: inboxQueue,
       threadId: inboxThreadId,
       status: inboxStatus,

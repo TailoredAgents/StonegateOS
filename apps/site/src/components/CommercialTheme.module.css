@@ -1,22 +1,22 @@
 .theme {
-  --commercial-navy: #082f45;
-  --commercial-gold: #c29b47;
-  --commercial-green: #0b6b5b;
-  --color-primary-50: #f0f5f4;
-  --color-primary-100: #e7f0ed;
-  --color-primary-300: #b3c9c5;
-  --color-primary-400: #0b6b5b;
-  --color-primary-600: #164e63;
-  --color-primary-700: #082f45;
-  --color-primary-800: #082f45;
-  --color-primary-900: #062b40;
-  --color-accent-500: #0b6b5b;
-  --color-sand-100: #fffdf7;
-  --shadow-soft: 0 5px 14px rgb(8 47 69 / 8%);
-  --shadow-float: 0 8px 18px rgb(8 47 69 / 12%);
+  --commercial-navy: #143c3a;
+  --commercial-gold: #b99a5d;
+  --commercial-green: #285c50;
+  --color-primary-50: #eef4f1;
+  --color-primary-100: #e0ece6;
+  --color-primary-300: #a0beb1;
+  --color-primary-400: #285c50;
+  --color-primary-600: #285c50;
+  --color-primary-700: #143c3a;
+  --color-primary-800: #143c3a;
+  --color-primary-900: #102e2c;
+  --color-accent-500: #285c50;
+  --color-sand-100: #f8f6ef;
+  --shadow-soft: 0 5px 14px rgb(20 60 58 / 8%);
+  --shadow-float: 0 8px 18px rgb(20 60 58 / 12%);
   min-height: 100vh;
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6rem);
-  background: #fff;
+  background: #f8f6ef;
 }
 
 @media (min-width: 768px) {
@@ -26,8 +26,8 @@
 }
 
 .hero.hero {
-  background: #fff;
-  border-bottom-color: rgb(194 155 71 / 35%);
+  background: #f8f6ef;
+  border-bottom-color: rgb(185 154 93 / 35%);
 }
 
 .divider {
@@ -55,9 +55,9 @@
 }
 
 .serviceCard.serviceCard {
-  border-color: rgb(194 155 71 / 48%);
+  border-color: rgb(185 154 93 / 48%);
   border-radius: 16px;
-  box-shadow: 0 3px 12px rgb(8 47 69 / 3%);
+  box-shadow: 0 3px 12px rgb(20 60 58 / 3%);
 }
 
 .serviceIcon.serviceIcon {
@@ -67,12 +67,12 @@
 }
 
 .clientSection.clientSection {
-  background: #f5f8f6;
-  border-color: rgb(194 155 71 / 35%);
+  background: #eef2ea;
+  border-color: rgb(185 154 93 / 35%);
 }
 
 .clientItem.clientItem {
-  border-color: rgb(194 155 71 / 65%);
+  border-color: rgb(185 154 93 / 65%);
 }
 
 .call.call {
@@ -82,17 +82,17 @@
 }
 
 .call.call:hover {
-  background: #164e63;
-  border-color: #164e63;
+  background: #285c50;
+  border-color: #285c50;
 }
 
 .call.call:active {
-  background: #062b40;
+  background: #102e2c;
 }
 
 .text.text {
   color: var(--commercial-navy);
-  background: #fffdf7;
+  background: #f8f6ef;
   border: 1px solid var(--commercial-gold);
 }
 
@@ -118,16 +118,16 @@
 }
 
 .header.header {
-  background: rgb(255 255 255 / 97%);
-  border-bottom-color: rgb(194 155 71 / 40%);
+  background: rgb(248 246 239 / 97%);
+  border-bottom-color: rgb(185 154 93 / 40%);
 }
 
 .footer.footer {
-  border-color: rgb(194 155 71 / 40%);
-  background: #fff;
+  border-color: rgb(185 154 93 / 40%);
+  background: #f8f6ef;
 }
 
 .sticky.sticky {
-  background: #fff;
+  background: #f8f6ef;
   border-top: 2px solid var(--commercial-gold);
 }

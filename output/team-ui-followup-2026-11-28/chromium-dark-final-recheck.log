@@ -1,0 +1,4 @@
+CHECK /team/admin/access
+RESULT {"route":"/team/admin/access","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}
+CHECK /team/admin/policy
+RESULT {"route":"/team/admin/policy","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}

@@ -20,6 +20,8 @@ for (const [name, fields] of Object.entries({
     "contactId",
     "portalVisible",
     "partnerBookingId",
+    "partnerAccountId",
+    "inboxSegment",
     "staffScope",
   ],
   conversationMessages: [
@@ -346,6 +348,8 @@ beforeEach(() => {
     contactId: "44444444-4444-4444-8444-444444444444",
     portalVisible: false,
     partnerBookingId: null,
+    partnerAccountId:null,
+    inboxSegment:"residential",
     staffScope: "general",
   });
   mockStore.contacts!.push({

@@ -1,3 +1,4 @@
+import { getVerifiedRequestActor } from "@/lib/verified-actor-context";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { and, asc, desc, eq, gt, inArray, lt, lte, or, sql } from "drizzle-orm";
@@ -158,6 +159,12 @@ export async function GET(
   const [threadRow] = await db
     .select({
       id: conversationThreads.id,
+      inboxSegment: conversationThreads.inboxSegment,
+      conversationKind: conversationThreads.conversationKind,
+      companyName: sql<
+        string | null
+      >`(select a.name from partner_accounts a where a.id=${conversationThreads.partnerAccountId})`,
+      personalFollowUp: sql<boolean>`exists(select 1 from company_follow_ups f where f.account_id=${conversationThreads.partnerAccountId} and f.member_id=${getVerifiedRequestActor(request)?.id ?? null}::uuid)`,
       partnerAccountId: conversationThreads.partnerAccountId,
       partnerBookingId: conversationThreads.partnerBookingId,
       portalVisible: conversationThreads.portalVisible,
@@ -174,9 +181,14 @@ export async function GET(
       closedReason: conversationThreads.closedReason,
       closedAt: conversationThreads.closedAt,
       contactId: conversationThreads.contactId,
-      leadId: conversationThreads.leadId,
-      propertyId: conversationThreads.propertyId,
+      leadId: sql<
+        string | null
+      >`case when ${conversationThreads.inboxSegment}='residential' then ${conversationThreads.leadId} else null end`,
+      propertyId: sql<
+        string | null
+      >`case when ${conversationThreads.inboxSegment}='residential' or ${conversationThreads.conversationKind}='portal_job' then ${conversationThreads.propertyId} else null end`,
       assignedTo: conversationThreads.assignedTo,
+      contactIsGeneral: sql<boolean>`exists(select 1 from contact_contexts cc where cc.contact_id=${conversationThreads.contactId} and cc.partner_account_id=${conversationThreads.partnerAccountId} and cc.is_general_contact)`,
       contactFirstName: contacts.firstName,
       contactLastName: contacts.lastName,
       contactEmail: contacts.email,
@@ -213,11 +225,15 @@ export async function GET(
         eq(conversationThreads.id, threadId),
         genericInboxThreadScopeCondition(),
         parsedScope.scope === "outbound"
-          ? activeOutboundProspectCondition({
-              campaign,
-              segment,
-              memberId: outboundMemberId,
-            })
+          ? and(
+              activeOutboundProspectCondition({
+                campaign,
+                segment,
+                memberId: outboundMemberId,
+              }),
+              eq(conversationThreads.inboxSegment, "partners"),
+              eq(conversationThreads.partnerAccountId, partnerAccounts.id),
+            )
           : undefined,
       ),
     )
@@ -521,10 +537,12 @@ export async function GET(
     };
   });
 
-  const contactName = [threadRow.contactFirstName, threadRow.contactLastName]
-    .filter(Boolean)
-    .join(" ")
-    .trim();
+  const contactName = threadRow.contactIsGeneral
+    ? "General contact"
+    : [threadRow.contactFirstName, threadRow.contactLastName]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
   const rawLastInbound = threadRow.lastInboundAt as unknown;
   const lastInboundIso =
     rawLastInbound instanceof Date
@@ -538,6 +556,11 @@ export async function GET(
       ok: true,
       thread: {
         id: threadRow.id,
+        inboxSegment: threadRow.inboxSegment,
+        conversationKind: threadRow.conversationKind,
+        partnerAccountId: threadRow.partnerAccountId,
+        companyName: threadRow.companyName,
+        personalFollowUp: threadRow.personalFollowUp,
         partnerJob:
           threadRow.portalVisible &&
           threadRow.partnerAccountId &&

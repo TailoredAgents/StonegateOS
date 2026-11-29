@@ -1,0 +1,68 @@
+[
+  {
+    "label": "access-form-roundtrip",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": []
+  },
+  {
+    "label": "sidebar-reachable",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": []
+  },
+  {
+    "label": "no-matching-contacts",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": []
+  },
+  {
+    "label": "empty-contacts",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": []
+  },
+  {
+    "label": "long-contact-320",
+    "width": 320,
+    "docWidth": 320,
+    "violations": []
+  },
+  {
+    "label": "long-contact-1024",
+    "width": 1024,
+    "docWidth": 1024,
+    "violations": []
+  },
+  {
+    "label": "long-contact-1440",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": []
+  },
+  {
+    "label": "calls-error-light",
+    "width": 320,
+    "docWidth": 320,
+    "violations": []
+  },
+  {
+    "label": "calls-recovered-light",
+    "width": 320,
+    "docWidth": 320,
+    "violations": []
+  },
+  {
+    "label": "calls-error-dark",
+    "width": 320,
+    "docWidth": 320,
+    "violations": []
+  },
+  {
+    "label": "calls-recovered-dark",
+    "width": 320,
+    "docWidth": 320,
+    "violations": []
+  }
+]

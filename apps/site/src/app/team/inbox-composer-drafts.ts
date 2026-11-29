@@ -6,6 +6,8 @@ import {
 } from "./inbox-composer-types";
 
 export type InboxDraftScope = {
+  segment?: string;
+  accountId?: string | null;
   employeeId: string;
   threadId: string | null;
   contactId: string | null;
@@ -22,6 +24,8 @@ export type InboxComposerDraft = InboxDraftValues & {
   pending?: { prepared: InboxPreparedMessage; submitted: InboxDraftValues };
 };
 export type InboxDraftInsertion = {
+  segment?: string;
+  accountId?: string | null;
   employeeId?: string;
   contactId: string | null;
   threadId?: string | null;
@@ -45,6 +49,8 @@ export function inboxDraftKey(scope: InboxDraftScope): string {
     PREFIX +
     [
       scope.employeeId,
+      scope.segment ?? "residential",
+      scope.accountId ?? "",
       scope.threadId
         ? `thread:${scope.threadId}`
         : `contact:${scope.contactId ?? "none"}`,
@@ -135,6 +141,38 @@ export function readInboxComposerDraft(
 ): InboxComposerDraft | null {
   const key = effectiveKey(scope);
   let draft = readKey(key);
+  if (
+    !draft &&
+    (scope.threadId || (scope.segment ?? "residential") === "residential")
+  ) {
+    // Preserve text from the previous exact thread key, but never replay an old prepared send.
+    const legacyKey =
+      PREFIX +
+      [
+        scope.employeeId,
+        scope.threadId
+          ? `thread:${scope.threadId}`
+          : `contact:${scope.contactId ?? "none"}`,
+        scope.channel,
+        scope.audience,
+      ]
+        .map(encodeURIComponent)
+        .join(":");
+    const legacy = readKey(legacyKey);
+    if (legacy) {
+      draft = {
+        body: legacy.body,
+        subject: legacy.subject,
+        fileNames: legacy.fileNames,
+        updatedAt: legacy.updatedAt,
+      };
+      memory.set(key, draft);
+      try {
+        sessionStorage.setItem(key, JSON.stringify(draft));
+        sessionStorage.removeItem(legacyKey);
+      } catch {}
+    }
+  }
   if (scope.threadId && scope.contactId) {
     const queuedKey = contactKey(scope);
     aliases.set(queuedKey, key);
@@ -251,6 +289,8 @@ export function insertInboxComposerDraft(input: InboxDraftInsertion): boolean {
   window.dispatchEvent(event);
   if (event.defaultPrevented) return true;
   const scope: InboxDraftScope = {
+    segment: input.segment ?? "residential",
+    accountId: input.accountId ?? null,
     employeeId,
     threadId: input.threadId ?? null,
     contactId: input.contactId,

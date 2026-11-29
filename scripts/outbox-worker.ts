@@ -261,6 +261,17 @@ async function runPartnerAuthRetentionOnce() {
   }
 }
 
+async function runOwnerCallsOnce() {
+  const { sweepCallingSessions } = await import(
+    "../apps/api/src/lib/outbound-calls-scheduler"
+  );
+  const { runBatchDialerSync } = await import(
+    "../apps/api/src/lib/batchdialer-store"
+  );
+  await sweepCallingSessions();
+  await runBatchDialerSync();
+}
+
 async function main() {
   registerApiAliases();
   const { batchSize, pollIntervalMs, heartbeatIntervalMs } =
@@ -295,6 +306,7 @@ async function main() {
   const partnerAuthRetentionIntervalMs = Number(
     process.env["PARTNER_AUTH_RETENTION_INTERVAL_MS"] ?? 24 * 60 * 60 * 1000,
   );
+  let nextOwnerCallsAt = Date.now();
   let nextSeoAt = Date.now();
   let nextGoogleAdsAt = Date.now();
   let nextSalesDraftPrepAt = Date.now();
@@ -330,6 +342,17 @@ async function main() {
       // Continuous polling loop
       while (true) {
         const stats = await runOnce(batchSize);
+        if (Date.now() >= nextOwnerCallsAt) {
+          try {
+            await runOwnerCallsOnce();
+          } catch (error) {
+            logWorkerEvent("warn", "owner_calls.loop_failed", {
+              ok: false,
+              detail: outboxWorkerErrorDetail(error),
+            });
+          }
+          nextOwnerCallsAt = Date.now() + 30_000;
+        }
         if (Date.now() >= nextSeoAt) {
           try {
             await runSeoOnce();
@@ -499,6 +522,7 @@ async function main() {
     }
   } else {
     await runOnce(batchSize, { logIdle: true });
+    await runOwnerCallsOnce();
     await runSeoOnce();
     await runGoogleAdsQueueOnce();
     await runSalesDraftPrepOnce();

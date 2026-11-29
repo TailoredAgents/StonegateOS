@@ -13,12 +13,12 @@ export function PartnerLandingContent({
       className="partner-login-card mx-auto w-full max-w-lg"
       aria-labelledby="partner-landing-title"
     >
-      <p className="text-sm font-semibold text-primary-900">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-700">
         Stonegate Partner Portal
       </p>
       <h1
         id="partner-landing-title"
-        className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl"
+        className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-slate-950"
       >
         Quick and easy service for our partners.
       </h1>

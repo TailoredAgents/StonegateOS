@@ -18,6 +18,8 @@ import {
   type PolicyCategoryFilter,
 } from "./policy-center-model";
 
+import { useTeamDirtyForms } from "./TeamUnsavedChanges";
+
 type PolicyFilterContextValue = {
   category: PolicyCategoryFilter;
   query: string;
@@ -37,9 +39,28 @@ export function PolicyCenterWorkspace({
 }): React.ReactElement {
   const [category, setCategory] = useState<PolicyCategoryFilter>("all");
   const [query, setQuery] = useState("");
+  useEffect(() => {
+    const selectLinkedPolicy = () => {
+      const card = POLICY_CARD_DEFINITIONS.find(
+        (entry) => entry.id === window.location.hash.slice(1),
+      );
+      if (card) {
+        setCategory(card.category);
+        setQuery("");
+      }
+    };
+    selectLinkedPolicy();
+    window.addEventListener("hashchange", selectLinkedPolicy);
+    return () => window.removeEventListener("hashchange", selectLinkedPolicy);
+  }, []);
   const filterValue = useMemo(() => ({ category, query }), [category, query]);
   const visibleCount = POLICY_CARD_DEFINITIONS.filter((card) =>
     policyCardMatches(card, category, query),
+  ).length;
+
+  const otherMatches = POLICY_CARD_DEFINITIONS.filter(
+    (card) =>
+      policyCardMatches(card, "all", query) && card.category !== category,
   ).length;
 
   const resetFilters = () => {
@@ -72,7 +93,10 @@ export function PolicyCenterWorkspace({
               htmlFor="policy-center-search"
               className="text-xs font-semibold text-slate-700 dark:text-slate-200"
             >
-              Search policies
+              Search policies{" "}
+              {category === "all"
+                ? "in all categories"
+                : `in ${POLICY_CATEGORIES.find((entry) => entry.id === category)?.label}`}
             </label>
             <div className="mt-1 flex gap-2">
               <input
@@ -156,10 +180,29 @@ export function PolicyCenterWorkspace({
         <div className="space-y-4">{children}</div>
       </PolicyFilterContext.Provider>
 
+      {category !== "all" && query.trim() && otherMatches > 0 ? (
+        <p
+          role="status"
+          className="rounded-xl border border-[color:var(--team-border)] p-3 text-sm"
+        >
+          {otherMatches} matching{" "}
+          {otherMatches === 1 ? "policy is" : "policies are"} in other
+          categories.{" "}
+          <button
+            type="button"
+            onClick={() => setCategory("all")}
+            className="min-h-[44px] underline"
+          >
+            Search all categories
+          </button>
+        </p>
+      ) : null}
       {visibleCount === 0 ? (
         <section className="rounded-3xl border border-dashed border-slate-300 bg-white/80 px-5 py-10 text-center dark:border-slate-700 dark:bg-slate-900/80">
           <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            No policies match
+            {category === "all"
+              ? "No policies match"
+              : `No policies in ${POLICY_CATEGORIES.find((entry) => entry.id === category)?.label} match`}
           </h3>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
             Try a broader search or show every category.
@@ -197,130 +240,182 @@ export function PolicyCard({
   const { category, query } = useContext(PolicyFilterContext);
   const definition = getPolicyCardDefinition(id);
   const visible = policyCardMatches(definition, category, query);
-  const [dirty, setDirty] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [announcement, setAnnouncement] = useState("No unsaved changes.");
   const articleRef = useRef<HTMLElement>(null);
+  const { dirty, recheck, rebase } = useTeamDirtyForms(articleRef, canWrite);
   const previousRevision = useRef(revisionKey);
+  const submittedRevision = useRef<string | null>(null);
+  const currentRevision = useRef(revisionKey);
+  currentRevision.current = revisionKey;
+
+  useEffect(() => {
+    const article = articleRef.current;
+    const keepUnconfirmedInput = (event: Event) => {
+      if (submittedRevision.current !== currentRevision.current) return;
+      event.preventDefault();
+      queueMicrotask(() => {
+        setAnnouncement(
+          "Your unsaved changes have been kept. Review the save result before retrying.",
+        );
+      });
+    };
+    // React disables its synthetic event dispatch during the commit that
+    // resets action forms. A native listener must cancel that reset before
+    // the browser clears fields following an unconfirmed save.
+    article?.addEventListener("reset", keepUnconfirmedInput, true);
+    return () =>
+      article?.removeEventListener("reset", keepUnconfirmedInput, true);
+  }, []);
+
+  useEffect(() => {
+    const openLinkedPolicy = () => {
+      if (window.location.hash.slice(1) === id) setExpanded(true);
+    };
+    openLinkedPolicy();
+    window.addEventListener("hashchange", openLinkedPolicy);
+    return () => window.removeEventListener("hashchange", openLinkedPolicy);
+  }, [id]);
+
+  useEffect(() => {
+    if (!visible || !expanded || window.location.hash.slice(1) !== id) return;
+    const frame = requestAnimationFrame(() =>
+      articleRef.current?.scrollIntoView({ block: "start" }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [expanded, visible, id]);
 
   useEffect(() => {
     if (previousRevision.current === revisionKey) {
       return;
     }
     previousRevision.current = revisionKey;
+    submittedRevision.current = null;
     for (const form of Array.from(
       articleRef.current?.querySelectorAll("form") ?? [],
     )) {
       form.reset();
     }
-    setDirty(false);
+    rebase();
     setAnnouncement(`${definition.title} saved.`);
-  }, [definition.title, revisionKey]);
-
-  useEffect(() => {
-    if (!dirty) return;
-    const warnBeforeUnload = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = true;
-    };
-    window.addEventListener("beforeunload", warnBeforeUnload);
-    return () => window.removeEventListener("beforeunload", warnBeforeUnload);
-  }, [dirty]);
-
-  const markDirty = () => {
-    if (!canWrite) return;
-    setDirty(true);
-    setAnnouncement(`Unsaved changes in ${definition.title}.`);
-  };
+  }, [definition.title, revisionKey, rebase]);
 
   const revertChanges = () => {
+    submittedRevision.current = null;
     for (const form of Array.from(
       articleRef.current?.querySelectorAll("form") ?? [],
     )) {
       form.reset();
     }
-    setDirty(false);
+    recheck();
     setAnnouncement(`Unsaved changes in ${definition.title} were reverted.`);
   };
 
   return (
     <article
+      id={id}
       ref={articleRef}
       hidden={!visible}
       aria-label={definition.title}
       data-policy-card={id}
       data-policy-category={definition.category}
-      onInputCapture={markDirty}
-      onChangeCapture={markDirty}
-      onSubmitCapture={() =>
-        setAnnouncement(`Saving ${definition.title}. Keep this page open.`)
-      }
+      onSubmitCapture={() => {
+        submittedRevision.current = revisionKey;
+        setAnnouncement(`Saving ${definition.title}. Keep this page open.`);
+      }}
       onInvalidCapture={() =>
         setAnnouncement(
           `Fix the highlighted fields in ${definition.title} before saving.`,
         )
       }
-      className="rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-xl shadow-slate-200/50 backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 dark:shadow-black/20 [&_button]:min-h-[44px] [&_input:not([type='checkbox'])]:min-h-[44px] [&_select]:min-h-[44px] [&_summary]:flex [&_summary]:min-h-[44px] [&_summary]:items-center"
+      className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-xl shadow-slate-200/50 backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 dark:shadow-black/20 [&_button]:min-h-[44px] [&_input:not([type='checkbox'])]:min-h-[44px] [&_select]:min-h-[44px] [&_summary]:flex [&_summary]:min-h-[44px] [&_summary]:items-center"
     >
-      <fieldset disabled={!canWrite} className="contents disabled:opacity-70">
-        {children}
-      </fieldset>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={`policy-editor-${id}`}
+        onClick={() => setExpanded((value) => !value)}
+        className="flex w-full items-center justify-between gap-4 rounded-xl text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        <span className="min-w-0">
+          <span className="block font-semibold text-[color:var(--team-text)]">
+            {definition.title}
+          </span>
+          <span className="block text-sm text-[color:var(--team-text-muted)]">
+            {definition.description}
+          </span>
+          {dirty ? (
+            <span className="block text-xs font-semibold text-[color:var(--team-warning-text)]">
+              Unsaved changes
+            </span>
+          ) : null}
+        </span>
+        <span className="shrink-0 text-sm text-[color:var(--team-link)]">
+          {expanded ? "Close" : "Open"}
+        </span>
+      </button>
+      <div id={`policy-editor-${id}`} hidden={!expanded}>
+        <fieldset disabled={!canWrite} className="contents disabled:opacity-70">
+          {children}
+        </fieldset>
 
-      <footer className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-700">
-        <div className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-950/60">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            Downstream effect preview
-          </p>
-          <p className="mt-1 text-xs text-slate-700 dark:text-slate-200">
-            A successful save can change:{" "}
-            {definition.affectedSurfaces.join(" · ")}. Existing in-progress work
-            should be refreshed before relying on the new rule.
-          </p>
-        </div>
-
-        <dl className="mt-3 grid gap-2 text-xs text-slate-600 sm:grid-cols-2 dark:text-slate-300">
-          <div>
-            <dt className="font-semibold text-slate-700 dark:text-slate-200">
-              Last saved
-            </dt>
-            <dd>
-              {metadataUnavailable
-                ? "Not exposed by this endpoint"
-                : updatedAtLabel}
-            </dd>
+        <footer className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-700">
+          <div className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-950/60">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Downstream effect preview
+            </p>
+            <p className="mt-1 text-xs text-slate-700 dark:text-slate-200">
+              A successful save can change:{" "}
+              {definition.affectedSurfaces.join(" · ")}. Existing in-progress
+              work should be refreshed before relying on the new rule.
+            </p>
           </div>
-          <div>
-            <dt className="font-semibold text-slate-700 dark:text-slate-200">
-              Editor
-            </dt>
-            <dd>{editorLabel}</dd>
-          </div>
-        </dl>
 
-        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p
-              className={`text-xs font-semibold ${
-                dirty
-                  ? "text-amber-700 dark:text-amber-300"
-                  : "text-emerald-700 dark:text-emerald-300"
-              }`}
+          <dl className="mt-3 grid gap-2 text-xs text-slate-600 sm:grid-cols-2 dark:text-slate-300">
+            <div>
+              <dt className="font-semibold text-slate-700 dark:text-slate-200">
+                Last saved
+              </dt>
+              <dd>
+                {metadataUnavailable
+                  ? "Not exposed by this endpoint"
+                  : updatedAtLabel}
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-slate-700 dark:text-slate-200">
+                Editor
+              </dt>
+              <dd>{editorLabel}</dd>
+            </div>
+          </dl>
+
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p
+                className={`text-xs font-semibold ${
+                  dirty
+                    ? "text-amber-700 dark:text-amber-300"
+                    : "text-emerald-700 dark:text-emerald-300"
+                }`}
+              >
+                {dirty ? "Unsaved changes" : "No unsaved changes"}
+              </p>
+              <p className="sr-only" role="status" aria-live="polite">
+                {announcement}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={revertChanges}
+              disabled={!canWrite || !dirty}
+              className="min-h-[44px] w-full rounded-full border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto dark:border-slate-600 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              {dirty ? "Unsaved changes" : "No unsaved changes"}
-            </p>
-            <p className="sr-only" role="status" aria-live="polite">
-              {announcement}
-            </p>
+              Revert unsaved changes
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={revertChanges}
-            disabled={!canWrite || !dirty}
-            className="min-h-[44px] w-full rounded-full border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto dark:border-slate-600 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            Revert unsaved changes
-          </button>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </article>
   );
 }

@@ -1,3 +1,4 @@
+import { withAccessFormResponse } from "@/app/team/lib/access-form-response";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { isAssignableTeamPermission } from "@myst-os/sdk";
@@ -71,7 +72,7 @@ function readFormPermissions(
   return { ok: true, permissions: [...permissions].sort() };
 }
 
-export async function POST(
+async function handlePost(
   request: NextRequest,
   context: { params: Promise<{ memberId: string }> },
 ): Promise<Response> {
@@ -87,6 +88,7 @@ export async function POST(
     );
   }
   const auth = await requireTeamPrincipal(request, {
+    returnJson: request.headers.get("accept")?.includes("application/json"),
     permissions: "access.manage",
     redirectTo: new URL("/team/admin/access#members", request.url),
   });
@@ -318,3 +320,5 @@ export async function POST(
   setFlash(response, "ok", "Member updated");
   return response;
 }
+
+export const POST = withAccessFormResponse(handlePost);

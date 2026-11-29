@@ -1,3 +1,4 @@
+import { CallsWorkspace } from "@/components/calls/CallsWorkspace";
 import { randomUUID } from "node:crypto";
 import {
   hasTeamPermission,
@@ -120,6 +121,12 @@ function OutboundHeader({
       >
         {[
           {
+            label: "Calls",
+            href: "/team/sales/outbound?view=calls",
+            active: false,
+            show: true,
+          },
+          {
             label: "Work Queue",
             href: buildOutboundHref({ memberId, filters }),
             active: view === "queue",
@@ -197,6 +204,29 @@ export async function OutboundSection({
     hasTeamPermission(principal, "partners.accounts.read") &&
     hasTeamPermission(principal, "partners.accounts.manage") &&
     hasTeamPermission(principal, "partners.invitations.send");
+  const legacyFilter = Object.values(filters).some(Boolean);
+  if (view === "calls" || (!view && !legacyFilter)) {
+    return (
+      <div className="space-y-3">
+        <CallsWorkspace
+          memberId={principal.memberId}
+          canCall={permissions.canCall}
+          canManage={permissions.canManage}
+          canConfigure={canImport}
+        />
+        <nav
+          aria-label="Other outbound tools"
+          className="flex flex-wrap gap-4 text-sm"
+        >
+          <a href="/team/sales/outbound?view=queue">All outbound follow-ups</a>
+          {canImport ? (
+            <a href="/team/sales/outbound?view=import">Import contacts</a>
+          ) : null}
+          {canPartners ? <a href="/team/partners">Partners</a> : null}
+        </nav>
+      </div>
+    );
+  }
   const currentView = view === "import" || view === "inbox" ? view : "queue";
   const header = (selectedMember = memberId) => (
     <OutboundHeader
@@ -289,6 +319,13 @@ export async function OutboundSection({
               canEditContact: hasTeamPermission(principal, "contacts.write"),
               canPlaceCalls: hasTeamPermission(principal, "calls.place"),
               canReadContacts: hasTeamPermission(principal, "contacts.read"),
+              canWriteQuotes: hasTeamPermission(principal, "quotes.write"),
+              canBook: hasTeamPermission(principal, "bookings.manage"),
+              canEditAddress: hasTeamPermission(principal, "properties.write"),
+              canReschedule: hasTeamPermission(
+                principal,
+                "appointments.update",
+              ),
             }}
             list={list}
             conversation={conversation}

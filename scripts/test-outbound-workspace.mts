@@ -177,7 +177,7 @@ async function harness() {
           builder.onResolve(
             {
               filter:
-                /^(node:crypto|next\/navigation|@\/lib\/team-principal|\.\.\/lib\/api|\.\.\/actions|\.\.\/actions\/partner-relationships)$/,
+                /^(@\/components\/calls\/CallsWorkspace|node:crypto|next\/navigation|@\/lib\/team-principal|\.\.\/lib\/api|\.\.\/actions|\.\.\/actions\/partner-relationships)$/,
             },
             (args: any) => ({ path: args.path, namespace: "diagnostic" }),
           );
@@ -186,17 +186,19 @@ async function harness() {
             (args: any) => ({
               loader: "js",
               contents:
-                args.path === "node:crypto"
-                  ? `export const randomUUID=()=>crypto.randomUUID();`
-                  : args.path === "../actions/partner-relationships"
-                    ? `export const searchPartnerRelationshipCompanies=async()=>({ok:true,choices:[],nextCursor:null});export const loadPartnerRelationshipContext=async()=>({ok:false});export const savePartnerRelationship=async()=>{throw Error('No invitations may be sent from this harness')};`
-                    : args.path === "next/navigation"
-                      ? `export const useRouter=()=>({refresh(){},push(){}});export const usePathname=()=>location.pathname;export const useSearchParams=()=>new URLSearchParams(location.search);`
-                      : args.path === "@/lib/team-principal"
-                        ? `export const requireCurrentTeamPrincipal=async()=>({memberId:'${memberId}'});export const hasTeamPermission=(_p,key)=>{const role=new URLSearchParams(location.search).get('role');return role==='viewer'?key==='outbound.read':true};export const resolveTeamPrincipalFromCookies=async()=>({memberId:'${memberId}'});export const toTeamMemberIdentity=(principal)=>({id:principal.memberId,name:'Test operator'});`
-                        : args.path === "../lib/api"
-                          ? `export const callAdminApiAs=async(_principal,path)=>{const p=new URLSearchParams(location.search);window.__calls.push(path);if(path.includes('/directory'))return Response.json({members:[{id:'${memberId}',name:'Alex Owner',active:true}]});if(path.startsWith('/api/admin/inbox/threads?'))return Response.json({threads:[],queue:'all',scope:'outbound',queueCounts:{needsReply:0,waiting:0,failed:0,all:0},snapshot:{signature:'outbound-inbox-empty'},pagination:{limit:50,offset:0,total:0,nextOffset:null}});if(p.has('unavailable'))return Response.json({error:'outbound_assignee_required'},{status:422});const data=${JSON.stringify(payload)};if(p.has('empty')){data.items=[];data.total=0;data.scanLimit=0;}if(p.has('blocked')){data.items[0].contacts[0].doNotContact=true;data.items[0].tasks[0].doNotContact=true;data.items[0].dncContactCount=1;}return Response.json(data);};`
-                          : `export const bulkOutboundAction=async(data)=>{window.__bulk=Object.fromEntries(data);window.__bulk.taskRefs=data.getAll('taskRefs');};export const setOutboundDispositionAction=async()=>{};export const draftOutboundFirstTouchAction=async()=>{};export const draftOutboundFollowupAction=async()=>{};export const openContactThreadAction=async()=>{};export const startContactCallAction=async()=>{};export const prepareInboxMessageAction=async()=>({ok:false});export const sendPreparedInboxMessageAction=async()=>({ok:false});export const addPropertyAction=async()=>({ok:false});export const bookInboxAppointmentAction=async()=>({ok:false});export const createInboxQuoteAction=async()=>({ok:false});export const rescheduleInboxAppointmentAction=async()=>({ok:false});export const retryFailedMessageAction=async()=>({ok:false});`,
+                args.path === "@/components/calls/CallsWorkspace"
+                  ? `export const CallsWorkspace=()=>null;`
+                  : args.path === "node:crypto"
+                    ? `export const randomUUID=()=>crypto.randomUUID();`
+                    : args.path === "../actions/partner-relationships"
+                      ? `export const searchPartnerRelationshipCompanies=async()=>({ok:true,choices:[],nextCursor:null});export const loadPartnerRelationshipContext=async()=>({ok:false});export const savePartnerRelationship=async()=>{throw Error('No invitations may be sent from this harness')};`
+                      : args.path === "next/navigation"
+                        ? `export const useRouter=()=>({refresh(){},push(){}});export const usePathname=()=>location.pathname;export const useSearchParams=()=>new URLSearchParams(location.search);`
+                        : args.path === "@/lib/team-principal"
+                          ? `export const requireCurrentTeamPrincipal=async()=>({memberId:'${memberId}'});export const hasTeamPermission=(_p,key)=>{const role=new URLSearchParams(location.search).get('role');return role==='viewer'?key==='outbound.read':true};export const resolveTeamPrincipalFromCookies=async()=>({memberId:'${memberId}'});export const toTeamMemberIdentity=(principal)=>({id:principal.memberId,name:'Test operator'});`
+                          : args.path === "../lib/api"
+                            ? `export const callAdminApiAs=async(_principal,path)=>{const p=new URLSearchParams(location.search);window.__calls.push(path);if(path.includes('/directory'))return Response.json({members:[{id:'${memberId}',name:'Alex Owner',active:true}]});if(path.startsWith('/api/admin/inbox/threads?'))return Response.json({threads:[],queue:'all',scope:'outbound',queueCounts:{needsReply:0,waiting:0,failed:0,all:0},snapshot:{signature:'outbound-inbox-empty'},pagination:{limit:50,offset:0,total:0,nextOffset:null}});if(p.has('unavailable'))return Response.json({error:'outbound_assignee_required'},{status:422});const data=${JSON.stringify(payload)};if(p.has('empty')){data.items=[];data.total=0;data.scanLimit=0;}if(p.has('blocked')){data.items[0].contacts[0].doNotContact=true;data.items[0].tasks[0].doNotContact=true;data.items[0].dncContactCount=1;}return Response.json(data);};`
+                            : `export const bulkOutboundAction=async(data)=>{window.__bulk=Object.fromEntries(data);window.__bulk.taskRefs=data.getAll('taskRefs');};export const setOutboundDispositionAction=async()=>{};export const draftOutboundFirstTouchAction=async()=>{};export const draftOutboundFollowupAction=async()=>{};export const openContactThreadAction=async()=>{};export const startContactCallAction=async()=>{};export const prepareInboxMessageAction=async()=>({ok:false});export const sendPreparedInboxMessageAction=async()=>({ok:false});export const addPropertyAction=async()=>({ok:false});export const bookInboxAppointmentAction=async()=>({ok:false});export const createInboxQuoteAction=async()=>({ok:false});export const rescheduleInboxAppointmentAction=async()=>({ok:false});export const retryFailedMessageAction=async()=>({ok:false});`,
             }),
           );
         },

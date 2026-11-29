@@ -1,0 +1,38 @@
+[
+  {
+    role: 'crew',
+    path: '/api/team/contacts',
+    status: 403,
+    passed: true
+  },
+  {
+    role: 'crew',
+    path: '/api/team/access/members/00000000-0000-4000-8000-000000000001',
+    status: 403,
+    passed: true
+  },
+  {
+    role: 'read_only',
+    path: '/api/team/contacts',
+    status: 403,
+    passed: true
+  },
+  {
+    role: 'read_only',
+    path: '/api/team/access/members/00000000-0000-4000-8000-000000000001',
+    status: 403,
+    passed: true
+  },
+  {
+    role: 'expired',
+    path: '/api/team/contacts',
+    status: 401,
+    passed: true
+  },
+  {
+    role: 'expired',
+    path: '/api/team/access/members/00000000-0000-4000-8000-000000000001',
+    status: 401,
+    passed: true
+  }
+]

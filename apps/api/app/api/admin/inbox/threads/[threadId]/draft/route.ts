@@ -65,6 +65,7 @@ export async function POST(
           and(
             eq(conversationThreads.id, threadId),
             genericInboxThreadScopeCondition(),
+            eq(conversationThreads.inboxSegment, "residential"),
           ),
         )
         .limit(1);

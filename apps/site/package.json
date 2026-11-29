@@ -13,6 +13,7 @@
         "@myst-os/pricing": "workspace:*",
         "@myst-os/sdk": "workspace:*",
         "@myst-os/ui": "workspace:*",
+        "@twilio/voice-sdk": "^2.0.0",
         "contentlayer": "0.3.4",
         "framer-motion": "^11.15.0",
         "leaflet": "^1.9.4",

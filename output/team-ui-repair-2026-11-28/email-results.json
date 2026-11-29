@@ -1,0 +1,146 @@
+[
+  {
+    "label": "email-1440x650",
+    "url": "http://127.0.0.1:53069/team/inbox?threadId=00000000-0000-4000-8000-000000000101",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "email-geometry",
+    "width": 1440,
+    "height": 650,
+    "send": {
+      "x": 1336.515625,
+      "y": 589,
+      "width": 74.484375,
+      "height": 44
+    },
+    "message": {
+      "x": 613,
+      "y": 517,
+      "width": 798,
+      "height": 64
+    },
+    "thread": {
+      "x": 601,
+      "y": 228,
+      "width": 822,
+      "height": 192
+    },
+    "pageHeight": 650
+  },
+  {
+    "label": "email-1024x600",
+    "url": "http://127.0.0.1:53069/team/inbox?threadId=00000000-0000-4000-8000-000000000101",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "email-geometry",
+    "width": 1024,
+    "height": 600,
+    "send": {
+      "x": 920.515625,
+      "y": 539,
+      "width": 74.484375,
+      "height": 44
+    },
+    "message": {
+      "x": 613,
+      "y": 467,
+      "width": 382,
+      "height": 64
+    },
+    "thread": {
+      "x": 601,
+      "y": 228,
+      "width": 406,
+      "height": 142
+    },
+    "pageHeight": 600
+  },
+  {
+    "label": "email-390x664",
+    "url": "http://127.0.0.1:53069/team/inbox?threadId=00000000-0000-4000-8000-000000000101",
+    "width": 390,
+    "scrollWidth": 390,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "email-geometry",
+    "width": 390,
+    "height": 664,
+    "send": {
+      "x": 294.515625,
+      "y": 523,
+      "width": 74.484375,
+      "height": 44
+    },
+    "message": {
+      "x": 21,
+      "y": 451,
+      "width": 348,
+      "height": 64
+    },
+    "thread": {
+      "x": 9,
+      "y": 228,
+      "width": 372,
+      "height": 126
+    },
+    "pageHeight": 664
+  },
+  {
+    "label": "email-320x568",
+    "url": "http://127.0.0.1:53069/team/inbox?threadId=00000000-0000-4000-8000-000000000101",
+    "width": 320,
+    "scrollWidth": 320,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "email-geometry",
+    "width": 320,
+    "height": 568,
+    "send": {
+      "x": 224.515625,
+      "y": 427,
+      "width": 74.484375,
+      "height": 44
+    },
+    "message": {
+      "x": 21,
+      "y": 373,
+      "width": 278,
+      "height": 64
+    },
+    "thread": {
+      "x": 9,
+      "y": 228,
+      "width": 302,
+      "height": 48
+    },
+    "pageHeight": 568
+  }
+]

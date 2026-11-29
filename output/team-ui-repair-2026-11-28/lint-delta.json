@@ -1,0 +1,98 @@
+[
+  {
+    "file": "apps/site/src/app/team/components/OutboundSection.tsx",
+    "rule": "@next/next/no-html-link-for-pages",
+    "severity": 2,
+    "line": 221,
+    "source": "<a href=\"/team/sales/outbound?view=queue\">All outbound follow-ups</a>",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/app/team/components/OutboundSection.tsx",
+    "rule": "@next/next/no-html-link-for-pages",
+    "severity": 2,
+    "line": 223,
+    "source": "<a href=\"/team/sales/outbound?view=import\">Import contacts</a>",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/app/team/components/OutboundSection.tsx",
+    "rule": "@next/next/no-html-link-for-pages",
+    "severity": 2,
+    "line": 225,
+    "source": "{canPartners ? <a href=\"/team/partners\">Partners</a> : null}",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/components/calls/CallsWorkspace.tsx",
+    "rule": "@typescript-eslint/restrict-plus-operands",
+    "severity": 2,
+    "line": 84,
+    "source": "new URLSearchParams({",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/components/calls/CallsWorkspace.tsx",
+    "rule": "@typescript-eslint/no-unsafe-argument",
+    "severity": 2,
+    "line": 95,
+    "source": "void load().catch((e) => setError(e.message));",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/components/calls/CallsWorkspace.tsx",
+    "rule": "@typescript-eslint/no-unsafe-member-access",
+    "severity": 2,
+    "line": 95,
+    "source": "void load().catch((e) => setError(e.message));",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/components/calls/CallsWorkspace.tsx",
+    "rule": "react-hooks/exhaustive-deps",
+    "severity": 1,
+    "line": 111,
+    "source": "}, [load, Boolean(data?.session)]);",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/components/calls/CallsWorkspace.tsx",
+    "rule": "react-hooks/exhaustive-deps",
+    "severity": 1,
+    "line": 111,
+    "source": "}, [load, Boolean(data?.session)]);",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/components/calls/CallsWorkspace.tsx",
+    "rule": "react-hooks/exhaustive-deps",
+    "severity": 1,
+    "line": 135,
+    "source": "}, [data?.operation?.id]);",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/components/calls/CallsWorkspace.tsx",
+    "rule": "@typescript-eslint/no-unsafe-argument",
+    "severity": 2,
+    "line": 289,
+    "source": "void flushDraft().catch((e) => setError(e.message));",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/components/calls/CallsWorkspace.tsx",
+    "rule": "@typescript-eslint/no-unsafe-member-access",
+    "severity": 2,
+    "line": 289,
+    "source": "void flushDraft().catch((e) => setError(e.message));",
+    "presentBefore": true
+  },
+  {
+    "file": "apps/site/src/components/calls/CallsWorkspace.tsx",
+    "rule": "@next/next/no-html-link-for-pages",
+    "severity": 2,
+    "line": 462,
+    "source": "<a href=\"/team/sales/hq#sales-hq-call-reconciliation\">",
+    "presentBefore": true
+  }
+]

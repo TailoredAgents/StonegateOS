@@ -1,0 +1,10 @@
+CHECK /team/contacts
+RESULT {"route":"/team/contacts","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}
+CHECK /team/contacts?contactId=00000000-0000-4000-8000-000000000002
+RESULT {"route":"/team/contacts?contactId=00000000-0000-4000-8000-000000000002","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}
+CHECK /team/tools/agent
+RESULT {"route":"/team/tools/agent","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}
+CHECK /team/sales/outbound
+RESULT {"route":"/team/sales/outbound","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}
+CHECK /team/inbox?threadId=00000000-0000-4000-8000-000000000100
+RESULT {"route":"/team/inbox?threadId=00000000-0000-4000-8000-000000000100","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}

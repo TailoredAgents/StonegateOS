@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { navigateTeamSafely } from "./TeamUnsavedChanges";
 import Image from "next/image";
 import { PartnerRequestBadge } from "./PartnerRequestSummary";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -749,11 +750,13 @@ export function TeamAppShell(props: {
 
   const handleNavigate = React.useCallback(
     (href: string) => {
-      if (accountMenuRef.current) accountMenuRef.current.open = false;
-      mobileFocusDestinationRef.current = "main";
-      setMobileOpen(false);
-      startTransition(() => {
-        router.push(href as Route);
+      navigateTeamSafely(href, () => {
+        if (accountMenuRef.current) accountMenuRef.current.open = false;
+        mobileFocusDestinationRef.current = "main";
+        setMobileOpen(false);
+        startTransition(() => {
+          router.push(href as Route);
+        });
       });
     },
     [router],
@@ -847,11 +850,13 @@ export function TeamAppShell(props: {
   }, [closeMobileNavigation, mobileOpen]);
 
   const switchToClassic = React.useCallback(() => {
-    if (accountMenuRef.current) accountMenuRef.current.open = false;
-    mobileFocusDestinationRef.current = "main";
-    setMobileOpen(false);
-    startTransition(() => {
-      router.push(props.classicHref as Route);
+    navigateTeamSafely(props.classicHref, () => {
+      if (accountMenuRef.current) accountMenuRef.current.open = false;
+      mobileFocusDestinationRef.current = "main";
+      setMobileOpen(false);
+      startTransition(() => {
+        router.push(props.classicHref as Route);
+      });
     });
   }, [props.classicHref, router]);
 
@@ -937,7 +942,7 @@ export function TeamAppShell(props: {
       </div>
 
       <nav
-        className="flex min-h-0 flex-1 flex-col gap-5"
+        className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain"
         aria-label={
           isMobile ? "Mobile team navigation" : "Primary team navigation"
         }
@@ -986,7 +991,7 @@ export function TeamAppShell(props: {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto pr-1">
+        <div className="shrink-0 pr-1">
           <div className="space-y-4">
             {props.groups.map((group) => {
               const isGroupCollapsed = isCollapsed
@@ -1102,7 +1107,12 @@ export function TeamAppShell(props: {
         ) : null}
       </nav>
 
-      <div className={cn("mt-auto space-y-2", isCollapsed ? "px-1" : "px-2")}>
+      <div
+        className={cn(
+          "mt-auto shrink-0 space-y-2",
+          isCollapsed ? "px-1" : "px-2",
+        )}
+      >
         {isMobile ? (
           <button
             type="button"
@@ -1176,7 +1186,7 @@ export function TeamAppShell(props: {
           <aside
             aria-label="Team sidebar"
             className={cn(
-              "team-sidebar-theme hidden shrink-0 border-r border-[color:var(--team-border)] bg-[color:var(--team-sidebar-bg)] shadow-[8px_0_30px_var(--team-card-shadow)] lg:block",
+              "team-sidebar-theme sticky top-0 h-dvh self-start hidden shrink-0 border-r border-[color:var(--team-border)] bg-[color:var(--team-sidebar-bg)] shadow-[8px_0_30px_var(--team-card-shadow)] lg:block",
               sidebarWidth,
             )}
           >
@@ -1184,14 +1194,17 @@ export function TeamAppShell(props: {
           </aside>
 
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            <header className="sticky top-0 z-40 shrink-0 border-b border-[color:var(--team-border-strong)] bg-[color:var(--team-header-bg)] shadow-[0_4px_18px_var(--team-card-shadow)] backdrop-blur">
+            <header
+              data-team-header
+              className="sticky top-0 z-40 shrink-0 border-b border-[color:var(--team-border-strong)] bg-[color:var(--team-header-bg)] shadow-[0_4px_18px_var(--team-card-shadow)] backdrop-blur"
+            >
               <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <button
                     ref={mobileMenuButtonRef}
                     type="button"
                     onClick={openMobileNavigation}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] text-[color:var(--team-text)] shadow-sm transition hover:border-[color:var(--team-control-hover-border)] hover:text-[color:var(--team-link)] focus:outline-none focus:ring-2 focus:ring-[color:var(--team-focus-ring)] lg:hidden"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] text-[color:var(--team-text)] shadow-sm transition hover:border-[color:var(--team-control-hover-border)] hover:text-[color:var(--team-link)] focus:outline-none focus:ring-2 focus:ring-[color:var(--team-focus-ring)] lg:hidden"
                     aria-label={
                       mobileOpen ? "Close navigation" : "Open navigation"
                     }
@@ -1202,7 +1215,10 @@ export function TeamAppShell(props: {
                     <IconMenu className="h-5 w-5" />
                   </button>
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--team-brand-green)]">
+                    <div
+                      data-team-eyebrow
+                      className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--team-brand-green)]"
+                    >
                       <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--team-brand-gold)]" />
                       Team workspace
                     </div>
@@ -1448,6 +1464,7 @@ export function TeamAppShell(props: {
 
         {mobileNavItems.length > 0 ? (
           <nav
+            data-team-bottom-nav
             aria-label="Quick team navigation"
             className="fixed inset-x-0 bottom-0 z-40 border-t border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-2 pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)] pt-2 shadow-[0_-12px_30px_var(--team-card-shadow)] lg:hidden"
           >
@@ -1465,7 +1482,7 @@ export function TeamAppShell(props: {
                     type="button"
                     onClick={() => handleNavigate(item.href)}
                     className={cn(
-                      "flex min-h-[60px] flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 text-center text-[10px] font-semibold transition focus:outline-none focus:ring-2 focus:ring-[color:var(--team-focus-ring)]",
+                      "flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-0 py-2 text-center text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[color:var(--team-focus-ring)]",
                       active
                         ? "bg-[color:var(--team-nav-active-surface)] text-[color:var(--team-nav-active-text)] shadow-[0_8px_20px_var(--team-nav-active-shadow)]"
                         : "text-[color:var(--team-text)] hover:bg-[color:var(--team-surface)]",
@@ -1482,7 +1499,7 @@ export function TeamAppShell(props: {
                     >
                       {iconForTab(item.id)}
                     </span>
-                    <span className="line-clamp-1 max-w-full">
+                    <span className="max-w-full text-xs leading-4">
                       {item.label}
                     </span>
                   </button>

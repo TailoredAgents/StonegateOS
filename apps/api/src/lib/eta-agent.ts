@@ -16,6 +16,7 @@ import {
   appointments,
   contacts,
   conversationMessages,
+  contactContexts,
   conversationParticipants,
   conversationThreads,
   crewLocationPings,
@@ -413,12 +414,15 @@ async function ensureEtaThread(
   db: EtaDbExecutor,
   contactId: string,
 ): Promise<{ threadId: string; channel: string } | null> {
+  await db.insert(contactContexts).values({contactId,kind:"residential"}).onConflictDoNothing();
   const [existing] = await db
     .select({ id: conversationThreads.id, channel: conversationThreads.channel })
     .from(conversationThreads)
     .where(
       and(
         eq(conversationThreads.contactId, contactId),
+        eq(conversationThreads.inboxSegment,"residential"),
+        eq(conversationThreads.staffScope,"general"),
         inArray(conversationThreads.channel, ["dm", "sms"]),
         or(
           eq(conversationThreads.status, "open"),
@@ -450,6 +454,7 @@ async function ensureEtaThread(
     .insert(conversationThreads)
     .values({
       contactId,
+      inboxSegment:"residential",
       channel: "sms",
       status: "open",
       state: "new",
@@ -482,6 +487,8 @@ async function createDraftIfNeeded(input: {
   location: LatestLocation;
   actorId?: string | null;
 }): Promise<string | null> {
+  const [partnerJob]=await input.db.select({id:partnerBookings.id}).from(partnerBookings).where(or(eq(partnerBookings.appointmentId,input.context.appointmentId),sql`exists(select 1 from partner_booking_visits v where v.partner_booking_id=${partnerBookings.id} and v.appointment_id=${input.context.appointmentId}::uuid)`)).limit(1);
+  if(partnerJob) return null;
   const draft = await computeDraft(input.context, input.status, input.location);
   if (!draft) return null;
   const [existing] = await input.db
@@ -651,7 +658,7 @@ export async function updateCrewEtaStatus(input: {
     // Publish only the explicit operational status, never a location ping or ETA draft.
     if (status === "heading_there") {
       const [partnerJob] = await tx.select({ id: partnerBookings.id, accountId: partnerBookings.partnerAccountId })
-        .from(partnerBookings).where(eq(partnerBookings.appointmentId, input.appointmentId)).limit(1);
+        .from(partnerBookings).where(or(eq(partnerBookings.appointmentId,input.appointmentId),sql`exists(select 1 from partner_booking_visits v where v.partner_booking_id=${partnerBookings.id} and v.appointment_id=${input.appointmentId}::uuid)`)).limit(1);
       if (partnerJob?.accountId) await tx.insert(outboxEvents).values({
         type: "partner.job.en_route", payload: { partnerAccountId: partnerJob.accountId, partnerBookingId: partnerJob.id, version: now.toISOString() },
       });
@@ -833,6 +840,8 @@ export async function sendEtaDraft(input: {
       if (!draft?.id) throw new Error("draft_not_found");
       if (draft.status !== "draft") throw new Error("draft_not_open");
       if (!draft.contactId) throw new Error("contact_missing");
+      const [partnerJob]=await tx.select({id:partnerBookings.id}).from(partnerBookings).where(or(eq(partnerBookings.appointmentId,draft.appointmentId),sql`exists(select 1 from partner_booking_visits v where v.partner_booking_id=${partnerBookings.id} and v.appointment_id=${draft.appointmentId}::uuid)`)).limit(1);
+      if(partnerJob) throw new Error("Use the partner job notification for this appointment.");
 
       // Hold the same contact lifecycle lock through the message and outbox
       // inserts so this route can never acknowledge a send after deletion.
@@ -847,6 +856,7 @@ export async function sendEtaDraft(input: {
       const [thread] = await tx
         .select({
           channel: conversationThreads.channel,
+          inboxSegment: conversationThreads.inboxSegment,
           contactId: conversationThreads.contactId,
           doNotContact: contacts.doNotContact,
           phone: contacts.phone,
@@ -857,7 +867,7 @@ export async function sendEtaDraft(input: {
         .leftJoin(contacts, eq(conversationThreads.contactId, contacts.id))
         .where(eq(conversationThreads.id, threadId))
         .limit(1);
-      if (!thread) throw new Error("thread_not_found");
+      if (!thread || thread.inboxSegment !== "residential") throw new Error("thread_context_mismatch");
       if (thread.contactId && thread.contactId !== draft.contactId) {
         await requireActiveContactForDirectOutbound(tx, thread.contactId);
       }

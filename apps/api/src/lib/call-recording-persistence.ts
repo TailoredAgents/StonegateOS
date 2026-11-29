@@ -1,3 +1,4 @@
+import { resolveContactContext } from "./commercial-context";
 import { randomUUID } from "node:crypto";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { DatabaseClient } from "@/db";
@@ -80,6 +81,7 @@ type RecordingProcessingCall = {
   contactId: string | null;
   assignedTo: string | null;
   noteTaskId: string | null;
+  callingCompanyId?: string | null;
   processedAt: Date | null;
   recordingSid: string | null;
   transcript: string | null;
@@ -211,6 +213,7 @@ export async function claimRecordingProcessingLease(input: {
         contactId: callRecords.contactId,
         assignedTo: callRecords.assignedTo,
         noteTaskId: callRecords.noteTaskId,
+        callingCompanyId: callRecords.callingCompanyId,
         processedAt: callRecords.processedAt,
         recordingSid: callRecords.recordingSid,
         transcript: callRecords.transcript,
@@ -659,7 +662,13 @@ export async function persistAnalyzedRecording(input: {
         .limit(1);
 
       const confidence = input.analysis.extracted.confidence ?? {};
-      if (contact && !contact.deletedAt) {
+      const messageContext = await tx.execute(
+        sql`select t.inbox_segment from conversation_messages m join conversation_threads t on t.id=m.thread_id where m.provider_message_id=${call.callSid} limit 1`,
+      );
+      const segment = call.callingCompanyId ? "partners" :
+        messageContext[0]?.["inbox_segment"] ??
+        (await resolveContactContext(tx, call.contactId)).inboxSegment;
+      if (contact && !contact.deletedAt && segment === "residential") {
         const updates: {
           firstName?: string;
           lastName?: string;

@@ -1,4 +1,4 @@
-import { and, desc, eq, ne } from "drizzle-orm";
+import { and, desc, eq, ne, sql } from "drizzle-orm";
 import type { getDb } from "@/db";
 import {
   appointments,
@@ -134,7 +134,12 @@ export async function loadOmniThreadFacts(
         formPayload: leads.formPayload,
       })
       .from(leads)
-      .where(eq(leads.contactId, input.contactId))
+      .where(
+        and(
+          eq(leads.contactId, input.contactId),
+          sql`coalesce(${leads.source},'') not ilike 'outbound:%'`,
+        ),
+      )
       .orderBy(desc(leads.createdAt), desc(leads.updatedAt))
       .limit(1);
 
@@ -166,6 +171,8 @@ export async function loadOmniThreadFacts(
       .where(
         and(
           eq(appointments.contactId, input.contactId),
+          sql`${appointments.partnerAccountId} is null`,
+        sql`not exists(select 1 from partner_booking_visits v where v.appointment_id=${appointments.id}) and not exists(select 1 from partner_bookings b where b.appointment_id=${appointments.id})`,
           ne(appointments.status, "canceled"),
         ),
       )
@@ -200,6 +207,8 @@ export async function loadOmniThreadFacts(
       .where(
         and(
           eq(conversationThreads.contactId, input.contactId),
+          eq(conversationThreads.inboxSegment, "residential"),
+          eq(conversationThreads.staffScope, "general"),
           ne(conversationThreads.id, input.threadId),
         ),
       )

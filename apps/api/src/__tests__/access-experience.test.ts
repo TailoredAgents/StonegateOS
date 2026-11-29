@@ -6,6 +6,10 @@ const SECTION = readFileSync(
   join(ROOT, "apps/site/src/app/team/components/AccessSection.tsx"),
   "utf8",
 );
+const WORKSPACE = readFileSync(
+  join(ROOT, "apps/site/src/app/team/components/AccessWorkspaceClient.tsx"),
+  "utf8",
+);
 const SESSIONS_ROUTE = readFileSync(
   join(ROOT, "apps/api/app/api/admin/team/sessions/route.ts"),
   "utf8",
@@ -28,10 +32,12 @@ const SESSION_REFRESH = readFileSync(
 
 describe("Access experience contract", () => {
   it("exposes Members, Roles, Routing, and Sessions as accessible landmarks", () => {
-    expect(SECTION).toContain('aria-label="Access views"');
+    expect(WORKSPACE).toContain('aria-label="Access views"');
+    expect(WORKSPACE).toContain('role="tablist"');
+    expect(WORKSPACE).toContain('role="tabpanel"');
     for (const id of ["members", "roles", "routing", "sessions"]) {
       expect(SECTION).toContain(`id="${id}"`);
-      expect(SECTION).toContain(`["${id}",`);
+      expect(WORKSPACE).toContain(`"${id}"`);
     }
     expect(SECTION).toContain("min-h-[44px]");
   });

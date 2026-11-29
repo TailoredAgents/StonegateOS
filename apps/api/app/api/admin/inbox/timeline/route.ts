@@ -1,3 +1,5 @@
+import { getVerifiedRequestActor } from "@/lib/verified-actor-context";
+import { contextCondition, parseInboxSegment } from "@/lib/commercial-context";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { and, desc, eq, sql } from "drizzle-orm";
@@ -38,8 +40,11 @@ export async function GET(request: NextRequest): Promise<Response> {
   if (campaign && (parsedScope.scope !== "outbound" || campaign.length > 160)) {
     return NextResponse.json({ error: "invalid_campaign" }, { status: 422 });
   }
-  const segment = searchParams.get("segment")?.trim() || null;
-  if (segment && (parsedScope.scope !== "outbound" || segment.length > 160)) {
+  const outboundSegment =
+    parsedScope.scope === "outbound"
+      ? searchParams.get("segment")?.trim() || null
+      : null;
+  if (outboundSegment && outboundSegment.length > 160) {
     return NextResponse.json({ error: "invalid_segment" }, { status: 422 });
   }
   const outboundMemberId = searchParams.get("memberId")?.trim() || null;
@@ -49,6 +54,10 @@ export async function GET(request: NextRequest): Promise<Response> {
   ) {
     return NextResponse.json({ error: "invalid_member_id" }, { status: 422 });
   }
+  const segment = parseInboxSegment(searchParams.get("segment"));
+  const accountId = searchParams.get("accountId");
+  if (accountId && !/^[0-9a-f-]{36}$/i.test(accountId))
+    return NextResponse.json({ error: "invalid_account_id" }, { status: 422 });
   const contactId = (searchParams.get("contactId") ?? "").trim();
   if (!contactId) {
     return NextResponse.json({ error: "contact_id_required" }, { status: 400 });
@@ -64,6 +73,7 @@ export async function GET(request: NextRequest): Promise<Response> {
   const [contactRow] = await db
     .select({
       id: contacts.id,
+      partnerAccountId: contacts.partnerAccountId,
       firstName: contacts.firstName,
       lastName: contacts.lastName,
       email: contacts.email,
@@ -81,7 +91,7 @@ export async function GET(request: NextRequest): Promise<Response> {
         parsedScope.scope === "outbound"
           ? activeOutboundProspectCondition({
               campaign,
-              segment,
+              segment: outboundSegment,
               memberId: outboundMemberId,
             })
           : undefined,
@@ -92,6 +102,13 @@ export async function GET(request: NextRequest): Promise<Response> {
   if (!contactRow?.id) {
     return NextResponse.json({ error: "contact_not_found" }, { status: 404 });
   }
+  const scope = contextCondition({
+    inboxSegment: parsedScope.scope === "outbound" ? "partners" : segment,
+    partnerAccountId:
+      parsedScope.scope === "outbound"
+        ? contactRow.partnerAccountId
+        : accountId,
+  });
 
   const messageActivityAt = sql<Date | string>`coalesce(
     ${conversationMessages.receivedAt},
@@ -113,6 +130,7 @@ export async function GET(request: NextRequest): Promise<Response> {
         eq(conversationMessages.threadId, conversationThreads.id),
         eq(conversationThreads.contactId, contactId),
         genericInboxThreadScopeCondition(),
+        scope,
       ),
     );
   const latestMessagePromise = db
@@ -127,6 +145,7 @@ export async function GET(request: NextRequest): Promise<Response> {
         eq(conversationMessages.threadId, conversationThreads.id),
         eq(conversationThreads.contactId, contactId),
         genericInboxThreadScopeCondition(),
+        scope,
       ),
     )
     .orderBy(desc(messageActivityAt), desc(conversationMessages.id))
@@ -146,6 +165,9 @@ export async function GET(request: NextRequest): Promise<Response> {
   ) => {
     const snapshotRevision = {
       contactId,
+      segment,
+      accountId,
+      employeeId: getVerifiedRequestActor(request)?.id ?? null,
       messageCount: Number(aggregate?.messageCount ?? 0),
       deliveryCounts: {
         queued: Number(aggregate?.queuedCount ?? 0),
@@ -196,6 +218,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       and(
         eq(conversationThreads.contactId, contactId),
         genericInboxThreadScopeCondition(),
+        scope,
       ),
     )
     .orderBy(
@@ -226,6 +249,7 @@ export async function GET(request: NextRequest): Promise<Response> {
         eq(conversationMessages.threadId, conversationThreads.id),
         eq(conversationThreads.contactId, contactId),
         genericInboxThreadScopeCondition(),
+        scope,
       ),
     )
     .leftJoin(

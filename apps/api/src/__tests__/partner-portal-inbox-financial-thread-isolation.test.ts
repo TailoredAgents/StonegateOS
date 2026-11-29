@@ -25,7 +25,7 @@ describe("generic Staff Inbox financial-thread isolation", () => {
 
     for (const route of [
       "app/api/admin/inbox/threads/route.ts",
-      "app/api/admin/inbox/threads/ensure/route.ts",
+      "src/lib/inbox.ts",
     ]) {
       expect(source(route)).toContain('staffScope: "general"');
     }
@@ -57,7 +57,10 @@ describe("generic Staff Inbox financial-thread isolation", () => {
       "app/api/admin/inbox/messages/[messageId]/retry/route.ts",
     ],
   ])("keeps %s behind the SQL staff-scope boundary", (_label, route) => {
-    expect(source(route)).toContain("genericInboxThreadScopeCondition()");
+    if(route.endsWith("threads/ensure/route.ts")) {
+      expect(source(route)).toContain("ensureInboxThreadForContactChannel");
+      expect(source("src/lib/inbox.ts")).toContain("genericInboxThreadScopeCondition()");
+    } else expect(source(route)).toContain("genericInboxThreadScopeCondition()");
   });
 
   it("applies the boundary to every independent aggregate and second-phase fetch", () => {

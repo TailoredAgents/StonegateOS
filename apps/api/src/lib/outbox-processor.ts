@@ -1,3 +1,9 @@
+import {
+  residentialMessageAllowed,
+  residentialLeadAllowed,
+  residentialContactAllowed,
+  checkQueuedMessageContext,
+} from "./commercial-context";
 import { queuePartnerCommittedStatusNotification } from "./partner-job-lifecycle";
 import {
   partnerAppointmentBindingSql,
@@ -1317,7 +1323,14 @@ async function maybeNotifyAssigneeForInboundSmsMessage(input: {
       contactLastName: contacts.lastName,
       contactPhone: contacts.phone,
       contactPhoneE164: contacts.phoneE164,
-      assignedTo: contacts.salespersonMemberId,
+      assignedTo: sql<
+        string | null
+      >`case when ${conversationThreads.inboxSegment}='partners' then (select owner_member_id from partner_accounts where id=${conversationThreads.partnerAccountId}) else ${contacts.salespersonMemberId} end`,
+      inboxSegment: conversationThreads.inboxSegment,
+      staffScope: conversationThreads.staffScope,
+      companyName: sql<
+        string | null
+      >`(select name from partner_accounts where id=${conversationThreads.partnerAccountId})`,
     })
     .from(conversationMessages)
     .leftJoin(
@@ -1328,7 +1341,12 @@ async function maybeNotifyAssigneeForInboundSmsMessage(input: {
     .where(eq(conversationMessages.id, input.messageId))
     .limit(1);
 
-  if (!message?.id) return;
+  if (
+    !message?.id ||
+    message.inboxSegment === "unassigned" ||
+    message.staffScope !== "general"
+  )
+    return;
   if (message.direction !== "inbound") return;
   if (
     message.channel !== "sms" &&
@@ -1370,7 +1388,11 @@ async function maybeNotifyAssigneeForInboundSmsMessage(input: {
   if (!contactId) return;
 
   const config = await getSalesScorecardConfig(input.db);
-  const assignedTo = message.assignedTo ?? config.defaultAssigneeMemberId;
+  const assignedTo =
+    message.assignedTo ??
+    (message.inboxSegment === "residential"
+      ? config.defaultAssigneeMemberId
+      : null);
   if (!assignedTo) return;
 
   const phoneMap = await getTeamMemberPhoneMap(input.db);
@@ -1385,7 +1407,9 @@ async function maybeNotifyAssigneeForInboundSmsMessage(input: {
   const contactPhone =
     (message.contactPhoneE164 ?? message.contactPhone ?? "").trim() || null;
   const text = buildInboundInboxAlertText({
-    contactName,
+    contactName: message.companyName
+      ? `${message.companyName} · ${contactName ?? "Company contact"}`
+      : contactName,
     contactPhone,
     body: message.body ?? "",
     channel: message.channel ?? null,
@@ -1998,6 +2022,8 @@ async function scheduleSpeedToLeadPreCallSms(input: {
     .where(
       and(
         eq(conversationThreads.contactId, input.contactId),
+        eq(conversationThreads.inboxSegment, "residential"),
+        eq(conversationThreads.staffScope, "general"),
         eq(conversationMessages.direction, "outbound"),
         eq(conversationMessages.channel, "sms"),
         sql`${conversationMessages.metadata} ->> 'speedToLeadPreCallTaskId' = ${input.taskId}`,
@@ -2852,12 +2878,15 @@ async function ensureThreadForLead(
     channel: FollowUpChannel;
   },
 ): Promise<string | null> {
+  if (!(await residentialContactAllowed(input.contactId))) return null;
   const [existing] = await db
     .select({ id: conversationThreads.id })
     .from(conversationThreads)
     .where(
       and(
         eq(conversationThreads.leadId, input.leadId),
+        eq(conversationThreads.inboxSegment, "residential"),
+        eq(conversationThreads.staffScope, "general"),
         eq(conversationThreads.channel, input.channel),
       ),
     )
@@ -2875,6 +2904,7 @@ async function ensureThreadForLead(
   const [created] = await db
     .insert(conversationThreads)
     .values({
+      inboxSegment: "residential",
       leadId: input.leadId,
       contactId: input.contactId,
       propertyId: input.propertyId,
@@ -2895,12 +2925,15 @@ async function ensureThreadForContactChannel(
   db: ReturnType<typeof getDb>,
   input: { contactId: string; channel: FollowUpChannel },
 ): Promise<string | null> {
+  if (!(await residentialContactAllowed(input.contactId))) return null;
   const [existing] = await db
     .select({ id: conversationThreads.id })
     .from(conversationThreads)
     .where(
       and(
         eq(conversationThreads.contactId, input.contactId),
+        eq(conversationThreads.inboxSegment, "residential"),
+        eq(conversationThreads.staffScope, "general"),
         eq(conversationThreads.channel, input.channel),
       ),
     )
@@ -2917,7 +2950,12 @@ async function ensureThreadForContactChannel(
   const [latestLead] = await db
     .select({ leadId: leads.id, propertyId: leads.propertyId })
     .from(leads)
-    .where(eq(leads.contactId, input.contactId))
+    .where(
+      and(
+        eq(leads.contactId, input.contactId),
+        sql`coalesce(${leads.source},'') not ilike 'outbound:%'`,
+      ),
+    )
     .orderBy(desc(leads.createdAt), desc(leads.updatedAt))
     .limit(1);
 
@@ -2925,6 +2963,7 @@ async function ensureThreadForContactChannel(
   const [created] = await db
     .insert(conversationThreads)
     .values({
+      inboxSegment: "residential",
       contactId: input.contactId,
       leadId: latestLead?.leadId ?? null,
       propertyId: latestLead?.propertyId ?? null,
@@ -2951,6 +2990,12 @@ async function queueOutboundMessage(input: {
   metadata?: Record<string, unknown> | null;
   nextAttemptAt?: Date | null;
 }): Promise<string | null> {
+  const [context] = await input.db
+    .select({ segment: conversationThreads.inboxSegment })
+    .from(conversationThreads)
+    .where(eq(conversationThreads.id, input.threadId))
+    .limit(1);
+  if (context?.segment !== "residential") return null;
   const now = new Date();
   const [existingParticipant] = await input.db
     .select({ id: conversationParticipants.id })
@@ -3031,6 +3076,8 @@ async function hasAnyOutboundForContact(
     .where(
       and(
         eq(conversationThreads.contactId, contactId),
+        eq(conversationThreads.inboxSegment, "residential"),
+        eq(conversationThreads.staffScope, "general"),
         eq(conversationMessages.direction, "outbound"),
       ),
     )
@@ -3052,6 +3099,8 @@ async function hasAutoFirstTouchForContact(
     .where(
       and(
         eq(conversationThreads.contactId, contactId),
+        eq(conversationThreads.inboxSegment, "residential"),
+        eq(conversationThreads.staffScope, "general"),
         eq(conversationMessages.direction, "outbound"),
         sql`${conversationMessages.metadata} ->> 'autoFirstTouch' = 'true'`,
       ),
@@ -3203,6 +3252,7 @@ async function scheduleLeadFollowups(
   contactId: string,
 ): Promise<void> {
   const db = getDb();
+  if (!(await residentialLeadAllowed(leadId))) return;
   const followupPolicy = await getFollowUpSequencePolicy(db);
   if (!followupPolicy.enabled) {
     return;
@@ -3756,6 +3806,36 @@ async function handleAppointmentCalendarSyncRequested(
 async function handleOutboxEvent(
   event: OutboxEventRecord,
 ): Promise<OutboxOutcome> {
+  if (
+    [
+      "lead.created",
+      "followup.schedule",
+      "followup.send",
+      "sales.escalation.call",
+      "sales.queue.nudge.sms",
+      "contact.alert",
+      "lead.alert",
+    ].includes(event.type)
+  ) {
+    const payload = isRecord(event.payload) ? event.payload : {};
+    const leadId =
+      typeof payload["leadId"] === "string" ? payload["leadId"] : null;
+    const contactId =
+      typeof payload["contactId"] === "string" ? payload["contactId"] : null;
+    if (
+      (leadId && !(await residentialLeadAllowed(leadId))) ||
+      (contactId && !(await residentialContactAllowed(contactId)))
+    ) {
+      await recordAuditEvent({
+        actor: { type: "worker" },
+        action: "automation.context.blocked",
+        entityType: "outbox_event",
+        entityId: event.id,
+        meta: { eventType: event.type },
+      });
+      return { status: "skipped", error: "commercial_context" };
+    }
+  }
   switch (event.type) {
     case "ads.openai.conversion":
       return processOpenAiAdsConversionOutbox(event.payload);
@@ -5926,6 +6006,8 @@ async function handleOutboxEvent(
         .where(
           and(
             eq(conversationThreads.contactId, contactId),
+            eq(conversationThreads.inboxSegment, "residential"),
+            eq(conversationThreads.staffScope, "general"),
             eq(conversationMessages.direction, "outbound"),
             eq(conversationParticipants.participantType, "team"),
             eq(conversationParticipants.teamMemberId, memberId),
@@ -5950,6 +6032,8 @@ async function handleOutboxEvent(
           .where(
             and(
               eq(conversationThreads.contactId, contactId),
+              eq(conversationThreads.inboxSegment, "residential"),
+              eq(conversationThreads.staffScope, "general"),
               eq(conversationMessages.direction, "inbound"),
               eq(conversationMessages.channel, "dm"),
               gte(conversationMessages.createdAt, taskCreatedAt),
@@ -6817,6 +6901,16 @@ async function handleOutboxEvent(
         return { status: "skipped" };
       }
 
+      if (!(await residentialLeadAllowed(leadId))) {
+        await recordAuditEvent({
+          actor: { type: "worker" },
+          action: "automation.context.blocked",
+          entityType: "outbox_event",
+          entityId: event.id,
+          meta: { eventType: event.type },
+        });
+        return { status: "skipped", error: "commercial_context" };
+      }
       await scheduleLeadFollowups(leadId, contactId);
       return { status: "processed" };
     }
@@ -6841,6 +6935,16 @@ async function handleOutboxEvent(
       ) {
         console.warn("[outbox] followup.send.missing_data", { id: event.id });
         return { status: "skipped" };
+      }
+      if (!(await residentialLeadAllowed(leadId))) {
+        await recordAuditEvent({
+          actor: { type: "worker" },
+          action: "automation.context.blocked",
+          entityType: "outbox_event",
+          entityId: event.id,
+          meta: { eventType: event.type },
+        });
+        return { status: "skipped", error: "commercial_context" };
       }
       const channel = channelRaw as FollowUpChannel;
 
@@ -7408,6 +7512,8 @@ async function handleOutboxEvent(
       }
 
       await handleInboundAutoReply(messageId);
+      if (!(await residentialMessageAllowed(messageId)))
+        return { status: "processed" };
       const autopilotOutcome = await handleInboundSalesAutopilot(messageId);
       if (autopilotOutcome.status === "retry") {
         const now = new Date();
@@ -7445,6 +7551,16 @@ async function handleOutboxEvent(
         return { status: "skipped" };
       }
 
+      if (!(await residentialMessageAllowed(messageId))) {
+        await recordAuditEvent({
+          actor: { type: "worker" },
+          action: "automation.context.blocked",
+          entityType: "outbox_event",
+          entityId: event.id,
+          meta: { eventType: event.type },
+        });
+        return { status: "skipped", error: "commercial_context" };
+      }
       return await handleFacebookSalesEvaluate(messageId);
     }
 
@@ -7517,6 +7633,7 @@ async function handleOutboxEvent(
           metadata: conversationMessages.metadata,
           deliveryStatus: conversationMessages.deliveryStatus,
           sentAt: conversationMessages.sentAt,
+          inboxSegment: conversationThreads.inboxSegment,
           contactId: conversationThreads.contactId,
           contactDeletedAt: contacts.deletedAt,
           contactPhone: contacts.phone,
@@ -7552,6 +7669,8 @@ async function handleOutboxEvent(
         return { status: "processed" };
       }
 
+      if (!(await checkQueuedMessageContext(message.id)))
+        return { status: "skipped", error: "commercial_context" };
       const channel = message.channel ?? "sms";
       const subject = message.subject ?? "Stonegate message";
       const body = message.body ?? "";

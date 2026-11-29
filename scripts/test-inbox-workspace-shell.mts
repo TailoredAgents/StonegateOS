@@ -77,13 +77,14 @@ async function harness() {
       import {TeamAppShell} from './src/app/team/components/TeamAppShell';
       import {InboxCustomerWorkspaceClient} from './src/app/team/components/InboxCustomerWorkspaceClient';
       import {INBOX_DRAFT_INSERT_EVENT} from './src/app/team/inbox-composer-drafts';
-      window.__insertions=[];window.__actions=[];
+      const readOnly=new URLSearchParams(location.search).has('readonly'), compact=new URLSearchParams(location.search).has('compact');
+      window.__insertions=[];window.__actions=[];window.__calls=0;
       window.addEventListener(INBOX_DRAFT_INSERT_EVENT,event=>{window.__insertions.push(event.detail);event.preventDefault();});
       const quickItems=[{id:'calendar',label:'Calendar',href:'/team/calendar'},{id:'inbox',label:'Inbox',href:'/team/inbox'},{id:'contacts',label:'Contacts',href:'/team/contacts'}];
       const groups=[{id:'marketing',label:'Marketing',items:[{id:'seo',label:'SEO',href:'/team/seo'}]},{id:'administration',label:'Administration',items:[{id:'policy',label:'Policy Center',href:'/team/policy'}]}];
       createRoot(document.getElementById('root')).render(<TeamAppShell activeId='inbox' title='Inbox' quickItems={quickItems} groups={groups} utilityItems={[{id:'settings',label:'Settings',href:'/team/settings'}]} access={{hasCrew:true,hasOffice:true,hasOwner:false}} user={{name:'Office User',email:'office@example.test'}} classicHref='/team/inbox?layout=classic'>
         <div className='flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border bg-white p-3'>
-          <InboxCustomerWorkspaceClient employeeId='${employeeId}' contactId='${contactId}' threadId='${threadId}' activeChannel='sms' services={[{id:'furniture',label:'Furniture',allowCustomPrice:true}]} zones={[{id:'zone-1',name:'Local'}]} teamMembers={[{id:'${employeeId}',name:'Office User'}]} details={<details><summary>Notes and reminders</summary><p>Extra details stay in the drawer.</p></details>} />
+          <InboxCustomerWorkspaceClient canCreateQuote={!readOnly} canBook={!readOnly} canEditContact={!readOnly} canEditAddress={!readOnly} canReschedule={!readOnly} compactActions={compact} primaryActions={compact?<form onSubmit={e=>{e.preventDefault();window.__calls++;}}><button type='submit'>Call</button></form>:null} employeeId='${employeeId}' contactId='${contactId}' threadId='${threadId}' activeChannel='sms' services={[{id:'furniture',label:'Furniture',allowCustomPrice:true}]} zones={[{id:'zone-1',name:'Local'}]} teamMembers={[{id:'${employeeId}',name:'Office User'}]} details={<details><summary>Notes and reminders</summary><p>Extra details stay in the drawer.</p></details>} />
           <div data-conversation-scroll className='min-h-0 flex-1 overflow-y-auto'>{Array.from({length:50},(_,i)=><p key={i} className='py-2'>Customer message {i+1}</p>)}</div>
           <textarea aria-label='Reply' className='shrink-0 border p-2' defaultValue='Keep this unsent reply'/>
         </div>
@@ -508,6 +509,78 @@ test(
               exact: true,
             }),
           ).toBeVisible();
+          await page.close();
+        },
+      );
+      await t.test(
+        "read-only customer details have no write controls",
+        async () => {
+          const page = await browser.newPage({
+            viewport: { width: 1440, height: 900 },
+          });
+          await page.route("**/api/team/contacts/workspace?**", (route) =>
+            route.fulfill({ json: fixture }),
+          );
+          await page.goto(app.url + "?readonly");
+          await expect(
+            page.getByRole("button", { name: "Create quote", exact: true }),
+          ).toHaveCount(0);
+          await expect(
+            page.getByRole("button", { name: "Book", exact: true }),
+          ).toHaveCount(0);
+          await page
+            .getByRole("button", { name: "Customer details", exact: true })
+            .click();
+          for (const summary of await page.locator("dialog summary").all())
+            await summary.click();
+          for (const name of [
+            "Edit name",
+            "Edit contact",
+            "Add address",
+            "Reschedule",
+            "Add note",
+          ]) {
+            await expect(
+              page.getByRole("button", { name, exact: true }),
+            ).toHaveCount(0);
+          }
+          await page.close();
+        },
+      );
+      await t.test(
+        "compact actions preserve native submission and open the chosen drawer",
+        async () => {
+          const page = await browser.newPage({
+            viewport: { width: 320, height: 568 },
+          });
+          await page.route("**/api/team/contacts/workspace?**", (route) =>
+            route.fulfill({ json: fixture }),
+          );
+          await page.goto(app.url + "?compact");
+          const trigger = page.getByRole("button", {
+            name: "More actions",
+            exact: true,
+          });
+          await trigger.click();
+          await page.getByRole("button", { name: "Call", exact: true }).click();
+          assert.equal(await page.evaluate(() => (window as any).__calls), 1);
+          await page.keyboard.press("Escape");
+          await expect(trigger).toBeFocused();
+          await trigger.click();
+          await page
+            .getByRole("button", { name: "Create quote", exact: true })
+            .click();
+          await expect(
+            page.getByRole("dialog", { name: "Create quote", exact: true }),
+          ).toBeVisible();
+          await expect(
+            page.getByRole("dialog", {
+              name: "Conversation actions",
+              exact: true,
+            }),
+          ).toHaveCount(0);
+          await page.keyboard.press("Escape");
+          await expect(trigger).toBeFocused();
           await page.close();
         },
       );

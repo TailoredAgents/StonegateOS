@@ -1,3 +1,4 @@
+import { withAccessFormResponse } from "@/app/team/lib/access-form-response";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { requireTeamPrincipal } from "@/app/api/team/auth";
@@ -22,8 +23,9 @@ function setFlash(
   });
 }
 
-export async function POST(request: NextRequest): Promise<Response> {
+async function handlePost(request: NextRequest): Promise<Response> {
   const auth = await requireTeamPrincipal(request, {
+    returnJson: request.headers.get("accept")?.includes("application/json"),
     permissions: "access.manage",
     redirectTo: new URL("/team?tab=access", request.url),
   });
@@ -75,3 +77,5 @@ export async function POST(request: NextRequest): Promise<Response> {
   setFlash(response, "ok", "Default salesperson updated");
   return response;
 }
+
+export const POST = withAccessFormResponse(handlePost);

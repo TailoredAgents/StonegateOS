@@ -81,7 +81,7 @@
     --team-border-strong: #b9c9c4;
     --team-text: #102431;
     --team-text-muted: #445a66;
-    --team-text-soft: #6b7d86;
+    --team-text-soft: #526773;
     --team-card-shadow: rgba(15, 37, 54, 0.1);
     --team-list-item: #ffffff;
     --team-list-item-hover: #f4f7f6;
@@ -465,4 +465,44 @@
   .team-theme-dark .hover\:bg-primary-50:hover {
     background-color: rgba(30, 41, 59, 0.96) !important;
   }
+}
+
+/* Team web conversations reserve space for the send toolbar. Additional
+   draft notices and attachments scroll inside the composer, not behind nav. */
+.team-app-canvas [data-inbox-reply] {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  min-height: 0;
+  max-height: 60%;
+}
+.team-app-canvas [data-inbox-composer-root],
+.team-app-canvas [data-inbox-composer] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.team-app-canvas [data-inbox-composer-fields] {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.team-app-canvas [data-inbox-send-toolbar] { flex-shrink: 0; }
+.team-app-canvas #inbox-thread-scroll { min-height: 48px; }
+@media (max-height: 700px) {
+  .team-app-canvas:has([data-inbox-reply]) [data-team-header] > div { padding-block: 4px; }
+  .team-app-canvas:has([data-inbox-reply]) [data-team-header] h1 { font-size: 16px; }
+  .team-app-canvas:has([data-inbox-reply]) [data-team-eyebrow] { display: none; }
+  .team-app-canvas [data-inbox-conversation-header] { padding: 4px 8px; }
+  .team-app-canvas [data-inbox-customer-workspace] { margin-top: 4px; }
+  .team-app-canvas [data-inbox-reply] { padding-block: 4px; }
+  .team-app-canvas [data-inbox-composer] textarea { min-height: 64px; height: 64px; }
+}
+
+/* At high browser zoom there is not enough vertical space for fixed chrome
+   and a reply. Let the document scroll so every field remains reachable. */
+@media (max-height: 480px) {
+  .team-app-canvas:has([data-inbox-reply]) { min-height: 600px; overflow: visible; }
+  .team-app-canvas:has([data-inbox-reply]) [data-team-header],
+  .team-app-canvas:has([data-inbox-reply]) [data-team-bottom-nav] { position: static; }
 }

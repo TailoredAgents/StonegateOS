@@ -1,0 +1,57 @@
+{
+  "checks": [
+    "desktop: homepage, no overflow, no default service",
+    "mobile: homepage, no overflow, no default service",
+    "small-mobile: homepage, no overflow, no default service",
+    "tablet: homepage, no overflow, no default service",
+    "Furniture: selection carried through and editable",
+    "Appliances: selection carried through and editable",
+    "Cleanout: selection carried through and editable",
+    "Something else: selection carried through and editable",
+    "/book: no unintended selection",
+    "/book?pickup=unexpected: no unintended selection",
+    "/book?pickup=furniture&pickup=appliances: no unintended selection",
+    "Starter remains optional: direct form entry works",
+    "Existing form: photo upload, size, ZIP, contact details, quote request and estimate display (mock API)",
+    "Advertising consent false: campaign is not stored",
+    "Advertising consent true: campaign reaches existing quote payload",
+    "Native homepage selector and quote preselection work without JavaScript",
+    "Mobile menu opens, Escape closes, focus restored",
+    "/services: loads, palette applied, no mobile overflow",
+    "/services/furniture: loads, palette applied, no mobile overflow",
+    "/pricing: loads, palette applied, no mobile overflow",
+    "/areas: loads, palette applied, no mobile overflow",
+    "/about: loads, palette applied, no mobile overflow",
+    "/reviews: loads, palette applied, no mobile overflow",
+    "/gallery: loads, palette applied, no mobile overflow",
+    "/contact: loads, palette applied, no mobile overflow",
+    "/estimate: loads, palette applied, no mobile overflow",
+    "/bookdemo: loads, palette applied, no mobile overflow",
+    "/privacy: loads, palette applied, no mobile overflow",
+    "/terms: loads, palette applied, no mobile overflow",
+    "/service-agreement: loads, palette applied, no mobile overflow",
+    "/contractors: loads, palette applied, no mobile overflow",
+    "/partners: loads, palette applied, no mobile overflow",
+    "/partners/login: loads, palette applied, no mobile overflow",
+    "/partners/request-access: loads, palette applied, no mobile overflow",
+    "/schedule: loads, palette applied, no mobile overflow",
+    "/quote/payment-return: loads, palette applied, no mobile overflow"
+  ],
+  "accessibility": [
+    {
+      "label": "desktop",
+      "violations": []
+    },
+    {
+      "label": "mobile",
+      "violations": []
+    }
+  ],
+  "screenshots": [
+    "desktop.png",
+    "desktop-full.png",
+    "mobile.png",
+    "mobile-full.png"
+  ],
+  "errors": []
+}

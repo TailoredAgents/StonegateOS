@@ -1,3 +1,12 @@
+import { InboxSegmentSwitch } from "./InboxSegmentSwitch";
+import { CompanyFollowUp } from "./CompanyFollowUp";
+import { InboxChannelSelect } from "./InboxChannelSelect";
+import { CompanyPreparedDraft } from "./CompanyPreparedDraft";
+import {
+  InboxContextAssignment,
+  InboxAssignmentAction,
+} from "./InboxContextAssignment";
+import type { Route } from "next";
 import { randomUUID } from "node:crypto";
 import React from "react";
 import Link from "next/link";
@@ -95,6 +104,10 @@ export function InboxView({
     canEditContact: boolean;
     canPlaceCalls: boolean;
     canReadContacts: boolean;
+    canWriteQuotes: boolean;
+    canBook: boolean;
+    canEditAddress: boolean;
+    canReschedule: boolean;
   };
   list: Awaited<ReturnType<typeof loadInboxList>>;
   conversation: Awaited<ReturnType<typeof loadInboxConversation>>;
@@ -106,7 +119,9 @@ export function InboxView({
 }): React.ReactElement {
   const outboundMode = mode === "outbound";
   const { employeeId, canSend, canDraft, canEditContact } = access;
-  const filters = inboxFilters(input);
+  const filters = inboxFilters(
+    outboundMode ? { ...input, segment: "partners" } : input,
+  );
   const {
     detail,
     selectedThreadId,
@@ -134,14 +149,27 @@ export function InboxView({
       : conversation.channel;
   const messages = detail?.messages ?? [];
   const page = detail?.messagePage ?? null;
-  const filterQuery = { ...filters, offset: list.pagination.offset };
-  const context = { threadId: selectedThreadId, contactId, channel };
+  const filterQuery = {
+    ...filters,
+    accountId: undefined,
+    offset: list.pagination.offset,
+  };
+  const context = {
+    threadId: selectedThreadId,
+    contactId,
+    channel,
+    accountId: detail?.thread.partnerAccountId ?? input.accountId,
+  };
   const href = (override: InboxConversationHrefInput = {}) => {
     const query = buildInboxConversationQuery({
       ...filterQuery,
       ...context,
       ...override,
     });
+    if (input.surface === "mobile") {
+      query.set("screen", "inbox");
+      return `/mobile?${query}` as Route;
+    }
     if (outboundMode) {
       const base = new URL(
         String(
@@ -168,7 +196,12 @@ export function InboxView({
     messageCursor: input.messageCursor,
     messageLimit: input.messageLimit,
   });
-  const listHref = href({ threadId: null, contactId: null, channel: null });
+  const listHref = href({
+    threadId: null,
+    contactId: null,
+    channel: null,
+    accountId: null,
+  });
   const newestHref = href({
     messageCursor: null,
     messageLimit: page?.limit ?? 50,
@@ -193,12 +226,26 @@ export function InboxView({
   const readableMessages = messages.filter(
     (message) => message.metadata?.["draft"] !== true,
   );
-  const name = inboxContactName(
-    contact,
-    detail?.thread.subject ??
-      selectedSummary?.subject ??
-      (channel === "web" ? "Partner conversation" : "Conversation"),
-  );
+  const commercialDraft =
+    filters.segment === "partners"
+      ? [...messages]
+          .reverse()
+          .find(
+            (message) =>
+              message.metadata?.["draft"] === true &&
+              message.metadata?.["outbound"] === true &&
+              message.metadata?.["partnerAccountId"] ===
+                detail?.thread.partnerAccountId,
+          )
+      : undefined;
+  const name = detail?.thread.companyName
+    ? `${detail.thread.companyName}${contact?.name ? ` · ${contact.name}` : ""}`
+    : inboxContactName(
+        contact,
+        detail?.thread.subject ??
+          selectedSummary?.subject ??
+          (channel === "web" ? "Partner conversation" : "Conversation"),
+      );
   const activeChannels = new Set<string>([channel]);
   if (!isPartnerConversation && channel !== "web" && contactId) {
     if (contact?.phone) activeChannels.add("sms");
@@ -212,24 +259,38 @@ export function InboxView({
   }
   const callAction =
     contactId && contact?.phone && access.canPlaceCalls ? (
-      <form action={startContactCallAction}>
-        <input type="hidden" name="contactId" value={contactId} />
-        <input
-          type="hidden"
-          name="idempotencyKey"
-          value={`manual-call:${randomUUID()}`}
-        />
-        <input type="hidden" name="explicitNewAttempt" value="START NEW CALL" />
-        <SubmitButton
+      input.surface === "mobile" ? (
+        <a
           className={teamButtonClass("secondary", "sm")}
-          pendingLabel="Calling…"
+          href={`tel:${contact.phone}`}
         >
           Call
-        </SubmitButton>
-      </form>
+        </a>
+      ) : (
+        <form key="contact-call" action={startContactCallAction}>
+          <input type="hidden" name="contactId" value={contactId} />
+          <input
+            type="hidden"
+            name="idempotencyKey"
+            value={`manual-call:${randomUUID()}`}
+          />
+          <input
+            type="hidden"
+            name="explicitNewAttempt"
+            value="START NEW CALL"
+          />
+          <SubmitButton
+            className={teamButtonClass("secondary", "sm")}
+            pendingLabel="Calling…"
+          >
+            Call
+          </SubmitButton>
+        </form>
+      )
     ) : null;
   const composerDisabled =
     !canSend ||
+    input.segment === "unassigned" ||
     (!detail && Boolean(messageError) && !contact) ||
     (channel === "sms" && !contact?.phone) ||
     (channel === "email" && !contact?.email) ||
@@ -254,6 +315,8 @@ export function InboxView({
         <InboxDiagnosticsClient />
       </React.Suspense>
       <InboxLiveUpdatesClient
+        segment={filters.segment}
+        accountId={input.accountId ?? null}
         threadId={selectedThreadId}
         contactId={contactId}
         channel={channel}
@@ -294,9 +357,15 @@ export function InboxView({
             })}
             scroll={false}
             aria-current={filters.queue === queue ? "page" : undefined}
-            className={`${teamButtonClass(filters.queue === queue ? "primary" : "secondary", "sm")} whitespace-nowrap`}
+            className={`${teamButtonClass(filters.queue === queue ? "primary" : "secondary", "sm")} gap-2 whitespace-nowrap`}
           >
-            {label} <span aria-label={`${count} conversations`}>{count}</span>
+            {label}
+            <span
+              className="rounded-full bg-black/5 px-1.5 tabular-nums"
+              aria-label={`${count} conversations`}
+            >
+              {count}
+            </span>
           </Link>
         ))}
       </nav>
@@ -305,10 +374,18 @@ export function InboxView({
           aria-label={outboundMode ? "Prospect conversations" : "Conversations"}
           className={`${hasSelection ? "hidden lg:flex" : "flex"} min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-card)]`}
         >
+          {!outboundMode ? (
+            <InboxSegmentSwitch
+              employeeId={employeeId}
+              segment={filters.segment}
+              mobile={input.surface === "mobile"}
+              counts={list.segmentCounts}
+            />
+          ) : null}
           <InboxSearchFiltersClient
             input={filters}
             href={refreshHref}
-            canSend={canSend}
+            canSend={canSend && filters.segment !== "unassigned"}
             canStartNewMessage={!outboundMode}
             showSourceFilter={!outboundMode}
           />
@@ -352,6 +429,8 @@ export function InboxView({
                       latest.contact?.id === contactId);
                   const url = href({
                     threadId: landing.id,
+                    accountId: landing.partnerAccountId ?? null,
+                    segment: landing.inboxSegment ?? filters.segment,
                     contactId:
                       landing.channel === "web"
                         ? null
@@ -375,13 +454,14 @@ export function InboxView({
                         className="block min-w-0 rounded-xl px-3 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
                       >
                         <div className="truncate text-sm font-semibold">
-                          {inboxContactName(
-                            latest.contact,
-                            latest.subject ??
-                              (latest.channel === "web"
-                                ? "Partner conversation"
-                                : "Customer"),
-                          )}
+                          {latest.companyName ||
+                            inboxContactName(
+                              latest.contact,
+                              latest.subject ??
+                                (latest.channel === "web"
+                                  ? "Partner conversation"
+                                  : "Customer"),
+                            )}
                         </div>
                         {outboundMode && latest.prospect ? (
                           <p className="mt-0.5 truncate text-xs font-medium text-[color:var(--team-text-muted)]">
@@ -390,6 +470,18 @@ export function InboxView({
                               ? ` · ${latest.prospect.campaign}`
                               : ""}
                           </p>
+                        ) : null}
+                        {latest.companyName ? (
+                          <p className="mt-1 truncate text-xs opacity-65">
+                            {latest.contact?.name ??
+                              latest.subject ??
+                              "Job conversation"}
+                          </p>
+                        ) : null}
+                        {latest.personalFollowUp ? (
+                          <span className="mt-1 inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[11px] text-amber-950">
+                            Follow up
+                          </span>
                         ) : null}
                         <p className="mt-1 line-clamp-2 break-words text-xs text-[color:var(--team-text-muted)]">
                           {latest.lastMessagePreview || "No messages yet"}
@@ -411,13 +503,15 @@ export function InboxView({
                               scroll={false}
                               href={href({
                                 threadId: thread.id,
+                                accountId: thread.partnerAccountId ?? null,
+                                segment: thread.inboxSegment ?? filters.segment,
                                 contactId: thread.contact?.id ?? null,
                                 channel: thread.channel,
                                 messageCursor: null,
                                 messageLimit: null,
                               })}
                               aria-label={`Open ${channelLabel(thread.channel)} conversation`}
-                              className="min-h-8 rounded-lg px-2 py-1 text-xs underline"
+                              className="inline-flex min-h-11 items-center rounded-lg px-2 py-1 text-xs underline"
                             >
                               {channelLabel(thread.channel)}
                             </Link>
@@ -477,14 +571,17 @@ export function InboxView({
         >
           {hasSelection ? (
             <>
-              <header className="shrink-0 space-y-2 border-b border-[color:var(--team-border)] px-4 py-3">
+              <header
+                data-inbox-conversation-header
+                className="shrink-0 space-y-2 border-b border-[color:var(--team-border)] px-4 py-3"
+              >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <Link
                         href={listHref}
                         scroll={false}
-                        className="inline-flex min-h-9 shrink-0 items-center text-sm font-semibold lg:hidden"
+                        className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold lg:hidden"
                       >
                         ← Back
                       </Link>
@@ -492,7 +589,18 @@ export function InboxView({
                         className="truncate text-base font-semibold"
                         title={name}
                       >
-                        {name}
+                        {detail?.thread.partnerAccountId ? (
+                          <Link
+                            className="underline decoration-current/30 underline-offset-4"
+                            href={
+                              `${input.surface === "mobile" ? "/mobile?screen=partners&companyId=" : "/team/partners?p_admin=accounts&p_company="}${detail.thread.partnerAccountId}` as Route
+                            }
+                          >
+                            {name}
+                          </Link>
+                        ) : (
+                          name
+                        )}
                       </h2>
                     </div>
                     {outboundMode && detail?.thread.prospect ? (
@@ -500,6 +608,18 @@ export function InboxView({
                         {detail.thread.prospect.company}
                         {detail.thread.prospect.campaign
                           ? ` · ${detail.thread.prospect.campaign}`
+                          : ""}
+                      </p>
+                    ) : null}
+                    {input.surface === "mobile" ? (
+                      <p className="truncate text-xs text-[color:var(--team-text-muted)]">
+                        {filters.segment === "partners"
+                          ? "Partners"
+                          : filters.segment === "unassigned"
+                            ? "Choose conversation"
+                            : "Residential"}
+                        {filters.segment === "partners" && contact?.name
+                          ? ` · ${contact.name}`
                           : ""}
                       </p>
                     ) : null}
@@ -512,7 +632,11 @@ export function InboxView({
                   </div>
                   <nav
                     aria-label="Conversation channel"
-                    className="flex flex-wrap gap-1"
+                    className={
+                      input.surface === "mobile"
+                        ? "hidden"
+                        : "flex flex-wrap gap-1"
+                    }
                   >
                     {[...activeChannels].map((nextChannel) =>
                       nextChannel === channel ? (
@@ -527,7 +651,7 @@ export function InboxView({
                         <Link
                           key={nextChannel}
                           scroll={false}
-                          className="rounded-lg px-3 py-2 text-xs underline"
+                          className="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-xs underline"
                           href={href({
                             threadId: null,
                             channel: nextChannel,
@@ -539,9 +663,72 @@ export function InboxView({
                         </Link>
                       ),
                     )}
+                    {canSend &&
+                    detail?.thread.conversationKind === "contact" &&
+                    detail.thread.inboxSegment !== "unassigned" ? (
+                      <InboxAssignmentAction
+                        key={detail.thread.id}
+                        threadId={detail.thread.id}
+                        messages={readableMessages}
+                        complete={!page?.hasOlder && !page?.hasNewer}
+                        mobile={input.surface === "mobile"}
+                      />
+                    ) : null}
                   </nav>
                 </div>
-                {contactId && channel !== "web" ? (
+                {input.surface === "mobile" ? (
+                  <div
+                    data-inbox-context-actions
+                    className="flex items-center justify-between gap-2"
+                  >
+                    {detail?.thread.partnerAccountId ? (
+                      <CompanyFollowUp
+                        employeeId={employeeId}
+                        accountId={detail.thread.partnerAccountId}
+                        marked={detail.thread.personalFollowUp === true}
+                      />
+                    ) : null}
+                    <div className="flex items-center gap-1">
+                      <InboxChannelSelect
+                        value={channel}
+                        choices={[...activeChannels].map((nextChannel) => ({
+                          channel: nextChannel,
+                          label: channelLabel(nextChannel),
+                          href: href({
+                            threadId: null,
+                            channel: nextChannel,
+                            messageCursor: null,
+                            messageLimit: null,
+                          }),
+                        }))}
+                      />
+                      {canSend &&
+                      detail?.thread.conversationKind === "contact" &&
+                      detail.thread.inboxSegment !== "unassigned" ? (
+                        <InboxAssignmentAction
+                          key={detail.thread.id}
+                          threadId={detail.thread.id}
+                          messages={readableMessages}
+                          complete={!page?.hasOlder && !page?.hasNewer}
+                          mobile
+                        />
+                      ) : null}
+                    </div>
+                  </div>
+                ) : detail?.thread.partnerAccountId ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {callAction}
+                    <CompanyFollowUp
+                      employeeId={employeeId}
+                      accountId={detail.thread.partnerAccountId}
+                      marked={detail.thread.personalFollowUp === true}
+                    />
+                  </div>
+                ) : null}
+                {contactId &&
+                channel !== "web" &&
+                access.canReadContacts &&
+                filters.segment === "residential" ? (
                   <InboxCustomerWorkspaceClient
                     key={`${employeeId}:${contactId}`}
                     employeeId={employeeId}
@@ -553,15 +740,26 @@ export function InboxView({
                     teamMembers={[]}
                     latestInboundBody={latestInbound?.body ?? null}
                     primaryActions={callAction}
+                    compactActions={input.surface !== "mobile"}
+                    canCreateQuote={access.canWriteQuotes}
+                    canBook={access.canBook}
+                    canEditContact={access.canEditContact}
+                    canEditAddress={access.canEditAddress}
+                    canReschedule={access.canReschedule}
                     details={
                       <InboxContactToolsClient
+                        key="contact-tools"
                         contactId={contactId}
                         readOnly={!canEditContact}
                       />
                     }
                   />
                 ) : null}
-                {contactId && channel !== "web" && access.canReadContacts ? (
+                {contactId && !access.canReadContacts ? callAction : null}
+                {contactId &&
+                channel !== "web" &&
+                access.canReadContacts &&
+                filters.segment === "residential" ? (
                   <InboxAutomationNoticeClient
                     key={`automation:${employeeId}:${contactId}:${channel}`}
                     contactId={contactId}
@@ -653,6 +851,8 @@ export function InboxView({
                     <InboxMessage
                       key={message.id}
                       message={message}
+                      segment={detail?.thread.inboxSegment ?? filters.segment}
+                      accountId={detail?.thread.partnerAccountId ?? null}
                       canSend={canSend}
                       threadId={selectedThreadId!}
                       contactId={contactId}
@@ -660,6 +860,23 @@ export function InboxView({
                     />
                   ))
                 )}
+                {commercialDraft &&
+                canSend &&
+                (channel === "sms" || channel === "email") ? (
+                  <CompanyPreparedDraft
+                    key={commercialDraft.id}
+                    draft={{
+                      employeeId,
+                      contactId,
+                      threadId: selectedThreadId,
+                      segment: "partners",
+                      accountId: detail?.thread.partnerAccountId,
+                      channel,
+                      body: commercialDraft.body,
+                      subject: commercialDraft.subject ?? undefined,
+                    }}
+                  />
+                ) : null}
                 <div id="inbox-thread-bottom" />
                 <InboxAutoScroll
                   scopeKey={`${employeeId}:${selectedThreadId ?? contactId}:${channel}`}
@@ -674,7 +891,10 @@ export function InboxView({
                   depsKey={`${employeeId}:${selectedThreadId ?? contactId}:${channel}:${JSON.stringify(input.messageCursor ?? "latest")}:${messages.at(-1)?.id ?? "empty"}`}
                 />
               </div>
-              <div className="shrink-0 border-t border-[color:var(--team-border)] px-3 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
+              <div
+                data-inbox-reply
+                className="shrink-0 border-t border-[color:var(--team-border)] px-3 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))]"
+              >
                 {canSend &&
                 !messageError &&
                 ((channel === "sms" && !contact?.phone) ||
@@ -684,7 +904,8 @@ export function InboxView({
                     in Contacts to reply on this channel.
                   </p>
                 ) : null}
-                {canDraft &&
+                {filters.segment === "residential" &&
+                canDraft &&
                 contactId &&
                 selectedThreadId &&
                 channel !== "web" ? (
@@ -704,7 +925,8 @@ export function InboxView({
                     }
                   />
                 ) : null}
-                {canDraft &&
+                {filters.segment === "residential" &&
+                canDraft &&
                 !messageError &&
                 selectedThreadId &&
                 channel !== "web" &&
@@ -717,24 +939,37 @@ export function InboxView({
                     latestAiDraftAt={aiDraft?.createdAt ?? null}
                   />
                 ) : null}
-                <InboxComposerClient
-                  key={`composer:${employeeId}:${selectedThreadId ?? contactId}:${channel}`}
-                  employeeId={employeeId}
-                  threadId={selectedThreadId}
-                  contactId={contactId}
-                  channel={channel}
-                  isPartnerConversation={isPartnerConversation}
-                  initialSubject={detail?.thread.subject ?? ""}
-                  disabled={composerDisabled}
-                  historyReturnHref={
-                    page?.position === "history" ? newestHref : undefined
-                  }
-                />
+                {detail?.thread.inboxSegment === "unassigned" ? (
+                  <InboxContextAssignment
+                    key={detail.thread.id}
+                    threadId={detail.thread.id}
+                    messages={readableMessages}
+                    complete={!page?.hasOlder && !page?.hasNewer}
+                    mobile={input.surface === "mobile"}
+                  />
+                ) : null}
+                {detail?.thread.inboxSegment !== "unassigned" ? (
+                  <InboxComposerClient
+                    segment={detail?.thread.inboxSegment ?? filters.segment}
+                    accountId={detail?.thread.partnerAccountId ?? null}
+                    key={`composer:${employeeId}:${selectedThreadId ?? contactId}:${channel}`}
+                    employeeId={employeeId}
+                    threadId={selectedThreadId}
+                    contactId={contactId}
+                    channel={channel}
+                    isPartnerConversation={isPartnerConversation}
+                    initialSubject={detail?.thread.subject ?? ""}
+                    disabled={composerDisabled}
+                    historyReturnHref={
+                      page?.position === "history" ? newestHref : undefined
+                    }
+                  />
+                ) : null}
               </div>
             </>
           ) : (
             <div className="m-auto p-8 text-center text-sm text-[color:var(--team-text-muted)]">
-              Choose a customer to read and reply.
+              Choose a conversation to read and reply.
             </div>
           )}
         </div>

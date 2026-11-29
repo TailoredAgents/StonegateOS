@@ -1,0 +1,18 @@
+
+Oops! Something went wrong! :(
+
+ESLint: 9.37.0
+
+TypeError: Cannot read properties of undefined (reading 'length')
+Occurred while linting /Users/jeffreyhacker/StonegateOS/apps/site/src/app/team/components/OutboundSection.tsx:1223
+Rule: "react/no-unescaped-entities"
+    at reportInvalidEntity (/Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/eslint-plugin-react@7.37.5_eslint@9.37.0_jiti@2.6.1_/node_modules/eslint-plugin-react/lib/rules/no-unescaped-entities.js:94:27)
+    at Literal, JSXText (/Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/eslint-plugin-react@7.37.5_eslint@9.37.0_jiti@2.6.1_/node_modules/eslint-plugin-react/lib/rules/no-unescaped-entities.js:152:11)
+    at ruleErrorHandler (/Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/eslint@9.37.0_jiti@2.6.1/node_modules/eslint/lib/linter/linter.js:1173:33)
+    at /Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/eslint@9.37.0_jiti@2.6.1/node_modules/eslint/lib/linter/source-code-visitor.js:76:46
+    at Array.forEach (<anonymous>)
+    at SourceCodeVisitor.callSync (/Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/eslint@9.37.0_jiti@2.6.1/node_modules/eslint/lib/linter/source-code-visitor.js:76:30)
+    at /Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/eslint@9.37.0_jiti@2.6.1/node_modules/eslint/lib/linter/source-code-traverser.js:291:18
+    at Array.forEach (<anonymous>)
+    at SourceCodeTraverser.traverseSync (/Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/eslint@9.37.0_jiti@2.6.1/node_modules/eslint/lib/linter/source-code-traverser.js:290:10)
+    at runRules (/Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/eslint@9.37.0_jiti@2.6.1/node_modules/eslint/lib/linter/linter.js:1214:12)

@@ -1,0 +1,70 @@
+[
+  {
+    "label": "contacts-empty-search",
+    "url": "http://127.0.0.1:50549/team/contacts?q=no-such-customer",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "html": "<span class=\"text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]\">View</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "search-empty-text",
+    "text": "Contacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n\nNo contacts yet.\n\nDETAILS\n\nSelect a contact on the left to see details, notes, and reminders."
+  },
+  {
+    "label": "contact-detail-overflow-1024",
+    "url": "http://127.0.0.1:50549/team/contacts?contactId=00000000-0000-4000-8000-000000000002",
+    "width": 1024,
+    "scrollWidth": 1252,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "html": "<span class=\"text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]\">View</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Name</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Phone</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Email</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Stage</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Assigned</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  }
+]

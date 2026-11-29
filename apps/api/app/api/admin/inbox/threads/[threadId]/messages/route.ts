@@ -98,6 +98,8 @@ export async function POST(
     audience?: string;
     attachmentIds?: unknown;
     expectedContactId?: string | null;
+    expectedSegment?: string;
+    expectedAccountId?: string | null;
   } | null;
 
   if (!payload || typeof payload !== "object") {
@@ -149,6 +151,7 @@ export async function POST(
     .select({
       id: conversationThreads.id,
       jobId: conversationThreads.partnerBookingId,
+      accountId: conversationThreads.partnerAccountId,
       channel: conversationThreads.channel,
       contactId: conversationThreads.contactId,
     })
@@ -162,6 +165,15 @@ export async function POST(
     )
     .limit(1);
   if (portalThread?.jobId) {
+    if (
+      payload.expectedSegment !== undefined &&
+      (payload.expectedSegment !== "partners" ||
+        payload.expectedAccountId !== portalThread.accountId)
+    )
+      return NextResponse.json(
+        { error: "thread_context_mismatch" },
+        { status: 409 },
+      );
     if (
       hasExpectedContact &&
       (payload.expectedContactId !== null ||
@@ -328,6 +340,8 @@ export async function POST(
       const [thread] = await tx
         .select({
           id: conversationThreads.id,
+          inboxSegment: conversationThreads.inboxSegment,
+          partnerAccountId: conversationThreads.partnerAccountId,
           channel: conversationThreads.channel,
           contactId: conversationThreads.contactId,
           doNotContact: contacts.doNotContact,
@@ -346,6 +360,18 @@ export async function POST(
       if (!thread) {
         throw new Error("thread_not_found");
       }
+      if (
+        thread.inboxSegment === "unassigned" ||
+        (payload.expectedSegment !== undefined &&
+          (payload.expectedSegment !== thread.inboxSegment ||
+            (payload.expectedAccountId ?? null) !== thread.partnerAccountId))
+      )
+        throw new Error("thread_context_mismatch");
+      if (
+        thread.inboxSegment === "partners" &&
+        payload.expectedSegment === undefined
+      )
+        throw new Error("thread_context_mismatch");
       if (
         hasExpectedContact &&
         (thread.contactId !== payload.expectedContactId ||
@@ -579,7 +605,7 @@ export async function POST(
           createdAt: now,
         });
 
-        if (thread.contactId) {
+        if (thread.contactId && thread.inboxSegment === "residential") {
           await completeNextFollowupTaskOnTouch({
             db: tx,
             contactId: thread.contactId,

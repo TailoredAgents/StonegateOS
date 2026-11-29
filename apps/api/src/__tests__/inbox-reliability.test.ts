@@ -112,15 +112,21 @@ describe("Inbox browser reliability contracts", () => {
 
   it("keeps strict loading separate from optional tools and routes recovery through the client composer", () => {
     const loader = siteSource("src/app/team/inbox-loader.ts");
-    expect(inboxSection).toContain("loadInboxList(input, read)");
+    expect(inboxSection).toContain(
+      "loadInboxList({ ...input, accountId: undefined }, read)",
+    );
     expect(inboxSection).toContain("loadInboxConversation(input, read)");
     expect(loader).toContain("parseInboxThreadPagePayload(");
     expect(loader).not.toContain("/api/admin/providers");
     expect(loader).not.toContain("sales-agent-next-action");
     expect(view).toContain("InboxRetryClient");
     expect(view).toContain("InboxComposerClient");
-    expect(view).toContain("Delivery failed");
-    expect(view).toContain("Retry delivery");
+    const message = siteSource("src/app/team/components/InboxMessage.tsx");
+    expect(view).toContain("<InboxMessage");
+    expect(message).toContain("Delivery failed");
+    expect(message).toContain("Retry delivery");
+    expect(message).toContain('name="expectedSegment"');
+    expect(message).toContain('name="expectedAccountId"');
   });
 
   it("offers AI drafting without bringing the large workspace back above messages", () => {

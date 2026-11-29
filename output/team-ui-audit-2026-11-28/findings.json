@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-28",
+  "scope": "Local current-working-tree /team UI, owner sample account and synthetic APIs. No live customer, messaging, payment or integration verification.",
+  "screenViewCombinations": 29,
+  "viewportWidths": [
+    320,
+    375,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "darkModeScreens": [
+    "calendar",
+    "contacts",
+    "quotes",
+    "access",
+    "policy",
+    "expenses",
+    "inbox"
+  ],
+  "findings": [
+    {
+      "priority": "High",
+      "title": "Contacts extends beyond a laptop-sized window",
+      "detail": "At 1024px width, the page is 1252px wide. The details panel extends 228px beyond the right edge.",
+      "evidence": [
+        "contacts-overflow-1024.png",
+        "contact-detail-overflow-1024.png"
+      ],
+      "source": "apps/site/src/app/team/components/ContactsSection.tsx:796"
+    },
+    {
+      "priority": "High",
+      "title": "Email Send is hidden in a short narrow window",
+      "detail": "At 320x568, the composer extends below its clipping container and behind the bottom navigation. Send cannot be seen. The existing inbox browser test fails at the same check. At 1024x600 only 32px remains for conversation history.",
+      "evidence": [
+        "email-320x568.png",
+        "email-1024x600.png",
+        "email-results.json"
+      ],
+      "source": "apps/site/src/app/team/components/InboxView.tsx"
+    },
+    {
+      "priority": "High",
+      "title": "Add contact popup does not behave correctly with a keyboard",
+      "detail": "Opening leaves focus on the button behind the popup. Escape does not close it. Shift+Tab moves to the Dark button behind the popup. No dialog semantics are provided.",
+      "evidence": [
+        "contact-dialog-open.png",
+        "interactions.json"
+      ],
+      "source": "apps/site/src/app/team/components/ContactsAddContactClient.tsx:29"
+    },
+    {
+      "priority": "Medium",
+      "title": "Desktop navigation makes short pages unnecessarily tall",
+      "detail": "Outside the Inbox, the expanded sidebar is about 1694px tall in a 900px-high window. Owner HQ starts near y=898, Policy Center y=1022, and Collapse y=1582. The sidebar scrolls away with the page.",
+      "evidence": [
+        "sidebar-initial.png",
+        "interactions.json"
+      ],
+      "source": "apps/site/src/app/team/components/TeamAppShell.tsx:1175"
+    },
+    {
+      "priority": "Medium",
+      "title": "Selected calendar revenue is nearly unreadable",
+      "detail": "Projected revenue on the selected date has contrast of about 1.1:1 in light mode and 1.15:1 in dark mode. Other low-contrast text appears in Contacts, quote creation, instant quotes and Access.",
+      "evidence": [
+        "calendar-month.png",
+        "calendar-dark.png",
+        "combined-scan-results.json"
+      ],
+      "source": "apps/site/src/app/team/components/CalendarMonthGrid.tsx:135"
+    },
+    {
+      "priority": "Medium",
+      "title": "Access and Policy pages require excessive scrolling",
+      "detail": "At 1440x900, Access is about 8296px tall and Policy 11143px. Access shows its entire create-role checklist before the team-member section; section links jump down the same long page.",
+      "evidence": [
+        "admin-access-1440.png",
+        "admin-policy-1440.png"
+      ],
+      "source": "apps/site/src/app/team/components/AccessSection.tsx:351"
+    },
+    {
+      "priority": "Low",
+      "title": "Empty contact search implies the entire directory is empty",
+      "detail": "A search returning zero matches displays No contacts yet, rather than No matching contacts.",
+      "evidence": [
+        "contacts-empty-search.png"
+      ],
+      "source": "apps/site/src/app/team/components/ContactsSection.tsx:801"
+    },
+    {
+      "priority": "Low",
+      "title": "Quote creation exposes technical wording and repeats headings",
+      "detail": "Visible text includes Versioned proposal, Authoritative summary, Search remotely and the server will reconcile every cent. Several large header blocks precede the first client field.",
+      "evidence": [
+        "quotes-create-1440.png"
+      ],
+      "source": "apps/site/src/app/team/components/QuoteV2ComposerClient.tsx:3272"
+    },
+    {
+      "priority": "Low",
+      "title": "Inbox queue labels and counts run together",
+      "detail": "Visible queue controls read Needs Reply2, Waiting1 and All60 without useful separation between label and number.",
+      "evidence": [
+        "inbox-threadId-00000000-0000-4000-8000-000000000100-1440.png"
+      ],
+      "source": "apps/site/src/app/team/components/InboxView.tsx:297"
+    },
+    {
+      "priority": "Medium",
+      "title": "Inbox attachment input has no accessible name",
+      "detail": "Automated accessibility checks flag the attachment file input as unlabeled in both themes. A screen reader cannot identify the input reliably.",
+      "evidence": [
+        "interactions.json"
+      ],
+      "source": "apps/site/src/app/team/components/InboxComposerClient.tsx"
+    }
+  ],
+  "existingBrowserChecks": {
+    "commercialWorkspace": "passed",
+    "callsWorkspace": "passed",
+    "teamInboxPage": "failed: email Send button clipped at 320x568"
+  },
+  "limitations": [
+    "Normal data fixtures were partial or unavailable for some integration-backed panels; those fixture failures are excluded from findings.",
+    "No exhaustive role matrix, live send/save, production performance, or non-Chromium review."
+  ],
+  "applicationSourceChanged": false
+}

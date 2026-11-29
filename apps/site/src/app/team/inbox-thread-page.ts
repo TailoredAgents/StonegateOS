@@ -28,6 +28,8 @@ export type ParsedInboxThreadPage = {
 };
 
 export type InboxConversationHrefInput = {
+  segment?: string | null;
+  accountId?: string | null;
   queue?: string | null;
   status?: string | null;
   view?: string | null;
@@ -339,6 +341,8 @@ export function buildInboxConversationQuery(
   input: InboxConversationHrefInput,
 ): URLSearchParams {
   const params = new URLSearchParams();
+  setOptional(params, "segment", input.segment);
+  setOptional(params, "accountId", input.accountId);
   setOptional(params, "inbox_queue", input.queue);
   setOptional(params, "inbox_status", input.status);
   if (input.view && input.view !== "all") {

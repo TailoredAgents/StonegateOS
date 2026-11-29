@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import type { getDb} from "@/db";
 import { salesAgentMemories } from "@/db";
 import type { OmniLeadContext } from "@/lib/omni-lead-context";
@@ -64,6 +64,7 @@ export function buildSalesAgentMemory(context: OmniLeadContext): SalesAgentMemor
   const summary = summaryBits.join(" ");
 
   const factsJson: Record<string, unknown> = {
+    commercialContextVersion: 1,
     contact: context.contact,
     pipeline: context.pipeline,
     latestLead: context.latestLead,
@@ -150,7 +151,12 @@ export async function getSalesAgentMemory(db: DbExecutor, contactId: string) {
   const [row] = await db
     .select()
     .from(salesAgentMemories)
-    .where(eq(salesAgentMemories.contactId, contactId))
+    .where(
+      and(
+        eq(salesAgentMemories.contactId, contactId),
+        sql`(${salesAgentMemories.factsJson}->>'commercialContextVersion'='1' or not exists(select 1 from contact_contexts cc where cc.contact_id=${contactId}::uuid and cc.kind='partners'))`,
+      ),
+    )
     .limit(1);
   return row ?? null;
 }

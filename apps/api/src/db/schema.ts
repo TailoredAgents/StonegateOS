@@ -267,6 +267,11 @@ export const partnerAccounts = pgTable(
     subsegment: text("subsegment"),
     status: partnerAccountStatusEnum("status").default("imported").notNull(),
     source: text("source"),
+    relationshipActive: boolean("relationship_active").default(false).notNull(),
+    directoryArchivedAt: timestamp("directory_archived_at", {
+      withTimezone: true,
+    }),
+    companyRevision: integer("company_revision").default(1).notNull(),
     sourceCampaign: text("source_campaign"),
     sourceListName: text("source_list_name"),
     externalCompanyId: text("external_company_id"),
@@ -366,6 +371,12 @@ export const partnerAccounts = pgTable(
       .$onUpdate(() => new Date()),
   },
   (table) => ({
+    directoryActivityIdx: index("partner_accounts_directory_activity_idx").on(
+      table.directoryArchivedAt,
+      table.lastTouchAt.desc(),
+      table.createdAt.desc(),
+      table.id,
+    ),
     statusIdx: index("partner_accounts_status_idx").on(table.status),
     ownerIdx: index("partner_accounts_owner_idx").on(table.ownerMemberId),
     nextTouchIdx: index("partner_accounts_next_touch_idx").on(
@@ -1917,6 +1928,14 @@ export const conversationThreads = pgTable(
       { onDelete: "restrict" },
     ),
     partnerBookingId: uuid("partner_booking_id"),
+    inboxSegment: text("inbox_segment")
+      .$type<"residential" | "partners" | "unassigned">()
+      .default("unassigned")
+      .notNull(),
+    conversationKind: text("conversation_kind")
+      .$type<"contact" | "portal_job" | "billing">()
+      .default("contact")
+      .notNull(),
     staffScope: text("staff_scope")
       .$type<"general" | "partner_billing">()
       .default("general")
@@ -1965,6 +1984,26 @@ export const conversationThreads = pgTable(
     ),
     leadIdx: index("conversation_threads_lead_idx").on(table.leadId),
     contactIdx: index("conversation_threads_contact_idx").on(table.contactId),
+    segmentActivityIdx: index("conversation_threads_segment_activity_idx").on(
+      table.inboxSegment,
+      table.staffScope,
+      table.lastMessageAt.desc(),
+      table.id,
+    ),
+    contactContextIdx: index("conversation_threads_contact_context_idx").on(
+      table.contactId,
+      table.inboxSegment,
+      table.partnerAccountId,
+      table.channel,
+    ),
+    contextCheck: check(
+      "conversation_threads_context_check",
+      sql`(${table.inboxSegment}='partners' AND ${table.partnerAccountId} IS NOT NULL) OR (${table.inboxSegment} IN ('residential','unassigned') AND ${table.partnerAccountId} IS NULL)`,
+    ),
+    kindCheck: check(
+      "conversation_threads_kind_check",
+      sql`${table.conversationKind} IN ('contact','portal_job','billing')`,
+    ),
     statusIdx: index("conversation_threads_status_idx").on(table.status),
     stateIdx: index("conversation_threads_state_idx").on(table.state),
     lastMessageIdx: index("conversation_threads_last_message_idx").on(
@@ -4727,6 +4766,9 @@ export const teamCallOperations = pgTable(
     actorLabel: text("actor_label"),
     actorRole: text("actor_role"),
     sessionId: uuid("session_id").notNull(),
+    callingSessionId: uuid("calling_session_id"),
+    callingCompanyId: uuid("calling_company_id"),
+    customerPhoneE164: text("customer_phone_e164"),
     authMethod: text("auth_method").notNull(),
     correlationId: varchar("correlation_id", { length: 128 }).notNull(),
     idempotencyKeyHash: varchar("idempotency_key_hash", {
@@ -4821,6 +4863,18 @@ export const teamCallOperations = pgTable(
     activeContactKey: index("team_call_operations_active_contact_key")
       .on(table.contactId)
       .where(sql`${table.guardReleasedAt} IS NULL`),
+    callingSessionIdx: index("team_call_operations_calling_session_idx").on(
+      table.callingSessionId,
+    ),
+    activePhoneKey: uniqueIndex("outbound_active_phone_call_key")
+      .on(table.customerPhoneE164)
+      .where(
+        sql`${table.customerPhoneE164} IS NOT NULL AND ${table.guardReleasedAt} IS NULL`,
+      ),
+    callingContext: check(
+      "team_call_operation_calling_context",
+      sql`${table.callingSessionId} IS NULL OR (${table.callingCompanyId} IS NOT NULL AND ${table.customerPhoneE164} IS NOT NULL)`,
+    ),
     providerRequestKey: uniqueIndex(
       "team_call_operations_provider_request_key",
     ).on(table.providerRequestKey),
@@ -6641,6 +6695,8 @@ export const staffNotificationOperations = pgTable(
 export const callRecords = pgTable(
   "call_records",
   {
+    callingCompanyId: uuid("calling_company_id"),
+    callingOperationId: uuid("calling_operation_id"),
     id: uuid("id").defaultRandom().primaryKey(),
     callSid: text("call_sid").notNull(),
     parentCallSid: text("parent_call_sid"),
@@ -15327,3 +15383,268 @@ export const partnerOwnerRequestOpens = pgTable(
     }).onDelete("restrict"),
   }),
 );
+
+/** CRM context is independent of portal membership and contact identity. */
+export const contactContexts = pgTable(
+  "contact_contexts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    contactId: uuid("contact_id")
+      .notNull()
+      .references(() => contacts.id, { onDelete: "cascade" }),
+    kind: text("kind").$type<"residential" | "partners">().notNull(),
+    partnerAccountId: uuid("partner_account_id").references(
+      () => partnerAccounts.id,
+      { onDelete: "restrict" },
+    ),
+    isPrimary: boolean("is_primary").default(false).notNull(),
+    isGeneralContact: boolean("is_general_contact").default(false).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => ({
+    companyContact: uniqueIndex("contact_contexts_company_contact_key")
+      .on(t.contactId, t.partnerAccountId)
+      .where(sql`${t.partnerAccountId} IS NOT NULL`),
+    residentialContact: uniqueIndex("contact_contexts_residential_key")
+      .on(t.contactId)
+      .where(sql`${t.kind} = 'residential'`),
+    primaryCompany: uniqueIndex("contact_contexts_primary_company_key")
+      .on(t.partnerAccountId)
+      .where(sql`${t.isPrimary}`),
+    account: index("contact_contexts_account_idx").on(t.partnerAccountId),
+    binding: check(
+      "contact_contexts_binding_check",
+      sql`(${t.kind} = 'residential' AND ${t.partnerAccountId} IS NULL) OR (${t.kind} = 'partners' AND ${t.partnerAccountId} IS NOT NULL)`,
+    ),
+  }),
+);
+export const companyFollowUps = pgTable(
+  "company_follow_ups",
+  {
+    memberId: uuid("member_id")
+      .notNull()
+      .references(() => teamMembers.id, { onDelete: "cascade" }),
+    accountId: uuid("account_id")
+      .notNull()
+      .references(() => partnerAccounts.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => ({ pk: primaryKey({ columns: [t.memberId, t.accountId] }) }),
+);
+export const companyNotes = pgTable(
+  "company_notes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    accountId: uuid("account_id")
+      .notNull()
+      .references(() => partnerAccounts.id, { onDelete: "restrict" }),
+    authorId: uuid("author_id").references(() => teamMembers.id, {
+      onDelete: "set null",
+    }),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => ({
+    account: index("company_notes_account_idx").on(t.accountId, t.createdAt),
+  }),
+);
+
+// Native BatchDialer handoffs and persistent owner calling sessions.
+export const batchDialerIntegration = pgTable("batchdialer_integration", {
+  id: text("id").primaryKey().default("stonegate"),
+  config: jsonb("config").notNull().default({}),
+  version: integer("version").notNull().default(1),
+  verifiedAt: timestamp("verified_at", { withTimezone: true }),
+  cursor: jsonb("cursor").notNull().default({}),
+  leaseToken: uuid("lease_token"),
+  leaseUntil: timestamp("lease_until", { withTimezone: true }),
+  nextPollAt: timestamp("next_poll_at", { withTimezone: true }),
+  lastScanAt: timestamp("last_scan_at", { withTimezone: true }),
+  lastProcessedAt: timestamp("last_processed_at", { withTimezone: true }),
+  lastError: text("last_error"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+export const batchDialerEvents = pgTable(
+  "batchdialer_events",
+  {
+    id: text("id").primaryKey(),
+    contactSourceId: text("contact_source_id").notNull(),
+    campaignId: text("campaign_id").notNull(),
+    payload: jsonb("payload").notNull(),
+    payloadHash: text("payload_hash").notNull(),
+    sourceHash: text("source_hash").notNull(),
+    state: text("state").notNull().default("pending"),
+    error: text("error"),
+    handoffId: uuid("handoff_id"),
+    firstSeenAt: timestamp("first_seen_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    processedAt: timestamp("processed_at", { withTimezone: true }),
+  },
+  (t) => ({
+    workIdx: index("batchdialer_events_work_idx").on(t.state, t.updatedAt),
+  }),
+);
+export const batchDialerContactLinks = pgTable("batchdialer_contact_links", {
+  sourceId: text("source_id").primaryKey(),
+  contactId: uuid("contact_id")
+    .notNull()
+    .references(() => contacts.id),
+  companyId: uuid("company_id")
+    .notNull()
+    .references(() => partnerAccounts.id),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+export const outboundCallHandoffs = pgTable(
+  "outbound_call_handoffs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    taskId: uuid("task_id")
+      .notNull()
+      .unique()
+      .references(() => crmTasks.id),
+    companyId: uuid("company_id")
+      .notNull()
+      .references(() => partnerAccounts.id),
+    contactId: uuid("contact_id")
+      .notNull()
+      .references(() => contacts.id),
+    phoneE164: text("phone_e164").notNull(),
+    sourceId: text("source_id"),
+    campaignId: text("campaign_id"),
+    campaignName: text("campaign_name"),
+    vaName: text("va_name"),
+    reason: text("reason").notNull(),
+    kind: text("kind").notNull().default("handoff"),
+    state: text("state").notNull().default("open"),
+    reviewReason: text("review_reason"),
+    unansweredAttempts: integer("unanswered_attempts").notNull().default(0),
+    version: integer("version").notNull().default(1),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => ({
+    activeKey: uniqueIndex("outbound_call_handoffs_active_key")
+      .on(t.companyId, t.contactId)
+      .where(sql`${t.state} in ('open','review')`),
+    sourceIdx: index("outbound_call_handoffs_source_idx").on(t.sourceId),
+  }),
+);
+export const outboundPhoneRestrictions = pgTable(
+  "outbound_phone_restrictions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    phoneE164: text("phone_e164").notNull(),
+    contactId: uuid("contact_id").references(() => contacts.id),
+    reason: text("reason").notNull(),
+    source: text("source").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => ({
+    restrictionKey: uniqueIndex("outbound_phone_restrictions_key").on(
+      t.phoneE164,
+      sql`coalesce(${t.contactId}::text,'')`,
+      t.reason,
+    ),
+  }),
+);
+export const outboundCallSessions = pgTable(
+  "outbound_call_sessions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    memberId: uuid("member_id")
+      .notNull()
+      .references(() => teamMembers.id),
+    mode: text("mode").notNull(),
+    state: text("state").notNull().default("connecting"),
+    version: integer("version").notNull().default(1),
+    agentRequestKey: uuid("agent_request_key").notNull().defaultRandom(),
+    agentCallSid: text("agent_call_sid"),
+    agentDispatchedAt: timestamp("agent_dispatched_at", { withTimezone: true }),
+    agentJoinedAt: timestamp("agent_joined_at", { withTimezone: true }),
+    currentHandoffId: uuid("current_handoff_id").references(
+      () => outboundCallHandoffs.id,
+    ),
+    currentOperationId: uuid("current_operation_id"),
+    skippedIds: jsonb("skipped_ids").$type<string[]>().notNull().default([]),
+    draftNotes: text("draft_notes").notNull().default(""),
+    draftVersion: integer("draft_version").notNull().default(1),
+    lastError: text("last_error"),
+    lastActivityAt: timestamp("last_activity_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    endedAt: timestamp("ended_at", { withTimezone: true }),
+  },
+  (t) => ({
+    memberKey: uniqueIndex("outbound_call_sessions_member_key")
+      .on(t.memberId)
+      .where(sql`${t.state}<>'ended'`),
+    agentKey: uniqueIndex("outbound_call_sessions_agent_key").on(
+      t.agentRequestKey,
+    ),
+  }),
+);
+export const outboundCallOutcomes = pgTable("outbound_call_outcomes", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  operationId: uuid("operation_id")
+    .notNull()
+    .unique()
+    .references(() => teamCallOperations.id),
+  handoffId: uuid("handoff_id")
+    .notNull()
+    .references(() => outboundCallHandoffs.id),
+  taskId: uuid("task_id")
+    .notNull()
+    .references(() => crmTasks.id),
+  memberId: uuid("member_id")
+    .notNull()
+    .references(() => teamMembers.id),
+  disposition: text("disposition").notNull(),
+  notes: text("notes").notNull().default(""),
+  nextStep: text("next_step"),
+  nextTaskId: uuid("next_task_id").references(() => crmTasks.id),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+export const batchDialerPreviews = pgTable("batchdialer_previews", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  memberId: uuid("member_id")
+    .notNull()
+    .references(() => teamMembers.id),
+  configVersion: integer("config_version").notNull(),
+  samples: jsonb("samples").notNull(),
+  kind: text("kind").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  expiresAt: timestamp("expires_at", { withTimezone: true })
+    .notNull()
+    .default(sql`now()+interval '30 minutes'`),
+  appliedAt: timestamp("applied_at", { withTimezone: true }),
+});

@@ -1,8 +1,9 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { and, desc, eq, or, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import {
   contacts,
+  contactContexts,
   conversationMessages,
   conversationParticipants,
   conversationThreads,
@@ -13,16 +14,14 @@ import {
 import { isAdminRequest } from "../../../web/admin";
 import { requirePermission } from "@/lib/permissions";
 import { getAuditActorFromRequest, recordAuditEvent } from "@/lib/audit";
+import { ensureInboxThreadForContactChannel } from "@/lib/inbox";
 import { getSalesAutopilotPolicy } from "@/lib/policy";
 import {
   generateOutboundFirstTouchDraft,
   generateOutboundFollowupDraft,
   type OutboundDraftContextMessage,
 } from "@/lib/outbound-drafts";
-import {
-  GENERIC_INBOX_STAFF_SCOPE,
-  genericInboxThreadScopeCondition,
-} from "@/lib/inbox-staff-scope";
+import { genericInboxThreadScopeCondition } from "@/lib/inbox-staff-scope";
 
 const CHANNELS = ["sms", "email"] as const;
 type Channel = (typeof CHANNELS)[number];
@@ -43,85 +42,6 @@ function parseOutboundNoteField(notes: string, key: string): string | null {
   const match = notes.match(new RegExp(`(?:^|\\n)${key}=([^\\n]+)`, "i"));
   const value = match?.[1]?.trim();
   return value && value.length ? value : null;
-}
-
-async function ensureThreadForContact(
-  db: ReturnType<typeof getDb>,
-  input: { contactId: string; channel: Channel; assignedTo: string | null },
-): Promise<string> {
-  const [existing] = await db
-    .select({ id: conversationThreads.id })
-    .from(conversationThreads)
-    .where(
-      and(
-        eq(conversationThreads.contactId, input.contactId),
-        eq(conversationThreads.channel, input.channel),
-        genericInboxThreadScopeCondition(),
-        or(
-          eq(conversationThreads.status, "open"),
-          eq(conversationThreads.status, "pending"),
-          eq(conversationThreads.status, "closed"),
-        ),
-      ),
-    )
-    .orderBy(
-      desc(conversationThreads.lastMessageAt),
-      desc(conversationThreads.updatedAt),
-    )
-    .limit(1);
-
-  if (existing?.id) return existing.id;
-
-  const now = new Date();
-  const [thread] = await db
-    .insert(conversationThreads)
-    .values({
-      contactId: input.contactId,
-      channel: input.channel,
-      staffScope: GENERIC_INBOX_STAFF_SCOPE,
-      status: "open",
-      state: "new",
-      assignedTo: input.assignedTo,
-      stateUpdatedAt: now,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .returning({ id: conversationThreads.id });
-
-  if (!thread?.id) {
-    throw new Error("thread_create_failed");
-  }
-
-  const [contact] = await db
-    .select({
-      firstName: contacts.firstName,
-      lastName: contacts.lastName,
-      email: contacts.email,
-      phone: contacts.phone,
-      phoneE164: contacts.phoneE164,
-    })
-    .from(contacts)
-    .where(eq(contacts.id, input.contactId))
-    .limit(1);
-
-  const displayName =
-    [contact?.firstName, contact?.lastName].filter(Boolean).join(" ").trim() ||
-    "Contact";
-  const externalAddress =
-    input.channel === "email"
-      ? (contact?.email ?? null)
-      : (contact?.phoneE164 ?? contact?.phone ?? null);
-
-  await db.insert(conversationParticipants).values({
-    threadId: thread.id,
-    participantType: "contact",
-    contactId: input.contactId,
-    externalAddress,
-    displayName,
-    createdAt: now,
-  });
-
-  return thread.id;
 }
 
 async function ensureAgentParticipant(
@@ -162,6 +82,7 @@ async function ensureAgentParticipant(
 async function loadRecentContactHistory(
   db: ReturnType<typeof getDb>,
   contactId: string,
+  accountId: string,
 ): Promise<OutboundDraftContextMessage[]> {
   const rows = await db
     .select({
@@ -179,6 +100,9 @@ async function loadRecentContactHistory(
     .where(
       and(
         eq(conversationThreads.contactId, contactId),
+        eq(conversationThreads.inboxSegment, "partners"),
+        eq(conversationThreads.partnerAccountId, accountId),
+        eq(conversationThreads.conversationKind, "contact"),
         genericInboxThreadScopeCondition(),
         sql`coalesce(${conversationMessages.metadata} ->> 'draft', 'false') <> 'true'`,
       ),
@@ -317,7 +241,31 @@ export async function POST(request: NextRequest): Promise<Response> {
     taskAccountId = task.partnerAccountId;
   }
 
-  const partnerAccountId = contact.partnerAccountId ?? taskAccountId;
+  const associations = await db
+    .select({ accountId: contactContexts.partnerAccountId })
+    .from(contactContexts)
+    .where(
+      and(
+        eq(contactContexts.contactId, contactId),
+        eq(contactContexts.kind, "partners"),
+      ),
+    )
+    .limit(100);
+  const partnerAccountId =
+    taskAccountId ??
+    (associations.length === 1 ? associations[0]!.accountId : null);
+  if (
+    !partnerAccountId ||
+    !associations.some((c) => c.accountId === partnerAccountId)
+  )
+    return NextResponse.json(
+      {
+        error: "company_context_required",
+        message:
+          "Choose this contact's company before creating an Outbound draft.",
+      },
+      { status: 409 },
+    );
   let accountName: string | null = null;
   let accountSegment: string | null = null;
   let accountCity: string | null = null;
@@ -388,18 +336,26 @@ export async function POST(request: NextRequest): Promise<Response> {
     `${contact.firstName ?? ""} ${contact.lastName ?? ""}`.trim() || null;
   const company = accountName ?? companyFromTask ?? contact.company ?? null;
 
-  const threadId = await ensureThreadForContact(db, {
-    contactId,
-    channel,
-    assignedTo: contact.salespersonMemberId ?? null,
-  });
+  const threadId = await db.transaction((tx) =>
+    ensureInboxThreadForContactChannel(tx, {
+      contactId,
+      channel,
+      context: { inboxSegment: "partners", partnerAccountId },
+    }),
+  );
+  if (!threadId)
+    return NextResponse.json({ error: "contact_not_found" }, { status: 404 });
 
   const autopilot = await getSalesAutopilotPolicy(db);
   const agentParticipantId = await ensureAgentParticipant(db, {
     threadId,
     displayName: autopilot.agentDisplayName,
   });
-  const recentMessages = await loadRecentContactHistory(db, contactId);
+  const recentMessages = await loadRecentContactHistory(
+    db,
+    contactId,
+    partnerAccountId,
+  );
 
   const draft =
     kind === "follow_up"

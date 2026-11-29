@@ -9,6 +9,7 @@ import type {
 import { Button, cn } from "@myst-os/ui";
 import { Check, MessageSquare, ShieldCheck, Star } from "lucide-react";
 import { useUTM } from "../lib/use-utm";
+import type { HomePickup } from "@/lib/homepage-quote";
 import {
   setGoogleAdsEnhancedConversionsUserData,
   trackGoogleAdsConversion,
@@ -351,19 +352,23 @@ export function LeadForm({
   variant = "junk",
   contactFirst = false,
   requireName = false,
+  initialPickup,
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & {
   variant?: LeadFormVariant;
   contactFirst?: boolean;
   requireName?: boolean;
+  initialPickup?: HomePickup;
 }) {
   const utm = useUTM();
   const isDemo = variant === "demo";
   const [step, setStep] = React.useState<1 | 2>(1);
-  const [types, setTypes] = React.useState<JunkType[]>([]);
-  const [showMoreJunkTypes, setShowMoreJunkTypes] = React.useState(false);
-  const [otherSelected, setOtherSelected] = React.useState(false);
+  const [types, setTypes] = React.useState<JunkType[]>(() =>
+    !isDemo && initialPickup && initialPickup !== "other" ? [initialPickup] : [],
+  );
+  const [showMoreJunkTypes, setShowMoreJunkTypes] = React.useState(!isDemo && initialPickup === "other");
+  const [otherSelected, setOtherSelected] = React.useState(!isDemo && initialPickup === "other");
   const [otherDetails, setOtherDetails] = React.useState("");
   const [perceivedSize, setPerceivedSize] =
     React.useState<PerceivedSize | null>(null);

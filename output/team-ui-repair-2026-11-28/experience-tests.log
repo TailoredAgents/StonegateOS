@@ -1,0 +1,16 @@
+
+API Jest partition: legacy CommonJS
+PASS src/__tests__/access-experience.test.ts
+PASS src/__tests__/quote-v2-staff-composer.test.ts
+PASS src/__tests__/access-role-edit-experience.test.ts
+PASS src/__tests__/site-team-shell-accessibility.test.ts
+PASS src/__tests__/site-policy-center-experience.test.ts
+
+Test Suites: 5 passed, 5 total
+Tests:       40 passed, 40 total
+Snapshots:   0 total
+Time:        0.46 s, estimated 1 s
+Ran all test suites matching /(site-policy-center-experience|access-experience|access-role-edit-experience|site-team-shell-accessibility|quote-v2-staff-composer)/i.
+
+API Jest partition: native ESM
+No tests found, exiting with code 0

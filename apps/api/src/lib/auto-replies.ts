@@ -1,3 +1,4 @@
+import { residentialMessageAllowed } from "./commercial-context";
 import { DateTime } from "luxon";
 import { and, asc, eq, gte, isNotNull, isNull, lte, ne, or, sql } from "drizzle-orm";
 import {
@@ -158,6 +159,16 @@ async function applyLeadDnc(input: {
   channel: AutoReplyChannel;
   messageId: string;
 }): Promise<string[]> {
+  if (input.contactId)
+    await input.db
+      .update(contacts)
+      .set({
+        doNotContact: true,
+        doNotContactAt: new Date(),
+        doNotContactReason: `Opt out received via ${input.channel}`,
+        updatedAt: new Date(),
+      })
+      .where(eq(contacts.id, input.contactId));
   const leadIds = new Set<string>();
   if (input.leadId) {
     leadIds.add(input.leadId);
@@ -622,6 +633,9 @@ export async function handleInboundAutoReply(messageId: string): Promise<AutoRep
     return { status: "processed" };
   }
 
+  if (!(await residentialMessageAllowed(messageId)))
+    return { status: "skipped" };
+
   const confirmationHandled = await handleConfirmationReply({
     db,
     messageId: row.messageId,
@@ -636,18 +650,6 @@ export async function handleInboundAutoReply(messageId: string): Promise<AutoRep
   });
   if (confirmationHandled) {
     return { status: "processed" };
-  }
-
-  const partnerStatus = typeof row.contactPartnerStatus === "string" ? row.contactPartnerStatus : null;
-  if (partnerStatus === "partner") {
-    await recordAuditEvent({
-      actor: { type: "system", label: "auto-reply" },
-      action: "auto_reply.skipped",
-      entityType: "conversation_message",
-      entityId: row.messageId,
-      meta: { reason: "partner_contact", inboundChannel }
-    });
-    return { status: "skipped" };
   }
 
   const salesAutopilot = await getSalesAutopilotPolicy(db);

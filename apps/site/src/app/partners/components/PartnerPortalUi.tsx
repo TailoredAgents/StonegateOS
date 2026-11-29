@@ -12,18 +12,17 @@ import {
 import { cn } from "@myst-os/ui";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/Breadcrumbs";
 import { PartnerAccessHelp } from "./PartnerAccessHelp";
-import { PartnerArchitecturalAccent } from "./PartnerArchitecturalAccent";
 
 export { PartnerStatusBadge } from "./PartnerStatusBadge";
 
 export const partnerFieldClass =
-  "mt-1.5 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500";
+  "partner-field mt-1.5 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500";
 
 export const partnerPrimaryButtonClass =
-  "partner-primary-button inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 motion-reduce:transition-none disabled:cursor-wait disabled:opacity-60";
+  "partner-primary-button inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 motion-reduce:transition-none disabled:cursor-wait disabled:opacity-60";
 
 export const partnerSecondaryButtonClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-primary-300 hover:bg-primary-50 hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60";
+  "partner-secondary-button inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-primary-300 hover:bg-primary-50 hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60";
 
 const PARTNER_ERROR_MESSAGES: Record<string, string> = {
   booking_operation_expired:
@@ -81,7 +80,6 @@ export function PartnerPageHeader({
 }) {
   return (
     <header className="partner-page-header">
-      <PartnerArchitecturalAccent className="partner-header-art" />
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
       <div
         className={cn(
@@ -192,7 +190,7 @@ export function PartnerEmptyState({
 }) {
   return (
     <div className="partner-empty-state flex min-h-56 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-5 py-10 text-center">
-      <div className="partner-empty-icon mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-primary-700 shadow-sm ring-1 ring-slate-200">
+      <div className="partner-empty-icon mb-2 flex h-10 w-10 items-center justify-center text-primary-700">
         {icon ?? <Inbox className="h-6 w-6" aria-hidden="true" />}
       </div>
       <h2 className="mt-4 text-base font-semibold text-slate-950">{title}</h2>

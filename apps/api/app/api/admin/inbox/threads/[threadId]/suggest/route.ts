@@ -1425,6 +1425,7 @@ export async function POST(
       and(
         eq(conversationThreads.id, threadId),
         genericInboxThreadScopeCondition(),
+        eq(conversationThreads.inboxSegment, "residential"),
       ),
     )
     .limit(1);
@@ -1717,6 +1718,7 @@ export async function POST(
       (await ensureInboxThreadForContactChannel(db, {
         contactId: threadContext.contactId,
         channel: targetReplyChannel,
+        context: { inboxSegment: "residential", partnerAccountId: null },
         now,
       })) ?? threadId;
   }

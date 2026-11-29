@@ -1,0 +1,61 @@
+TAP version 13
+# Subtest: Inbox shell and customer drawers remain compact, lazy, accessible and recipient-scoped
+    # Subtest: viewport fits phones and desktops; account tools and optional navigation are collapsed
+    ok 1 - viewport fits phones and desktops; account tools and optional navigation are collapsed
+      ---
+      duration_ms: 518.984791
+      ...
+    # Subtest: details loads on demand, sections stay closed, reschedule is attached to an actual appointment
+    ok 2 - details loads on demand, sections stay closed, reschedule is attached to an actual appointment
+      ---
+      duration_ms: 326.145083
+      ...
+    # Subtest: booking choices distinguish units at the same street address
+    ok 3 - booking choices distinguish units at the same street address
+      ---
+      duration_ms: 252.274209
+      ...
+    # Subtest: optional detail failure stays local and retries without affecting the reply
+    ok 4 - optional detail failure stays local and retries without affecting the reply
+      ---
+      duration_ms: 387.686292
+      ...
+    # Subtest: quote form preserves its existing validation and inserts a scoped draft after success
+    ok 5 - quote form preserves its existing validation and inserts a scoped draft after success
+      ---
+      duration_ms: 291.960083
+      ...
+    # Subtest: name editing refreshes cached contact details without leaving the drawer
+    ok 6 - name editing refreshes cached contact details without leaving the drawer
+      ---
+      duration_ms: 430.30375
+      ...
+    # Subtest: read-only customer details have no write controls
+    ok 7 - read-only customer details have no write controls
+      ---
+      duration_ms: 177.394375
+      ...
+    # Subtest: compact actions preserve native submission and open the chosen drawer
+    ok 8 - compact actions preserve native submission and open the chosen drawer
+      ---
+      duration_ms: 255.626083
+      ...
+    # Subtest: saved expanded navigation preference wins over the new default
+    ok 9 - saved expanded navigation preference wins over the new default
+      ---
+      duration_ms: 103.582667
+      ...
+    1..9
+ok 1 - Inbox shell and customer drawers remain compact, lazy, accessible and recipient-scoped
+  ---
+  duration_ms: 4136.736084
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4138.686458

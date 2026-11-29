@@ -1,3 +1,7 @@
+import { CallsWorkspace } from "@/components/calls/CallsWorkspace";
+import { MobileInboxFrame } from "./MobileInboxFrame";
+import { InboxSection } from "../team/components/InboxSection";
+import { CompanyWorkspaceSection } from "../team/components/CompanyWorkspaceSection";
 import { randomUUID } from "node:crypto";
 import type { PartnerRequestDetails } from "@myst-os/sdk";
 import { MobileCompletionOptions } from "./MobileCompletionOptions";
@@ -39,6 +43,7 @@ import {
   ShieldCheck,
   UserCog,
   Building2,
+  Phone,
 } from "lucide-react";
 import {
   hasMobilePermission,
@@ -100,11 +105,12 @@ const navItems: Array<{
   icon: typeof Inbox;
 }> = [
   { id: "inbox", label: "Inbox", href: "/mobile", icon: Inbox },
+  { id: "calls", label: "Calls", href: "/mobile?screen=calls", icon: Phone },
   { id: "myday", label: "Today", href: "/mobile?screen=myday", icon: Home },
   {
     id: "partners",
     label: "Partners",
-    href: teamSurfaceHref("partners"),
+    href: "/mobile?screen=partners",
     icon: Building2,
   },
   {
@@ -1778,43 +1784,6 @@ function MobileWeekAgenda({
   );
 }
 
-async function loadMobileThreads(input: {
-  view?: string;
-  status?: string;
-  q?: string;
-  limit?: number;
-}): Promise<ThreadSummary[]> {
-  const params = new URLSearchParams();
-  params.set("limit", String(input.limit ?? 25));
-  if (input.view) params.set("view", input.view);
-  if (input.status) params.set("status", input.status);
-  if (input.q) params.set("q", input.q);
-  const response = await callAdminApiForCurrentSession(
-    `/api/admin/inbox/threads?${params.toString()}`,
-    { method: "GET" },
-  );
-  if (!response.ok) return [];
-  const payload = (await response
-    .json()
-    .catch(() => null)) as ThreadsResponse | null;
-  return Array.isArray(payload?.threads) ? payload.threads : [];
-}
-
-async function loadMobileThread(
-  threadId: string,
-): Promise<ThreadResponse | null> {
-  if (!threadId) return null;
-  const response = await callAdminApiForCurrentSession(
-    `/api/admin/inbox/threads/${encodeURIComponent(threadId)}`,
-    { method: "GET" },
-  );
-  if (!response.ok) return null;
-  const payload = (await response
-    .json()
-    .catch(() => null)) as ThreadResponse | null;
-  return payload?.thread ? payload : null;
-}
-
 async function loadMobileContact(
   contactId: string | null | undefined,
 ): Promise<ContactSummary | null> {
@@ -1965,6 +1934,15 @@ export default async function MobileHomePage({
   searchParams,
 }: {
   searchParams?: Promise<{
+    segment?: string;
+    accountId?: string;
+    inbox_q?: string;
+    inbox_queue?: string;
+    inbox_view?: string;
+    inbox_offset?: string;
+    inbox_message_cursor?: string | string[];
+    inbox_message_limit?: string | string[];
+    channel?: string;
     screen?: string;
     jobId?: string;
     bookingReturn?: string;
@@ -2032,12 +2010,13 @@ export default async function MobileHomePage({
   if (activeScreen === "quotes" && isQuoteV2StaffFeatureEnabled()) {
     redirect(quoteWorkspaceHref("manage"));
   }
-  if (activeScreen === "partners") {
-    redirect(teamSurfaceHref("partners"));
-  }
+
   const allowedNav = navItems.filter((item) =>
     session.allowedScreens.includes(item.id),
   );
+  const salesNavigation =
+    ["owner", "sales"].includes(session.teamMember.roleSlug ?? "") &&
+    session.allowedScreens.includes("calls");
   const visibleNav = crewNavigation
     ? ["myday", "calendar", "inbox", "settings"].flatMap((id) => {
         const item = allowedNav.find((entry) => entry.id === id);
@@ -2059,7 +2038,12 @@ export default async function MobileHomePage({
             ]
           : [];
       })
-    : allowedNav;
+    : salesNavigation
+      ? ["inbox", "calls", "myday", "partners", "settings"].flatMap((id) => {
+          const item = allowedNav.find((n) => n.id === id);
+          return item ? [item] : [];
+        })
+      : allowedNav;
   const activeLabel =
     navItems.find((item) => item.id === activeScreen)?.label ?? "Inbox";
   const needsPasswordSetup =
@@ -2127,36 +2111,6 @@ export default async function MobileHomePage({
     typeof params.error === "string" && params.error.trim().length
       ? params.error.trim()
       : null;
-  const [threads, inboxCountThreads] =
-    activeScreen === "inbox"
-      ? await Promise.all([
-          loadMobileThreads({
-            view: inboxView,
-            status: inboxStatus,
-            q: inboxQuery,
-          }),
-          loadMobileThreads({ view: "all", limit: 200 }),
-        ])
-      : [[], []];
-  const inboxCounts = {
-    attention: inboxCountThreads.filter((thread) => thread.needsAttention)
-      .length,
-    google: inboxCountThreads.filter(
-      (thread) =>
-        thread.sourceFamily === "Google" &&
-        thread.status !== "closed" &&
-        !thread.doNotContact,
-    ).length,
-    facebook: inboxCountThreads.filter(
-      (thread) =>
-        thread.sourceFamily === "Facebook" &&
-        thread.status !== "closed" &&
-        !thread.doNotContact,
-    ).length,
-    due: inboxCountThreads.filter(
-      (thread) => thread.attentionReason === "follow_up_due",
-    ).length,
-  };
   const contacts =
     activeScreen === "contacts" || activeScreen === "quotes"
       ? await loadMobileContacts({ q: inboxQuery })
@@ -2286,21 +2240,6 @@ export default async function MobileHomePage({
     "appointments.override_conflicts",
   );
   const calendarWeekProjectedLabel = formatProjectedRange(calendarWeekEvents);
-  const selectedThread =
-    activeScreen === "inbox" && threadId
-      ? await loadMobileThread(threadId)
-      : null;
-  const selectedContact = selectedThread?.thread?.contact?.id
-    ? await loadMobileContact(selectedThread.thread.contact.id)
-    : null;
-  const detectedThreadAddress = selectedThread
-    ? detectAddressFromMessages(selectedThread.messages)
-    : null;
-  const selectedThreadMediaMessages =
-    selectedThread?.messages?.filter(
-      (message) =>
-        Array.isArray(message.mediaUrls) && message.mediaUrls.length > 0,
-    ) ?? [];
   const quoteStatusCounts = quoteStatusFilters.reduce(
     (counts, status) => ({
       ...counts,
@@ -2476,13 +2415,31 @@ export default async function MobileHomePage({
         <section className="flex-1 space-y-4 px-4 py-4">
           <OfflineBanner />
           <MobileOfflineRuntime
+            showStorageGuidance={
+              activeScreen !== "inbox" &&
+              activeScreen !== "partners" &&
+              activeScreen !== "calls"
+            }
             employeeId={session.teamMember.id}
             dayKey={offlineTodayKey}
             authoritative={offlineTodayResult.authoritative}
             snapshots={offlineSnapshots}
           />
-          {activeScreen === "inbox" ? (
-            <InboxRefresh threadId={threadId} />
+          {activeScreen === "calls" ? (
+            <CallsWorkspace
+              memberId={session.teamMember.id}
+              mobile
+              canCall={hasMobilePermission(
+                session.teamMember.permissions,
+                "calls.place",
+              )}
+              canManage={hasMobilePermission(
+                session.teamMember.permissions,
+                "outbound.write",
+              )}
+            />
+          ) : activeScreen === "partners" ? (
+            <CompanyWorkspaceSection mobile />
           ) : null}
 
           {needsPasswordSetup ? (
@@ -2682,687 +2639,50 @@ export default async function MobileHomePage({
           ) : null}
 
           {activeScreen === "inbox" ? (
-            <div className="space-y-4">
-              {selectedThread?.thread ? (
-                <div className="rounded-lg border border-white/10 bg-white/[0.08]">
-                  <div className="border-b border-white/10 p-4">
-                    <Link
-                      href={
-                        `/mobile?view=${encodeURIComponent(inboxView)}` as Route
-                      }
-                      className="text-sm font-semibold text-cyan-200"
-                    >
-                      Back to inbox
-                    </Link>
-                    <div className="mt-3 flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <h2 className="truncate text-lg font-semibold">
-                          {selectedThread.thread.contact?.name ?? "Contact"}
-                        </h2>
-                        <p className="mt-1 text-sm text-slate-300">
-                          {formatChannel(selectedThread.thread.channel)}
-                          {selectedThread.thread.property?.addressLine1
-                            ? ` • ${formatPropertyStreet(selectedThread.thread.property)}`
-                            : ""}
-                        </p>
-                      </div>
-                      {canPlaceCalls &&
-                      selectedThread.thread.contact?.id &&
-                      (selectedThread.thread.contact.phone ||
-                        selectedContact?.phoneE164 ||
-                        selectedContact?.phone) ? (
-                        <form action={startMobileContactCallAction}>
-                          <input
-                            type="hidden"
-                            name="contactId"
-                            value={selectedThread.thread.contact.id}
-                          />
-                          <input
-                            type="hidden"
-                            name="idempotencyKey"
-                            value={`mobile-call:${randomUUID()}`}
-                          />
-                          <input
-                            type="hidden"
-                            name="explicitNewAttempt"
-                            value="START NEW CALL"
-                          />
-                          <input
-                            type="hidden"
-                            name="threadId"
-                            value={selectedThread.thread.id}
-                          />
-                          <input
-                            type="hidden"
-                            name="returnTo"
-                            value={`/mobile?threadId=${encodeURIComponent(threadId)}`}
-                          />
-                          <button
-                            type="submit"
-                            className="rounded-md bg-cyan-300 px-3 py-2 text-sm font-semibold text-slate-950"
-                          >
-                            Call
-                          </button>
-                        </form>
-                      ) : null}
-                    </div>
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      {selectedThread.thread.doNotContact ? (
-                        <span className="rounded-full bg-rose-300/15 px-2.5 py-1 text-xs font-semibold text-rose-100">
-                          DNC
-                        </span>
-                      ) : null}
-                      {selectedThread.thread.closedReason ? (
-                        <span className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">
-                          {formatStage(selectedThread.thread.closedReason)}
-                        </span>
-                      ) : null}
-                      <form action={markMobileThreadHandledAction}>
-                        <input
-                          type="hidden"
-                          name="threadId"
-                          value={selectedThread.thread.id}
-                        />
-                        <button
-                          type="submit"
-                          className="rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200"
-                        >
-                          Mark handled
-                        </button>
-                      </form>
-                      <details className="relative">
-                        <summary className="cursor-pointer list-none rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200">
-                          Close
-                        </summary>
-                        <div className="absolute right-0 z-20 mt-2 w-64 rounded-md border border-white/10 bg-slate-950 p-3 shadow-xl">
-                          <form
-                            action={closeMobileThreadAction}
-                            className="space-y-2"
-                          >
-                            <input
-                              type="hidden"
-                              name="threadId"
-                              value={selectedThread.thread.id}
-                            />
-                            <button
-                              name="closeReason"
-                              value="lost"
-                              className="w-full rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-left text-sm font-semibold text-slate-100"
-                            >
-                              Lost
-                            </button>
-                            <label className="block rounded-md border border-white/10 bg-slate-900 p-2">
-                              <span className="text-xs font-semibold text-slate-300">
-                                DNC note
-                              </span>
-                              <input
-                                name="doNotContactReason"
-                                className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-2 py-2 text-sm text-white outline-none focus:border-cyan-300"
-                                placeholder="Stop request, wrong number..."
-                              />
-                              <button
-                                name="closeReason"
-                                value="do_not_contact"
-                                className="mt-2 w-full rounded-md border border-rose-300/30 bg-rose-300/10 px-3 py-2 text-left text-sm font-semibold text-rose-100"
-                              >
-                                Do Not Contact
-                              </button>
-                            </label>
-                            <button
-                              name="closeReason"
-                              value="closed"
-                              className="w-full rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-left text-sm font-semibold text-slate-100"
-                            >
-                              Closed
-                            </button>
-                          </form>
-                        </div>
-                      </details>
-                    </div>
-                  </div>
-
-                  {selectedThreadMediaMessages.length ? (
-                    <div className="border-b border-white/10 p-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <h3 className="text-sm font-semibold text-white">
-                          Thread photos
-                        </h3>
-                        <span className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">
-                          {selectedThreadMediaMessages.reduce(
-                            (sum, message) =>
-                              sum + (message.mediaUrls?.length ?? 0),
-                            0,
-                          )}
-                        </span>
-                      </div>
-                      <div className="mt-3 space-y-3">
-                        {selectedThreadMediaMessages
-                          .slice(-8)
-                          .map((message) => (
-                            <MobileInboxMediaGallery
-                              key={`strip-${message.id}`}
-                              messageId={message.id}
-                              count={message.mediaUrls?.length ?? 0}
-                              compact
-                            />
-                          ))}
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {bookingReturn ? (
-                    <Link
-                      href={bookingReturn as Route}
-                      className="mx-4 my-3 flex min-h-11 items-center justify-center rounded-lg border border-white/15 text-sm font-semibold text-cyan-100"
-                    >
-                      Back to job
-                    </Link>
-                  ) : null}
-                  <MobileThreadConversation
-                    key={selectedThread.thread.id}
-                    isPartnerJob={Boolean(selectedThread.thread.partnerJob)}
-                    threadId={selectedThread.thread.id}
-                    channel={selectedThread.thread.channel}
-                    initialMessages={selectedThread.messages ?? []}
-                    doNotContact={selectedThread.thread.doNotContact === true}
-                  />
-                </div>
-              ) : (
-                <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-base font-semibold">
-                      {inboxView === "google"
-                        ? "Google Leads"
-                        : inboxView === "all"
-                          ? "All Messages"
-                          : "Needs Attention"}
-                    </h2>
-                    <span className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">
-                      {threads.length}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-4 gap-2">
-                    <div className="rounded-md border border-white/10 bg-slate-900 px-2 py-2 text-center">
-                      <p className="text-[10px] font-semibold text-slate-400">
-                        Attention
-                      </p>
-                      <p className="mt-0.5 text-sm font-semibold text-white">
-                        {inboxCounts.attention}
-                      </p>
-                    </div>
-                    <div className="rounded-md border border-white/10 bg-slate-900 px-2 py-2 text-center">
-                      <p className="text-[10px] font-semibold text-slate-400">
-                        Google
-                      </p>
-                      <p className="mt-0.5 text-sm font-semibold text-emerald-100">
-                        {inboxCounts.google}
-                      </p>
-                    </div>
-                    <div className="rounded-md border border-white/10 bg-slate-900 px-2 py-2 text-center">
-                      <p className="text-[10px] font-semibold text-slate-400">
-                        Facebook
-                      </p>
-                      <p className="mt-0.5 text-sm font-semibold text-sky-100">
-                        {inboxCounts.facebook}
-                      </p>
-                    </div>
-                    <div className="rounded-md border border-white/10 bg-slate-900 px-2 py-2 text-center">
-                      <p className="text-[10px] font-semibold text-slate-400">
-                        Due
-                      </p>
-                      <p className="mt-0.5 text-sm font-semibold text-amber-100">
-                        {inboxCounts.due}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-3 gap-2">
-                    {[
-                      { id: "attention", label: "Needs Attention" },
-                      { id: "google", label: "Google Leads" },
-                      { id: "all", label: "All Messages" },
-                    ].map((view) => {
-                      const href =
-                        `/mobile?view=${view.id}${inboxQuery ? `&q=${encodeURIComponent(inboxQuery)}` : ""}` as Route;
-                      return (
-                        <Link
-                          key={view.id}
-                          href={href}
-                          className={`rounded-md border px-2 py-2 text-center text-xs font-semibold ${
-                            inboxView === view.id
-                              ? "border-cyan-300 bg-cyan-300 text-slate-950"
-                              : "border-white/10 bg-slate-900 text-slate-200"
-                          }`}
-                        >
-                          {view.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-
-                  <form action="/mobile" className="mt-4">
-                    <input type="hidden" name="screen" value="inbox" />
-                    <input type="hidden" name="view" value={inboxView} />
-                    <label className="block">
-                      <span className="text-xs font-semibold text-slate-300">
-                        Search
-                      </span>
-                      <input
-                        name="q"
-                        defaultValue={inboxQuery}
-                        className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
-                        placeholder="Name, phone, message..."
-                      />
-                    </label>
-                  </form>
-
-                  <div className="mt-4 space-y-2">
-                    {threads.length > 0 ? (
-                      threads.map((thread) => {
-                        const source = thread.sourceFamily ?? "Other";
-                        const phone = thread.contact?.phone ?? null;
-                        const threadHref =
-                          `/mobile?threadId=${encodeURIComponent(thread.id)}&view=${encodeURIComponent(inboxView)}` as Route;
-                        return (
-                          <div
-                            key={thread.id}
-                            className="rounded-md border border-white/10 bg-slate-900 p-3"
-                          >
-                            <Link href={threadHref} className="block">
-                              <div className="flex items-start justify-between gap-3">
-                                <div className="min-w-0">
-                                  <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                                    <p className="truncate text-sm font-semibold text-white">
-                                      {thread.contact?.name ??
-                                        thread.subject ??
-                                        "Thread"}
-                                    </p>
-                                    <span
-                                      className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${sourceBadgeClass(source)}`}
-                                    >
-                                      {source}
-                                    </span>
-                                  </div>
-                                  <p className="mt-1 line-clamp-2 text-sm leading-5 text-slate-300">
-                                    {thread.lastMessagePreview ?? "No preview"}
-                                  </p>
-                                </div>
-                                <div className="shrink-0 text-right">
-                                  <span
-                                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${attentionBadgeClass(thread)}`}
-                                  >
-                                    {attentionLabel(thread)}
-                                  </span>
-                                  <p className="mt-1 text-xs text-slate-400">
-                                    {formatRelativeTime(
-                                      thread.waitingSince ??
-                                        thread.lastMessageAt,
-                                    )}
-                                  </p>
-                                </div>
-                              </div>
-                              <div className="mt-2 flex min-w-0 items-center gap-2 text-xs text-slate-400">
-                                <span>{formatChannel(thread.channel)}</span>
-                                {thread.property?.addressLine1 ? (
-                                  <span className="truncate">
-                                    {formatPropertyStreet(thread.property)}
-                                  </span>
-                                ) : null}
-                                {(thread.mediaCount ?? 0) > 0 ? (
-                                  <span className="ml-auto shrink-0">
-                                    {thread.mediaCount} photos
-                                  </span>
-                                ) : null}
-                              </div>
-                            </Link>
-                            {canPlaceCalls && phone && thread.contact?.id ? (
-                              <form
-                                action={startMobileContactCallAction}
-                                className="mt-3"
-                              >
-                                <input
-                                  type="hidden"
-                                  name="contactId"
-                                  value={thread.contact.id}
-                                />
-                                <input
-                                  type="hidden"
-                                  name="idempotencyKey"
-                                  value={`mobile-call:${randomUUID()}`}
-                                />
-                                <input
-                                  type="hidden"
-                                  name="explicitNewAttempt"
-                                  value="START NEW CALL"
-                                />
-                                <input
-                                  type="hidden"
-                                  name="threadId"
-                                  value={thread.id}
-                                />
-                                <input
-                                  type="hidden"
-                                  name="returnTo"
-                                  value={`/mobile?view=${encodeURIComponent(inboxView)}`}
-                                />
-                                <button
-                                  type="submit"
-                                  className="w-full rounded-md border border-cyan-300/40 bg-cyan-300/10 px-3 py-2 text-sm font-semibold text-cyan-100"
-                                >
-                                  Call
-                                </button>
-                              </form>
-                            ) : null}
-                          </div>
-                        );
-                      })
-                    ) : (
-                      <div className="rounded-md border border-dashed border-white/15 bg-slate-900 p-4 text-sm leading-6 text-slate-300">
-                        No inbox threads found for this view.
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {selectedContact ? (
-                <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">
-                        Contact details
-                      </h2>
-                      <p className="mt-1 truncate text-lg font-semibold">
-                        {selectedContact.name}
-                      </p>
-                      <p className="mt-1 text-sm text-slate-300">
-                        {selectedContact.phoneE164 ??
-                          selectedContact.phone ??
-                          "No phone"}
-                        {selectedContact.email
-                          ? ` • ${selectedContact.email}`
-                          : ""}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 flex-col items-end gap-2">
-                      {canPlaceCalls &&
-                      (selectedContact.phoneE164 ?? selectedContact.phone) ? (
-                        <form action={startMobileContactCallAction}>
-                          <input
-                            type="hidden"
-                            name="contactId"
-                            value={selectedContact.id}
-                          />
-                          <input
-                            type="hidden"
-                            name="idempotencyKey"
-                            value={`mobile-call:${randomUUID()}`}
-                          />
-                          <input
-                            type="hidden"
-                            name="explicitNewAttempt"
-                            value="START NEW CALL"
-                          />
-                          <input
-                            type="hidden"
-                            name="threadId"
-                            value={threadId}
-                          />
-                          <input
-                            type="hidden"
-                            name="returnTo"
-                            value={`/mobile?threadId=${encodeURIComponent(threadId)}`}
-                          />
-                          <button
-                            type="submit"
-                            className="rounded-md bg-cyan-300 px-3 py-2 text-sm font-semibold text-slate-950"
-                          >
-                            Call
-                          </button>
-                        </form>
-                      ) : null}
-                      <span className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">
-                        {formatStage(selectedContact.pipeline?.stage)}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-2 gap-2">
-                    <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                      <p className="text-xs text-slate-400">Appointments</p>
-                      <p className="mt-1 text-xl font-semibold">
-                        {selectedContact.stats?.appointments ?? 0}
-                      </p>
-                    </div>
-                    <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                      <p className="text-xs text-slate-400">Quotes</p>
-                      <p className="mt-1 text-xl font-semibold">
-                        {selectedContact.stats?.quotes ?? 0}
-                      </p>
-                    </div>
-                  </div>
-
-                  {selectedContact.properties?.length ? (
-                    <div className="mt-4">
-                      <p className="text-xs font-semibold text-slate-300">
-                        Properties
-                      </p>
-                      <div className="mt-2 space-y-2">
-                        {selectedContact.properties
-                          .slice(0, 2)
-                          .map((property) => (
-                            <div
-                              key={property.id}
-                              className="rounded-md border border-white/10 bg-slate-900 p-3 text-sm text-slate-200"
-                            >
-                              <p>{formatPropertyStreet(property)}</p>
-                              <p className="mt-1 text-xs text-slate-400">
-                                {[
-                                  property.city,
-                                  property.state,
-                                  property.postalCode,
-                                ]
-                                  .filter(Boolean)
-                                  .join(", ")}
-                              </p>
-                            </div>
-                          ))}
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {selectedContact.notes?.length ? (
-                    <div className="mt-4">
-                      <p className="text-xs font-semibold text-slate-300">
-                        Recent Notes
-                      </p>
-                      <div className="mt-2 space-y-2">
-                        {selectedContact.notes.slice(0, 3).map((note) => (
-                          <div
-                            key={note.id}
-                            className="rounded-md border border-white/10 bg-slate-900 p-3 text-sm leading-6 text-slate-200"
-                          >
-                            <p>{note.body}</p>
-                            <p className="mt-1 text-xs text-slate-400">
-                              {formatRelativeTime(note.updatedAt)}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
-
-                  <details className="mt-4 rounded-md border border-white/10 bg-slate-900 p-3">
-                    <summary className="cursor-pointer text-sm font-semibold text-slate-100">
-                      Edit basic info
-                    </summary>
-                    <form
-                      action={updateMobileContactAction}
-                      className="mt-3 space-y-3"
-                    >
-                      <input
-                        type="hidden"
-                        name="contactId"
-                        value={selectedContact.id}
-                      />
-                      <input type="hidden" name="threadId" value={threadId} />
-                      <div className="grid grid-cols-2 gap-2">
-                        <label className="block">
-                          <span className="text-xs font-semibold text-slate-300">
-                            First
-                          </span>
-                          <input
-                            name="firstName"
-                            required
-                            defaultValue={selectedContact.firstName}
-                            className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
-                          />
-                        </label>
-                        <label className="block">
-                          <span className="text-xs font-semibold text-slate-300">
-                            Last
-                          </span>
-                          <input
-                            name="lastName"
-                            required
-                            defaultValue={selectedContact.lastName}
-                            className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
-                          />
-                        </label>
-                      </div>
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Phone
-                        </span>
-                        <input
-                          name="phone"
-                          defaultValue={
-                            selectedContact.phoneE164 ??
-                            selectedContact.phone ??
-                            ""
-                          }
-                          className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
-                        />
-                      </label>
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Email
-                        </span>
-                        <input
-                          name="email"
-                          type="email"
-                          defaultValue={selectedContact.email ?? ""}
-                          className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
-                        />
-                      </label>
-                      <button
-                        type="submit"
-                        className="w-full rounded-md border border-white/10 px-4 py-3 text-sm font-semibold text-white"
-                      >
-                        Save contact
-                      </button>
-                    </form>
-                  </details>
-
-                  <details className="mt-3 rounded-md border border-white/10 bg-slate-900 p-3">
-                    <summary className="cursor-pointer text-sm font-semibold text-slate-100">
-                      Book appointment
-                    </summary>
-                    <form
-                      action={bookMobileAppointmentAction}
-                      className="mt-3 space-y-3"
-                    >
-                      <input
-                        type="hidden"
-                        name="contactId"
-                        value={selectedContact.id}
-                      />
-                      <input type="hidden" name="threadId" value={threadId} />
-                      <MobileBookingAddressFields
-                        key={selectedContact.id}
-                        properties={selectedContact.properties ?? []}
-                        detectedAddress={detectedThreadAddress}
-                      />
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Start
-                        </span>
-                        <input
-                          name="startAt"
-                          type="datetime-local"
-                          required
-                          className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
-                        />
-                      </label>
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Minutes
-                        </span>
-                        <input
-                          name="durationMinutes"
-                          type="number"
-                          min="15"
-                          step="15"
-                          defaultValue="60"
-                          className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
-                        />
-                      </label>
-                      <MobileAppointmentPricingFields
-                        sourceTeamMemberId={session.teamMember.id}
-                      />
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Notes
-                        </span>
-                        <textarea
-                          name="notes"
-                          rows={3}
-                          className="mt-1 w-full resize-none rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
-                          placeholder="Gate code, job details, crew notes..."
-                        />
-                      </label>
-                      <button
-                        type="submit"
-                        className="w-full rounded-md bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-950"
-                      >
-                        Book appointment
-                      </button>
-                    </form>
-                  </details>
-
-                  <form
-                    action={addMobileContactNoteAction}
-                    className="mt-4 border-t border-white/10 pt-4"
-                  >
-                    <input
-                      type="hidden"
-                      name="contactId"
-                      value={selectedContact.id}
-                    />
-                    <input type="hidden" name="threadId" value={threadId} />
-                    <label className="block">
-                      <span className="text-xs font-semibold text-slate-300">
-                        Add note
-                      </span>
-                      <textarea
-                        name="body"
-                        required
-                        rows={3}
-                        className="mt-1 w-full resize-none rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
-                        placeholder="Add customer context..."
-                      />
-                    </label>
-                    <button
-                      type="submit"
-                      className="mt-3 w-full rounded-md border border-white/10 px-4 py-3 text-sm font-semibold text-white"
-                    >
-                      Save note
-                    </button>
-                  </form>
-                </div>
-              ) : null}
-            </div>
+            <MobileInboxFrame>
+              <InboxSection
+                surface="mobile"
+                segment={
+                  typeof params.segment === "string"
+                    ? params.segment
+                    : undefined
+                }
+                accountId={
+                  typeof params.accountId === "string"
+                    ? params.accountId
+                    : undefined
+                }
+                threadId={threadId || undefined}
+                contactId={contactId || undefined}
+                channel={
+                  typeof params.channel === "string"
+                    ? params.channel
+                    : undefined
+                }
+                queue={
+                  typeof params.inbox_queue === "string"
+                    ? params.inbox_queue
+                    : undefined
+                }
+                q={
+                  typeof params.inbox_q === "string"
+                    ? params.inbox_q
+                    : inboxQuery
+                }
+                view={
+                  typeof params.inbox_view === "string"
+                    ? params.inbox_view
+                    : inboxView
+                }
+                offset={
+                  typeof params.inbox_offset === "string"
+                    ? params.inbox_offset
+                    : undefined
+                }
+                messageCursor={params.inbox_message_cursor}
+                messageLimit={params.inbox_message_limit}
+              />
+            </MobileInboxFrame>
           ) : activeScreen === "myday" ? (
             <div className="space-y-4">
               <MobileWeekStrip
@@ -5293,7 +4613,7 @@ export default async function MobileHomePage({
             </MobileSpendErrorBoundary>
           ) : activeScreen === "settings" ? (
             <div className="space-y-4">
-              {crewNavigation ? (
+              {crewNavigation || salesNavigation ? (
                 <div className="grid grid-cols-2 gap-2">
                   {allowedNav
                     .filter(
@@ -5405,7 +4725,7 @@ export default async function MobileHomePage({
 
               <MobileLogoutForm />
             </div>
-          ) : (
+          ) : activeScreen === "partners" || activeScreen === "calls" ? null : (
             <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-base font-semibold">{activeLabel}</h2>
@@ -5439,7 +4759,10 @@ export default async function MobileHomePage({
           ) : null}
         </section>
 
-        <nav className="sticky bottom-0 border-t border-white/10 bg-slate-950/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur">
+        <nav
+          data-mobile-navigation
+          className="sticky bottom-0 border-t border-white/10 bg-slate-950/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur"
+        >
           <div className="grid grid-flow-col auto-cols-[minmax(3.75rem,1fr)] gap-1 overflow-x-auto">
             {visibleNav.map((item) => {
               const Icon = item.icon;
@@ -5453,7 +4776,9 @@ export default async function MobileHomePage({
                   }`}
                 >
                   <Icon className="mb-1 h-5 w-5" aria-hidden="true" />
-                  <span className="max-w-full truncate whitespace-nowrap">
+                  <span
+                    className={`max-w-full truncate whitespace-nowrap ${salesNavigation ? "text-xs" : ""}`}
+                  >
                     {item.label}
                   </span>
                 </Link>

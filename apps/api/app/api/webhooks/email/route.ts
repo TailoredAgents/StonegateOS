@@ -90,6 +90,11 @@ export async function POST(request: NextRequest): Promise<Response> {
       toAddress: to,
       provider: "email_webhook",
       providerMessageId: messageId ?? null,
+      replyToProviderMessageId: pickString(payload, [
+        "In-Reply-To",
+        "in-reply-to",
+        "InReplyTo",
+      ]),
       metadata: {
         rawSubject: subject ?? null
       }

@@ -18,6 +18,10 @@ export async function GET(request: NextRequest): Promise<Response> {
   }
 
   const params = new URLSearchParams({ contactId });
+  for (const key of ["segment", "accountId"]) {
+    const value = request.nextUrl.searchParams.get(key);
+    if (value) params.set(key, value);
+  }
   const limit = (request.nextUrl.searchParams.get("limit") ?? "").trim();
   if (limit) params.set("limit", limit);
   if (request.nextUrl.searchParams.get("snapshot") === "1") {

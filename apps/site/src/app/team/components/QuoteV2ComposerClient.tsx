@@ -39,8 +39,6 @@ import {
   TEAM_FOCUS_RING,
   TEAM_INPUT,
   TEAM_INPUT_COMPACT,
-  TEAM_SECTION_SUBTITLE,
-  TEAM_SECTION_TITLE,
   TEAM_SELECT,
   teamButtonClass,
   teamStatePanelClass,
@@ -1175,16 +1173,12 @@ export default function QuoteV2ComposerClient({
 
   return (
     <section id="quote-v2-composer" className="space-y-4 scroll-mt-24">
-      <div className={TEAM_CARD_PADDED}>
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+      <div className={`${TEAM_CARD_PADDED} !p-4`}>
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--team-link)]">
-              Versioned proposal
-            </p>
-            <h2 className={TEAM_SECTION_TITLE}>Create professional quote</h2>
-            <p className={TEAM_SECTION_SUBTITLE}>
-              One guided workflow for residential and commercial proposals.
-              Nothing is sent until the final review.
+            <p className="text-sm text-[color:var(--team-text-muted)]">
+              Build your quote below. Nothing is sent until you review and send
+              it.
             </p>
           </div>
           <div
@@ -1194,13 +1188,13 @@ export default function QuoteV2ComposerClient({
           >
             <p className="font-semibold">
               {saveStatus === "local"
-                ? "Local recovery"
+                ? "Saved in this browser"
                 : saveStatus === "creating"
                   ? "Creating draft"
                   : saveStatus === "saving"
                     ? "Autosaving"
                     : saveStatus === "saved"
-                      ? "Server draft saved"
+                      ? "Draft saved"
                       : saveStatus === "issuing"
                         ? "Issuing proposal"
                         : saveStatus === "issue_error"
@@ -1297,7 +1291,7 @@ export default function QuoteV2ComposerClient({
           </h3>
           <p className="mt-1">
             A local draft from {new Date(recovery.savedAt).toLocaleString()} is
-            available. Review it before any server save.
+            available. Review it before saving it to the team.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button
@@ -1435,7 +1429,7 @@ export default function QuoteV2ComposerClient({
                       <p className="mt-1 text-xs text-[color:var(--team-text-soft)]">
                         {partnerContext
                           ? "This verified client and property are fixed to the selected Partner account location."
-                          : "Search remotely. No client or property is selected by default."}
+                          : "Search clients, then choose a service property."}
                       </p>
                     </div>
                     {canQuickCreate && !partnerContext ? (
@@ -3269,7 +3263,7 @@ export default function QuoteV2ComposerClient({
           aria-label="Quote totals and readiness"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--team-text-soft)]">
-            Authoritative summary
+            Quote summary
           </p>
           <p className="mt-2 text-2xl font-semibold text-[color:var(--team-text)]">
             {quoteRangeLabel(
@@ -3357,14 +3351,14 @@ export default function QuoteV2ComposerClient({
               className="mt-3 text-xs text-[color:var(--team-warning-text)]"
               role="status"
             >
-              The server total differs from the newest local edits. Wait for
-              autosave before issuing.
+              Your latest changes are still being saved. Wait for autosave
+              before sending.
             </p>
           ) : (
             <p className="mt-3 text-xs text-[color:var(--team-text-soft)]">
               {draftIsServerSaved && receipt?.authoritativeTotals
-                ? "Totals reconciled by the server."
-                : "Local preview only; the server will reconcile every cent."}
+                ? "Total confirmed on your saved draft."
+                : "Estimated total—confirmed when saved."}
             </p>
           )}
         </aside>

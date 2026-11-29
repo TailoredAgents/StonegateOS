@@ -48,6 +48,7 @@ function isActiveNavItem(pathname: string, href: Route): boolean {
 
 export function Header() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const isBookingLanding = pathname === "/book" || pathname === "/bookdemo";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -169,14 +170,24 @@ export function Header() {
     >
       <div
         inert={isMenuOpen ? true : undefined}
-        className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 md:px-10"
+        className={`mx-auto flex items-center justify-between px-6 py-3 md:px-10 ${isHome ? "max-w-[1304px]" : "max-w-6xl"}`}
       >
         <Link
           href="/"
           prefetch={isBookingLanding ? false : null}
           className="flex items-center gap-2 text-primary-800"
         >
-          <Image
+          {isHome && logoPath === FALLBACK_LOGO_PATH ? (
+            <span className="flex items-center gap-2" aria-hidden="true">
+              <span className="relative block h-12 w-12 shrink-0 overflow-hidden">
+                <Image src={logoPath} alt="" width={108} height={108} priority className="absolute -left-[29px] -top-[17px] h-[108px] w-[108px] max-w-none" />
+              </span>
+              <span className="flex flex-col">
+                <span className="font-display text-xl leading-tight tracking-tight sm:text-2xl">STONEGATE</span>
+                <span className="text-[9px] font-semibold leading-relaxed tracking-[.18em] text-accent-700">JUNK REMOVAL</span>
+              </span>
+            </span>
+          ) : <Image
             src={logoPath}
             alt=""
             aria-hidden="true"
@@ -184,7 +195,7 @@ export function Header() {
             height={48}
             className="h-12 w-12 object-contain"
             priority
-          />
+          />}
           <span className="sr-only">{companyName}</span>
         </Link>
         {!isBookingLanding ? (

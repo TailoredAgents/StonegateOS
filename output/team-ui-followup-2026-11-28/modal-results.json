@@ -1,0 +1,194 @@
+[
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "width": 1440,
+    "title": "Edit contact",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "width": 1440,
+    "title": "Edit name",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "width": 1440,
+    "title": "Unsaved changes",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "width": 320,
+    "title": "Edit contact",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "width": 320,
+    "title": "Edit name",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "width": 320,
+    "title": "Unsaved changes",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "width": 1440,
+    "title": "Edit contact",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "width": 1440,
+    "title": "Edit name",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "width": 1440,
+    "title": "Unsaved changes",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "width": 320,
+    "title": "Edit contact",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "width": 320,
+    "title": "Edit name",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "width": 320,
+    "title": "Unsaved changes",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "width": 1440,
+    "title": "Edit contact",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "width": 1440,
+    "title": "Edit name",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "width": 1440,
+    "title": "Unsaved changes",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "width": 320,
+    "title": "Edit contact",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "width": 320,
+    "title": "Edit name",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "width": 320,
+    "title": "Unsaved changes",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "width": 1440,
+    "title": "Edit contact",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "width": 1440,
+    "title": "Edit name",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "width": 1440,
+    "title": "Unsaved changes",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "width": 320,
+    "title": "Edit contact",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "width": 320,
+    "title": "Edit name",
+    "violations": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "width": 320,
+    "title": "Unsaved changes",
+    "violations": [],
+    "passed": true
+  }
+]

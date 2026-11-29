@@ -1,0 +1,556 @@
+[
+  {
+    "route": "/team/marketing/seo",
+    "label": "marketing-seo",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "SEO",
+          "Marketing SEO",
+          "Draft generator",
+          "Schedule and limits",
+          "Provider and model",
+          "Editorial queue"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nSEO\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nMarketing SEO\n\nGenerate a private draft, inspect it, submit it for review, and only then publish it. Generation can never make a post public.\n\nDraft generator\n\nLast attempt: —\n\nNo generation runs recorded yet.\nGenerate draft\n\nDraft generation is disabled by the SEO safety switch.\n\nDraft generation is unavailable because the AI provider is not configured.\n\nSchedule and limits\nGenerated in 7 days: 0\nNext generation: —\nPublished in 7 days: 0\nNext publication: —\nProvider and model\nProvider: Not configured\nPlanner: Unknown\nWriter: Unknown\nCode: Unknown\nEditorial queue\n\nDraft → Review → Published. Only Published posts are public.\n\nView public blog\n\nNo SEO drafts or published posts exist yet.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "SEO",
+          "Marketing SEO",
+          "Draft generator",
+          "Schedule and limits",
+          "Provider and model",
+          "Editorial queue"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nSEO\nSettings\nDark\nFixture Office\nfixture@example.invalid\nMarketing SEO\n\nGenerate a private draft, inspect it, submit it for review, and only then publish it. Generation can never make a post public.\n\nDraft generator\n\nLast attempt: —\n\nNo generation runs recorded yet.\nGenerate draft\n\nDraft generation is disabled by the SEO safety switch.\n\nDraft generation is unavailable because the AI provider is not configured.\n\nSchedule and limits\nGenerated in 7 days: 0\nNext generation: —\nPublished in 7 days: 0\nNext publication: —\nProvider and model\nProvider: Not configured\nPlanner: Unknown\nWriter: Unknown\nCode: Unknown\nEditorial queue\n\nDraft → Review → Published. Only Published posts are public.\n\nView public blog\n\nNo SEO drafts or published posts exist yet."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 1046,
+        "headings": [
+          "SEO",
+          "Marketing SEO",
+          "Draft generator",
+          "Schedule and limits",
+          "Provider and model",
+          "Editorial queue"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nSEO\nSettings\nDark\nMarketing SEO\n\nGenerate a private draft, inspect it, submit it for review, and only then publish it. Generation can never make a post public.\n\nDraft generator\n\nLast attempt: —\n\nNo generation runs recorded yet.\nGenerate draft\n\nDraft generation is disabled by the SEO safety switch.\n\nDraft generation is unavailable because the AI provider is not configured.\n\nSchedule and limits\nGenerated in 7 days: 0\nNext generation: —\nPublished in 7 days: 0\nNext publication: —\nProvider and model\nProvider: Not configured\nPlanner: Unknown\nWriter: Unknown\nCode: Unknown\nEditorial queue\n\nDraft → Review → Published. Only Published posts are public.\n\nView public blog\n\nNo SEO drafts or published posts exist yet.\n\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1262,
+        "headings": [
+          "SEO",
+          "Marketing SEO",
+          "Draft generator",
+          "Schedule and limits",
+          "Provider and model",
+          "Editorial queue"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nSEO\nMarketing SEO\n\nGenerate a private draft, inspect it, submit it for review, and only then publish it. Generation can never make a post public.\n\nDraft generator\n\nLast attempt: —\n\nNo generation runs recorded yet.\nGenerate draft\n\nDraft generation is disabled by the SEO safety switch.\n\nDraft generation is unavailable because the AI provider is not configured.\n\nSchedule and limits\nGenerated in 7 days: 0\nNext generation: —\nPublished in 7 days: 0\nNext publication: —\nProvider and model\nProvider: Not configured\nPlanner: Unknown\nWriter: Unknown\nCode: Unknown\nEditorial queue\n\nDraft → Review → Published. Only Published posts are public.\n\nView public blog\n\nNo SEO drafts or published posts exist yet.\n\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50549/team/marketing/seo",
+    "errors": []
+  },
+  {
+    "route": "/team/tools/agent",
+    "label": "tools-agent",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Agent",
+          "Stonegate Agent"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "",
+            "type": "text",
+            "placeholder": "Type or talk..."
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nAgent\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nStonegate Agent\n\nAsk questions or request actions. The agent proposes changes and waits for your confirmation before executing.\n\nContext: Casey Customer · 123 Example Street, Atlanta, GA 30303\n\nAnswers are read-only. Any write appears below with its exact parameters and will run only after you confirm it.\n\nHi! I'm Stonegate Assist. I can draft replies and suggest actions (send a text, book/reschedule, add notes, create contacts). Nothing happens until you confirm.\nListen\nSummarize today's schedule for the crew.\nDraft a follow-up text after a quote visit.\nSend a good reply text to this contact.\nSend a text that says “On my way — see you soon.”\nSummarize recent notes for a lead.\nShare tips for handling a tough stain.\nTalk\nSend",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "Agent",
+          "Stonegate Agent"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "",
+            "type": "text",
+            "placeholder": "Type or talk..."
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nAgent\nSettings\nDark\nFixture Office\nfixture@example.invalid\nStonegate Agent\n\nAsk questions or request actions. The agent proposes changes and waits for your confirmation before executing.\n\nContext: Casey Customer · 123 Example Street, Atlanta, GA 30303\n\nAnswers are read-only. Any write appears below with its exact parameters and will run only after you confirm it.\n\nHi! I'm Stonegate Assist. I can draft replies and suggest actions (send a text, book/reschedule, add notes, create contacts). Nothing happens until you confirm.\nListen\nSummarize today's schedule for the crew.\nDraft a follow-up text after a quote visit.\nSend a good reply text to this contact.\nSend a text that says “On my way — see you soon.”\nSummarize recent notes for a lead.\nShare tips for handling a tough stain.\nTalk\nSend"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Agent",
+          "Stonegate Agent"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "",
+            "type": "text",
+            "placeholder": "Type or talk..."
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nAgent\nSettings\nDark\nStonegate Agent\n\nAsk questions or request actions. The agent proposes changes and waits for your confirmation before executing.\n\nContext: Casey Customer · 123 Example Street, Atlanta, GA 30303\n\nAnswers are read-only. Any write appears below with its exact parameters and will run only after you confirm it.\n\nHi! I'm Stonegate Assist. I can draft replies and suggest actions (send a text, book/reschedule, add notes, create contacts). Nothing happens until you confirm.\nListen\nSummarize today's schedule for the crew.\nDraft a follow-up text after a quote visit.\nSend a good reply text to this contact.\nSend a text that says “On my way — see you soon.”\nSummarize recent notes for a lead.\nShare tips for handling a tough stain.\nTalk\nSend\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 376,
+        "docHeight": 967,
+        "headings": [
+          "Agent",
+          "Stonegate Agent"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "",
+            "type": "text",
+            "placeholder": "Type or talk..."
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nAgent\nStonegate Agent\n\nAsk questions or request actions. The agent proposes changes and waits for your confirmation before executing.\n\nContext: Casey Customer · 123 Example Street, Atlanta, GA 30303\n\nAnswers are read-only. Any write appears below with its exact parameters and will run only after you confirm it.\n\nHi! I'm Stonegate Assist. I can draft replies and suggest actions (send a text, book/reschedule, add notes, create contacts). Nothing happens until you confirm.\nListen\nSummarize today's schedule for the crew.\nDraft a follow-up text after a quote visit.\nSend a good reply text to this contact.\nSend a text that says “On my way — see you soon.”\nSummarize recent notes for a lead.\nShare tips for handling a tough stain.\nTalk\nSend\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50549/team/tools/agent",
+    "errors": []
+  },
+  {
+    "route": "/team/tools/simulator",
+    "label": "tools-simulator",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Simulator",
+          "Simulator",
+          "Decision details",
+          "Saved runs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "",
+            "type": "select-one"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nSimulator\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nSimulator\nNo real SMS\nNo real Facebook message\nNo real booking\nNo CRM changes\nSave run\nNew simulation\nChannel\nFacebook DM\nSMS\nClient context\nNo client selected\nCasey Customer - +12025550123\nSimulation mode\nShadow test\nAssist test\nAuto test\nOff\nStage\nNone\nAction\nNone\nQuote\nNone\nMode\nNone\nStart with a customer message like “How much for a couch in 30144?” or “Can you remove a hot tub?”\nCustomer message\nInclude photos\nSend\nDecision details\nReason\nNone\nHuman review\nNo\nConfidence\nNone\nConfirmed slot\nNone\nSaved runs\nClear all\n\nSaved only in this browser for seven days, up to 20 runs and 200 KB. Contact IDs and names are not stored. Transcript text is stored, so do not type secrets or unnecessary personal data.\n\nNo saved runs yet.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "Simulator",
+          "Simulator",
+          "Decision details",
+          "Saved runs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "",
+            "type": "select-one"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nSimulator\nSettings\nDark\nFixture Office\nfixture@example.invalid\nSimulator\nNo real SMS\nNo real Facebook message\nNo real booking\nNo CRM changes\nSave run\nNew simulation\nChannel\nFacebook DM\nSMS\nClient context\nNo client selected\nCasey Customer - +12025550123\nSimulation mode\nShadow test\nAssist test\nAuto test\nOff\nStage\nNone\nAction\nNone\nQuote\nNone\nMode\nNone\nStart with a customer message like “How much for a couch in 30144?” or “Can you remove a hot tub?”\nCustomer message\nInclude photos\nSend\nDecision details\nReason\nNone\nHuman review\nNo\nConfidence\nNone\nConfirmed slot\nNone\nSaved runs\nClear all\n\nSaved only in this browser for seven days, up to 20 runs and 200 KB. Contact IDs and names are not stored. Transcript text is stored, so do not type secrets or unnecessary personal data.\n\nNo saved runs yet."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 1312,
+        "headings": [
+          "Simulator",
+          "Simulator",
+          "Decision details",
+          "Saved runs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "",
+            "type": "select-one"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nSimulator\nSettings\nDark\nSimulator\nNo real SMS\nNo real Facebook message\nNo real booking\nNo CRM changes\nSave run\nNew simulation\nChannel\nFacebook DM\nSMS\nClient context\nNo client selected\nCasey Customer - +12025550123\nSimulation mode\nShadow test\nAssist test\nAuto test\nOff\nStage\nNone\nAction\nNone\nQuote\nNone\nMode\nNone\nStart with a customer message like “How much for a couch in 30144?” or “Can you remove a hot tub?”\nCustomer message\nInclude photos\nSend\nDecision details\nReason\nNone\nHuman review\nNo\nConfidence\nNone\nConfirmed slot\nNone\nSaved runs\nClear all\n\nSaved only in this browser for seven days, up to 20 runs and 200 KB. Contact IDs and names are not stored. Transcript text is stored, so do not type secrets or unnecessary personal data.\n\nNo saved runs yet.\n\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1731,
+        "headings": [
+          "Simulator",
+          "Simulator",
+          "Decision details",
+          "Saved runs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "",
+            "type": "select-one"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nSimulator\nSimulator\nNo real SMS\nNo real Facebook message\nNo real booking\nNo CRM changes\nSave run\nNew simulation\nChannel\nFacebook DM\nSMS\nClient context\nNo client selected\nCasey Customer - +12025550123\nSimulation mode\nShadow test\nAssist test\nAuto test\nOff\nStage\nNone\nAction\nNone\nQuote\nNone\nMode\nNone\nStart with a customer message like “How much for a couch in 30144?” or “Can you remove a hot tub?”\nCustomer message\nInclude photos\nSend\nDecision details\nReason\nNone\nHuman review\nNo\nConfidence\nNone\nConfirmed slot\nNone\nSaved runs\nClear all\n\nSaved only in this browser for seven days, up to 20 runs and 200 KB. Contact IDs and names are not stored. Transcript text is stored, so do not type secrets or unnecessary personal data.\n\nNo saved runs yet.\n\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50549/team/tools/simulator",
+    "errors": []
+  },
+  {
+    "route": "/team/sales/outbound",
+    "label": "sales-outbound",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Partner Outreach",
+          "Calls"
+        ],
+        "alerts": [
+          "Unexpected fixture request"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPartner Outreach\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nCalls\n\n0 due · 0 scheduled\n\nSetup\nCalls view\nMy calls\nScheduled\nNeeds attention\nNext steps\nCompleted\nUnexpected fixture request\n\nLoading your calls…\n\nAll outbound follow-ups\nImport contacts\nPartners",
+        "axe": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".calls-error"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.49 (foreground color: #f87171, background color: #fef0f0, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<div class=\"calls-error\" role=\"alert\">Unexpected fixture request</div>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "Partner Outreach",
+          "Calls"
+        ],
+        "alerts": [
+          "Unexpected fixture request"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPartner Outreach\nSettings\nDark\nFixture Office\nfixture@example.invalid\nCalls\n\n0 due · 0 scheduled\n\nSetup\nCalls view\nMy calls\nScheduled\nNeeds attention\nNext steps\nCompleted\nUnexpected fixture request\n\nLoading your calls…\n\nAll outbound follow-ups\nImport contacts\nPartners"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Partner Outreach",
+          "Calls"
+        ],
+        "alerts": [
+          "Unexpected fixture request"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nPartner Outreach\nSettings\nDark\nCalls\n\n0 due · 0 scheduled\n\nSetup\nCalls view\nMy calls\nScheduled\nNeeds attention\nNext steps\nCompleted\nUnexpected fixture request\n\nLoading your calls…\n\nAll outbound follow-ups\nImport contacts\nPartners\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 967,
+        "headings": [
+          "Partner Outreach",
+          "Calls"
+        ],
+        "alerts": [
+          "Unexpected fixture request"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nPartner Outreach\nCalls\n\n0 due · 0 scheduled\n\nSetup\nCalls view\nMy calls\nScheduled\nNeeds attention\nNext steps\nCompleted\nUnexpected fixture request\n\nLoading your calls…\n\nAll outbound follow-ups\nImport contacts\nPartners\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".calls-error"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.49 (foreground color: #f87171, background color: #fef0f0, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<div class=\"calls-error\" role=\"alert\">Unexpected fixture request</div>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50549/team/sales/outbound",
+    "errors": []
+  },
+  {
+    "route": "/team/admin/policy",
+    "label": "admin-policy",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 11143,
+        "headings": [
+          "Policy Center",
+          "Policy Center",
+          "Find a policy",
+          "Business hours",
+          "Quiet hours",
+          "Service area",
+          "Company profile",
+          "Sales agent name",
+          "Conversation persona",
+          "Inbox alerts",
+          "Booking rules",
+          "Confirmation loop",
+          "Follow-up sequence",
+          "Standard job definition",
+          "Item policies",
+          "Templates",
+          "Review requests"
+        ],
+        "alerts": [
+          "Sales agent settings could not be verified. Reload this page; saving is disabled so an unknown version cannot be overwritten."
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPolicy Center\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nPolicy Center\n\nUpdate business rules and templates without code changes. Changes are logged automatically.\n\nFind a policy\n\nSearch by rule or choose a category. Filtering never discards unsaved input.\n\nSearch policies\n\n14 of 14 policies shown\n\nAll\nBusiness\nService Area\nBooking\nMessaging\nPricing\nTemplates\nReviews\n\nConcurrent edits are protected\n\nEach save includes the version loaded with that card. If another teammate saves first, your stale change is rejected and your input remains available for review instead of overwriting their work.\n\nBusiness hours\n\nDefine operating hours per weekday and default timezone.\n\nTIMEZONE\n\nUse an IANA timezone such as America/New_York.\n\nMonday\nClosed\nTuesday\nClosed\nWednesday\nClosed\nThursday\nClosed\nFriday\nClosed\nSaturday\nClosed\nSunday\nClosed\nLast updated Not saved yet (using the system default)\nSave business hours\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nQuiet hours\n\nWhen outbound messages should pause by channel.\n\nSMS\n24/7 send\nEmail\n24/7 send\nDM\n24/7 send\nLast updated Not saved yet (using the system default)\nSave quiet hours\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nService area\n\nDefine core service cities plus ZIP and boundary rules for service coverage.\n\nCOVERAGE\nGeorgia above Macon\nGeorgia only (all GA ZIPs)\nZIP allowlist (advanced)\nHOME BASE\nRADIUS (MILES)\nCORE SERVICE CITIES\n\nThese cities are the main service-area signal for sales. If a customer gives one of these cities, the agent should proceed without asking for ZIP.\n\nLEGACY ZIP LIST\n\nThis is kept only as legacy background data. Sales flow now uses core cities instead of ZIPs, and this list is preserved even when ignored.\n\nNOTES\nLast updated Not saved yet (using the system default)\nSave service area\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Inbox · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nCompany profile\n\nEditable facts and sales playbook used by Inbox AI.\n\nBUSINESS NAME\nPRIMARY PHONE\nINSTANT QUOTE DISCOUNT (%)\n\nEnter 15 for a 15% discount (used by /quote).\n\nSERVICE AREA SUMMARY\nTRAILER AND PRICING SUMMARY\nWHAT WE DO\nWHAT WE DO NOT DO\nBOOKING STYLE\nAGENT NOTES\nOUTBOUND CALL RECORDING NOTICE\n\nLeave blank to skip the notice. This is spoken to the customer on CRM initiated outbound calls.\n\nLast updated Not saved yet (using the system default)\nSave company profile\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Booking · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nSales agent name\n\nName used by Sales Autopilot when drafting and sending messages.\n\nSales agent settings could not be verified. Reload this page; saving is disabled so an unknown version cannot be overwritten.\n\nNAME\n\nAdvanced cadence settings live under Messaging Automation.\n\nLast updated Not saved yet (using the system default)\nSave name\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nConversation persona\n\nSystem instructions used by Sales Autopilot and Inbox AI drafts.\n\nSYSTEM PROMPT\n\nThis is the main instruction block used for draft replies in the Unified Inbox and Sales Autopilot.\n\nLast updated Not saved yet (using the system default)\nSave persona\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nInbox alerts\n\nText the assigned salesperson when new inbound messages arrive.\n\nAlert on inbound SMS\nAlert on inbound Messenger\nAlert on inbound email\n\nAlerts are sent as an SMS to the assigned salesperson’s phone (set in Access).\n\nLast updated Not saved yet (using the system default)\nSave alerts\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Access · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nBooking rules\n\nDefault booking windows, buffers, and capacity caps.\n\nBOOKING WINDOW (DAYS)\nTRAVEL BUFFER (MINUTES)\nMAX JOBS PER DAY\nMAX JOBS PER CREW\nLast updated Not saved yet (using the system default)\nSave booking rules\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Calendar · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nConfirmation loop\n\nEnable or disable appointment confirmation reminders.\n\nEnabled\nWINDOW 1 (HOURS)\nWINDOW 2 (HOURS)\nWINDOW 3 (HOURS)\nLast updated Not saved yet (using the system default)\nSave confirmation loop\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Calendar · Messaging Automation · Inbox. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nFollow-up sequence\n\nConfigure quoted-but-not-booked follow-up cadence.\n\nEnabled\nSTEP 1 (HOURS)\nSTEP 2 (HOURS)\nSTEP 3 (HOURS)\nSTEP 4 (HOURS)\nLast updated Not saved yet (using the system default)\nSave follow-up sequence\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Sales HQ · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nStandard job definition\n\nGuardrails for what can be auto-booked.\n\nALLOWED SERVICES (COMMA-SEPARATED)\nMAX VOLUME (CUBIC YARDS)\nMAX ITEM COUNT\nNOTES\nLast updated Not saved yet (using the system default)\nSave standard job\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nItem policies\n\nItems declined or extra fees applied.\n\nDECLINED ITEMS (COMMA-SEPARATED)\nEXTRA FEES\nLast updated Not saved yet (using the system default)\nSave item policies\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Quotes · Booking · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nTemplates\n\nFirst touch, follow-up, confirmations, and review copy.\n\nFIRST TOUCH\n\nSMS\nEmail\nDM\nCall\nWeb\n\nFOLLOW-UP\n\nSMS\nEmail\nDM\n\nCONFIRMATIONS\n\nSMS\nEmail\n\nREVIEWS\n\nSMS\nEmail\n\nOUT OF AREA\n\nSMS\nEmail\nWeb\nLast updated Not saved yet (using the system default)\nSave templates\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nReview requests\n\nAutomatically send a Google review request after a job is completed.\n\nSend review request after completion\nGOOGLE REVIEW LINK\n\nExample: https://g.page/r/Ce6kQH50C8_dEAI/review\n\nLast updated Not saved yet (using the system default)\nSave review settings\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Calendar · Inbox · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 11438,
+        "headings": [
+          "Policy Center",
+          "Policy Center",
+          "Find a policy",
+          "Business hours",
+          "Quiet hours",
+          "Service area",
+          "Company profile",
+          "Sales agent name",
+          "Conversation persona",
+          "Inbox alerts",
+          "Booking rules",
+          "Confirmation loop",
+          "Follow-up sequence",
+          "Standard job definition",
+          "Item policies",
+          "Templates",
+          "Review requests"
+        ],
+        "alerts": [
+          "Sales agent settings could not be verified. Reload this page; saving is disabled so an unknown version cannot be overwritten."
+        ],
+        "overflow": [
+          {
+            "tag": "BUTTON",
+            "text": "Reviews",
+            "x": 968.484375,
+            "w": 82.375
+          }
+        ],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPolicy Center\nSettings\nDark\nFixture Office\nfixture@example.invalid\nPolicy Center\n\nUpdate business rules and templates without code changes. Changes are logged automatically.\n\nFind a policy\n\nSearch by rule or choose a category. Filtering never discards unsaved input.\n\nSearch policies\n\n14 of 14 policies shown\n\nAll\nBusiness\nService Area\nBooking\nMessaging\nPricing\nTemplates\nReviews\n\nConcurrent edits are protected\n\nEach save includes the version loaded with that card. If another teammate saves first, your stale change is rejected and your input remains available for review instead of overwriting their work.\n\nBusiness hours\n\nDefine operating hours per weekday and default timezone.\n\nTIMEZONE\n\nUse an IANA timezone such as America/New_York.\n\nMonday\nClosed\nTuesday\nClosed\nWednesday\nClosed\nThursday\nClosed\nFriday\nClosed\nSaturday\nClosed\nSunday\nClosed\nLast updated Not saved yet (using the system default)\nSave business hours\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nQuiet hours\n\nWhen outbound messages should pause by channel.\n\nSMS\n24/7 send\nEmail\n24/7 send\nDM\n24/7 send\nLast updated Not saved yet (using the system default)\nSave quiet hours\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nService area\n\nDefine core service cities plus ZIP and boundary rules for service coverage.\n\nCOVERAGE\nGeorgia above Macon\nGeorgia only (all GA ZIPs)\nZIP allowlist (advanced)\nHOME BASE\nRADIUS (MILES)\nCORE SERVICE CITIES\n\nThese cities are the main service-area signal for sales. If a customer gives one of these cities, the agent should proceed without asking for ZIP.\n\nLEGACY ZIP LIST\n\nThis is kept only as legacy background data. Sales flow now uses core cities instead of ZIPs, and this list is preserved even when ignored.\n\nNOTES\nLast updated Not saved yet (using the system default)\nSave service area\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Inbox · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nCompany profile\n\nEditable facts and sales playbook used by Inbox AI.\n\nBUSINESS NAME\nPRIMARY PHONE\nINSTANT QUOTE DISCOUNT (%)\n\nEnter 15 for a 15% discount (used by /quote).\n\nSERVICE AREA SUMMARY\nTRAILER AND PRICING SUMMARY\nWHAT WE DO\nWHAT WE DO NOT DO\nBOOKING STYLE\nAGENT NOTES\nOUTBOUND CALL RECORDING NOTICE\n\nLeave blank to skip the notice. This is spoken to the customer on CRM initiated outbound calls.\n\nLast updated Not saved yet (using the system default)\nSave company profile\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Booking · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nSales agent name\n\nName used by Sales Autopilot when drafting and sending messages.\n\nSales agent settings could not be verified. Reload this page; saving is disabled so an unknown version cannot be overwritten.\n\nNAME\n\nAdvanced cadence settings live under Messaging Automation.\n\nLast updated Not saved yet (using the system default)\nSave name\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nConversation persona\n\nSystem instructions used by Sales Autopilot and Inbox AI drafts.\n\nSYSTEM PROMPT\n\nThis is the main instruction block used for draft replies in the Unified Inbox and Sales Autopilot.\n\nLast updated Not saved yet (using the system default)\nSave persona\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nInbox alerts\n\nText the assigned salesperson when new inbound messages arrive.\n\nAlert on inbound SMS\nAlert on inbound Messenger\nAlert on inbound email\n\nAlerts are sent as an SMS to the assigned salesperson’s phone (set in Access).\n\nLast updated Not saved yet (using the system default)\nSave alerts\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Access · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nBooking rules\n\nDefault booking windows, buffers, and capacity caps.\n\nBOOKING WINDOW (DAYS)\nTRAVEL BUFFER (MINUTES)\nMAX JOBS PER DAY\nMAX JOBS PER CREW\nLast updated Not saved yet (using the system default)\nSave booking rules\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Calendar · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nConfirmation loop\n\nEnable or disable appointment confirmation reminders.\n\nEnabled\nWINDOW 1 (HOURS)\nWINDOW 2 (HOURS)\nWINDOW 3 (HOURS)\nLast updated Not saved yet (using the system default)\nSave confirmation loop\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Calendar · Messaging Automation · Inbox. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nFollow-up sequence\n\nConfigure quoted-but-not-booked follow-up cadence.\n\nEnabled\nSTEP 1 (HOURS)\nSTEP 2 (HOURS)\nSTEP 3 (HOURS)\nSTEP 4 (HOURS)\nLast updated Not saved yet (using the system default)\nSave follow-up sequence\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Sales HQ · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nStandard job definition\n\nGuardrails for what can be auto-booked.\n\nALLOWED SERVICES (COMMA-SEPARATED)\nMAX VOLUME (CUBIC YARDS)\nMAX ITEM COUNT\nNOTES\nLast updated Not saved yet (using the system default)\nSave standard job\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nItem policies\n\nItems declined or extra fees applied.\n\nDECLINED ITEMS (COMMA-SEPARATED)\nEXTRA FEES\nLast updated Not saved yet (using the system default)\nSave item policies\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Quotes · Booking · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nTemplates\n\nFirst touch, follow-up, confirmations, and review copy.\n\nFIRST TOUCH\n\nSMS\nEmail\nDM\nCall\nWeb\n\nFOLLOW-UP\n\nSMS\nEmail\nDM\n\nCONFIRMATIONS\n\nSMS\nEmail\n\nREVIEWS\n\nSMS\nEmail\n\nOUT OF AREA\n\nSMS\nEmail\nWeb\nLast updated Not saved yet (using the system default)\nSave templates\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nReview requests\n\nAutomatically send a Google review request after a job is completed.\n\nSend review request after completion\nGOOGLE REVIEW LINK\n\nExample: https://g.page/r/Ce6kQH50C8_dEAI/review\n\nLast updated Not saved yet (using the system default)\nSave review settings\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Calendar · Inbox · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 11466,
+        "headings": [
+          "Policy Center",
+          "Policy Center",
+          "Find a policy",
+          "Business hours",
+          "Quiet hours",
+          "Service area",
+          "Company profile",
+          "Sales agent name",
+          "Conversation persona",
+          "Inbox alerts",
+          "Booking rules",
+          "Confirmation loop",
+          "Follow-up sequence",
+          "Standard job definition",
+          "Item policies",
+          "Templates",
+          "Review requests"
+        ],
+        "alerts": [
+          "Sales agent settings could not be verified. Reload this page; saving is disabled so an unknown version cannot be overwritten."
+        ],
+        "overflow": [
+          {
+            "tag": "BUTTON",
+            "text": "Reviews",
+            "x": 696.484375,
+            "w": 82.375
+          }
+        ],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nPolicy Center\nSettings\nDark\nPolicy Center\n\nUpdate business rules and templates without code changes. Changes are logged automatically.\n\nFind a policy\n\nSearch by rule or choose a category. Filtering never discards unsaved input.\n\nSearch policies\n\n14 of 14 policies shown\n\nAll\nBusiness\nService Area\nBooking\nMessaging\nPricing\nTemplates\nReviews\n\nConcurrent edits are protected\n\nEach save includes the version loaded with that card. If another teammate saves first, your stale change is rejected and your input remains available for review instead of overwriting their work.\n\nBusiness hours\n\nDefine operating hours per weekday and default timezone.\n\nTIMEZONE\n\nUse an IANA timezone such as America/New_York.\n\nMonday\nClosed\nTuesday\nClosed\nWednesday\nClosed\nThursday\nClosed\nFriday\nClosed\nSaturday\nClosed\nSunday\nClosed\nLast updated Not saved yet (using the system default)\nSave business hours\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nQuiet hours\n\nWhen outbound messages should pause by channel.\n\nSMS\n24/7 send\nEmail\n24/7 send\nDM\n24/7 send\nLast updated Not saved yet (using the system default)\nSave quiet hours\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nService area\n\nDefine core service cities plus ZIP and boundary rules for service coverage.\n\nCOVERAGE\nGeorgia above Macon\nGeorgia only (all GA ZIPs)\nZIP allowlist (advanced)\nHOME BASE\nRADIUS (MILES)\nCORE SERVICE CITIES\n\nThese cities are the main service-area signal for sales. If a customer gives one of these cities, the agent should proceed without asking for ZIP.\n\nLEGACY ZIP LIST\n\nThis is kept only as legacy background data. Sales flow now uses core cities instead of ZIPs, and this list is preserved even when ignored.\n\nNOTES\nLast updated Not saved yet (using the system default)\nSave service area\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Inbox · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nCompany profile\n\nEditable facts and sales playbook used by Inbox AI.\n\nBUSINESS NAME\nPRIMARY PHONE\nINSTANT QUOTE DISCOUNT (%)\n\nEnter 15 for a 15% discount (used by /quote).\n\nSERVICE AREA SUMMARY\nTRAILER AND PRICING SUMMARY\nWHAT WE DO\nWHAT WE DO NOT DO\nBOOKING STYLE\nAGENT NOTES\nOUTBOUND CALL RECORDING NOTICE\n\nLeave blank to skip the notice. This is spoken to the customer on CRM initiated outbound calls.\n\nLast updated Not saved yet (using the system default)\nSave company profile\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Booking · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nSales agent name\n\nName used by Sales Autopilot when drafting and sending messages.\n\nSales agent settings could not be verified. Reload this page; saving is disabled so an unknown version cannot be overwritten.\n\nNAME\n\nAdvanced cadence settings live under Messaging Automation.\n\nLast updated Not saved yet (using the system default)\nSave name\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nConversation persona\n\nSystem instructions used by Sales Autopilot and Inbox AI drafts.\n\nSYSTEM PROMPT\n\nThis is the main instruction block used for draft replies in the Unified Inbox and Sales Autopilot.\n\nLast updated Not saved yet (using the system default)\nSave persona\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nInbox alerts\n\nText the assigned salesperson when new inbound messages arrive.\n\nAlert on inbound SMS\nAlert on inbound Messenger\nAlert on inbound email\n\nAlerts are sent as an SMS to the assigned salesperson’s phone (set in Access).\n\nLast updated Not saved yet (using the system default)\nSave alerts\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Access · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nBooking rules\n\nDefault booking windows, buffers, and capacity caps.\n\nBOOKING WINDOW (DAYS)\nTRAVEL BUFFER (MINUTES)\nMAX JOBS PER DAY\nMAX JOBS PER CREW\nLast updated Not saved yet (using the system default)\nSave booking rules\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Calendar · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nConfirmation loop\n\nEnable or disable appointment confirmation reminders.\n\nEnabled\nWINDOW 1 (HOURS)\nWINDOW 2 (HOURS)\nWINDOW 3 (HOURS)\nLast updated Not saved yet (using the system default)\nSave confirmation loop\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Calendar · Messaging Automation · Inbox. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nFollow-up sequence\n\nConfigure quoted-but-not-booked follow-up cadence.\n\nEnabled\nSTEP 1 (HOURS)\nSTEP 2 (HOURS)\nSTEP 3 (HOURS)\nSTEP 4 (HOURS)\nLast updated Not saved yet (using the system default)\nSave follow-up sequence\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Sales HQ · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nStandard job definition\n\nGuardrails for what can be auto-booked.\n\nALLOWED SERVICES (COMMA-SEPARATED)\nMAX VOLUME (CUBIC YARDS)\nMAX ITEM COUNT\nNOTES\nLast updated Not saved yet (using the system default)\nSave standard job\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nItem policies\n\nItems declined or extra fees applied.\n\nDECLINED ITEMS (COMMA-SEPARATED)\nEXTRA FEES\nLast updated Not saved yet (using the system default)\nSave item policies\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Quotes · Booking · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nTemplates\n\nFirst touch, follow-up, confirmations, and review copy.\n\nFIRST TOUCH\n\nSMS\nEmail\nDM\nCall\nWeb\n\nFOLLOW-UP\n\nSMS\nEmail\nDM\n\nCONFIRMATIONS\n\nSMS\nEmail\n\nREVIEWS\n\nSMS\nEmail\n\nOUT OF AREA\n\nSMS\nEmail\nWeb\nLast updated Not saved yet (using the system default)\nSave templates\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nReview requests\n\nAutomatically send a Google review request after a job is completed.\n\nSend review request after completion\nGOOGLE REVIEW LINK\n\nExample: https://g.page/r/Ce6kQH50C8_dEAI/review\n\nLast updated Not saved yet (using the system default)\nSave review settings\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Calendar · Inbox · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 17000,
+        "headings": [
+          "Policy Center",
+          "Policy Center",
+          "Find a policy",
+          "Business hours",
+          "Quiet hours",
+          "Service area",
+          "Company profile",
+          "Sales agent name",
+          "Conversation persona",
+          "Inbox alerts",
+          "Booking rules",
+          "Confirmation loop",
+          "Follow-up sequence",
+          "Standard job definition",
+          "Item policies",
+          "Templates",
+          "Review requests"
+        ],
+        "alerts": [
+          "Sales agent settings could not be verified. Reload this page; saving is disabled so an unknown version cannot be overwritten."
+        ],
+        "overflow": [
+          {
+            "tag": "BUTTON",
+            "text": "Booking",
+            "x": 306.234375,
+            "w": 82.046875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Messaging",
+            "x": 396.28125,
+            "w": 97.75
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pricing",
+            "x": 502.03125,
+            "w": 75.40625
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Templates",
+            "x": 585.4375,
+            "w": 95.046875
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reviews",
+            "x": 688.484375,
+            "w": 82.375
+          }
+        ],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nPolicy Center\nPolicy Center\n\nUpdate business rules and templates without code changes. Changes are logged automatically.\n\nFind a policy\n\nSearch by rule or choose a category. Filtering never discards unsaved input.\n\nSearch policies\n\n14 of 14 policies shown\n\nAll\nBusiness\nService Area\nBooking\nMessaging\nPricing\nTemplates\nReviews\n\nConcurrent edits are protected\n\nEach save includes the version loaded with that card. If another teammate saves first, your stale change is rejected and your input remains available for review instead of overwriting their work.\n\nBusiness hours\n\nDefine operating hours per weekday and default timezone.\n\nTIMEZONE\n\nUse an IANA timezone such as America/New_York.\n\nMonday\nClosed\nTuesday\nClosed\nWednesday\nClosed\nThursday\nClosed\nFriday\nClosed\nSaturday\nClosed\nSunday\nClosed\nLast updated Not saved yet (using the system default)\nSave business hours\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nQuiet hours\n\nWhen outbound messages should pause by channel.\n\nSMS\n24/7 send\nEmail\n24/7 send\nDM\n24/7 send\nLast updated Not saved yet (using the system default)\nSave quiet hours\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nService area\n\nDefine core service cities plus ZIP and boundary rules for service coverage.\n\nCOVERAGE\nGeorgia above Macon\nGeorgia only (all GA ZIPs)\nZIP allowlist (advanced)\nHOME BASE\nRADIUS (MILES)\nCORE SERVICE CITIES\n\nThese cities are the main service-area signal for sales. If a customer gives one of these cities, the agent should proceed without asking for ZIP.\n\nLEGACY ZIP LIST\n\nThis is kept only as legacy background data. Sales flow now uses core cities instead of ZIPs, and this list is preserved even when ignored.\n\nNOTES\nLast updated Not saved yet (using the system default)\nSave service area\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Inbox · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nCompany profile\n\nEditable facts and sales playbook used by Inbox AI.\n\nBUSINESS NAME\nPRIMARY PHONE\nINSTANT QUOTE DISCOUNT (%)\n\nEnter 15 for a 15% discount (used by /quote).\n\nSERVICE AREA SUMMARY\nTRAILER AND PRICING SUMMARY\nWHAT WE DO\nWHAT WE DO NOT DO\nBOOKING STYLE\nAGENT NOTES\nOUTBOUND CALL RECORDING NOTICE\n\nLeave blank to skip the notice. This is spoken to the customer on CRM initiated outbound calls.\n\nLast updated Not saved yet (using the system default)\nSave company profile\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Booking · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nSales agent name\n\nName used by Sales Autopilot when drafting and sending messages.\n\nSales agent settings could not be verified. Reload this page; saving is disabled so an unknown version cannot be overwritten.\n\nNAME\n\nAdvanced cadence settings live under Messaging Automation.\n\nLast updated Not saved yet (using the system default)\nSave name\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nConversation persona\n\nSystem instructions used by Sales Autopilot and Inbox AI drafts.\n\nSYSTEM PROMPT\n\nThis is the main instruction block used for draft replies in the Unified Inbox and Sales Autopilot.\n\nLast updated Not saved yet (using the system default)\nSave persona\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nInbox alerts\n\nText the assigned salesperson when new inbound messages arrive.\n\nAlert on inbound SMS\nAlert on inbound Messenger\nAlert on inbound email\n\nAlerts are sent as an SMS to the assigned salesperson’s phone (set in Access).\n\nLast updated Not saved yet (using the system default)\nSave alerts\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Access · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nBooking rules\n\nDefault booking windows, buffers, and capacity caps.\n\nBOOKING WINDOW (DAYS)\nTRAVEL BUFFER (MINUTES)\nMAX JOBS PER DAY\nMAX JOBS PER CREW\nLast updated Not saved yet (using the system default)\nSave booking rules\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Calendar · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nConfirmation loop\n\nEnable or disable appointment confirmation reminders.\n\nEnabled\nWINDOW 1 (HOURS)\nWINDOW 2 (HOURS)\nWINDOW 3 (HOURS)\nLast updated Not saved yet (using the system default)\nSave confirmation loop\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Calendar · Messaging Automation · Inbox. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nFollow-up sequence\n\nConfigure quoted-but-not-booked follow-up cadence.\n\nEnabled\nSTEP 1 (HOURS)\nSTEP 2 (HOURS)\nSTEP 3 (HOURS)\nSTEP 4 (HOURS)\nLast updated Not saved yet (using the system default)\nSave follow-up sequence\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Sales HQ · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nStandard job definition\n\nGuardrails for what can be auto-booked.\n\nALLOWED SERVICES (COMMA-SEPARATED)\nMAX VOLUME (CUBIC YARDS)\nMAX ITEM COUNT\nNOTES\nLast updated Not saved yet (using the system default)\nSave standard job\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Booking · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nItem policies\n\nItems declined or extra fees applied.\n\nDECLINED ITEMS (COMMA-SEPARATED)\nEXTRA FEES\nLast updated Not saved yet (using the system default)\nSave item policies\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Quotes · Booking · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nTemplates\n\nFirst touch, follow-up, confirmations, and review copy.\n\nFIRST TOUCH\n\nSMS\nEmail\nDM\nCall\nWeb\n\nFOLLOW-UP\n\nSMS\nEmail\nDM\n\nCONFIRMATIONS\n\nSMS\nEmail\n\nREVIEWS\n\nSMS\nEmail\n\nOUT OF AREA\n\nSMS\nEmail\nWeb\nLast updated Not saved yet (using the system default)\nSave templates\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Inbox · Messaging Automation · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nReview requests\n\nAutomatically send a Google review request after a job is completed.\n\nSend review request after completion\nGOOGLE REVIEW LINK\n\nExample: https://g.page/r/Ce6kQH50C8_dEAI/review\n\nLast updated Not saved yet (using the system default)\nSave review settings\n\nDOWNSTREAM EFFECT PREVIEW\n\nA successful save can change: Calendar · Inbox · Messaging Automation. Existing in-progress work should be refreshed before relying on the new rule.\n\nLast saved\nNot saved yet (using the system default)\nEditor\nSystem default\n\nNo unsaved changes\n\nNo unsaved changes.\n\nRevert unsaved changes\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50549/team/admin/policy",
+    "errors": []
+  }
+]

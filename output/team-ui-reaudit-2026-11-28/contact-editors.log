@@ -1,0 +1,250 @@
+{
+  browser: 'chromium',
+  name: 'Edit contact',
+  width: 1440,
+  docWidth: 1693,
+  form: { left: 1325.609375, right: 1675.609375, top: 382.59375, width: 350 },
+  focus: { tag: 'BUTTON', text: 'Edit contact' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'A', text: 'Casey Customer' }
+}
+{
+  browser: 'chromium',
+  name: 'Edit name',
+  width: 1440,
+  docWidth: 1639,
+  form: { left: 1335.734375, right: 1621.734375, top: 435.78125, width: 286 },
+  focus: { tag: 'BUTTON', text: 'Edit name' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'BUTTON', text: 'Edit contact' }
+}
+{
+  browser: 'chromium',
+  name: 'Edit contact',
+  width: 1024,
+  docWidth: 1275,
+  form: { left: 907.84375, right: 1257.84375, top: 494.59375, width: 350 },
+  focus: { tag: 'BUTTON', text: 'Edit contact' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'A', text: '←Back to contacts' }
+}
+{
+  browser: 'chromium',
+  name: 'Edit name',
+  width: 1024,
+  docWidth: 1223,
+  form: { left: 919.734375, right: 1205.734375, top: 546.59375, width: 286 },
+  focus: { tag: 'BUTTON', text: 'Edit name' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'BUTTON', text: 'Edit contact' }
+}
+{
+  browser: 'chromium',
+  name: 'Edit contact',
+  width: 768,
+  docWidth: 1019,
+  form: { left: 651.84375, right: 1001.84375, top: 494.59375, width: 350 },
+  focus: { tag: 'BUTTON', text: 'Edit contact' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'A', text: '←Back to contacts' }
+}
+{
+  browser: 'chromium',
+  name: 'Edit name',
+  width: 768,
+  docWidth: 967,
+  form: { left: 663.734375, right: 949.734375, top: 546.59375, width: 286 },
+  focus: { tag: 'BUTTON', text: 'Edit name' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'BUTTON', text: 'Edit contact' }
+}
+{
+  browser: 'chromium',
+  name: 'Edit contact',
+  width: 375,
+  docWidth: 375,
+  form: { left: 33, right: 342, top: 113, width: 309 },
+  focus: { tag: 'BUTTON', text: 'Edit contact' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'A', text: '←Back to contacts' }
+}
+{
+  browser: 'chromium',
+  name: 'Edit name',
+  width: 375,
+  docWidth: 375,
+  form: { left: 33, right: 342, top: 113, width: 309 },
+  focus: { tag: 'BUTTON', text: 'Edit name' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'BUTTON', text: 'Edit contact' }
+}
+{
+  browser: 'chromium',
+  name: 'Edit contact',
+  width: 320,
+  docWidth: 320,
+  form: { left: 33, right: 287, top: 113, width: 254 },
+  focus: { tag: 'BUTTON', text: 'Edit contact' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'A', text: '←Back to contacts' }
+}
+{
+  browser: 'chromium',
+  name: 'Edit name',
+  width: 320,
+  docWidth: 320,
+  form: { left: 33, right: 287, top: 113, width: 254 },
+  focus: { tag: 'BUTTON', text: 'Edit name' },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'BUTTON', text: 'Edit contact' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit contact',
+  width: 1440,
+  docWidth: 1693,
+  form: { left: 1325.625, right: 1675.625, top: 382, width: 350 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit name',
+  width: 1440,
+  docWidth: 1639,
+  form: { left: 1335.734375, right: 1621.734375, top: 434, width: 286 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit contact',
+  width: 1024,
+  docWidth: 1275,
+  form: { left: 907.859375, right: 1257.859375, top: 494, width: 350 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit name',
+  width: 1024,
+  docWidth: 1223,
+  form: { left: 919.734375, right: 1205.734375, top: 546, width: 286 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit contact',
+  width: 768,
+  docWidth: 1019,
+  form: { left: 651.859375, right: 1001.859375, top: 494, width: 350 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit name',
+  width: 768,
+  docWidth: 967,
+  form: { left: 663.734375, right: 949.734375, top: 546, width: 286 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit contact',
+  width: 375,
+  docWidth: 375,
+  form: { left: 33, right: 342, top: 113, width: 309 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit name',
+  width: 375,
+  docWidth: 375,
+  form: { left: 33, right: 342, top: 113, width: 309 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit contact',
+  width: 320,
+  docWidth: 320,
+  form: { left: 33, right: 287, top: 113, width: 254 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}
+{
+  browser: 'webkit',
+  name: 'Edit name',
+  width: 320,
+  docWidth: 320,
+  form: { left: 33, right: 287, top: 113, width: 254 },
+  focus: {
+    tag: 'MAIN',
+    text: 'ContactsSearch, assign, and keep follow-ups tight.'
+  },
+  dialogCount: 0,
+  openAfterEscape: true,
+  focusAfterShiftTab: { tag: 'INPUT', text: '' }
+}

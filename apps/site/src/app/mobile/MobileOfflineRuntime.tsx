@@ -90,11 +90,13 @@ function mediaItems(payload: unknown): Array<{
 }
 
 export function MobileOfflineRuntime({
+  showStorageGuidance = true,
   employeeId,
   dayKey,
   authoritative,
   snapshots,
 }: {
+  showStorageGuidance?: boolean;
   employeeId: string;
   dayKey: string;
   authoritative: boolean;
@@ -314,7 +316,9 @@ export function MobileOfflineRuntime({
   }, [employeeId, refreshQueue, synchronize, synchronizeExpenses]);
 
   const persistenceWarning =
-    persistentStorage !== null && persistentStorage !== "granted";
+    persistentStorage !== null &&
+    persistentStorage !== "granted" &&
+    (showStorageGuidance || Boolean(queue?.total));
   const issueMessage = queueIssueMessage(syncIssue);
 
   if (

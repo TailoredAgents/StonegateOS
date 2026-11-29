@@ -1,0 +1,154 @@
+   ▲ Next.js 15.5.24
+   - Local:        http://127.0.0.1:57191
+   - Network:      http://127.0.0.1:57191
+   - Experiments (use with caution):
+     · serverActions
+     · middlewareClientMaxBodySize: "20mb"
+
+ ✓ Starting...
+Contentlayer config change detected. Updating type definitions and data...
+ ✓ Ready in 2.4s
+Generated 23 documents in .contentlayer
+ ○ Compiling /middleware ...
+ ✓ Compiled /middleware in 547ms (168 modules)
+ ○ Compiling /team/[...workspace] ...
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of /Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/@contentlayer+core@0.3.4_esbuild@0.25.10/node_modules/@contentlayer/core/dist/generation/generate-dotpkg.js for build dependencies failed at 'import(filePathJoin(generatedPkgPath, 'generated', 'index.mjs'))'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of /Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/@contentlayer+core@0.3.4_esbuild@0.25.10/node_modules/@contentlayer/core/dist/generation/generate-dotpkg.js for build dependencies failed at 'import(filePathJoin(generatedPkgPath, 'generated', 'index.mjs'))'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 13 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled /team/[...workspace] in 10.1s (1891 modules)
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of /Users/jeffreyhacker/StonegateOS/node_modules/.pnpm/@contentlayer+core@0.3.4_esbuild@0.25.10/node_modules/@contentlayer/core/dist/generation/generate-dotpkg.js for build dependencies failed at 'import(filePathJoin(generatedPkgPath, 'generated', 'index.mjs'))'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 11657ms
+ POST /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 88ms
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 143ms
+ POST /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 36ms
+ GET /team/contacts 200 in 155ms
+ POST /team/contacts 200 in 35ms
+ GET /team/contacts 200 in 99ms
+ POST /team/contacts 200 in 32ms
+ ○ Compiling /api/team/contacts ...
+ ✓ Compiled /api/team/contacts in 685ms (1900 modules)
+ POST /api/team/contacts 400 in 832ms
+ GET /team/admin/access 200 in 819ms
+ POST /team/admin/access 200 in 85ms
+ GET /team/contacts 200 in 79ms
+ GET /team/contacts 200 in 131ms
+ POST /team/contacts 200 in 35ms
+ GET /team/admin/access 200 in 175ms
+ POST /team/admin/access 200 in 53ms
+ POST /team/contacts 200 in 16ms
+ ⨯ [Error: aborted] { code: 'ECONNRESET', digest: '3419021255' }
+ GET /team/contacts 200 in 135ms
+ POST /team/contacts 200 in 29ms
+ GET /team/admin/policy 200 in 116ms
+ POST /team/admin/policy 200 in 46ms
+ POST /team/contacts 200 in 51ms
+ GET /team/admin/policy 200 in 743ms
+ POST /team/admin/policy 200 in 34ms
+ GET /team/contacts 200 in 131ms
+ POST /team/contacts 200 in 34ms
+ GET /team/contacts 200 in 114ms
+ POST /team/contacts 200 in 36ms
+ GET /team/contacts?created=00000000-0000-4000-8000-000000000002 200 in 85ms
+ GET /team/contacts?created=00000000-0000-4000-8000-000000000002 200 in 76ms
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 203ms
+ POST /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 75ms
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 80ms
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 74ms
+ GET /team/admin/access 200 in 443ms
+ POST /team/admin/access 200 in 28ms
+ ✓ Compiled /api/team/access/members/[memberId] in 404ms (1890 modules)
+ POST /api/team/access/members/00000000-0000-4000-8000-000000000001 400 in 846ms
+ GET /team/admin/policy 200 in 542ms
+ POST /team/admin/policy 200 in 87ms
+ POST /team/admin/policy 200 in 135ms
+ ○ Compiling /api/team/flash/clear ...
+ ✓ Compiled /api/team/flash/clear in 675ms (1892 modules)
+ GET /team/admin/access 200 in 2262ms
+ POST /team/admin/access 200 in 153ms
+ POST /api/team/access/members/00000000-0000-4000-8000-000000000001 400 in 99ms
+ POST /api/team/access/members/00000000-0000-4000-8000-000000000001 400 in 88ms
+ GET /team/admin/access 200 in 1155ms
+ POST /team/admin/access 200 in 84ms
+ GET /team/admin/access 200 in 3506ms
+ POST /team/admin/access 200 in 334ms
+ POST /team/admin/access 200 in 204ms
+ GET /team/admin/policy 200 in 3050ms
+ ⨯ [Error: aborted]
+ ○ Compiling /_error ...
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 1437ms
+ ✓ Compiled /manifest.webmanifest in 4.7s (2333 modules)
+ ✓ Compiled in 1222ms (2337 modules)
+ GET /manifest.webmanifest 200 in 1821ms
+ POST /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 3169ms
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 952ms
+ GET /manifest.webmanifest 200 in 53ms
+ POST /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 68ms
+ GET /team/contacts 200 in 263ms
+ GET /manifest.webmanifest 200 in 63ms
+ POST /team/contacts 200 in 62ms
+ GET /team/contacts 200 in 168ms
+ GET /manifest.webmanifest 200 in 69ms
+ POST /team/contacts 200 in 56ms
+ POST /api/team/contacts 400 in 63ms
+ GET /team/admin/access 200 in 683ms
+ GET /manifest.webmanifest 200 in 785ms
+ POST /team/admin/access 200 in 95ms
+ GET /team/contacts 200 in 125ms
+ POST /team/contacts 200 in 77ms
+ GET /team/contacts 200 in 143ms
+ GET /manifest.webmanifest 200 in 37ms
+ POST /team/contacts 200 in 74ms
+ POST /team/admin/access 200 in 69ms
+ GET /team/admin/access 200 in 545ms
+ POST /team/contacts 200 in 70ms
+ GET /team/contacts 200 in 103ms
+ GET /manifest.webmanifest 200 in 46ms
+ POST /team/contacts 200 in 39ms
+ GET /team/admin/policy 200 in 196ms
+ POST /team/admin/policy 200 in 57ms
+ ⨯ [Error: aborted] { code: 'ECONNRESET', digest: '3419021255' }
+ GET /team/admin/policy 200 in 592ms
+ GET /manifest.webmanifest 200 in 41ms
+ POST /team/admin/policy 200 in 49ms
+ GET /team/contacts 200 in 201ms
+ GET /manifest.webmanifest 200 in 32ms
+ POST /team/contacts 200 in 177ms
+ GET /team/contacts 200 in 360ms
+ GET /manifest.webmanifest 200 in 44ms
+ POST /team/contacts 200 in 37ms
+ GET /team/contacts?created=00000000-0000-4000-8000-000000000002 200 in 159ms
+ GET /team/contacts?created=00000000-0000-4000-8000-000000000002 200 in 110ms
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 185ms
+ GET /manifest.webmanifest 200 in 41ms
+ POST /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 55ms
+ GET /team/contacts?contactId=00000000-0000-4000-8000-000000000002 200 in 209ms
+ GET /team/admin/access 200 in 719ms
+ GET /manifest.webmanifest 200 in 81ms
+ POST /team/admin/access 200 in 119ms
+ POST /api/team/access/members/00000000-0000-4000-8000-000000000001 400 in 78ms
+ GET /team/admin/policy 200 in 611ms
+ GET /manifest.webmanifest 200 in 65ms
+ POST /team/admin/policy 200 in 59ms
+ POST /team/admin/policy 200 in 482ms
+ POST /api/team/flash/clear 200 in 111ms
+ POST /api/team/flash/clear 200 in 187ms
+ GET /team/admin/policy 200 in 282ms
+ GET /team/admin/access 200 in 846ms
+ GET /manifest.webmanifest 200 in 58ms
+ POST /team/admin/access 200 in 80ms
+ POST /api/team/access/members/00000000-0000-4000-8000-000000000001 400 in 58ms
+ POST /api/team/access/members/00000000-0000-4000-8000-000000000001 400 in 68ms
+ GET /team/admin/access 200 in 728ms
+ GET /manifest.webmanifest 200 in 47ms
+ POST /team/admin/access 200 in 79ms
+ GET /team/admin/access 200 in 636ms
+ GET /manifest.webmanifest 200 in 46ms
+ POST /team/admin/access 200 in 48ms
+ GET /team/admin/policy 200 in 121ms
+ POST /team/admin/access 200 in 66ms

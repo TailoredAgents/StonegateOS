@@ -148,6 +148,7 @@ export async function GET(
     .where(
       and(
         eq(conversationThreads.contactId, contactIdTrimmed),
+        eq(conversationThreads.inboxSegment, "residential"),
         eq(conversationMessages.direction, "outbound"),
         sql`coalesce(${conversationMessages.metadata} ->> 'draft', 'false') = 'true'`,
         sql`coalesce(${conversationMessages.metadata} ->> 'aiSuggested', 'false') = 'true'`,

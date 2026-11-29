@@ -1,0 +1,175 @@
+{
+  "date": "2026-11-28",
+  "findings": [
+    {
+      "id": "UI-01",
+      "title": "Existing-contact edit popups run off the screen",
+      "priority": "High",
+      "status": "Fixed and verified",
+      "result": "Both editors use the shared drawer and stay inside the screen. Save remains reachable in short windows."
+    },
+    {
+      "id": "UI-02",
+      "title": "A new-contact validation error erases the form",
+      "priority": "High",
+      "status": "Fixed and verified",
+      "result": "New contacts save without leaving the form. Validation, duplicate, permission and network errors keep all entries available."
+    },
+    {
+      "id": "UI-03",
+      "title": "Leaving Access or Policy silently loses unsaved edits",
+      "priority": "High",
+      "status": "Fixed and verified",
+      "result": "Access and Policy show Stay / Discard changes before navigation. Back/Forward and reload protection were verified. Saving one Access form warns if other forms would be discarded."
+    },
+    {
+      "id": "UI-04",
+      "title": "The existing-contact popups still fail keyboard use",
+      "priority": "Medium",
+      "status": "Fixed and verified",
+      "result": "The drawer moves focus inside, keeps Tab and Shift+Tab inside, closes with Escape and returns focus to its opener. The warning dialog also handles Safari keyboard behavior."
+    },
+    {
+      "id": "UI-05",
+      "title": "Bottom navigation labels are cut off",
+      "priority": "Medium",
+      "status": "Fixed and verified",
+      "result": "Navigation labels have their own font size and enough width. Calendar, Contacts, Quotes and Expenses remain complete at 320\u2013390px."
+    },
+    {
+      "id": "UI-06",
+      "title": "Policy search can hide a policy that exists",
+      "priority": "Low \u2014 usability",
+      "status": "Fixed and verified",
+      "result": "Policy starts in All. Search names its category and offers Search all categories without deleting the query."
+    },
+    {
+      "id": "UI-07",
+      "title": "Access can say unsaved after the change was undone",
+      "priority": "Low \u2014 clarity",
+      "status": "Fixed and verified",
+      "result": "Unsaved indicators compare current values with saved values. Undoing edits clears the indicator, including permission templates."
+    },
+    {
+      "id": "UI-08",
+      "title": "Failed Access saves erased the entered values",
+      "priority": "High",
+      "status": "Found in follow-up; fixed and verified",
+      "result": "Access now uses inline JSON feedback for hydrated forms. Errors preserve all fields; successful saves retain the existing redirect behavior. Native form submissions remain supported."
+    },
+    {
+      "id": "UI-09",
+      "title": "Failed Policy saves reset the form and removed its unsaved status",
+      "priority": "High",
+      "status": "Found in follow-up; fixed and verified",
+      "result": "Policy only resets fields after a confirmed new revision or an explicit Revert. Failed server actions retain the values and the unsaved indicator. Saving one policy preserves another policy\u2019s draft."
+    }
+  ],
+  "newIssuesFound": 2,
+  "originalIssuesFixed": 7,
+  "remainingReproducibleIssuesInTestedFlows": [],
+  "grade": {
+    "score": 100,
+    "letter": "A",
+    "scope": "Defined local Team UI checks",
+    "categories": [
+      {
+        "area": "Completing tasks and protecting entered information",
+        "earned": 40,
+        "possible": 40,
+        "evidence": [
+          "interactions-results.json",
+          "save-success-results.json",
+          "role-results.json",
+          "inbox-workflow.log",
+          "calls-workflow.log",
+          "commercial-workflow.log"
+        ]
+      },
+      {
+        "area": "Layout and readability",
+        "earned": 25,
+        "possible": 25,
+        "evidence": [
+          "chromium-light-scan-results.json",
+          "chromium-dark-scan-results.json",
+          "webkit-light-scan-results.json",
+          "webkit-dark-scan-results.json",
+          "zoom-results.json",
+          "admin-results.json"
+        ]
+      },
+      {
+        "area": "Keyboard use and accessibility",
+        "earned": 20,
+        "possible": 20,
+        "evidence": [
+          "modal-results.json",
+          "repair-test.log",
+          "admin-results.json"
+        ]
+      },
+      {
+        "area": "Error handling and recovery",
+        "earned": 10,
+        "possible": 10,
+        "evidence": [
+          "interactions-results.json",
+          "api-permissions-results.json",
+          "save-success-results.json"
+        ]
+      },
+      {
+        "area": "Clear labels, search, and status messages",
+        "earned": 5,
+        "possible": 5,
+        "evidence": [
+          "interactions-results.json",
+          "modal-results.json"
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "mainViews": 29,
+    "mainLayoutSamples": 696,
+    "widths": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "browsers": [
+      "Chromium",
+      "WebKit"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "additionalCases": {
+      "interactions-results.json": 32,
+      "modal-results.json": 24,
+      "admin-results.json": 52,
+      "zoom-results.json": 20,
+      "save-success-results.json": 8,
+      "api-permissions-results.json": 6,
+      "role-results.json": 25,
+      "entry-calendar-results.json": 8,
+      "booking-form-results.json": 4,
+      "open-forms-results.json": 8,
+      "chromium-email-results.json": 8,
+      "webkit-email-results.json": 8,
+      "chromium-light-subviews-results.json": 5
+    }
+  },
+  "limitations": [
+    "The score measures the defined local UI checks. It is not a claim that the whole product is bug-free.",
+    "Records and backend responses were synthetic, served by isolated local services. No production data or external messages were changed.",
+    "Real message delivery, payments and calling providers were not exercised. Missing integration-backed intelligence fixtures were excluded from product findings.",
+    "Screen sizes and 200%/400% reflow were simulated in Chromium and WebKit. Physical devices, native browser zoom and a screen-reader listening session were not exercised.",
+    "Changes are in the workspace. No deployment or commit was made."
+  ]
+}

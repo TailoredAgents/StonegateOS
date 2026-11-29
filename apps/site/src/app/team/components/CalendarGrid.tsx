@@ -124,7 +124,7 @@ export function CalendarGrid({
               }
               className={`mb-2 min-h-11 w-full rounded-lg px-2 text-left text-xs font-semibold uppercase tracking-wide transition ${
                 isSelected
-                  ? "bg-[color:var(--team-brand-green)] text-white"
+                  ? "bg-[color:var(--team-action-primary)] text-[color:var(--team-action-primary-text)]"
                   : isToday
                     ? "bg-[color:var(--team-brand-gold-soft)] text-[color:var(--team-text)]"
                     : "text-[color:var(--team-text-muted)] hover:bg-[color:var(--team-panel-alt)] hover:text-[color:var(--team-link)]"
@@ -139,7 +139,9 @@ export function CalendarGrid({
                 })}
               </span>
               {revenueSummary && revenueLabel ? (
-                <span className="block whitespace-normal text-[11px] font-semibold normal-case leading-4 text-emerald-700">
+                <span
+                  className={`block whitespace-normal text-[11px] font-semibold normal-case leading-4 ${isSelected ? "text-[color:var(--team-action-primary-text)]" : "text-[color:var(--team-success-text)]"}`}
+                >
                   {revenueSummary.label} {revenueLabel}
                 </span>
               ) : null}
@@ -203,7 +205,7 @@ export function CalendarGrid({
                           </div>
                         ) : null}
                         {evt.address ? (
-                          <div className="hidden truncate text-[11px] text-slate-500 md:block">
+                          <div className="hidden truncate text-[11px] text-[color:var(--team-text-muted)] md:block">
                             {evt.address}
                           </div>
                         ) : null}

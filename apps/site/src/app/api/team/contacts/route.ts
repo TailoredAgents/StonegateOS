@@ -52,14 +52,43 @@ export async function GET(request: NextRequest): Promise<Response> {
 
 export async function POST(request: NextRequest): Promise<Response> {
   const redirectTo = getSafeRedirectUrl(request, "/team?tab=contacts");
+  const wantsJson =
+    request.headers.get("accept")?.includes("application/json") ?? false;
+  function failure(
+    message: string,
+    status = 400,
+    fieldErrors?: Record<string, string>,
+    existingContactId?: string | null,
+  ) {
+    if (wantsJson)
+      return NextResponse.json(
+        { ok: false, message, fieldErrors, existingContactId },
+        { status },
+      );
+    const response = NextResponse.redirect(
+      existingContactId
+        ? buildContactsRedirect(request, existingContactId)
+        : redirectTo,
+      303,
+    );
+    response.cookies.set({
+      name: "myst-flash-error",
+      value: message,
+      path: "/",
+    });
+    return response;
+  }
   const auth = await requireTeamPrincipal(request, {
     redirectTo,
     permissions: "contacts.write",
+    returnJson: wantsJson,
   });
 
   if (!auth.ok) return auth.response;
 
-  const formData = await request.formData();
+  const formData = await request.formData().catch(() => null);
+  if (!formData)
+    return failure("The contact form could not be read. Please try again.");
   const firstName = formData.get("firstName");
   const lastName = formData.get("lastName");
   const email = formData.get("email");
@@ -78,24 +107,19 @@ export async function POST(request: NextRequest): Promise<Response> {
     firstName.trim().length === 0 ||
     lastName.trim().length === 0
   ) {
-    const response = NextResponse.redirect(redirectTo, 303);
-    response.cookies.set({
-      name: "myst-flash-error",
-      value: "First and last name are required",
-      path: "/",
+    return failure("First and last name are required", 400, {
+      ...(typeof firstName !== "string" || !firstName.trim()
+        ? { firstName: "Enter a first name" }
+        : {}),
+      ...(typeof lastName !== "string" || !lastName.trim()
+        ? { lastName: "Enter a last name" }
+        : {}),
     });
-    return response;
   }
 
   const sourceResult = parseLeadSourceFormData(formData);
   if (!sourceResult.ok) {
-    const response = NextResponse.redirect(redirectTo, 303);
-    response.cookies.set({
-      name: "myst-flash-error",
-      value: sourceResult.error,
-      path: "/",
-    });
-    return response;
+    return failure(sourceResult.error, 400, { sourceType: sourceResult.error });
   }
 
   const payload: Record<string, unknown> = {
@@ -142,14 +166,17 @@ export async function POST(request: NextRequest): Promise<Response> {
     (typeof postalCode === "string" && postalCode.trim().length > 0);
 
   if (anyAddressField && !hasAddress) {
-    const response = NextResponse.redirect(redirectTo, 303);
-    response.cookies.set({
-      name: "myst-flash-error",
-      value:
-        "If you add an address, include street, city, state, and postal code",
-      path: "/",
-    });
-    return response;
+    const fieldErrors: Record<string, string> = {};
+    for (const name of ["addressLine1", "city", "state", "postalCode"]) {
+      const value = formData.get(name);
+      if (typeof value !== "string" || !value.trim())
+        fieldErrors[name] = "Complete this address field";
+    }
+    return failure(
+      "If you add an address, include street, city, state, and postal code",
+      400,
+      fieldErrors,
+    );
   }
 
   if (hasAddress) {
@@ -168,7 +195,12 @@ export async function POST(request: NextRequest): Promise<Response> {
       method: "POST",
       body: JSON.stringify(payload),
     },
-  );
+  ).catch(() => null);
+  if (!apiResponse)
+    return failure(
+      "Unable to reach Team services. Your entries are still here; please try again.",
+      503,
+    );
 
   if (!apiResponse.ok) {
     let message = "Unable to create contact";
@@ -192,29 +224,14 @@ export async function POST(request: NextRequest): Promise<Response> {
           typeof data.existingContact?.id === "string"
             ? data.existingContact.id
             : null;
-        const response = NextResponse.redirect(
-          buildContactsRedirect(request, existingId),
-          303,
-        );
-        response.cookies.set({
-          name: "myst-flash-error",
-          value: message,
-          path: "/",
-        });
-        return response;
+        return failure(message, 409, undefined, existingId);
       } else if (data.error) {
         message = data.error.replace(/_/g, " ");
       }
     } catch {
       // ignore
     }
-    const response = NextResponse.redirect(redirectTo, 303);
-    response.cookies.set({
-      name: "myst-flash-error",
-      value: message,
-      path: "/",
-    });
-    return response;
+    return failure(message, apiResponse.status);
   }
 
   let createdId: string | null = null;
@@ -230,10 +247,17 @@ export async function POST(request: NextRequest): Promise<Response> {
     createdId = null;
   }
 
-  const response = NextResponse.redirect(
-    buildContactsRedirect(request, createdId),
-    303,
-  );
+  const destination = buildContactsRedirect(request, createdId);
+  const response = wantsJson
+    ? NextResponse.json(
+        {
+          ok: true,
+          contactId: createdId,
+          redirectTo: destination.pathname + destination.search,
+        },
+        { status: 201 },
+      )
+    : NextResponse.redirect(destination, 303);
   response.cookies.set({
     name: "myst-flash",
     value: "Contact created",

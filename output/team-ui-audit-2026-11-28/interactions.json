@@ -1,0 +1,440 @@
+[
+  {
+    "label": "contacts-overflow-1024",
+    "url": "http://127.0.0.1:50549/team/contacts",
+    "width": 1024,
+    "scrollWidth": 1252,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "html": "<span class=\"text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]\">View</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Name</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Phone</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Email</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Stage</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Assigned</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "contact-dialog-open",
+    "url": "http://127.0.0.1:50549/team/contacts",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Add contact"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "html": "<span class=\"text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]\">View</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Name</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Phone</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Email</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Stage</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Assigned</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-right\">Last activity</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "contact-dialog-escape",
+    "stillVisible": true
+  },
+  {
+    "label": "contact-dialog-keyboard-escape",
+    "url": "http://127.0.0.1:50549/team/contacts",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Dark"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "html": "<span class=\"text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]\">View</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Name</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Phone</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Email</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Stage</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-left\">Assigned</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<th class=\"px-4 py-3 text-right\">Last activity</th>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "sidebar-initial",
+    "url": "http://127.0.0.1:50549/team/calendar?cal=2026-11-28",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "html": "<span class=\"block whitespace-normal text-[11px] font-semibold normal-case leading-4 text-emerald-700\">Projected<!-- --> <!-- -->$350.00</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.1 (foreground color: #047857, background color: #167e69, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "html": "<div class=\"hidden truncate text-[11px] text-slate-500 md:block\">123 Example Street, Atlanta, GA</div>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #64748b, background color: #ecfcf5, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "sidebar-geometry",
+    "data": {
+      "pageHeight": 1694,
+      "sidebarHeight": 1693.59375,
+      "sidebarPosition": "static",
+      "controls": [
+        {
+          "text": "Owner HQ",
+          "y": 897.59375
+        },
+        {
+          "text": "Policy Center",
+          "y": 1021.59375
+        },
+        {
+          "text": "Commissions",
+          "y": 1141.59375
+        },
+        {
+          "text": "Access",
+          "y": 1201.59375
+        },
+        {
+          "text": "Collapse",
+          "y": 1581.59375
+        }
+      ]
+    }
+  },
+  {
+    "label": "calendar-month",
+    "url": "http://127.0.0.1:50549/team/calendar?cal=2026-11-28",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Month"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "html": "<span class=\"block whitespace-normal text-[10px] font-semibold normal-case leading-4 text-emerald-700\">Projected $350.00</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.1 (foreground color: #047857, background color: #167e69, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "calendar-day",
+    "url": "http://127.0.0.1:50549/team/calendar?cal=2026-11-28&calView=day",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Day"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "mobile-navigation",
+    "url": "http://127.0.0.1:50549/team/calendar?cal=2026-11-28&calView=day",
+    "width": 375,
+    "scrollWidth": 375,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Close"
+    },
+    "dialogs": 1,
+    "violations": []
+  },
+  {
+    "label": "navigation-escape",
+    "open": 0
+  },
+  {
+    "label": "inbox-customer-details",
+    "url": "http://127.0.0.1:50549/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "H2",
+      "text": "Customer details"
+    },
+    "dialogs": 1,
+    "violations": []
+  },
+  {
+    "label": "inbox-escape-Customer details",
+    "dialogs": 0
+  },
+  {
+    "label": "inbox-create-quote",
+    "url": "http://127.0.0.1:50549/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "H2",
+      "text": "Create quote"
+    },
+    "dialogs": 1,
+    "violations": []
+  },
+  {
+    "label": "inbox-escape-Create quote",
+    "dialogs": 0
+  },
+  {
+    "label": "inbox-book",
+    "url": "http://127.0.0.1:50549/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "H2",
+      "text": "Book appointment"
+    },
+    "dialogs": 1,
+    "violations": []
+  },
+  {
+    "label": "inbox-escape-Book",
+    "dialogs": 0
+  },
+  {
+    "label": "inbox-filters",
+    "url": "http://127.0.0.1:50549/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Filters"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "label",
+        "nodes": [
+          {
+            "html": "<input type=\"file\" multiple=\"\" accept=\"image/*,video/*\" class=\"sr-only\" tabindex=\"-1\" name=\"attachments\" style=\"\">",
+            "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "inbox-escape-Filters",
+    "dialogs": 0
+  },
+  {
+    "label": "inbox-new-message",
+    "url": "http://127.0.0.1:50549/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "H2",
+      "text": "New message"
+    },
+    "dialogs": 1,
+    "violations": []
+  },
+  {
+    "label": "inbox-escape-New message",
+    "dialogs": 0
+  },
+  {
+    "label": "calendar-dark",
+    "url": "http://127.0.0.1:50549/team/calendar?cal=2026-11-28",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "html": "<span class=\"block whitespace-normal text-[11px] font-semibold normal-case leading-4 text-emerald-700\">Projected<!-- --> <!-- -->$350.00</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.15 (foreground color: #a7f3d0, background color: #5eead4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "contacts-dark",
+    "url": "http://127.0.0.1:50549/team/contacts",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "quotes-dark",
+    "url": "http://127.0.0.1:50549/team/quotes/create",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "H3",
+      "text": "Client and project"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "access-dark",
+    "url": "http://127.0.0.1:50549/team/admin/access",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "policy-dark",
+    "url": "http://127.0.0.1:50549/team/admin/policy",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "expenses-dark",
+    "url": "http://127.0.0.1:50549/team/expenses?expenseView=ledger",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": []
+  },
+  {
+    "label": "inbox-dark",
+    "url": "http://127.0.0.1:50549/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to main contentStonegateTeam ConsoleQuickCalendarInboxContactsQuotesExpense"
+    },
+    "dialogs": 0,
+    "violations": [
+      {
+        "id": "label",
+        "nodes": [
+          {
+            "html": "<input type=\"file\" multiple=\"\" accept=\"image/*,video/*\" class=\"sr-only\" tabindex=\"-1\" name=\"attachments\" style=\"\">",
+            "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          }
+        ]
+      }
+    ]
+  }
+]

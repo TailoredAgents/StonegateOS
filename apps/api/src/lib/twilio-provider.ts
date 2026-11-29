@@ -27,8 +27,14 @@ const UUID_PATTERN =
 const CALL_REQUEST_PATHS = new Set([
   "/api/webhooks/twilio/connect",
   "/api/webhooks/twilio/escalate",
+  "/api/webhooks/twilio/call-session/agent",
+  "/api/webhooks/twilio/call-session/customer",
 ]);
-const CALL_STATUS_PATHS = new Set(["/api/webhooks/twilio/call-status"]);
+const CALL_STATUS_PATHS = new Set([
+  "/api/webhooks/twilio/call-status",
+  "/api/webhooks/twilio/call-session/status",
+  "/api/webhooks/twilio/call-session/recording",
+]);
 
 type TwilioProviderCredentials = {
   accountSid: string;
@@ -329,6 +335,13 @@ function validateWebhookUrl(
     return null;
   }
   const query = Object.fromEntries(entries);
+  if (url.pathname.startsWith("/api/webhooks/twilio/call-session/")) {
+    return entries.length === 2 &&
+      UUID_PATTERN.test(query["requestKey"] ?? "") &&
+      ["agent", "customer"].includes(query["leg"] ?? "")
+      ? url.toString()
+      : null;
+  }
   if (purpose === "request") {
     if (url.pathname === "/api/webhooks/twilio/connect") {
       if (
@@ -705,6 +718,7 @@ export async function createTwilioProviderCall(
     to: string;
     requestUrl: string;
     statusCallbackUrl: string;
+    recordingCallbackUrl?: string;
   },
   options: TwilioProviderRequestOptions = {},
 ): Promise<TwilioCallCreateResult> {
@@ -742,6 +756,19 @@ export async function createTwilioProviderCall(
     StatusCallback: statusCallbackUrl,
     StatusCallbackMethod: "POST",
   });
+  if (input.recordingCallbackUrl) {
+    const callback = validateWebhookUrl(
+      input.recordingCallbackUrl,
+      configuration.environment,
+      CALL_STATUS_PATHS,
+      "status",
+    );
+    if (!callback) return stableFailure({ code: "invalid_input" });
+    body.set("Record", "true");
+    body.set("RecordingChannels", "dual");
+    body.set("RecordingStatusCallback", callback);
+    body.set("RecordingStatusCallbackEvent", "completed");
+  }
   for (const event of ["initiated", "ringing", "answered", "completed"]) {
     body.append("StatusCallbackEvent", event);
   }
@@ -767,6 +794,48 @@ export async function createTwilioProviderCall(
         });
       }
       return { ok: true, callSid: payload["sid"].trim() };
+    },
+  });
+}
+
+/** Call termination is permitted even when new external sends are disabled. */
+export async function inspectOrEndTwilioCall(
+  callSid: string,
+  end = false,
+  options: TwilioProviderRequestOptions = {},
+): Promise<{ ok: true; status: string } | TwilioProviderFailure> {
+  if (!isTwilioCallSid(callSid))
+    return stableFailure({ code: "invalid_input" });
+  const configuration = readTwilioProviderCredentials(environmentFor(options));
+  if (!("accountSid" in configuration)) return configuration;
+  return executeTwilioRequest({
+    configuration,
+    endpoint: {
+      kind: "calls.one",
+      accountSid: configuration.accountSid,
+      callSid,
+    },
+    init: end
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "Status=completed",
+        }
+      : { method: "GET" },
+    effectful: end,
+    options,
+    handleResponse: async (response) => {
+      const payload = await readBoundedJson(response);
+      if (
+        !isRecord(payload) ||
+        payload["sid"] !== callSid ||
+        typeof payload["status"] !== "string"
+      )
+        return stableFailure({
+          code: "malformed_response",
+          certainty: end ? "uncertain" : "not_applied",
+        });
+      return { ok: true as const, status: payload["status"] };
     },
   });
 }

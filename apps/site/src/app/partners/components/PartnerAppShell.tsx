@@ -470,7 +470,7 @@ export function PartnerAppShell({
               {capabilities.schedule ? (
                 <Link
                   href="/partners/book"
-                  className="partner-primary-button mb-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 motion-reduce:transition-none"
+                  className="partner-primary-button mb-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 motion-reduce:transition-none"
                 >
                   <CalendarPlus2 className="h-4 w-4" aria-hidden="true" />
                   Request service
@@ -483,7 +483,7 @@ export function PartnerAppShell({
             </div>
             <div className="border-t border-slate-200 p-4">
               <div className="flex items-center gap-3 px-2 py-2">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#dbe5dc] bg-[#eef3ed] text-[#426b54]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-primary-800">
                   <UserRound className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">

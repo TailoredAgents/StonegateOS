@@ -1,0 +1,218 @@
+{
+  "/api/admin/calendar/feed": {
+    "ok": true,
+    "appointments": [
+      {
+        "id": "00000000-0000-4000-8000-000000000900",
+        "title": "Casey Customer \u2014 Garage cleanout",
+        "source": "db",
+        "start": "2026-11-28T15:00:00.000Z",
+        "end": "2026-11-28T17:00:00.000Z",
+        "appointmentId": "00000000-0000-4000-8000-000000000900",
+        "contactName": "Casey Customer",
+        "address": "123 Example Street, Atlanta, GA",
+        "status": "confirmed",
+        "quotedTotalCents": 35000,
+        "version": "1",
+        "crewMemberIds": ["00000000-0000-4000-8000-000000000001"],
+        "crewNames": ["Fixture Office"]
+      }
+    ],
+    "externalEvents": [],
+    "conflicts": [],
+    "googleCalendarState": "disabled"
+  },
+  "/api/calendar/status": {
+    "connected": false,
+    "enabled": false
+  },
+  "/api/admin/system/health": {
+    "ok": true,
+    "blockers": [],
+    "warnings": [],
+    "generatedAt": "2026-11-28T14:00:00.000Z"
+  },
+  "/api/admin/team/sessions/self": {
+    "ok": true,
+    "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "total": 1,
+    "limit": 100,
+    "truncated": false,
+    "activeOtherCount": 0,
+    "sessions": [
+      {
+        "current": true,
+        "authMethod": "team_session",
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "lastSeenAt": "2026-11-28T14:00:00.000Z",
+        "expiresAt": "2026-12-28T14:00:00.000Z",
+        "revokedAt": null,
+        "status": "active"
+      }
+    ]
+  },
+  "/api/admin/team/members": {
+    "members": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Fixture Office",
+        "active": true,
+        "email": "fixture@example.invalid",
+        "roleSlug": "owner",
+        "role": {
+          "slug": "owner",
+          "name": "Owner"
+        },
+        "permissionsGrant": [],
+        "permissionsDeny": [],
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "updatedAt": "2026-11-28T14:00:00.000Z"
+      }
+    ]
+  },
+  "/api/admin/team/sessions": {
+    "sessions": [],
+    "total": 0,
+    "truncated": false
+  },
+  "/api/admin/roles": {
+    "roles": [
+      {
+        "id": "00000000-0000-4000-8000-000000000050",
+        "slug": "owner",
+        "name": "Owner",
+        "permissions": ["*"],
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "updatedAt": "2026-11-28T14:00:00.000Z"
+      }
+    ]
+  },
+  "/api/admin/sales/settings": {
+    "defaultAssigneeMemberId": null
+  },
+  "/api/admin/policy": {
+    "settings": []
+  },
+  "/api/admin/contacts": {
+    "contacts": [
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Casey Customer",
+        "firstName": "Casey",
+        "lastName": "Customer",
+        "email": "casey@example.invalid",
+        "phone": "+12025550123",
+        "phoneE164": "+12025550123",
+        "salespersonMemberId": null,
+        "source": "Website",
+        "deletedAt": null,
+        "recoverableUntil": null,
+        "createdAt": "2026-11-28T14:00:00.000Z",
+        "updatedAt": "2026-11-28T14:00:00.000Z",
+        "lastActivityAt": "2026-11-28T14:00:00.000Z",
+        "pipeline": {
+          "stage": "new",
+          "notes": null,
+          "updatedAt": "2026-11-28T14:00:00.000Z"
+        },
+        "properties": [
+          {
+            "id": "00000000-0000-4000-8000-000000000020",
+            "addressLine1": "123 Example Street",
+            "addressLine2": null,
+            "city": "Atlanta",
+            "state": "GA",
+            "postalCode": "30303",
+            "createdAt": "2026-11-28T14:00:00.000Z"
+          }
+        ],
+        "notes": [],
+        "notesCount": 0,
+        "reminders": [],
+        "remindersCount": 0,
+        "stats": {
+          "appointments": 1,
+          "quotes": 1
+        }
+      }
+    ],
+    "pagination": {
+      "limit": 25,
+      "offset": 0,
+      "total": 1,
+      "nextOffset": null
+    }
+  },
+  "/api/quotes": {
+    "quotes": [],
+    "nextCursor": null
+  },
+  "/api/admin/sales/autopilot": {
+    "policy": {
+      "mode": "full",
+      "channelModes": {
+        "sms": "full",
+        "email": "full",
+        "dm": "full"
+      },
+      "enabled": true,
+      "emergencyStop": false,
+      "dailyAutomaticSendCap": 100,
+      "autoSendAfterMinutes": 15,
+      "activityWindowMinutes": 15,
+      "retryDelayMinutes": 2,
+      "dmSmsFallbackAfterMinutes": 120,
+      "dmMinSilenceBeforeSmsMinutes": 45,
+      "dmMissingInfoFollowupDelayMinutes": 90,
+      "dmQuoteFollowupDelayMinutes": 180,
+      "dmObjectionFollowupDelayMinutes": 360,
+      "agentDisplayName": "Devon",
+      "plannerAutoSendEnabled": false,
+      "plannerAutoSendMinDraftAgeMinutes": 10,
+      "plannerAutoSendChannels": ["sms"],
+      "plannerAutoSendActions": [
+        "missed_call_recovery",
+        "dm_sms_handoff",
+        "follow_up_quote",
+        "collect_missing_info"
+      ],
+      "liveReplyAutonomyEnabled": false,
+      "liveReplyAutonomyChannels": [],
+      "liveReplyAutonomyActions": [],
+      "facebookCloser": {
+        "mode": "shadow",
+        "allowedServices": ["junk_removal"],
+        "maxAutoBookTotalCents": 85000,
+        "minConfidence": "medium",
+        "requireCustomerConfirmation": true,
+        "requirePhotosAboveCents": 35000,
+        "allowDmSmsFallback": true,
+        "emergencyStop": false,
+        "messengerResponseWindowHours": 24
+      },
+      "facebookCoaching": {
+        "enabled": true,
+        "tone": "friendly",
+        "playbook": "Stay short, friendly, and practical. Ask for photos before confident pricing when the job is unclear. Escalate non-standard items, angry customers, and anything that feels outside normal junk removal.",
+        "requirePhotosBeforeQuote": false,
+        "requireHumanReviewBeforeBooking": false,
+        "humanReviewKeywords": [
+          "hot tub",
+          "hazmat",
+          "paint",
+          "shed",
+          "demolition",
+          "commercial cleanout"
+        ],
+        "blockedAutoReplyKeywords": ["angry", "complaint", "refund", "lawsuit"]
+      }
+    },
+    "metadata": {
+      "version": "2026-11-28T14:00:00.000Z",
+      "concurrencyControl": "if-match",
+      "idempotencyReceipts": "durable",
+      "updatedAt": "2026-11-28T14:00:00.000Z",
+      "updatedBy": null
+    }
+  }
+}

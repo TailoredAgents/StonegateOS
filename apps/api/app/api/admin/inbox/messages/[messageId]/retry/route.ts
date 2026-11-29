@@ -10,6 +10,8 @@ import {
   messageDeliveryEvents,
   outboxEvents,
 } from "@/db";
+import { canDispatchInContext } from "@/lib/commercial-context";
+import { readBoundedJsonRequest } from "@/lib/bounded-json-request";
 import { requireActiveContactForDirectOutbound } from "@/lib/contact-outbound-safety";
 import { genericInboxThreadScopeCondition } from "@/lib/inbox-staff-scope";
 import { completeNextFollowupTaskOnTouch } from "@/lib/sales-followups";
@@ -80,11 +82,21 @@ export async function POST(
   const db = getDb();
   let claim: TeamMutationIdempotencyClaim | null = null;
   try {
+    const payload = await readBoundedJsonRequest(request, {
+      maximumBytes: 8192,
+      deadlineMs: 10000,
+      rejectDuplicateObjectKeys: true,
+    });
+    const expected = isRecord(payload) ? payload : {};
     const claimed = await claimTeamMutationIdempotency(db, mutation, {
       route: "POST /api/admin/inbox/messages/:messageId/retry",
       entityType: "conversation_message",
       entityId: messageId,
-      payload: { intent: "queue_manual_send" },
+      payload: {
+        intent: "queue_manual_send",
+        expectedSegment: expected["expectedSegment"] ?? null,
+        expectedAccountId: expected["expectedAccountId"] ?? null,
+      },
     });
     if (claimed.kind === "replay") {
       return teamMutationIdempotencyReplayResponse(claimed.replay);
@@ -92,6 +104,17 @@ export async function POST(
     claim = claimed.claim;
 
     const result = await db.transaction(async (tx) => {
+      const [binding] = await tx
+        .select({ threadId: conversationMessages.threadId })
+        .from(conversationMessages)
+        .where(eq(conversationMessages.id, messageId))
+        .limit(1);
+      if (binding)
+        await tx
+          .select({ id: conversationThreads.id })
+          .from(conversationThreads)
+          .where(eq(conversationThreads.id, binding.threadId))
+          .for("update");
       // Lock the message before inspecting its send state. This serializes
       // different request keys for the same message, not only exact replays.
       const [message] = await tx
@@ -102,6 +125,8 @@ export async function POST(
           threadId: conversationMessages.threadId,
           metadata: conversationMessages.metadata,
           contactId: conversationThreads.contactId,
+          inboxSegment: conversationThreads.inboxSegment,
+          partnerAccountId: conversationThreads.partnerAccountId,
           salespersonMemberId: contacts.salespersonMemberId,
         })
         .from(conversationMessages)
@@ -131,6 +156,29 @@ export async function POST(
           },
         );
       }
+      if (
+        message.inboxSegment === "unassigned" ||
+        (expected["expectedSegment"] !== undefined &&
+          (expected["expectedSegment"] !== message.inboxSegment ||
+            (expected["expectedAccountId"] ?? null) !==
+              message.partnerAccountId)) ||
+        (message.inboxSegment === "partners" &&
+          expected["expectedSegment"] === undefined)
+      )
+        throw new TeamMutationFailure(
+          "conflict",
+          "This conversation changed. Open the correct conversation before retrying.",
+        );
+      if (
+        !canDispatchInContext(
+          message.inboxSegment ?? "unassigned",
+          message.metadata,
+        )
+      )
+        throw new TeamMutationFailure(
+          "conflict",
+          "Review this draft in the company conversation and use the composer to send it.",
+        );
       if (message.direction !== "outbound") {
         throw new TeamMutationFailure(
           "invalid",
@@ -335,7 +383,7 @@ export async function POST(
           occurredAt: now,
         });
 
-        if (message.contactId) {
+        if (message.contactId && message.inboxSegment === "residential") {
           await completeNextFollowupTaskOnTouch({
             db: tx,
             contactId: message.contactId,

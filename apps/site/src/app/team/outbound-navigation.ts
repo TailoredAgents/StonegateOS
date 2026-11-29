@@ -69,7 +69,7 @@ export function buildOutboundHref(args: {
   if (memberId) query.set("memberId", memberId);
 
   const view = normalizeOutboundView(args.view);
-  if (view !== "queue") query.set("view", view);
+  query.set("view", view);
 
   const merged: OutboundFilters = { ...args.filters, ...(args.patch ?? {}) };
   for (const [filterKey, queryKey] of Object.entries(

@@ -33,7 +33,7 @@ export function OutboundCommunicationPanel({
 }: {
   item: Pick<
     OutboundQueueItem,
-    "contacts" | "tasks" | "primaryContactId" | "primaryTaskId"
+    "contacts" | "tasks" | "primaryContactId" | "primaryTaskId" | "account"
   >;
   workspace: OutboundCommunicationWorkspace;
 }) {
@@ -55,6 +55,7 @@ export function OutboundCommunicationPanel({
   const emailPanel = contact.email?.trim() ? (
     <OutboundChannelPanel
       employeeId={workspace.employeeId}
+      accountId={item.account.id}
       contactId={contact.id}
       channel="email"
       destination={contact.email.trim()}
@@ -68,6 +69,7 @@ export function OutboundCommunicationPanel({
   const smsPanel = contact.phone?.trim() ? (
     <OutboundChannelPanel
       employeeId={workspace.employeeId}
+      accountId={item.account.id}
       contactId={contact.id}
       channel="sms"
       destination={contact.phone.trim()}
@@ -158,6 +160,7 @@ export function OutboundCommunicationPanel({
 
 function OutboundChannelPanel({
   employeeId,
+  accountId,
   contactId,
   channel,
   destination,
@@ -168,6 +171,7 @@ function OutboundChannelPanel({
   outreachBlocked,
 }: {
   employeeId: string;
+  accountId: string;
   contactId: string;
   channel: OutboundCommunicationChannel;
   destination: string;
@@ -178,6 +182,9 @@ function OutboundChannelPanel({
   outreachBlocked: boolean;
 }) {
   const threadId = conversation?.selectedThreadId ?? null;
+  const segment = conversation?.detail?.thread.inboxSegment ?? "partners";
+  const threadAccountId =
+    conversation?.detail?.thread.partnerAccountId ?? accountId;
   const messages = (
     conversation?.detail?.messages ??
     conversation?.timeline?.messages ??
@@ -230,6 +237,8 @@ function OutboundChannelPanel({
             <InboxMessage
               key={message.id}
               message={message}
+              segment={segment}
+              accountId={threadAccountId}
               canSend={canSendMessages}
               threadId={threadId}
               contactId={contactId}
@@ -253,6 +262,8 @@ function OutboundChannelPanel({
         {canCompose ? (
           <InboxComposerClient
             employeeId={employeeId}
+            segment={segment}
+            accountId={threadAccountId}
             threadId={threadId}
             contactId={contactId}
             channel={channel}

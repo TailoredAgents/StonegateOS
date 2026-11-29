@@ -7,7 +7,6 @@ import {
 } from "../quotes-workspace";
 import {
   TEAM_CARD_PADDED,
-  TEAM_SECTION_SUBTITLE,
   TEAM_SECTION_TITLE,
   teamButtonClass,
 } from "./team-ui";
@@ -79,19 +78,12 @@ export async function QuotesHubSection({
 
   return (
     <section className="space-y-6">
-      <header className={TEAM_CARD_PADDED}>
+      <header className={`${TEAM_CARD_PADDED} !p-4`}>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--team-link)]">
-              Quote Workspace
-            </p>
             <h2 className={TEAM_SECTION_TITLE}>
               {WORKSPACE_LABELS[activeMode]}
             </h2>
-            <p className={TEAM_SECTION_SUBTITLE}>
-              Create accurate proposals, manage their lifecycle, and convert
-              instant estimates without loading unrelated workspaces.
-            </p>
           </div>
           <nav
             className="flex flex-wrap items-center gap-2 text-xs"

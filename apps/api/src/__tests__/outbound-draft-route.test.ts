@@ -16,6 +16,11 @@ function table(name: string, fields: string[]): Table {
   return Object.fromEntries(fields.map((field) => [field, `${name}.${field}`]));
 }
 
+const contextTable = table("contexts", [
+  "contactId",
+  "kind",
+  "partnerAccountId",
+]);
 const contactTable = table("contacts", [
   "id",
   "firstName",
@@ -47,6 +52,9 @@ const threadTable = table("threads", [
   "contactId",
   "channel",
   "staffScope",
+  "inboxSegment",
+  "partnerAccountId",
+  "conversationKind",
   "status",
   "lastMessageAt",
   "updatedAt",
@@ -101,6 +109,7 @@ function matches(condition: unknown, row: Row): boolean {
 }
 
 const mockDb = {
+  transaction: async (fn: any) => fn(mockDb),
   select: jest.fn((projection: Record<string, string>) => ({
     from: (source: Table) => {
       let selectedRows = rows.get(source) ?? [];
@@ -174,6 +183,7 @@ jest.mock("drizzle-orm", () => ({
 }));
 jest.mock("@/db", () => ({
   contacts: contactTable,
+  contactContexts: contextTable,
   crmTasks: taskTable,
   partnerAccounts: accountTable,
   conversationThreads: threadTable,
@@ -186,6 +196,28 @@ jest.mock("@/lib/permissions", () => ({ requirePermission: mockPermission }));
 jest.mock("@/lib/audit", () => ({
   getAuditActorFromRequest: () => ({ type: "team", id: "test-owner" }),
   recordAuditEvent: mockAudit,
+}));
+jest.mock("@/lib/inbox", () => ({
+  ensureInboxThreadForContactChannel: async (_db: any, input: any) => {
+    const thread = (rows.get(threadTable) ?? []).find(
+      (row) =>
+        row[threadTable.contactId!] === input.contactId &&
+        row[threadTable.staffScope!] === "general" &&
+        row[threadTable.partnerAccountId!] === input.context.partnerAccountId,
+    );
+    if (thread) return thread[threadTable.id!];
+    const [created] = await mockDb
+      .insert(threadTable)
+      .values({
+        contactId: input.contactId,
+        channel: input.channel,
+        staffScope: "general",
+        inboxSegment: input.context.inboxSegment,
+        partnerAccountId: input.context.partnerAccountId,
+      })
+      .returning({ id: threadTable.id! });
+    return created.id;
+  },
 }));
 jest.mock("@/lib/policy", () => ({
   getSalesAutopilotPolicy: () =>
@@ -239,6 +271,16 @@ beforeEach(() => {
   mockFollowupDraft.mockResolvedValue(draft);
   rows = new Map([
     [
+      contextTable,
+      [
+        stored(contextTable, {
+          contactId: CONTACT_ID,
+          kind: "partners",
+          partnerAccountId: ACCOUNT_ID,
+        }),
+      ],
+    ],
+    [
       contactTable,
       [
         stored(contactTable, {
@@ -271,7 +313,10 @@ beforeEach(() => {
     [threadTable, []],
     [participantTable, []],
     [messageTable, []],
-    [accountTable, []],
+    [
+      accountTable,
+      [stored(accountTable, { id: ACCOUNT_ID, name: "Sample Company" })],
+    ],
   ]);
 });
 
@@ -340,6 +385,13 @@ describe("outbound draft route integrity", () => {
     expectNoWrites();
   });
 
+  it("requires a company association instead of using personal history", async () => {
+    rows.set(contextTable, []);
+    const response = await POST(request({ contactId: CONTACT_ID }));
+    expect(response.status).toBe(409);
+    expectNoWrites();
+  });
+
   it("preserves explicitly account-linked legacy tasks without inferring a company", async () => {
     rows.set(taskTable, [
       {
@@ -376,7 +428,7 @@ describe("outbound draft route integrity", () => {
     ).toBe(true);
   });
 
-  it("creates a review-only draft without creating or linking any company", async () => {
+  it("creates a review-only draft for a confirmed company without changing its association", async () => {
     const response = await POST(
       request({ contactId: CONTACT_ID, taskId: TASK_ID }),
     );
@@ -466,6 +518,9 @@ describe("outbound draft route integrity", () => {
         contactId: CONTACT_ID,
         channel: "email",
         staffScope: "general",
+        inboxSegment: "partners",
+        partnerAccountId: ACCOUNT_ID,
+        conversationKind: "contact",
         status: "open",
       }),
     ]);

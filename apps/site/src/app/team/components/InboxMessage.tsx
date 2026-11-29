@@ -8,12 +8,16 @@ import { teamButtonClass } from "./team-ui";
 
 export function InboxMessage({
   message,
+  segment,
+  accountId,
   canSend,
   threadId,
   contactId,
   channel,
 }: {
   message: MessageDetail;
+  segment?: string;
+  accountId?: string | null;
   canSend: boolean;
   threadId: string;
   contactId: string | null;
@@ -78,6 +82,16 @@ export function InboxMessage({
         {failed && canSend ? (
           <form action={retryFailedMessageAction} className="mt-2">
             <input type="hidden" name="messageId" value={message.id} />
+            <input
+              type="hidden"
+              name="expectedSegment"
+              value={segment ?? "residential"}
+            />
+            <input
+              type="hidden"
+              name="expectedAccountId"
+              value={accountId ?? ""}
+            />
             <input
               type="hidden"
               name="idempotencyKey"

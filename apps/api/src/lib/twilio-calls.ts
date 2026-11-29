@@ -34,6 +34,7 @@ export async function createTwilioOutboundCall(input: {
   to: string;
   requestUrl: string;
   statusCallbackUrl: string;
+  recordingCallbackUrl?: string;
 }): Promise<TwilioOutboundCallResult> {
   const result = await createTwilioProviderCall(input);
   if (result.ok) {

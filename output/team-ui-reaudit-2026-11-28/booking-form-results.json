@@ -1,0 +1,30 @@
+[
+  {
+    "label": "book-contact",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "overflow": []
+  },
+  {
+    "label": "book-contact",
+    "width": 1024,
+    "docWidth": 1024,
+    "violations": [],
+    "overflow": []
+  },
+  {
+    "label": "book-contact",
+    "width": 375,
+    "docWidth": 375,
+    "violations": [],
+    "overflow": []
+  },
+  {
+    "label": "book-contact",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "overflow": []
+  }
+]

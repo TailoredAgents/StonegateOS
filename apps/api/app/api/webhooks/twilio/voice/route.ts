@@ -46,6 +46,7 @@ async function ensureLeadForThread(input: {
     const [thread] = await tx
       .select({
         id: conversationThreads.id,
+        inboxSegment: conversationThreads.inboxSegment,
         leadId: conversationThreads.leadId,
         contactId: conversationThreads.contactId,
         propertyId: conversationThreads.propertyId,
@@ -54,7 +55,11 @@ async function ensureLeadForThread(input: {
       .where(eq(conversationThreads.id, input.threadId))
       .limit(1);
 
-    if (!thread?.contactId || thread.leadId) {
+    if (
+      !thread?.contactId ||
+      thread.leadId ||
+      thread.inboxSegment !== "residential"
+    ) {
       return;
     }
 

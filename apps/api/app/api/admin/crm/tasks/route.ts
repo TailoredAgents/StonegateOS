@@ -41,6 +41,11 @@ export async function GET(request: NextRequest): Promise<Response> {
     whereClause = eq(crmTasks.status, statusParam);
   }
 
+  whereClause = and(
+    whereClause,
+    sql`${crmTasks.partnerAccountId} is null`,
+    sql`exists(select 1 from contact_contexts cc where cc.contact_id=${crmTasks.contactId} and cc.kind='residential')`,
+  );
   const baseQuery = db
     .select({
       id: crmTasks.id,

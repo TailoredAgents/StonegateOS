@@ -121,14 +121,20 @@ function formatDateTime(value: string | null): string {
   if (!value) return "—";
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return "—";
-  return new Intl.DateTimeFormat("en-US", {
+  // Compose date/time explicitly: browser ICU versions differ on whether a
+  // combined formatter inserts "," or "at", which otherwise breaks hydration.
+  const date = new Intl.DateTimeFormat("en-US", {
     timeZone: TEAM_TIME_ZONE,
     month: "short",
     day: "numeric",
     year: "numeric",
+  }).format(parsed);
+  const time = new Intl.DateTimeFormat("en-US", {
+    timeZone: TEAM_TIME_ZONE,
     hour: "numeric",
     minute: "2-digit",
   }).format(parsed);
+  return `${date}, ${time}`;
 }
 
 function isSystemTask(reminder: ContactReminderSummary): boolean {
@@ -525,11 +531,14 @@ export function ContactsDetailsPaneClient({
     : teamSurfaceHref("contacts", { query: { contactId: contact.id } });
 
   return (
-    <div className="space-y-4 [&_button]:min-h-11 [&_input:not([type=hidden])]:min-h-11 [&_select]:min-h-11">
+    <div className="min-w-0 space-y-4 [overflow-wrap:anywhere] [&_button]:min-h-11 [&_input:not([type=hidden])]:min-h-11 [&_select]:min-h-11">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="truncate text-lg font-semibold text-slate-900">
+            <div
+              title={contact.name}
+              className="truncate text-lg font-semibold text-slate-900"
+            >
               {contact.name}
             </div>
             <span
@@ -547,7 +556,7 @@ export function ContactsDetailsPaneClient({
               </span>
             ) : null}
             {contact.email ? (
-              <span className="rounded-full bg-slate-100 px-3 py-1">
+              <span className="max-w-full rounded-full bg-slate-100 px-3 py-1">
                 {contact.email}
               </span>
             ) : null}

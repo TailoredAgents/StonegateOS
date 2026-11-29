@@ -1,0 +1,968 @@
+[
+  {
+    "route": "/team/contacts",
+    "label": "contacts",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nDETAILS\n\nSelect a contact on the left to see details, notes, and reminders.",
+        "axe": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".sm\\:rounded-full > .tracking-\\[0\\.18em\\].uppercase.text-\\[11px\\]"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<span class=\"text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]\">View</span>"
+              },
+              {
+                "target": [
+                  "th:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Name</th>"
+              },
+              {
+                "target": [
+                  "th:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Phone</th>"
+              },
+              {
+                "target": [
+                  "th:nth-child(3)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Email</th>"
+              },
+              {
+                "target": [
+                  "th:nth-child(4)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Stage</th>"
+              },
+              {
+                "target": [
+                  "th:nth-child(5)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Assigned</th>"
+              },
+              {
+                "target": [
+                  "thead > tr > .text-right"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-right\">Last activity</th>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 1024,
+        "docWidth": 1252,
+        "docHeight": 1694,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [
+          {
+            "tag": "DIV",
+            "text": "DetailsSelect a contact on the left to see details, notes, and reminders.",
+            "x": 832,
+            "w": 420
+          },
+          {
+            "tag": "DIV",
+            "text": "DetailsSelect a contact on the left to see details, notes, and reminders.",
+            "x": 849,
+            "w": 386
+          },
+          {
+            "tag": "DIV",
+            "text": "Details",
+            "x": 849,
+            "w": 386
+          },
+          {
+            "tag": "P",
+            "text": "Select a contact on the left to see details, notes, and reminders.",
+            "x": 849,
+            "w": 386
+          }
+        ],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nDETAILS\n\nSelect a contact on the left to see details, notes, and reminders."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nSettings\nDark\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nNov 28, 9:00 AM\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 967,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nNov 28, 9:00 AM\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".sm\\:rounded-full > .tracking-\\[0\\.18em\\].uppercase.text-\\[11px\\]"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<span class=\"text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]\">View</span>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/contacts",
+    "errors": []
+  },
+  {
+    "route": "/team/contacts?contactId=00000000-0000-4000-8000-000000000002",
+    "label": "contacts-contactId-00000000-0000-4000-8000-000000000002",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Partner access"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nPartner access\n\nChoose the approved company in Partners, then invite your contact with the right access.\n\nSet up partner access\nSTAGE\nNew\nContacted\nQuoted\nIn-person quote\nBooked\nCompleted\nLost\nASSIGNED TO\n(Unassigned)\nFixture Office\nAppointments: 1\nQuotes: 1\nNotes: 0\nLast activity: Nov 28, 2026, 9:00 AM",
+        "axe": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".sm\\:rounded-full > .tracking-\\[0\\.18em\\].uppercase.text-\\[11px\\]"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<span class=\"text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]\">View</span>"
+              },
+              {
+                "target": [
+                  "th:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Name</th>"
+              },
+              {
+                "target": [
+                  "th:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Phone</th>"
+              },
+              {
+                "target": [
+                  "th:nth-child(3)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Email</th>"
+              },
+              {
+                "target": [
+                  "th:nth-child(4)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Stage</th>"
+              },
+              {
+                "target": [
+                  "th:nth-child(5)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-left\">Assigned</th>"
+              },
+              {
+                "target": [
+                  "thead > tr > .text-right"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.97 (foreground color: #6b7d86, background color: #f4f7f6, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "html": "<th class=\"px-4 py-3 text-right\">Last activity</th>"
+              },
+              {
+                "target": [
+                  "tbody > tr > .text-right"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.86 (foreground color: #6b7d86, background color: #eaf6f2, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<td class=\"px-4 py-3 text-right text-xs text-[color:var(--team-text-soft)]\">Nov 28, 9:00 AM</td>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 1024,
+        "docWidth": 1252,
+        "docHeight": 1694,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Partner access"
+        ],
+        "alerts": [],
+        "overflow": [
+          {
+            "tag": "DIV",
+            "text": "Casey CustomerNew+12025550123casey@example.invalidAssigned: UnassignedEdit contactEdit nam",
+            "x": 832,
+            "w": 420
+          },
+          {
+            "tag": "DIV",
+            "text": "Casey CustomerNew+12025550123casey@example.invalidAssigned: UnassignedEdit contactEdit nam",
+            "x": 849,
+            "w": 386
+          },
+          {
+            "tag": "DIV",
+            "text": "Casey CustomerNew+12025550123casey@example.invalidAssigned: UnassignedEdit contactEdit nam",
+            "x": 849,
+            "w": 386
+          },
+          {
+            "tag": "DIV",
+            "text": "Casey CustomerNew+12025550123casey@example.invalidAssigned: Unassigned",
+            "x": 849,
+            "w": 278.5
+          },
+          {
+            "tag": "DIV",
+            "text": "Casey CustomerNew",
+            "x": 849,
+            "w": 278.5
+          },
+          {
+            "tag": "SPAN",
+            "text": "New",
+            "x": 996.046875,
+            "w": 51.078125
+          },
+          {
+            "tag": "DIV",
+            "text": "+12025550123casey@example.invalidAssigned: Unassigned",
+            "x": 849,
+            "w": 278.5
+          },
+          {
+            "tag": "SPAN",
+            "text": "casey@example.invalid",
+            "x": 849,
+            "w": 191.390625
+          },
+          {
+            "tag": "SPAN",
+            "text": "Assigned: Unassigned",
+            "x": 849,
+            "w": 184.796875
+          },
+          {
+            "tag": "DIV",
+            "text": "Edit contactEdit name",
+            "x": 1139.5,
+            "w": 95.5
+          },
+          {
+            "tag": "DIV",
+            "text": "Edit contact",
+            "x": 1142.84375,
+            "w": 92.15625
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit contact",
+            "x": 1142.84375,
+            "w": 92.15625
+          },
+          {
+            "tag": "DIV",
+            "text": "Edit name",
+            "x": 1154.734375,
+            "w": 80.265625
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit name",
+            "x": 1154.734375,
+            "w": 80.265625
+          },
+          {
+            "tag": "NAV",
+            "text": "OverviewPropertiesActivityJobs & quotesCommunicationsIntelligence",
+            "x": 849,
+            "w": 386
+          }
+        ],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nPartner access\n\nChoose the approved company in Partners, then invite your contact with the right access.\n\nSet up partner access\nSTAGE\nNew\nContacted\nQuoted\nIn-person quote\nBooked\nCompleted\nLost\nASSIGNED TO\n(Unassigned)\nFixture Office\nAppointments: 1\nQuotes: 1\nNotes: 0\nLast activity: Nov 28, 2026, 9:00 AM"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 1035,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Partner access"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nSettings\nDark\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nPartner access\n\nChoose the approved company in Partners, then invite your contact with the right access.\n\nSet up partner access\nSTAGE\nNew\nContacted\nQuoted\nIn-person quote\nBooked\nCompleted\nLost\nASSIGNED TO\n(Unassigned)\nFixture Office\nAppointments: 1\nQuotes: 1\nNotes: 0\nLast activity: Nov 28, 2026, 9:00 AM\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1603,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Partner access"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nPartner access\n\nChoose the approved company in Partners, then invite your contact with the right access.\n\nSet up partner access\nSTAGE\nNew\nContacted\nQuoted\nIn-person quote\nBooked\nCompleted\nLost\nASSIGNED TO\n(Unassigned)\nFixture Office\nAppointments: 1\nQuotes: 1\nNotes: 0\nLast activity: Nov 28, 2026, 9:00 AM\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".sm\\:rounded-full > .tracking-\\[0\\.18em\\].uppercase.text-\\[11px\\]"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<span class=\"text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]\">View</span>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/contacts?contactId=00000000-0000-4000-8000-000000000002",
+    "errors": []
+  },
+  {
+    "route": "/team/quotes/manage",
+    "label": "quotes-manage",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Quotes",
+          "Manage quotes",
+          "Quote management"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nQuotes\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\n\nQUOTE WORKSPACE\n\nManage quotes\n\nCreate accurate proposals, manage their lifecycle, and convert instant estimates without loading unrelated workspaces.\n\nCreate quote\nManage quotes\nInstant quotes\n\nVERSIONED PROPOSALS\n\nQuote management\n\nWork from the next required action; open history only when it helps.\n\nSearch quote number, client, company, project, property, or PO\nSort quotes\nNext action\nRecently updated\nExpiry soonest\nHighest total\nSearch\nNeeds action\n0 on this page\nDrafts\n0 on this page\nAwaiting client\n0 on this page\nAccepted / booked\n0 on this page\nClosed\n0 on this page\nNo quotes match these server-side filters.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "Quotes",
+          "Manage quotes",
+          "Quote management"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nQuotes\nSettings\nDark\nFixture Office\nfixture@example.invalid\n\nQUOTE WORKSPACE\n\nManage quotes\n\nCreate accurate proposals, manage their lifecycle, and convert instant estimates without loading unrelated workspaces.\n\nCreate quote\nManage quotes\nInstant quotes\n\nVERSIONED PROPOSALS\n\nQuote management\n\nWork from the next required action; open history only when it helps.\n\nSearch quote number, client, company, project, property, or PO\nSort quotes\nNext action\nRecently updated\nExpiry soonest\nHighest total\nSearch\nNeeds action\n0 on this page\nDrafts\n0 on this page\nAwaiting client\n0 on this page\nAccepted / booked\n0 on this page\nClosed\n0 on this page\nNo quotes match these server-side filters."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Quotes",
+          "Manage quotes",
+          "Quote management"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nQuotes\nSettings\nDark\n\nQUOTE WORKSPACE\n\nManage quotes\n\nCreate accurate proposals, manage their lifecycle, and convert instant estimates without loading unrelated workspaces.\n\nCreate quote\nManage quotes\nInstant quotes\n\nVERSIONED PROPOSALS\n\nQuote management\n\nWork from the next required action; open history only when it helps.\n\nSearch quote number, client, company, project, property, or PO\nSort quotes\nNext action\nRecently updated\nExpiry soonest\nHighest total\nSearch\nNeeds action\n0 on this page\nDrafts\n0 on this page\nAwaiting client\n0 on this page\nAccepted / booked\n0 on this page\nClosed\n0 on this page\nNo quotes match these server-side filters.\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1139,
+        "headings": [
+          "Quotes",
+          "Manage quotes",
+          "Quote management"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nQuotes\n\nQUOTE WORKSPACE\n\nManage quotes\n\nCreate accurate proposals, manage their lifecycle, and convert instant estimates without loading unrelated workspaces.\n\nCreate quote\nManage quotes\nInstant quotes\n\nVERSIONED PROPOSALS\n\nQuote management\n\nWork from the next required action; open history only when it helps.\n\nSearch quote number, client, company, project, property, or PO\nSort quotes\nNext action\nRecently updated\nExpiry soonest\nHighest total\nSearch\nNeeds action\n0 on this page\nDrafts\n0 on this page\nAwaiting client\n0 on this page\nAccepted / booked\n0 on this page\nClosed\n0 on this page\nNo quotes match these server-side filters.\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/quotes/manage",
+    "errors": []
+  },
+  {
+    "route": "/team/partners?p_admin=accounts",
+    "label": "partners-p-admin-accounts",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Partners",
+          "Companies"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPartners\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nRequests\nCompanies\nAdministration\nCompanies\nAdd company\nSearch companies or contacts\nSearch\nOakridge Property Management\nCasey Customer\nNov 28",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "Partners",
+          "Companies"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPartners\nSettings\nDark\nFixture Office\nfixture@example.invalid\nRequests\nCompanies\nAdministration\nCompanies\nAdd company\nSearch companies or contacts\nSearch\nOakridge Property Management\nCasey Customer\nNov 28"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Partners",
+          "Companies"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nPartners\nSettings\nDark\nRequests\nCompanies\nAdministration\nCompanies\nAdd company\nSearch companies or contacts\nSearch\nOakridge Property Management\nCasey Customer\nNov 28\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 967,
+        "headings": [
+          "Partners",
+          "Companies"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nPartners\nRequests\nCompanies\nAdministration\nCompanies\nAdd company\nSearch companies or contacts\nSearch\nOakridge Property Management\nCasey Customer\nNov 28\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/partners?p_admin=accounts",
+    "errors": []
+  },
+  {
+    "route": "/team/partners?p_admin=administration",
+    "label": "partners-p-admin-administration",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Partners",
+          "Partner administration",
+          "Owner request alerts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPartners\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nPartner administration\nRequests\nCompanies\nAdministration\nAdministration tools\nAccount merges\nPortal health\nApplicants\nBilling requests\nCancellation reviews\nJob change requests\nDomains\nPeople\nMemberships\nInvitations\nJoin requests\nAddress reviews\nBilling & service terms\nSecurity\nQuarantine\nCRM relationships\nScheduling resources\nOwner request alerts\nReload settings\n\nSend the selected owner a text when new partner service requests arrive. Opening the review stops reminders; it does not confirm the service.\n\nOwner alert settings could not be loaded. Try again.\n\nSettings unavailable.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "Partners",
+          "Partner administration",
+          "Owner request alerts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPartners\nSettings\nDark\nFixture Office\nfixture@example.invalid\nPartner administration\nRequests\nCompanies\nAdministration\nAdministration tools\nAccount merges\nPortal health\nApplicants\nBilling requests\nCancellation reviews\nJob change requests\nDomains\nPeople\nMemberships\nInvitations\nJoin requests\nAddress reviews\nBilling & service terms\nSecurity\nQuarantine\nCRM relationships\nScheduling resources\nOwner request alerts\nReload settings\n\nSend the selected owner a text when new partner service requests arrive. Opening the review stops reminders; it does not confirm the service.\n\nOwner alert settings could not be loaded. Try again.\n\nSettings unavailable."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Partners",
+          "Partner administration",
+          "Owner request alerts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nPartners\nSettings\nDark\nPartner administration\nRequests\nCompanies\nAdministration\nAdministration tools\nAccount merges\nPortal health\nApplicants\nBilling requests\nCancellation reviews\nJob change requests\nDomains\nPeople\nMemberships\nInvitations\nJoin requests\nAddress reviews\nBilling & service terms\nSecurity\nQuarantine\nCRM relationships\nScheduling resources\nOwner request alerts\nReload settings\n\nSend the selected owner a text when new partner service requests arrive. Opening the review stops reminders; it does not confirm the service.\n\nOwner alert settings could not be loaded. Try again.\n\nSettings unavailable.\n\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1239,
+        "headings": [
+          "Partners",
+          "Partner administration",
+          "Owner request alerts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nPartners\nPartner administration\nRequests\nCompanies\nAdministration\nAdministration tools\nAccount merges\nPortal health\nApplicants\nBilling requests\nCancellation reviews\nJob change requests\nDomains\nPeople\nMemberships\nInvitations\nJoin requests\nAddress reviews\nBilling & service terms\nSecurity\nQuarantine\nCRM relationships\nScheduling resources\nOwner request alerts\nReload settings\n\nSend the selected owner a text when new partner service requests arrive. Opening the review stops reminders; it does not confirm the service.\n\nOwner alert settings could not be loaded. Try again.\n\nSettings unavailable.\n\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/partners?p_admin=administration",
+    "errors": []
+  },
+  {
+    "route": "/team/settings",
+    "label": "settings",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Settings",
+          "Account",
+          "Your sessions",
+          "Display and accessibility",
+          "Calling",
+          "Sensitive conversation export",
+          "Calendar Sync"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [
+          {
+            "text": "Calendar Sync",
+            "size": "10px"
+          }
+        ],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nSettings\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nAccount\n\nSigned-in team members control attribution for calls, messages, and audit logs. Owner sessions still have full access.\n\nFixture Office\nEmail: fixture@example.invalid\nRole: owner\nSession: Standard team sign-in\nLog out\nYour sessions\n\nReview where your account is signed in. Ending other sessions never ends this current session; use Log out above to end this one.\n\nShowing 1 of 1 session. 0 other active.\n\nCurrent session\nActive\nSign-in type: Standard team sign-in\nLast used: Nov 28, 2026, 9:00 AM Eastern\nExpires: Dec 28, 2026, 9:00 AM Eastern\n\nNo other active sessions need attention.\n\nDisplay and accessibility\n\nThese preferences stay in this browser and apply immediately throughout the Team CRM.\n\nTheme\nLight\nDark\nMotion\nUse system setting\nReduce motion\n\nCalling\n\nOutbound calls always ring the Assigned to salesperson on the contact (lead routing). Set each salesperson's phone in Access so the system knows who to ring.\n\nAdvanced diagnostics and data tools",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "Settings",
+          "Account",
+          "Your sessions",
+          "Display and accessibility",
+          "Calling",
+          "Sensitive conversation export",
+          "Calendar Sync"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [
+          {
+            "text": "Calendar Sync",
+            "size": "10px"
+          }
+        ],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nSettings\nSettings\nDark\nFixture Office\nfixture@example.invalid\nAccount\n\nSigned-in team members control attribution for calls, messages, and audit logs. Owner sessions still have full access.\n\nFixture Office\nEmail: fixture@example.invalid\nRole: owner\nSession: Standard team sign-in\nLog out\nYour sessions\n\nReview where your account is signed in. Ending other sessions never ends this current session; use Log out above to end this one.\n\nShowing 1 of 1 session. 0 other active.\n\nCurrent session\nActive\nSign-in type: Standard team sign-in\nLast used: Nov 28, 2026, 9:00 AM Eastern\nExpires: Dec 28, 2026, 9:00 AM Eastern\n\nNo other active sessions need attention.\n\nDisplay and accessibility\n\nThese preferences stay in this browser and apply immediately throughout the Team CRM.\n\nTheme\nLight\nDark\nMotion\nUse system setting\nReduce motion\n\nCalling\n\nOutbound calls always ring the Assigned to salesperson on the contact (lead routing). Set each salesperson's phone in Access so the system knows who to ring.\n\nAdvanced diagnostics and data tools"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 1243,
+        "headings": [
+          "Settings",
+          "Account",
+          "Your sessions",
+          "Display and accessibility",
+          "Calling",
+          "Sensitive conversation export",
+          "Calendar Sync"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [
+          {
+            "text": "Calendar Sync",
+            "size": "10px"
+          }
+        ],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nSettings\nSettings\nDark\nAccount\n\nSigned-in team members control attribution for calls, messages, and audit logs. Owner sessions still have full access.\n\nFixture Office\nEmail: fixture@example.invalid\nRole: owner\nSession: Standard team sign-in\nLog out\nYour sessions\n\nReview where your account is signed in. Ending other sessions never ends this current session; use Log out above to end this one.\n\nShowing 1 of 1 session. 0 other active.\n\nCurrent session\nActive\nSign-in type: Standard team sign-in\nLast used: Nov 28, 2026, 9:00 AM Eastern\nExpires: Dec 28, 2026, 9:00 AM Eastern\n\nNo other active sessions need attention.\n\nDisplay and accessibility\n\nThese preferences stay in this browser and apply immediately throughout the Team CRM.\n\nTheme\nLight\nDark\nMotion\nUse system setting\nReduce motion\n\nCalling\n\nOutbound calls always ring the Assigned to salesperson on the contact (lead routing). Set each salesperson's phone in Access so the system knows who to ring.\n\nAdvanced diagnostics and data tools\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1423,
+        "headings": [
+          "Settings",
+          "Account",
+          "Your sessions",
+          "Display and accessibility",
+          "Calling",
+          "Sensitive conversation export",
+          "Calendar Sync"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [
+          {
+            "text": "Calendar Sync",
+            "size": "10px"
+          }
+        ],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nSettings\nAccount\n\nSigned-in team members control attribution for calls, messages, and audit logs. Owner sessions still have full access.\n\nFixture Office\nEmail: fixture@example.invalid\nRole: owner\nSession: Standard team sign-in\nLog out\nYour sessions\n\nReview where your account is signed in. Ending other sessions never ends this current session; use Log out above to end this one.\n\nShowing 1 of 1 session. 0 other active.\n\nCurrent session\nActive\nSign-in type: Standard team sign-in\nLast used: Nov 28, 2026, 9:00 AM Eastern\nExpires: Dec 28, 2026, 9:00 AM Eastern\n\nNo other active sessions need attention.\n\nDisplay and accessibility\n\nThese preferences stay in this browser and apply immediately throughout the Team CRM.\n\nTheme\nLight\nDark\nMotion\nUse system setting\nReduce motion\n\nCalling\n\nOutbound calls always ring the Assigned to salesperson on the contact (lead routing). Set each salesperson's phone in Access so the system knows who to ring.\n\nAdvanced diagnostics and data tools\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/settings",
+    "errors": []
+  },
+  {
+    "route": "/team/login",
+    "label": "login",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 900,
+        "headings": [
+          "You are already signed in."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "You are already signed in.\n\nGo to the Team Console.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 900,
+        "headings": [
+          "You are already signed in."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "You are already signed in.\n\nGo to the Team Console."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 900,
+        "headings": [
+          "You are already signed in."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "You are already signed in.\n\nGo to the Team Console."
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 900,
+        "headings": [
+          "You are already signed in."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "You are already signed in.\n\nGo to the Team Console.",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/login",
+    "errors": []
+  },
+  {
+    "route": "/team/agent",
+    "label": "agent",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 900,
+        "headings": [
+          "404",
+          "This page could not be found."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "404\nThis page could not be found.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 900,
+        "headings": [
+          "404",
+          "This page could not be found."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "404\nThis page could not be found."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 900,
+        "headings": [
+          "404",
+          "This page could not be found."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "404\nThis page could not be found."
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 900,
+        "headings": [
+          "404",
+          "This page could not be found."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "404\nThis page could not be found.",
+        "axe": []
+      }
+    ],
+    "status": 404,
+    "finalUrl": "http://127.0.0.1:50220/team/agent",
+    "errors": []
+  },
+  {
+    "route": "/team/simulator",
+    "label": "simulator",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 900,
+        "headings": [
+          "404",
+          "This page could not be found."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "404\nThis page could not be found.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 900,
+        "headings": [
+          "404",
+          "This page could not be found."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "404\nThis page could not be found."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 900,
+        "headings": [
+          "404",
+          "This page could not be found."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "404\nThis page could not be found."
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 900,
+        "headings": [
+          "404",
+          "This page could not be found."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "404\nThis page could not be found.",
+        "axe": []
+      }
+    ],
+    "status": 404,
+    "finalUrl": "http://127.0.0.1:50220/team/simulator",
+    "errors": []
+  }
+]

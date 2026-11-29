@@ -1,3 +1,8 @@
+import {
+  contextCondition,
+  resolveContactContext,
+  type CommercialContext,
+} from "./commercial-context";
 import { and, desc, eq, ilike, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 import {
@@ -13,6 +18,7 @@ import {
   messageDeliveryEvents,
   outboxEvents
 } from "@/db";
+import { genericInboxThreadScopeCondition } from "@/lib/inbox-staff-scope";
 import { recordAuditEvent } from "@/lib/audit";
 import { isMediaAutoImportEnabled } from "@/lib/feature-flags";
 import { getDefaultSalesAssigneeMemberId } from "@/lib/sales-scorecard";
@@ -33,6 +39,8 @@ export type InboundMessageInput = {
   metadata?: Record<string, unknown> | null;
   receivedAt?: Date;
   senderName?: string | null;
+  context?: CommercialContext;
+  replyToProviderMessageId?: string | null;
   contactPhone?: string | null;
   contactEmail?: string | null;
 };
@@ -561,7 +569,7 @@ async function findLatestLeadForContact(
       propertyId: leads.propertyId
     })
     .from(leads)
-    .where(eq(leads.contactId, contactId))
+    .where(and(eq(leads.contactId, contactId),sql`coalesce(${leads.source},'') not ilike 'outbound:%'`))
     .orderBy(desc(leads.updatedAt), desc(leads.createdAt))
     .limit(1);
 
@@ -570,9 +578,24 @@ async function findLatestLeadForContact(
 
 export async function ensureInboxThreadForContactChannel(
   db: DbExecutor,
-  input: { contactId: string; channel: InboxThreadChannel; now?: Date },
+  input: {
+    contactId: string;
+    channel: InboxThreadChannel;
+    now?: Date;
+    context?: CommercialContext;
+  },
 ): Promise<string | null> {
   const now = input.now ?? new Date();
+  const context = await resolveContactContext(
+    db,
+    input.contactId,
+    input.context,
+  );
+  if (context.inboxSegment === "unassigned")
+    throw new Error("Choose a residential or company conversation first.");
+  await db.execute(
+    sql`select pg_advisory_xact_lock(hashtext(${input.contactId + input.channel + context.inboxSegment + context.partnerAccountId}))`,
+  );
 
   const [existingThread] = await db
     .select({
@@ -580,8 +603,18 @@ export async function ensureInboxThreadForContactChannel(
       status: conversationThreads.status,
     })
     .from(conversationThreads)
-    .where(and(eq(conversationThreads.contactId, input.contactId), eq(conversationThreads.channel, input.channel)))
-    .orderBy(desc(conversationThreads.lastMessageAt), desc(conversationThreads.updatedAt))
+    .where(
+      and(
+        eq(conversationThreads.contactId, input.contactId),
+        eq(conversationThreads.channel, input.channel),
+        contextCondition(context),
+        genericInboxThreadScopeCondition(),
+      ),
+    )
+    .orderBy(
+      desc(conversationThreads.lastMessageAt),
+      desc(conversationThreads.updatedAt),
+    )
     .limit(1);
 
   if (existingThread?.id) {
@@ -613,10 +646,15 @@ export async function ensureInboxThreadForContactChannel(
 
   if (!contact?.id) return null;
 
-  const lead = await findLatestLeadForContact(db, contact.id);
+  const lead =
+    context.inboxSegment === "residential"
+      ? await findLatestLeadForContact(db, contact.id)
+      : null;
   const [thread] = await db
     .insert(conversationThreads)
     .values({
+      ...context,
+      staffScope: "general",
       contactId: contact.id,
       leadId: lead?.leadId ?? null,
       propertyId: lead?.propertyId ?? null,
@@ -674,6 +712,7 @@ async function stopOutboundCadenceOnInboundReply(input: {
   contactId: string;
   now: Date;
   channel: InboundChannel;
+  accountId: string;
 }): Promise<void> {
   if (!input.contactId) return;
   if (input.channel === "call") return;
@@ -681,7 +720,15 @@ async function stopOutboundCadenceOnInboundReply(input: {
   const [probe] = await input.db
     .select({ id: crmTasks.id })
     .from(crmTasks)
-    .where(and(eq(crmTasks.contactId, input.contactId), eq(crmTasks.status, "open"), isNotNull(crmTasks.notes), ilike(crmTasks.notes, "%kind=outbound%")))
+    .where(
+      and(
+        eq(crmTasks.contactId, input.contactId),
+        eq(crmTasks.partnerAccountId, input.accountId),
+        eq(crmTasks.status, "open"),
+        isNotNull(crmTasks.notes),
+        ilike(crmTasks.notes, "%kind=outbound%"),
+      ),
+    )
     .limit(1);
 
   if (!probe?.id) return;
@@ -689,7 +736,15 @@ async function stopOutboundCadenceOnInboundReply(input: {
   const rows = await input.db
     .select({ id: crmTasks.id, notes: crmTasks.notes })
     .from(crmTasks)
-    .where(and(eq(crmTasks.contactId, input.contactId), eq(crmTasks.status, "open"), isNotNull(crmTasks.notes), ilike(crmTasks.notes, "%kind=outbound%")));
+    .where(
+      and(
+        eq(crmTasks.contactId, input.contactId),
+        eq(crmTasks.partnerAccountId, input.accountId),
+        eq(crmTasks.status, "open"),
+        isNotNull(crmTasks.notes),
+        ilike(crmTasks.notes, "%kind=outbound%"),
+      ),
+    );
 
   const nowIso = input.now.toISOString();
   for (const row of rows) {
@@ -708,6 +763,7 @@ async function stopOutboundCadenceOnInboundReply(input: {
     status: "completed",
     dueAt: null,
     assignedTo: null,
+    partnerAccountId: input.accountId,
     notes: "Outbound reply received (cadence stopped)"
   });
 }
@@ -924,7 +980,11 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
           }
         }
 
-        if (extractedZip) {
+        if (
+          extractedZip &&
+          (await resolveContactContext(tx, contact.id)).inboxSegment ===
+            "residential"
+        ) {
           const [pipelineRow] = await tx
             .select({ notes: crmPipeline.notes })
             .from(crmPipeline)
@@ -955,7 +1015,54 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
       throw new Error("contact_missing");
     }
 
-    const threadFilters = [eq(conversationThreads.contactId, contact.id), eq(conversationThreads.channel, channel)];
+    let requestedContext = input.context;
+    let referencedThreadId: string | null = null;
+    if (!requestedContext && input.replyToProviderMessageId) {
+      const [reply] = await tx
+        .select({
+          id: conversationThreads.id,
+          inboxSegment: conversationThreads.inboxSegment,
+          partnerAccountId: conversationThreads.partnerAccountId,
+        })
+        .from(conversationMessages)
+        .innerJoin(
+          conversationThreads,
+          eq(conversationMessages.threadId, conversationThreads.id),
+        )
+        .where(
+          and(
+            eq(
+              conversationMessages.providerMessageId,
+              input.replyToProviderMessageId,
+            ),
+            eq(conversationThreads.contactId, contact.id),
+            eq(conversationThreads.channel, channel),
+            genericInboxThreadScopeCondition(),
+          ),
+        )
+        .limit(1);
+      if (reply && reply.inboxSegment !== "unassigned") {
+        requestedContext = reply;
+        referencedThreadId = reply.id;
+      }
+    }
+    const context = await resolveContactContext(
+      tx,
+      contact.id,
+      requestedContext,
+    );
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtext(${contact.id + channel + context.inboxSegment + context.partnerAccountId}))`,
+    );
+    const threadFilters = [
+      referencedThreadId
+        ? eq(conversationThreads.id, referencedThreadId)
+        : undefined,
+      eq(conversationThreads.contactId, contact.id),
+      eq(conversationThreads.channel, channel),
+      contextCondition(context),
+      genericInboxThreadScopeCondition(),
+    ];
 
     const [existingThread] = await tx
       .select({
@@ -972,11 +1079,15 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
     let leadId = existingThread?.leadId ?? null;
 
     if (!threadId) {
-      const lead = await findLatestLeadForContact(tx, contact.id);
+      const lead =
+        context.inboxSegment === "residential"
+          ? await findLatestLeadForContact(tx, contact.id)
+          : null;
       leadId = lead?.leadId ?? null;
       const [thread] = await tx
         .insert(conversationThreads)
         .values({
+          ...context,
           contactId: contact.id,
           leadId,
           propertyId: lead?.propertyId ?? null,
@@ -1138,6 +1249,14 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
   });
 
   if (!result.duplicate) {
+    const [routingContext] = await db
+      .select({
+        segment: conversationThreads.inboxSegment,
+        accountId: conversationThreads.partnerAccountId,
+      })
+      .from(conversationThreads)
+      .where(eq(conversationThreads.id, result.threadId))
+      .limit(1);
     await recordAuditEvent({
       actor: { type: "system", label: input.provider ?? "inbound" },
       action: "message.received",
@@ -1145,6 +1264,8 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
       entityId: result.messageId,
       meta: {
         threadId: result.threadId,
+        inboxSegment: routingContext?.segment ?? "unassigned",
+        partnerAccountId: routingContext?.accountId ?? null,
         channel,
         from: input.fromAddress,
         to: input.toAddress ?? null
@@ -1152,7 +1273,22 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
     });
 
     try {
-      await stopOutboundCadenceOnInboundReply({ db, contactId: result.contactId, now, channel });
+      const [context] = await db
+        .select({
+          segment: conversationThreads.inboxSegment,
+          accountId: conversationThreads.partnerAccountId,
+        })
+        .from(conversationThreads)
+        .where(eq(conversationThreads.id, result.threadId))
+        .limit(1);
+      if (context?.segment === "partners" && context.accountId)
+        await stopOutboundCadenceOnInboundReply({
+          db,
+          contactId: result.contactId,
+          now,
+          channel,
+          accountId: context.accountId,
+        });
     } catch {
       // Best-effort; do not fail inbound ingestion.
     }

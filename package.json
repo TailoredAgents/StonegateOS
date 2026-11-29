@@ -87,7 +87,14 @@
     "smoke": "tsx scripts/smoke.ts",
     "geocode:backfill": "tsx scripts/geocode-backfill.ts",
     "test:team-inbox": "tsx --test apps/site/test/inbox-loader.test.ts scripts/test-inbox-composer-actions.mts scripts/test-inbox-composer.mts scripts/test-inbox-workspace-shell.mts scripts/test-inbox-automation-notice.mts",
-    "test:team-inbox-page": "tsx --test scripts/test-team-inbox-page.mts"
+    "test:team-inbox-page": "tsx --test scripts/test-team-inbox-page.mts",
+    "test:team-ui-repairs": "tsx scripts/test-team-ui-repairs.mts",
+    "commercial:context-report": "tsx scripts/commercial-context-report.mts",
+    "test:commercial:postgres": "NODE_OPTIONS=--experimental-vm-modules corepack pnpm --filter api exec jest --config jest.commercial.config.cjs --runInBand",
+    "test:commercial:browser": "tsx scripts/test-commercial-workspace.mts",
+    "test:calls:postgres": "NODE_OPTIONS=--experimental-vm-modules corepack pnpm --filter api exec jest --config jest.calls.config.cjs --runInBand",
+    "test:calls:browser": "tsx scripts/test-calls-workspace.mts",
+    "test:team-ui-interactions": "tsx scripts/test-team-ui-interactions.mts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.5.0",

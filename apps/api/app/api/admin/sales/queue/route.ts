@@ -1,3 +1,4 @@
+import { residentialContactCondition } from "@/lib/commercial-context";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { and, asc, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, lte, notInArray, or, sql } from "drizzle-orm";
@@ -273,6 +274,8 @@ export async function GET(request: NextRequest): Promise<Response> {
     .where(
       and(
         eq(crmTasks.assignedTo, memberId),
+        residentialContactCondition(),
+        isNull(crmTasks.partnerAccountId),
         eq(crmTasks.status, "open"),
         isNotNull(crmTasks.dueAt),
         isNotNull(crmTasks.notes),
@@ -396,6 +399,7 @@ export async function GET(request: NextRequest): Promise<Response> {
   const recentSince =
     effectiveSince && effectiveSince.getTime() > defaultRecentSince.getTime() ? effectiveSince : defaultRecentSince;
   const missingFilters = [
+    residentialContactCondition(),
     eq(contacts.salespersonMemberId, memberId),
     gte(contacts.createdAt, recentSince),
     lte(contacts.createdAt, now),
@@ -601,7 +605,12 @@ export async function GET(request: NextRequest): Promise<Response> {
       ? await db
           .select()
           .from(salesAgentNextActions)
-          .where(inArray(salesAgentNextActions.contactId, contactIds))
+          .where(
+            and(
+              inArray(salesAgentNextActions.contactId, contactIds),
+              sql`(${salesAgentNextActions.source} like '%_residential_v1' or not exists(select 1 from contact_contexts cc where cc.contact_id=${salesAgentNextActions.contactId} and cc.kind='partners'))`,
+            ),
+          )
       : [];
   const existingNextActionMap = new Map(existingNextActions.map((row) => [row.contactId, row]));
   const rebuiltNextActionMap = new Map<
@@ -767,6 +776,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       .where(
         and(
           inArray(crmTasks.contactId, contactIds),
+          isNull(crmTasks.partnerAccountId),
           eq(crmTasks.status, "completed"),
           isNull(crmTasks.dueAt),
           ilike(crmTasks.title, "Agent review%")
@@ -793,7 +803,13 @@ export async function GET(request: NextRequest): Promise<Response> {
         updatedAt: conversationThreads.updatedAt,
       })
       .from(conversationThreads)
-      .where(inArray(conversationThreads.contactId, contactIds))
+      .where(
+        and(
+          inArray(conversationThreads.contactId, contactIds),
+          eq(conversationThreads.inboxSegment, "residential"),
+          eq(conversationThreads.staffScope, "general"),
+        ),
+      )
       .orderBy(desc(conversationThreads.lastMessageAt), desc(conversationThreads.updatedAt))
       .limit(1000);
 
@@ -852,6 +868,7 @@ export async function GET(request: NextRequest): Promise<Response> {
 
           const ensuredThreadId = await ensureInboxThreadForContactChannel(db, {
             contactId,
+            context: { inboxSegment: "residential", partnerAccountId: null },
             channel: targetChannel,
             now,
           });

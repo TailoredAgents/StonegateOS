@@ -3880,7 +3880,10 @@ export async function sendDraftMessageAction(formData: FormData) {
       {
         method: "POST",
         headers: { "Idempotency-Key": idempotencyKey.trim() },
-        body: JSON.stringify({}),
+        body: JSON.stringify({
+          expectedSegment: formData.get("expectedSegment") ?? undefined,
+          expectedAccountId: formData.get("expectedAccountId") || null,
+        }),
       },
     ),
     {
@@ -6784,6 +6787,16 @@ export async function prepareInboxMessageAction(
       return typeof value === "string" ? value.trim() : "";
     };
     const channel = read("channel");
+    const segment = read("segment") || "residential";
+    const accountId = read("accountId") || null;
+    if (
+      !["residential", "partners"].includes(segment) ||
+      (accountId && !isUuid(accountId))
+    )
+      return {
+        ok: false,
+        error: "Choose a residential or company conversation.",
+      };
     const contactId = read("contactId") || null;
     let threadId = read("threadId");
     const body = read("body"),
@@ -6828,7 +6841,10 @@ export async function prepareInboxMessageAction(
       const ensureRes = await callAdminApiAs(
         principal,
         "/api/admin/inbox/threads/ensure",
-        { method: "POST", body: JSON.stringify({ contactId, channel }) },
+        {
+          method: "POST",
+          body: JSON.stringify({ contactId, channel, segment, accountId }),
+        },
       );
       if (!ensureRes.ok)
         return {
@@ -6856,6 +6872,8 @@ export async function prepareInboxMessageAction(
       direction: "outbound",
       channel: channel as InboxPreparedMessage["channel"],
       expectedContactId: contactId,
+      expectedSegment: segment,
+      expectedAccountId: accountId,
     };
     if (subject && channel === "email") payload.subject = subject;
     if (channel === "web")
@@ -7108,7 +7126,10 @@ export async function retryFailedMessageAction(formData: FormData) {
       {
         method: "POST",
         headers: { "Idempotency-Key": idempotencyKey.trim() },
-        body: JSON.stringify({}),
+        body: JSON.stringify({
+          expectedSegment: formData.get("expectedSegment") ?? undefined,
+          expectedAccountId: formData.get("expectedAccountId") || null,
+        }),
       },
     ),
     {

@@ -1,5 +1,6 @@
 import { and, desc, eq, sql } from "drizzle-orm";
 import {
+  contactContexts,
   conversationMessages,
   conversationParticipants,
   conversationThreads,
@@ -7,6 +8,11 @@ import {
   leads,
   outboxEvents,
 } from "@/db";
+import {
+  contextCondition,
+  resolveContactContext,
+  type CommercialContext,
+} from "@/lib/commercial-context";
 import { requireActiveContactForDirectOutbound } from "@/lib/contact-outbound-safety";
 import {
   TeamMutationFailure,
@@ -43,7 +49,11 @@ export function normalizeSystemOutboundDedupeKey(
 
 async function ensureThreadForContactChannel(
   db: DbExecutor,
-  input: { contactId: string; channel: SystemOutboundChannel },
+  input: {
+    contactId: string;
+    channel: SystemOutboundChannel;
+    context: CommercialContext;
+  },
 ): Promise<string | null> {
   const [existing] = await db
     .select({ id: conversationThreads.id })
@@ -51,6 +61,8 @@ async function ensureThreadForContactChannel(
     .where(
       and(
         eq(conversationThreads.contactId, input.contactId),
+        contextCondition(input.context),
+        eq(conversationThreads.staffScope, "general"),
         eq(conversationThreads.channel, input.channel),
       ),
     )
@@ -65,7 +77,12 @@ async function ensureThreadForContactChannel(
   const [latestLead] = await db
     .select({ leadId: leads.id, propertyId: leads.propertyId })
     .from(leads)
-    .where(eq(leads.contactId, input.contactId))
+    .where(
+      and(
+        eq(leads.contactId, input.contactId),
+        sql`coalesce(${leads.source},'') not ilike 'outbound:%'`,
+      ),
+    )
     .orderBy(desc(leads.createdAt), desc(leads.updatedAt))
     .limit(1);
 
@@ -73,6 +90,7 @@ async function ensureThreadForContactChannel(
   const [created] = await db
     .insert(conversationThreads)
     .values({
+      ...input.context,
       contactId: input.contactId,
       leadId: latestLead?.leadId ?? null,
       propertyId: latestLead?.propertyId ?? null,
@@ -123,6 +141,7 @@ async function ensureSystemParticipant(
 export async function queueSystemOutboundMessage(input: {
   db?: DbExecutor;
   contactId: string;
+  context?: CommercialContext;
   channel: SystemOutboundChannel;
   toAddress?: string | null;
   subject?: string | null;
@@ -146,6 +165,56 @@ export async function queueSystemOutboundMessage(input: {
     if (error instanceof TeamMutationFailure) return null;
     throw error;
   }
+  let context: CommercialContext = input.context ?? {
+    inboxSegment: "residential",
+    partnerAccountId: null,
+  };
+  let explicitPurpose = Boolean(input.context);
+  // These server-owned references establish purpose independently of contact identity.
+  if (!input.context && typeof input.metadata?.["quoteId"] === "string") {
+    const rows = await db.execute(
+      sql`select partner_account_id from quotes where id::text=${input.metadata["quoteId"]} and contact_id=${input.contactId}::uuid limit 1`,
+    );
+    if (rows[0]) {
+      explicitPurpose = true;
+      context = rows[0]["partner_account_id"]
+        ? {
+            inboxSegment: "partners",
+            partnerAccountId: String(rows[0]["partner_account_id"]),
+          }
+        : { inboxSegment: "residential", partnerAccountId: null };
+    }
+  }
+  if (!input.context && typeof input.metadata?.["appointmentId"] === "string") {
+    const rows = await db.execute(
+      sql`select coalesce(a.partner_account_id,pb.partner_account_id,v.partner_account_id) account_id from appointments a left join partner_bookings pb on pb.appointment_id=a.id left join partner_booking_visits v on v.appointment_id=a.id where a.id::text=${input.metadata["appointmentId"]} and a.contact_id=${input.contactId}::uuid limit 1`,
+    );
+    if (rows[0]) {
+      explicitPurpose = true;
+      context = rows[0]["account_id"]
+        ? {
+            inboxSegment: "partners",
+            partnerAccountId: String(rows[0]["account_id"]),
+          }
+        : { inboxSegment: "residential", partnerAccountId: null };
+    }
+  }
+  if (!explicitPurpose) {
+    context = await resolveContactContext(db, input.contactId);
+    if (context.inboxSegment !== "residential") return null;
+  }
+  if (context.inboxSegment === "unassigned") return null;
+  // Explicit transactional sources can establish their own association. No old thread is moved.
+  if (explicitPurpose)
+    await db
+      .insert(contactContexts)
+      .values({
+        contactId: input.contactId,
+        kind: context.inboxSegment,
+        partnerAccountId: context.partnerAccountId,
+      })
+      .onConflictDoNothing();
+  input = { ...input, context };
   const now = new Date();
   const dedupeKey = normalizeSystemOutboundDedupeKey(input.dedupeKey);
 
@@ -167,6 +236,8 @@ export async function queueSystemOutboundMessage(input: {
       .where(
         and(
           eq(conversationThreads.contactId, input.contactId),
+          contextCondition(context),
+          eq(conversationThreads.staffScope, "general"),
           eq(conversationThreads.channel, input.channel),
           eq(conversationMessages.direction, "outbound"),
           sql`${conversationMessages.metadata} ->> 'dedupeKey' = ${dedupeKey}`,
@@ -180,6 +251,7 @@ export async function queueSystemOutboundMessage(input: {
   const threadId = await ensureThreadForContactChannel(db, {
     contactId: input.contactId,
     channel: input.channel,
+    context,
   });
   if (!threadId) return null;
 
@@ -188,7 +260,8 @@ export async function queueSystemOutboundMessage(input: {
   const metadata = {
     ...(input.metadata ?? {}),
     system: true,
-    automation: true,
+    automation: context.inboxSegment === "residential",
+    commercialTransactional: context.inboxSegment === "partners",
     dedupeKey: dedupeKey ?? undefined,
   };
 

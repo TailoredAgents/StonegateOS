@@ -1,3 +1,4 @@
+import { residentialContactCondition } from "@/lib/commercial-context";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import {
@@ -203,6 +204,9 @@ export async function GET(request: NextRequest): Promise<Response> {
       sql`coalesce(${contacts.source}, '') not ilike ${"outbound:%"}`,
     );
   }
+
+  if (!onlyOutbound && !contactIdFilter)
+    filters.push(residentialContactCondition());
 
   const whereClause =
     filters.length === 0

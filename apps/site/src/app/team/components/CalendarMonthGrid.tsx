@@ -118,7 +118,7 @@ export function CalendarMonthGrid({
               }
               className={`mb-1 min-h-11 w-full rounded-lg px-2 text-left text-[11px] font-semibold uppercase tracking-wide ${
                 isSelected
-                  ? "bg-[color:var(--team-brand-green)] text-white"
+                  ? "bg-[color:var(--team-action-primary)] text-[color:var(--team-action-primary-text)]"
                   : isToday
                     ? "bg-[color:var(--team-brand-gold-soft)] text-[color:var(--team-text)]"
                     : "text-[color:var(--team-text-muted)]"
@@ -132,7 +132,9 @@ export function CalendarMonthGrid({
                 })}
               </span>
               {revenueSummary && revenueLabel ? (
-                <span className="block whitespace-normal text-[10px] font-semibold normal-case leading-4 text-emerald-700">
+                <span
+                  className={`block whitespace-normal text-[11px] font-semibold normal-case leading-4 ${isSelected ? "text-[color:var(--team-action-primary-text)]" : "text-[color:var(--team-success-text)]"}`}
+                >
                   {revenueSummary.label} {revenueLabel}
                 </span>
               ) : null}

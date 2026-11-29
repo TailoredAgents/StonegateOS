@@ -1,0 +1,693 @@
+[
+  {
+    "route": "/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=properties",
+    "label": "contacts-contactId-00000000-0000-4000-8000-000000000002-subview-properties",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 971,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nADDRESS\nProperties\nAdd property\n123 Example Street\nAtlanta, GA 30303\nAdded Nov 28, 2026, 9:00 AM\nMaps\nEdit\nDelete",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 971,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nADDRESS\nProperties\nAdd property\n123 Example Street\nAtlanta, GA 30303\nAdded Nov 28, 2026, 9:00 AM\nMaps\nEdit\nDelete"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nSettings\nDark\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nADDRESS\nProperties\nAdd property\n123 Example Street\nAtlanta, GA 30303\nAdded Nov 28, 2026, 9:00 AM\nMaps\nEdit\nDelete\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 390,
+        "docWidth": 390,
+        "docHeight": 1395,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nADDRESS\nProperties\nAdd property\n123 Example Street\nAtlanta, GA 30303\nAdded Nov 28, 2026, 9:00 AM\nMaps\nEdit\nDelete\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1395,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nADDRESS\nProperties\nAdd property\n123 Example Street\nAtlanta, GA 30303\nAdded Nov 28, 2026, 9:00 AM\nMaps\nEdit\nDelete\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      },
+      {
+        "width": 320,
+        "docWidth": 320,
+        "docHeight": 1532,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nADDRESS\nProperties\nAdd property\n123 Example Street\nAtlanta, GA 30303\nAdded Nov 28, 2026, 9:00 AM\nMaps\nEdit\nDelete\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:54534/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=properties",
+    "errors": []
+  },
+  {
+    "route": "/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=activity",
+    "label": "contacts-contactId-00000000-0000-4000-8000-000000000002-subview-activity",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 999,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nREMINDERS\nAdd\nNo reminders yet. Use these for call-backs and follow-ups.\nNOTES\nAdd\nNo notes yet. Use notes to capture details from calls and follow-ups.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1015,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nREMINDERS\nAdd\nNo reminders yet. Use these for call-backs and follow-ups.\nNOTES\nAdd\nNo notes yet. Use notes to capture details from calls and follow-ups."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nSettings\nDark\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nREMINDERS\nAdd\nNo reminders yet. Use these for call-backs and follow-ups.\nNOTES\nAdd\nNo notes yet. Use notes to capture details from calls and follow-ups.\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 390,
+        "docWidth": 390,
+        "docHeight": 1439,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nREMINDERS\nAdd\nNo reminders yet. Use these for call-backs and follow-ups.\nNOTES\nAdd\nNo notes yet. Use notes to capture details from calls and follow-ups.\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1439,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nREMINDERS\nAdd\nNo reminders yet. Use these for call-backs and follow-ups.\nNOTES\nAdd\nNo notes yet. Use notes to capture details from calls and follow-ups.\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      },
+      {
+        "width": 320,
+        "docWidth": 320,
+        "docHeight": 1576,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nREMINDERS\nAdd\nNo reminders yet. Use these for call-backs and follow-ups.\nNOTES\nAdd\nNo notes yet. Use notes to capture details from calls and follow-ups.\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:54534/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=activity",
+    "errors": []
+  },
+  {
+    "route": "/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=jobs-quotes",
+    "label": "contacts-contactId-00000000-0000-4000-8000-000000000002-subview-jobs-quotes",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 993,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Jobs and quotes"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nJobs and quotes\n\nOpen the full, permission-checked workspace for detailed lifecycle history. These counts come from the current contact snapshot.\n\nAppointments\n1\nQuotes\n1\nView calendar work\nView quotes",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1025,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Jobs and quotes"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nJobs and quotes\n\nOpen the full, permission-checked workspace for detailed lifecycle history. These counts come from the current contact snapshot.\n\nAppointments\n1\nQuotes\n1\nView calendar work\nView quotes"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 973,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Jobs and quotes"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nSettings\nDark\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nJobs and quotes\n\nOpen the full, permission-checked workspace for detailed lifecycle history. These counts come from the current contact snapshot.\n\nAppointments\n1\nQuotes\n1\nView calendar work\nView quotes\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 390,
+        "docWidth": 390,
+        "docHeight": 1433,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Jobs and quotes"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nJobs and quotes\n\nOpen the full, permission-checked workspace for detailed lifecycle history. These counts come from the current contact snapshot.\n\nAppointments\n1\nQuotes\n1\nView calendar work\nView quotes\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1433,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Jobs and quotes"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nJobs and quotes\n\nOpen the full, permission-checked workspace for detailed lifecycle history. These counts come from the current contact snapshot.\n\nAppointments\n1\nQuotes\n1\nView calendar work\nView quotes\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      },
+      {
+        "width": 320,
+        "docWidth": 320,
+        "docHeight": 1638,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Jobs and quotes"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nJobs and quotes\n\nOpen the full, permission-checked workspace for detailed lifecycle history. These counts come from the current contact snapshot.\n\nAppointments\n1\nQuotes\n1\nView calendar work\nView quotes\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:54534/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=jobs-quotes",
+    "errors": []
+  },
+  {
+    "route": "/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=communications",
+    "label": "contacts-contactId-00000000-0000-4000-8000-000000000002-subview-communications",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 985,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Communications"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nCommunications\n\nConversation history and delivery status live in Inbox so one timeline remains the source of truth.\n\nPhone\n+12025550123\nEmail\ncasey@example.invalid\nOpen conversation timeline",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1017,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Communications"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nCommunications\n\nConversation history and delivery status live in Inbox so one timeline remains the source of truth.\n\nPhone\n+12025550123\nEmail\ncasey@example.invalid\nOpen conversation timeline"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Communications"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nSettings\nDark\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nCommunications\n\nConversation history and delivery status live in Inbox so one timeline remains the source of truth.\n\nPhone\n+12025550123\nEmail\ncasey@example.invalid\nOpen conversation timeline\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 390,
+        "docWidth": 390,
+        "docHeight": 1425,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Communications"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nCommunications\n\nConversation history and delivery status live in Inbox so one timeline remains the source of truth.\n\nPhone\n+12025550123\nEmail\ncasey@example.invalid\nOpen conversation timeline\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1441,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Communications"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nCommunications\n\nConversation history and delivery status live in Inbox so one timeline remains the source of truth.\n\nPhone\n+12025550123\nEmail\ncasey@example.invalid\nOpen conversation timeline\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      },
+      {
+        "width": 320,
+        "docWidth": 320,
+        "docHeight": 1578,
+        "headings": [
+          "Contacts",
+          "Contacts",
+          "Communications"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nCommunications\n\nConversation history and delivery status live in Inbox so one timeline remains the source of truth.\n\nPhone\n+12025550123\nEmail\ncasey@example.invalid\nOpen conversation timeline\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:54534/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=communications",
+    "errors": []
+  },
+  {
+    "route": "/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=intelligence",
+    "label": "contacts-contactId-00000000-0000-4000-8000-000000000002-subview-intelligence",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1285,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [
+          "agent memory failed on the server. Try again when the service recovers.Retry agent memory",
+          "media analysis failed on the server. Try again when the service recovers.Retry media analysis",
+          "quote photos failed on the server. Try again when the service recovers.Retry quote photos"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nSALES AGENT\nAgent memory\nRefresh\n\nagent memory failed on the server. Try again when the service recovers.\n\nRetry agent memory\nMEDIA ESTIMATE\nMedia analysis\nRefresh\n\nmedia analysis failed on the server. Try again when the service recovers.\n\nRetry media analysis\nINSTANT QUOTE\nQuote photos\n\nquote photos failed on the server. Try again when the service recovers.\n\nRetry quote photos\nPhotos can expire after 7 days.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1285,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [
+          "agent memory failed on the server. Try again when the service recovers.Retry agent memory",
+          "media analysis failed on the server. Try again when the service recovers.Retry media analysis",
+          "quote photos failed on the server. Try again when the service recovers.Retry quote photos"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture Office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nSALES AGENT\nAgent memory\nRefresh\n\nagent memory failed on the server. Try again when the service recovers.\n\nRetry agent memory\nMEDIA ESTIMATE\nMedia analysis\nRefresh\n\nmedia analysis failed on the server. Try again when the service recovers.\n\nRetry media analysis\nINSTANT QUOTE\nQuote photos\n\nquote photos failed on the server. Try again when the service recovers.\n\nRetry quote photos\nPhotos can expire after 7 days."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 1233,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [
+          "agent memory failed on the server. Try again when the service recovers.Retry agent memory",
+          "media analysis failed on the server. Try again when the service recovers.Retry media analysis",
+          "quote photos failed on the server. Try again when the service recovers.Retry quote photos"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nSettings\nDark\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nSALES AGENT\nAgent memory\nRefresh\n\nagent memory failed on the server. Try again when the service recovers.\n\nRetry agent memory\nMEDIA ESTIMATE\nMedia analysis\nRefresh\n\nmedia analysis failed on the server. Try again when the service recovers.\n\nRetry media analysis\nINSTANT QUOTE\nQuote photos\n\nquote photos failed on the server. Try again when the service recovers.\n\nRetry quote photos\nPhotos can expire after 7 days.\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 390,
+        "docWidth": 390,
+        "docHeight": 1725,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [
+          "agent memory failed on the server. Try again when the service recovers.Retry agent memory",
+          "media analysis failed on the server. Try again when the service recovers.Retry media analysis",
+          "quote photos failed on the server. Try again when the service recovers.Retry quote photos"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nSALES AGENT\nAgent memory\nRefresh\n\nagent memory failed on the server. Try again when the service recovers.\n\nRetry agent memory\nMEDIA ESTIMATE\nMedia analysis\nRefresh\n\nmedia analysis failed on the server. Try again when the service recovers.\n\nRetry media analysis\nINSTANT QUOTE\nQuote photos\n\nquote photos failed on the server. Try again when the service recovers.\n\nRetry quote photos\nPhotos can expire after 7 days.\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1725,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [
+          "agent memory failed on the server. Try again when the service recovers.Retry agent memory",
+          "media analysis failed on the server. Try again when the service recovers.Retry media analysis",
+          "quote photos failed on the server. Try again when the service recovers.Retry quote photos"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nSALES AGENT\nAgent memory\nRefresh\n\nagent memory failed on the server. Try again when the service recovers.\n\nRetry agent memory\nMEDIA ESTIMATE\nMedia analysis\nRefresh\n\nmedia analysis failed on the server. Try again when the service recovers.\n\nRetry media analysis\nINSTANT QUOTE\nQuote photos\n\nquote photos failed on the server. Try again when the service recovers.\n\nRetry quote photos\nPhotos can expire after 7 days.\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      },
+      {
+        "width": 320,
+        "docWidth": 320,
+        "docHeight": 1910,
+        "headings": [
+          "Contacts",
+          "Contacts"
+        ],
+        "alerts": [
+          "agent memory failed on the server. Try again when the service recovers.Retry agent memory",
+          "media analysis failed on the server. Try again when the service recovers.Retry media analysis",
+          "quote photos failed on the server. Try again when the service recovers.Retry quote photos"
+        ],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [
+          {
+            "name": "q",
+            "type": "text",
+            "placeholder": "Search name, email, phone, address"
+          }
+        ],
+        "body": "Skip to main content\nTEAM WORKSPACE\nContacts\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\n←\nBack to contacts\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nEdit contact\nEdit name\nOverview\nProperties\nActivity\nJobs & quotes\nCommunications\nIntelligence\nCall\nMessage\nBook appointment\nCalendar\nCreate quote\nMaps\nMove to recovery\nSALES AGENT\nAgent memory\nRefresh\n\nagent memory failed on the server. Try again when the service recovers.\n\nRetry agent memory\nMEDIA ESTIMATE\nMedia analysis\nRefresh\n\nmedia analysis failed on the server. Try again when the service recovers.\n\nRetry media analysis\nINSTANT QUOTE\nQuote photos\n\nquote photos failed on the server. Try again when the service recovers.\n\nRetry quote photos\nPhotos can expire after 7 days.\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:54534/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=intelligence",
+    "errors": []
+  }
+]

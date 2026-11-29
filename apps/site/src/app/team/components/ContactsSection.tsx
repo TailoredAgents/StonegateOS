@@ -759,7 +759,7 @@ export async function ContactsSection({
       </form>
 
       {selectedContactForWorkspace ? (
-        <div className="lg:hidden">
+        <div className="xl:hidden">
           <div className="mb-3">
             <a
               href={buildHref({ search, offset: safeOffset, view })}
@@ -793,12 +793,28 @@ export async function ContactsSection({
         </div>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(520px,1fr)_420px]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
         <div
-          className={`space-y-3 ${selectedContactForWorkspace ? "hidden lg:block" : ""}`}
+          className={`min-w-0 space-y-3 ${selectedContactForWorkspace ? "hidden xl:block" : ""}`}
         >
           {contacts.length === 0 ? (
-            <p className={TEAM_EMPTY_STATE}>No contacts yet.</p>
+            <div className={TEAM_EMPTY_STATE}>
+              <p>
+                {search?.trim()
+                  ? "No matching contacts."
+                  : view !== "inbound"
+                    ? "No contacts in this view."
+                    : "No contacts yet."}
+              </p>
+              {search?.trim() ? (
+                <a
+                  className={`${teamButtonClass("secondary", "sm")} mt-3`}
+                  href={buildHref({ view })}
+                >
+                  Clear search
+                </a>
+              ) : null}
+            </div>
           ) : (
             <>
               <div className="flex flex-col gap-2 text-xs text-[color:var(--team-text-muted)] sm:flex-row sm:items-center sm:justify-between">
@@ -819,7 +835,7 @@ export async function ContactsSection({
                 </div>
               </div>
 
-              <div className="space-y-3 lg:hidden">
+              <div className="space-y-3 xl:hidden">
                 {contacts.map((contact) => {
                   const isSelected = selectedContactId === contact.id;
                   const assignedLabel = contact.salespersonMemberId
@@ -881,7 +897,7 @@ export async function ContactsSection({
                 })}
               </div>
 
-              <div className="hidden overflow-hidden rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-card)] shadow-[0_18px_36px_var(--team-card-shadow)] lg:block">
+              <div className="hidden overflow-hidden rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-card)] shadow-[0_18px_36px_var(--team-card-shadow)] xl:block">
                 <div className="overflow-x-auto">
                   <table className="min-w-full text-sm">
                     <thead className="bg-[color:var(--team-surface-muted)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--team-text-soft)]">
@@ -971,7 +987,7 @@ export async function ContactsSection({
           )}
         </div>
 
-        <div className="hidden rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-card)] p-4 shadow-[0_18px_36px_var(--team-card-shadow)] lg:block">
+        <div className="hidden min-w-0 rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-card)] p-4 shadow-[0_18px_36px_var(--team-card-shadow)] xl:block">
           {selectedContactForWorkspace ? (
             <ContactsDetailsPaneClient
               key={`${selectedContactForWorkspace.id}:${bookingHandoff?.instantQuoteId ?? "standard"}`}

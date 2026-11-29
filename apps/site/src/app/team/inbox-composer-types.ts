@@ -13,6 +13,8 @@ export type InboxPreparedMessage = {
     direction: "outbound";
     channel: InboxComposerChannel;
     expectedContactId: string | null;
+    expectedSegment?: string;
+    expectedAccountId?: string | null;
     subject?: string;
     audience?: "partner" | "internal";
     mediaUrls?: string[];
@@ -84,6 +86,8 @@ export function isInboxPreparedMessage(
             "direction",
             "channel",
             "expectedContactId",
+            "expectedSegment",
+            "expectedAccountId",
             "subject",
             "audience",
             "mediaUrls",
@@ -92,6 +96,14 @@ export function isInboxPreparedMessage(
         payload["direction"] === "outbound" &&
         payload["channel"] === input["channel"] &&
         payload["expectedContactId"] === input["contactId"] &&
+        (payload["expectedSegment"] === undefined ||
+          ["residential", "partners"].includes(
+            String(payload["expectedSegment"]),
+          )) &&
+        (payload["expectedAccountId"] === undefined ||
+          payload["expectedAccountId"] === null ||
+          (typeof payload["expectedAccountId"] === "string" &&
+            uuid.test(payload["expectedAccountId"]))) &&
         typeof payload["body"] === "string" &&
         (payload["subject"] === undefined ||
           typeof payload["subject"] === "string") &&

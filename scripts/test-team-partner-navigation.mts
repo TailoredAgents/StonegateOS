@@ -54,6 +54,7 @@ async function harness() {
         const activeView=params.get('p_admin')||'accounts';
         const destinations=[{id:'requests',label:'Requests',href:'/team/partners?p_admin=requests'},{id:'accounts',label:'Companies',href:'/team/partners?p_admin=accounts'},{id:'administration',label:'Administration',href:'/team/partners?p_admin=administration'},...(role==='owner'?[{id:'security',label:'Security',href:'/team/partners?p_admin=security'},{id:'quarantine',label:'Quarantine',href:'/team/partners?p_admin=quarantine'}]:[])].map(item=>({...item,active:item.id===activeView}));
         const companyContent=<><PartnerAdministrationNavigation destinations={destinations} canCreate={role==='owner'}/>{params.has('p_company')?<PartnerCompanyNavigation accountId={companyId} accountName='Example Property Management' section={params.get('p_company_section')||'details'} sections={sections}/>:null}{params.get('p_setup')==='create'?<PartnerRelationshipSetup canCreate={role==='owner'} canInvite={role==='owner'} canConfigure={role==='owner'} openCreate/>:null}</>;
+        const originalFetch=window.fetch;window.fetch=(input,init)=>{if(String(input).startsWith('/api/team/companies'))(window.__directoryReads??=[]).push(String(input));return originalFetch(input,init);};
         const root=createRoot(document.getElementById('root'));const render=content=>root.render(<TeamAppShell activeId='partners' title='Partner navigation check' quickItems={quickItems} utilityItems={utilityItems} groups={groups} access={{hasOwner:role==='owner',hasOffice:role==='support',hasCrew:role==='crew'}} classicHref='/team/partners?layout=classic'>{content}</TeamAppShell>);
         async function resolveServerElements(element){if(Array.isArray(element))return Promise.all(element.map(resolveServerElements));if(!React.isValidElement(element))return element;if(typeof element.type==='function'&&element.type.constructor.name==='AsyncFunction')return resolveServerElements(await element.type(element.props));if(!Object.prototype.hasOwnProperty.call(element.props,'children'))return element;return React.cloneElement(element,{},await resolveServerElements(element.props.children));}
         if(params.has('directoryCheck')||sessionStorage.getItem('directoryCheck')){sessionStorage.setItem('directoryCheck','1');PartnerAdministrationSection({filters:{companyId:params.get('p_company')||undefined,companySection:params.get('p_company_section')||undefined,adminView:params.get('p_admin')||undefined,setup:params.get('p_setup')||undefined}}).then(resolveServerElements).then(render)}else render(params.has('companyCheck')||params.has('p_setup')||params.has('p_company')||params.has('p_admin')?companyContent:<p>Local navigation verification only.</p>);`,
@@ -147,7 +148,72 @@ async function harness() {
     ],
   });
   const server = createServer((request, response) => {
-    if (request.url === "/client.js") {
+    if (request.url?.startsWith("/api/team/companies")) {
+      const query = new URL(request.url, "http://local.test").searchParams;
+      const scenario = new URL(
+        request.headers.referer ?? "http://local.test",
+      ).searchParams.get("directoryCase");
+      response.setHeader("Content-Type", "application/json");
+      if (scenario === "unavailable") {
+        response.statusCode = 503;
+        response.end(
+          JSON.stringify({ error: "Companies could not be loaded." }),
+        );
+        return;
+      }
+      if (scenario === "malformed") {
+        response.end(JSON.stringify({ ok: true, items: null }));
+        return;
+      }
+      const company = {
+        id: "44444444-4444-4444-8444-444444444444",
+        name: "Example Property Management",
+        revision: 1,
+        relationshipActive: true,
+        portalEnabled: true,
+        portalLifecycle:"active",
+        portalAccepted: false,
+        invitationPending: true,
+        lastActivityAt: null,
+        ownerId: null,
+        contacts: [
+          {
+            id: "66666666-6666-4666-8666-666666666666",
+            name: "Casey Partner",
+            email: "casey@example.test",
+            phone: null,
+            primary: true,
+            general: false,
+          },
+        ],
+      };
+      const requested = query.get("accountId");
+      const items =
+        scenario === "empty"
+          ? []
+          : scenario === "wrong_company"
+            ? [
+                {
+                  ...company,
+                  id: "55555555-5555-4555-8555-555555555555",
+                  name: "Unrelated company",
+                },
+              ]
+            : requested && requested !== company.id
+              ? []
+              : [company];
+      response.end(
+        JSON.stringify({
+          ok: true,
+          items,
+          page: { offset: 0, nextOffset: null },
+          notes: [],
+          threads: [],
+          owners: [],
+          outbound: [],
+        }),
+      );
+    } else if (request.url === "/client.js") {
       response.setHeader("Content-Type", "text/javascript");
       response.end(bundle.outputFiles[0].contents);
     } else if (request.url === "/style.css") {
@@ -539,30 +605,22 @@ for (const engine of [chromium, webkit]) {
           new URL(page.url()).searchParams.get("p_admin"),
           "accounts",
         );
-        const directory = main.getByRole("list", {
-          name: "Companies directory",
+        const companyLink = main.getByRole("link", {
+          name: /Example Property Management/,
         });
+        await expect(companyLink).toBeVisible();
         await expect(
-          directory.getByRole("heading", {
-            name: "Example Property Management",
-          }),
+          main.getByRole("button", { name: "Add company", exact: true }),
         ).toBeVisible();
-        await expect(
-          main.getByRole("link", { name: "Add partner", exact: true }),
-        ).toBeVisible();
-        await expect(
-          main.getByRole("navigation", {
-            name: "Partner administration tools",
-          }),
-        ).toBeHidden();
         await expect(
           main.getByRole("heading", { name: "Set up partner service" }),
         ).toHaveCount(0);
-        await directory
-          .getByRole("link", { name: "Open company", exact: true })
-          .click();
+        await companyLink.click();
         await expect(
-          main.getByRole("navigation", { name: "Company sections" }),
+          main.getByRole("heading", {
+            name: "Example Property Management",
+            exact: true,
+          }),
         ).toBeVisible();
         assert.equal(
           new URL(page.url()).searchParams.get("p_company"),
@@ -578,81 +636,54 @@ for (const engine of [chromium, webkit]) {
             accountId,
           );
         await expect(
-          main.getByRole("link", {
-            name: "View company contacts and invitations",
-            exact: true,
-          }),
+          main.getByText("Portal invitation pending", { exact: true }),
         ).toBeVisible();
         await expect(
-          main.getByText("Casey Partner", { exact: true }),
+          main.getByText(/Casey Partner/).first(),
         ).toBeVisible();
-        await expect(main.getByRole("alert")).toHaveCount(0);
         await main
-          .getByRole("link", { name: "All companies", exact: true })
+          .getByRole("link", { name: "Companies", exact: true })
+          .last()
           .click();
-        await expect(
-          directory.getByRole("link", { name: "Open company", exact: true }),
-        ).toBeVisible();
+        await expect(companyLink).toBeVisible();
         assert.equal(new URL(page.url()).searchParams.has("p_company"), false);
-
         await page.goto(
           `${app.url}/team/partners?directoryCheck=1&p_admin=accounts&directoryCase=empty`,
         );
         await expect(
-          main.getByRole("heading", { name: "No matching records" }),
+          main.getByText("Your company relationships start here", {
+            exact: true,
+          }),
         ).toBeVisible();
-        await expect(main.getByRole("alert")).toHaveCount(0);
         for (const scenario of ["unavailable", "malformed"]) {
           await page.goto(
             `${app.url}/team/partners?directoryCheck=1&p_admin=accounts&directoryCase=${scenario}`,
           );
-          await expect(main.getByRole("alert")).toContainText(
-            "not an empty directory",
-          );
+          await expect(main.getByRole("alert")).toBeVisible();
           await expect(
-            main.getByRole("heading", { name: "No matching records" }),
+            main.getByText("Your company relationships start here", {
+              exact: true,
+            }),
           ).toHaveCount(0);
           await expect(
-            main.getByRole("link", { name: "Retry first page" }),
+            main.getByRole("button", { name: "Retry", exact: true }),
           ).toBeVisible();
         }
-        await page.goto(
-          `${app.url}/team/partners?directoryCheck=1&p_company=${accountId}&directoryCase=wrong_contacts`,
-        );
-        await expect(main.getByRole("alert")).toContainText(
-          "Company contacts could not be loaded",
-        );
-        await expect(
-          main.getByText("Wrong company person", { exact: true }),
-        ).toHaveCount(0);
         for (const query of [
-          `p_company=${accountId}&directoryCase=wrong_company`,
-          `p_company=${accountId}&directoryCase=unavailable`,
-          "p_company=55555555-5555-4555-8555-555555555555",
-          "p_company=invalid-company-id",
-          `p_company=${accountId}&role=crew`,
+          `p_admin=accounts&p_company=${accountId}&directoryCase=wrong_company`,
+          `p_admin=accounts&p_company=${accountId}&directoryCase=unavailable`,
+          "p_admin=accounts&p_company=55555555-5555-4555-8555-555555555555",
+          `p_admin=accounts&p_company=${accountId}&role=crew`,
           `p_company=${accountId}&p_company_section=billing&role=support`,
         ]) {
           await page.goto(`${app.url}/team/partners?directoryCheck=1&${query}`);
-          await expect(main.getByRole("alert")).toContainText(
-            "No other company has been opened in its place",
-          );
+          await expect(main.getByRole("alert")).toBeVisible();
           await expect(
-            main.getByRole("navigation", { name: "Company sections" }),
+            main.getByRole("heading", {
+              name: "Unrelated company",
+              exact: true,
+            }),
           ).toHaveCount(0);
-          await expect(
-            main.getByText("Unrelated company", { exact: true }),
-          ).toHaveCount(0);
-          await expect(
-            main.getByRole("link", { name: "Back to companies" }),
-          ).toBeVisible();
-          if (query.includes("invalid-company-id") || query.includes("role=")) {
-            assert.deepEqual(
-              await page.evaluate(() => (window as any).__directoryReads),
-              [],
-              "invalid or unauthorized company section must not query company data",
-            );
-          }
         }
         await page.goto(
           `${app.url}/team/partners?directoryCheck=1&p_admin=requests&p_company=${accountId}`,

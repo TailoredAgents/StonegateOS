@@ -262,6 +262,7 @@ async function queueJoinDecisionNotifications(input: {
       }, preference.timezone)
     : null;
   const messageId = await queueSystemOutboundMessage({
+    context:{inboxSegment:"partners",partnerAccountId:input.decisionAccountId},
     db: input.tx,
     contactId: input.userContactId,
     channel: "email",

@@ -1,0 +1,218 @@
+{
+  "date": "2026-11-12",
+  "scope": "StonegateOS only; no production changes",
+  "services": [
+    {
+      "id": "srv-d6fqpmvgi27c73cgd4jg",
+      "name": "stonegate-discord-agent",
+      "type": "background_worker",
+      "plan": "starter",
+      "instances": 1,
+      "suspended": "not_suspended",
+      "disk": null
+    },
+    {
+      "id": "srv-d43sdh0dl3ps73a8l70g",
+      "name": "stonegate-outbox-worker",
+      "type": "background_worker",
+      "plan": "standard",
+      "instances": 1,
+      "suspended": "not_suspended",
+      "disk": null
+    },
+    {
+      "id": "srv-d43o7k0dl3ps73a4rhu0",
+      "name": "stonegate-api",
+      "type": "web_service",
+      "plan": "standard",
+      "instances": 1,
+      "suspended": "not_suspended",
+      "disk": null
+    },
+    {
+      "id": "srv-d43o7c0dl3ps73a4rb2g",
+      "name": "stonegate-site",
+      "type": "web_service",
+      "plan": "standard",
+      "instances": 1,
+      "suspended": "not_suspended",
+      "disk": null
+    }
+  ],
+  "metricsWindow": {
+    "start": "2026-11-05T00:00:00Z",
+    "lastSample": "2026-11-12T19:00:00Z",
+    "resolutionSeconds": 3600
+  },
+  "metrics": [
+    {
+      "name": "site",
+      "id": "srv-d43o7c0dl3ps73a4rb2g",
+      "metrics": {
+        "cpu_usage": {
+          "unit": "cpu",
+          "points": 188,
+          "mean": 0.002981004934042554,
+          "max": 0.007994852,
+          "total": 0.5604289276000002
+        },
+        "memory_usage": {
+          "unit": "bytes",
+          "points": 188,
+          "mean": 693027861.3829787,
+          "max": 707637250,
+          "total": 130289237940
+        },
+        "http_request_count": {
+          "unit": "unitless",
+          "points": 1152,
+          "mean": 18.32986111111111,
+          "max": 506,
+          "total": 21116
+        },
+        "bandwidth_usage": {
+          "unit": "mb",
+          "points": 188,
+          "mean": 1.6940042611702129,
+          "max": 39.00176,
+          "total": 318.4728011
+        }
+      }
+    },
+    {
+      "name": "outbox",
+      "id": "srv-d43sdh0dl3ps73a8l70g",
+      "metrics": {
+        "cpu_usage": {
+          "unit": "cpu",
+          "points": 188,
+          "mean": 0.003295401872872343,
+          "max": 0.003837145,
+          "total": 0.6195355521000004
+        },
+        "memory_usage": {
+          "unit": "bytes",
+          "points": 188,
+          "mean": 392958083.0319149,
+          "max": 428158980,
+          "total": 73876119610
+        }
+      }
+    },
+    {
+      "name": "api",
+      "id": "srv-d43o7k0dl3ps73a4rhu0",
+      "metrics": {
+        "cpu_usage": {
+          "unit": "cpu",
+          "points": 188,
+          "mean": 0.0054508554696808525,
+          "max": 0.013225775,
+          "total": 1.0247608283000003
+        },
+        "memory_usage": {
+          "unit": "bytes",
+          "points": 188,
+          "mean": 949593676.3297873,
+          "max": 1017483260,
+          "total": 178523611150
+        },
+        "http_request_count": {
+          "unit": "unitless",
+          "points": 393,
+          "mean": 86.49618320610686,
+          "max": 1386,
+          "total": 33993
+        },
+        "bandwidth_usage": {
+          "unit": "mb",
+          "points": 188,
+          "mean": 1.2785513065425531,
+          "max": 48.488003,
+          "total": 240.36764563
+        }
+      }
+    },
+    {
+      "name": "discord",
+      "id": "srv-d6fqpmvgi27c73cgd4jg",
+      "metrics": {
+        "cpu_usage": {
+          "unit": "cpu",
+          "points": 188,
+          "mean": 0.0021313888090425536,
+          "max": 0.0022332163,
+          "total": 0.4007010961000001
+        },
+        "memory_usage": {
+          "unit": "bytes",
+          "points": 188,
+          "mean": 296229865.90425533,
+          "max": 304152580,
+          "total": 55691214790
+        }
+      }
+    },
+    {
+      "name": "database",
+      "id": "dpg-d43o7c0dl3ps73a4rb4g-a",
+      "metrics": {
+        "cpu_usage": {
+          "unit": "cpu",
+          "points": 188,
+          "mean": 0.012474017329787226,
+          "max": 0.018565549,
+          "total": 2.3451152579999985
+        },
+        "memory_usage": {
+          "unit": "bytes",
+          "points": 188,
+          "mean": 329984262.34042555,
+          "max": 397860860,
+          "total": 62037041320
+        },
+        "active_connections": {
+          "unit": "unitless",
+          "points": 188,
+          "mean": 2.377659574468085,
+          "max": 9,
+          "total": 447
+        }
+      }
+    }
+  ],
+  "costModel": {
+    "baseline": 105.2,
+    "conservative": {
+      "memory": 42.480000000000004,
+      "disk": 1.42128,
+      "cpu": 0.2784107010611492,
+      "workersBase": 5,
+      "totalBeforeDO": 49.179690701061155,
+      "DOIfAlwaysAwake": 12.5,
+      "totalWithDO": 61.679690701061155
+    },
+    "optimized": {
+      "memory": 22.770000000000003,
+      "disk": 1.05336,
+      "cpu": 0.12172908172787249,
+      "workersBase": 5,
+      "totalBeforeDO": 28.945089081727875,
+      "DOIfAlwaysAwake": 12.5,
+      "totalWithDO": 41.44508908172787
+    }
+  },
+  "limitations": [
+    "Live database query blocked by network allowlist; no restore tested.",
+    "No invoice reconciliation; Cloudflare subscription API returned 403.",
+    "Render hourly CPU/memory is not a Cloudflare benchmark.",
+    "R2 count is aggregate analytics, not a verified object manifest."
+  ],
+  "r2Snapshot": {
+    "window": "2026-11-11 UTC",
+    "bucket": "stonegate-appointment-media",
+    "maximumObjects": 206,
+    "maximumPayloadBytes": 243986041,
+    "stagingExpiryDays": 2
+  }
+}

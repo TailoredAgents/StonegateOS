@@ -1,0 +1,49 @@
+{
+  "frozenBeforeImplementation": true,
+  "pointsPerCheck": 5,
+  "checks": {
+    "functionality": [
+      "F1 Contact list, selection and search work",
+      "F2 Inbox channels, drafts, attachments and retry states work",
+      "F3 Contact dialog opens, validates and closes",
+      "F4 Access panels, fragments and save destinations work",
+      "F5 Policy search, categories, direct links and unsaved values work",
+      "F6 Quotes, partners and calling journeys retain behavior"
+    ],
+    "responsive": [
+      "R1 All 29 views fit 320/375/390/768/1024/1440 widths",
+      "R2 Short-window email controls remain usable with history visible",
+      "R3 Sidebar and bottom navigation remain reachable without overlap",
+      "R4 200% and 400% zoom keep main tasks usable",
+      "R5 Chromium and WebKit cover the repaired layouts"
+    ],
+    "accessibility": [
+      "A1 Dialog focus containment, Escape and restoration",
+      "A2 Named form controls and keyboard-operable navigation",
+      "A3 Contrast and serious/critical Axe checks in both themes",
+      "A4 Owner/office/crew/read-only visible controls respect access"
+    ],
+    "clarity": [
+      "C1 Original ten findings closed with evidence",
+      "C2 Admin panels are focused and preserve unsaved input",
+      "C3 Plain quote copy, truthful empty states and spaced counters"
+    ],
+    "regression": [
+      "G1 Relevant existing browser suites and component tests pass",
+      "G2 Site typecheck, touched-file lint and reviewed screenshots pass"
+    ]
+  },
+  "gradeThresholds": {
+    "A": 90,
+    "B": 80,
+    "C": 70,
+    "D": 60
+  },
+  "aRequirements": [
+    "all original findings closed",
+    "all planned coverage complete",
+    "no unresolved high-priority defect",
+    "no serious/critical automated accessibility violations"
+  ],
+  "unverifiedCountsAsPassed": false
+}

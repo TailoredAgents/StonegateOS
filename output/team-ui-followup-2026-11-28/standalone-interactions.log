@@ -1,0 +1,36 @@
+
+> @myst-os/monorepo@0.1.0 test:team-ui-interactions /Users/jeffreyhacker/StonegateOS
+> tsx scripts/test-team-ui-interactions.mts
+
+PASS chromium Edit-contact
+PASS chromium Edit-name
+PASS chromium new-contact-validation
+PASS chromium contact-server-contract
+PASS chromium access-sidebar-and-undo
+PASS chromium access-history
+PASS chromium policy-history
+PASS chromium policy-search-and-undo
+PASS chromium nav-labels
+PASS chromium contact-errors-pending-and-success
+PASS chromium edit-save-errors-and-success
+PASS chromium failed-access-save-retains-input
+PASS chromium failed-policy-save-retains-input
+PASS chromium multiple-access-forms
+PASS chromium role-template-dirty-state
+PASS chromium forward-and-reload-warning
+PASS webkit Edit-contact
+PASS webkit Edit-name
+PASS webkit new-contact-validation
+PASS webkit contact-server-contract
+PASS webkit access-sidebar-and-undo
+PASS webkit access-history
+PASS webkit policy-history
+PASS webkit policy-search-and-undo
+PASS webkit nav-labels
+PASS webkit contact-errors-pending-and-success
+PASS webkit edit-save-errors-and-success
+PASS webkit failed-access-save-retains-input
+PASS webkit failed-policy-save-retains-input
+PASS webkit multiple-access-forms
+PASS webkit role-template-dirty-state
+PASS webkit forward-and-reload-warning

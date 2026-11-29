@@ -1,0 +1,294 @@
+{
+  "date": "2026-11-28",
+  "scope": "Local /team UI repair and simulated follow-up audit",
+  "grade": {
+    "score": 95,
+    "outOf": 100,
+    "letter": "A\u2212",
+    "basis": "19 of 20 frozen five-point checks pass; G2 withheld because touched-file lint is not clean."
+  },
+  "originalFindings": [
+    {
+      "problem": "Contacts ran off laptop-sized windows",
+      "resolution": "Single list/detail view below 1280px; flexible columns above it. All six widths fit.",
+      "status": "closed"
+    },
+    {
+      "problem": "Email Send disappeared in short windows",
+      "resolution": "Send has reserved space; extra composer content scrolls. Conversation history stays visible.",
+      "status": "closed"
+    },
+    {
+      "problem": "Add contact popup failed keyboard use",
+      "resolution": "Uses the shared native dialog. Focus, Escape and return focus pass in Chromium and WebKit.",
+      "status": "closed"
+    },
+    {
+      "problem": "Sidebar controls were far below the screen",
+      "resolution": "Sidebar stays viewport-height; its navigation scrolls independently.",
+      "status": "closed"
+    },
+    {
+      "problem": "Calendar amounts and labels were hard to read",
+      "resolution": "Selected amounts and address labels use readable theme colors. Final contrast checks pass.",
+      "status": "closed"
+    },
+    {
+      "problem": "Access and Policy were excessively long",
+      "resolution": "Access uses four panels. Policy defaults to Business with expandable editors. Typical initial heights dropped from about 8,300/11,100px to about 1,100/1,000px.",
+      "status": "closed"
+    },
+    {
+      "problem": "An empty search said the whole directory was empty",
+      "resolution": "Shows \u201cNo matching contacts\u201d and a Clear search link; a truly empty directory keeps \u201cNo contacts yet\u201d.",
+      "status": "closed"
+    },
+    {
+      "problem": "Quote creation repeated headings and technical wording",
+      "resolution": "Reduced repeated headers and replaced technical copy while preserving draft-save meanings.",
+      "status": "closed"
+    },
+    {
+      "problem": "Inbox counts ran into their labels",
+      "resolution": "Queue counts are spaced badges.",
+      "status": "closed"
+    },
+    {
+      "problem": "Attachment control lacked an accessible name",
+      "resolution": "File input is named \u201cAttach photos or videos\u201d.",
+      "status": "closed"
+    }
+  ],
+  "additionalFindings": [
+    {
+      "problem": "Agent Send could fall off a narrow screen",
+      "resolution": "Composer wraps its controls and has an explicit input label.",
+      "status": "closed"
+    },
+    {
+      "problem": "Calls errors were faint and left a misleading Loading state",
+      "resolution": "Error color follows the theme; failed initial loads offer Retry loading calls. Recovery checked in both themes.",
+      "status": "closed"
+    },
+    {
+      "problem": "Safari/WebKit contact dates caused a hydration mismatch",
+      "resolution": "Date and time are formatted separately so punctuation is stable across server and browser.",
+      "status": "closed"
+    },
+    {
+      "problem": "Crew/read-only users saw actions they could not perform",
+      "resolution": "Inbox quote, booking, contact editing, address and reschedule controls now follow existing permissions.",
+      "status": "closed"
+    },
+    {
+      "problem": "Very long contact emails and addresses widened the page",
+      "resolution": "Details wrap long values within the panel; 320/1024/1440px cases pass.",
+      "status": "closed"
+    },
+    {
+      "problem": "Very high zoom clipped the Inbox",
+      "resolution": "At very short viewport heights, the document scrolls and fixed navigation releases its position.",
+      "status": "closed"
+    },
+    {
+      "problem": "WebKit squeezed Automation slightly past a 320px window",
+      "resolution": "Form controls and the grid can shrink to the available width.",
+      "status": "closed"
+    }
+  ],
+  "checks": [
+    {
+      "id": "F1",
+      "category": "functionality",
+      "check": "Contact list, selection and search work",
+      "points": 5,
+      "possible": 5,
+      "evidence": "All Contacts sizes pass; selection, search, empty search and long contact records checked."
+    },
+    {
+      "id": "F2",
+      "category": "functionality",
+      "check": "Inbox channels, drafts, attachments and retry states work",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Real Inbox browser suite passes: separate drafts, attachments, channels, history, failures, retry and AI draft handoff."
+    },
+    {
+      "id": "F3",
+      "category": "functionality",
+      "check": "Contact dialog opens, validates and closes",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Real Add contact form validation, keyboard focus, Escape and focus restoration checked in both browsers."
+    },
+    {
+      "id": "F4",
+      "category": "functionality",
+      "check": "Access panels, fragments and save destinations work",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Members/Roles/Routing/Sessions panels checked, arrow-key navigation tested, routing form payload and redirect fragment verified against a synthetic response."
+    },
+    {
+      "id": "F5",
+      "category": "functionality",
+      "check": "Policy search, categories, direct links and unsaved values work",
+      "points": 5,
+      "possible": 5,
+      "evidence": "All 14 policy editors inspected; category switching, search, direct fragments, preserved edits and revert verified."
+    },
+    {
+      "id": "F6",
+      "category": "functionality",
+      "check": "Quotes, partners and calling journeys retain behavior",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Commercial and Calls browser suites pass; quote composer experience tests pass. All quote workspace routes inspected."
+    },
+    {
+      "id": "R1",
+      "category": "responsive",
+      "check": "All 29 views fit 320/375/390/768/1024/1440 widths",
+      "points": 5,
+      "possible": 5,
+      "evidence": "29 views \u00d7 6 widths \u00d7 2 browsers \u00d7 2 themes = 696 layout samples; none has horizontal page overflow."
+    },
+    {
+      "id": "R2",
+      "category": "responsive",
+      "check": "Short-window email controls remain usable with history visible",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Email checked at 320\u00d7568, 390\u00d7664, 1024\u00d7600 and 1440\u00d7650 in both browsers. At least 48px of history remains; Send stays above navigation."
+    },
+    {
+      "id": "R3",
+      "category": "responsive",
+      "check": "Sidebar and bottom navigation remain reachable without overlap",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Desktop sidebar stays within viewport; navigation scrolls separately; bottom controls remain reachable."
+    },
+    {
+      "id": "R4",
+      "category": "responsive",
+      "check": "200% and 400% zoom keep main tasks usable",
+      "points": 5,
+      "possible": 5,
+      "evidence": "200% and 400% reflow simulated with 720\u00d7450 and 360\u00d7225 CSS viewports in both engines. Five primary journeys checked. Inbox scrolls vertically at very short heights."
+    },
+    {
+      "id": "R5",
+      "category": "responsive",
+      "check": "Chromium and WebKit cover the repaired layouts",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Chromium and WebKit inspected across repaired screens, both themes and all six widths."
+    },
+    {
+      "id": "A1",
+      "category": "accessibility",
+      "check": "Dialog focus containment, Escape and restoration",
+      "points": 5,
+      "possible": 5,
+      "evidence": "24 component scenarios cover contact dialog focus, keyboard cycling, Escape and return focus; compact conversation drawer also tested."
+    },
+    {
+      "id": "A2",
+      "category": "accessibility",
+      "check": "Named form controls and keyboard-operable navigation",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Access tabs support arrow keys/Home/End. Attachment input has a name; contact and expanded admin controls pass automated accessibility checks."
+    },
+    {
+      "id": "A3",
+      "category": "accessibility",
+      "check": "Contrast and serious/critical Axe checks in both themes",
+      "points": 5,
+      "possible": 5,
+      "evidence": "No automated WCAG violations in the final scanned states: 232 broad scans, 52 expanded/admin checks, 11 special states and 8 short-email scans."
+    },
+    {
+      "id": "A4",
+      "category": "accessibility",
+      "check": "Owner/office/crew/read-only visible controls respect access",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Owner, office, crew and read-only roles checked on Inbox, Contacts, Quotes, Policy and Access. Five expired-session routes also checked."
+    },
+    {
+      "id": "C1",
+      "category": "clarity",
+      "check": "Original ten findings closed with evidence",
+      "points": 5,
+      "possible": 5,
+      "evidence": "All ten original findings verified closed."
+    },
+    {
+      "id": "C2",
+      "category": "clarity",
+      "check": "Admin panels are focused and preserve unsaved input",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Access opens on Members; Policy opens on Business summaries. Switching panels preserves unfinished input."
+    },
+    {
+      "id": "C3",
+      "category": "clarity",
+      "check": "Plain quote copy, truthful empty states and spaced counters",
+      "points": 5,
+      "possible": 5,
+      "evidence": "Quote wording simplified; browser recovery and saved drafts remain distinct; search no-results copy and counter spacing corrected."
+    },
+    {
+      "id": "G1",
+      "category": "regression",
+      "check": "Relevant existing browser suites and component tests pass",
+      "points": 5,
+      "possible": 5,
+      "evidence": "48 Inbox component tests, 40 experience tests, 24 repair browser scenarios, 8 navigation tests and three full route browser suites pass."
+    },
+    {
+      "id": "G2",
+      "category": "regression",
+      "check": "Site typecheck, touched-file lint and reviewed screenshots pass",
+      "points": 0,
+      "possible": 5,
+      "evidence": "Site TypeScript and whitespace checks pass; screenshots reviewed. Touched-file lint still reports 9 existing errors and 3 existing warnings in CallsWorkspace/OutboundSection; no newly introduced lint findings identified."
+    }
+  ],
+  "coverage": {
+    "views": 29,
+    "widths": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "browsers": [
+      "Chromium",
+      "WebKit"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "layoutSamples": 696,
+    "horizontalOverflowSamples": 0,
+    "runtimeErrorsInFinalBroadScan": 0,
+    "finalAutomatedAccessibilityViolations": 0,
+    "expandedAdminCases": 52,
+    "specialStateCases": 11,
+    "roleAndSessionCases": 25
+  },
+  "limitations": [
+    "This is a local UI assessment using synthetic data and isolated loopback services. No production deployment was performed.",
+    "Live message delivery, payment processing, calling providers and production saves were not validated by this UI score.",
+    "Zoom checks simulated the reduced CSS viewport. Native browser zoom, physical devices and a manual screen-reader session were not tested.",
+    "Fixtures cover representative normal, long, empty, failed, retry and expired-session states; they do not exhaust every real-data combination.",
+    "Existing lint debt remains: 9 errors and 3 warnings in CallsWorkspace and OutboundSection. The original ten UI findings have no remaining open items."
+  ]
+}

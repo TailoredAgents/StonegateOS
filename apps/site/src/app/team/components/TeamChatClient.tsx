@@ -2359,13 +2359,17 @@ export function TeamChatClient({
               ))}
             </div>
 
-            <form onSubmit={handleSubmit} className="flex items-center gap-2">
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-wrap items-center gap-2"
+            >
               <input
                 type="text"
+                aria-label="Message to Stonegate Agent"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type or talk..."
-                className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                className="min-w-0 basis-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100 sm:flex-1 sm:basis-auto"
               />
               <Button
                 type="button"

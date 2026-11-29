@@ -8,7 +8,7 @@
   min-inline-size: 0;
   min-block-size: 100vh;
   min-block-size: 100svh;
-  background: #fff;
+  background: var(--color-sand-100, #f8f6ef);
 }
 
 .content {

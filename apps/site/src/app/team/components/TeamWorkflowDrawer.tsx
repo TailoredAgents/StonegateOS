@@ -8,6 +8,7 @@ type TeamWorkflowDrawerProps = {
   description?: string;
   children: React.ReactNode;
   onClose: () => void;
+  busy?: boolean;
 };
 
 /**
@@ -22,14 +23,19 @@ export function TeamWorkflowDrawer({
   description,
   children,
   onClose,
+  busy = false,
 }: TeamWorkflowDrawerProps): React.ReactElement {
   const dialogRef = React.useRef<HTMLDialogElement>(null);
   const headingRef = React.useRef<HTMLHeadingElement>(null);
   const onCloseRef = React.useRef(onClose);
   const titleId = React.useId();
   const descriptionId = React.useId();
+  const busyRef = React.useRef(busy);
 
-  onCloseRef.current = onClose;
+  onCloseRef.current = () => {
+    if (!busyRef.current) onClose();
+  };
+  busyRef.current = busy;
 
   React.useEffect(() => {
     const dialog = dialogRef.current;
@@ -58,6 +64,32 @@ export function TeamWorkflowDrawer({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       aria-modal="true"
+      onKeyDown={(event) => {
+        if (event.key !== "Tab") return;
+        const controls = Array.from(
+          event.currentTarget.querySelectorAll<HTMLElement>(
+            'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]',
+          ),
+        ).filter(
+          (element) =>
+            element.getClientRects().length > 0 &&
+            !element.closest("[hidden], [inert], fieldset:disabled"),
+        );
+        event.preventDefault();
+        if (!controls.length) {
+          headingRef.current?.focus();
+          return;
+        }
+        const index = controls.indexOf(document.activeElement as HTMLElement);
+        const next =
+          index < 0
+            ? event.shiftKey
+              ? controls.length - 1
+              : 0
+            : (index + (event.shiftKey ? -1 : 1) + controls.length) %
+              controls.length;
+        controls[next]?.focus();
+      }}
       className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-3 backdrop:bg-slate-950/40 backdrop:backdrop-blur-sm"
       onCancel={(event) => {
         event.preventDefault();
@@ -92,6 +124,7 @@ export function TeamWorkflowDrawer({
             className={teamButtonClass("secondary", "sm")}
             onClick={() => onCloseRef.current()}
             aria-label={`Close ${title}`}
+            disabled={busy}
           >
             Close
           </button>

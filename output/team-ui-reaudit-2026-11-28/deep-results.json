@@ -1,0 +1,222 @@
+[
+  {
+    "label": "bottom-nav-320",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "labels": [
+      {
+        "text": "Calendar",
+        "client": 42,
+        "scroll": 68,
+        "font": "16px"
+      },
+      {
+        "text": "Inbox",
+        "client": 42,
+        "scroll": 42,
+        "font": "16px"
+      },
+      {
+        "text": "Contacts",
+        "client": 42,
+        "scroll": 69,
+        "font": "16px"
+      },
+      {
+        "text": "Quotes",
+        "client": 42,
+        "scroll": 55,
+        "font": "16px"
+      },
+      {
+        "text": "Expenses",
+        "client": 42,
+        "scroll": 73,
+        "font": "16px"
+      }
+    ]
+  },
+  {
+    "label": "bottom-nav-375",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "labels": [
+      {
+        "text": "Calendar",
+        "client": 53,
+        "scroll": 68,
+        "font": "16px"
+      },
+      {
+        "text": "Inbox",
+        "client": 42,
+        "scroll": 42,
+        "font": "16px"
+      },
+      {
+        "text": "Contacts",
+        "client": 53,
+        "scroll": 69,
+        "font": "16px"
+      },
+      {
+        "text": "Quotes",
+        "client": 53,
+        "scroll": 55,
+        "font": "16px"
+      },
+      {
+        "text": "Expenses",
+        "client": 53,
+        "scroll": 73,
+        "font": "16px"
+      }
+    ]
+  },
+  {
+    "label": "bottom-nav-390",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "labels": [
+      {
+        "text": "Calendar",
+        "client": 56,
+        "scroll": 68,
+        "font": "16px"
+      },
+      {
+        "text": "Inbox",
+        "client": 42,
+        "scroll": 42,
+        "font": "16px"
+      },
+      {
+        "text": "Contacts",
+        "client": 56,
+        "scroll": 69,
+        "font": "16px"
+      },
+      {
+        "text": "Quotes",
+        "client": 55,
+        "scroll": 55,
+        "font": "16px"
+      },
+      {
+        "text": "Expenses",
+        "client": 56,
+        "scroll": 73,
+        "font": "16px"
+      }
+    ]
+  },
+  {
+    "label": "bottom-nav-768",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "labels": [
+      {
+        "text": "Calendar",
+        "client": 68,
+        "scroll": 68,
+        "font": "16px"
+      },
+      {
+        "text": "Inbox",
+        "client": 42,
+        "scroll": 42,
+        "font": "16px"
+      },
+      {
+        "text": "Contacts",
+        "client": 69,
+        "scroll": 69,
+        "font": "16px"
+      },
+      {
+        "text": "Quotes",
+        "client": 55,
+        "scroll": 55,
+        "font": "16px"
+      },
+      {
+        "text": "Expenses",
+        "client": 73,
+        "scroll": 73,
+        "font": "16px"
+      }
+    ]
+  },
+  {
+    "label": "contact-before-invalid-save",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "valid": true
+  },
+  {
+    "label": "contact-invalid-save-result",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\n…\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nIf you add an address, include street, city, state, and postal code\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nNAME\tPHONE\tEMAIL\tSTAGE\tASSIGNED\tLAST ACTIVITY\nCasey Customer\t+12025550123\tcasey@example.invalid\tNEW\tUnassigned\tNov 28, 9:00 AM\nDETAILS\n\nSelect a contact on the left to see details, notes, and reminders.",
+    "dialogs": 0
+  },
+  {
+    "label": "contact-invalid-save-reopen",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "firstName": "",
+    "lastName": ""
+  },
+  {
+    "label": "access-unsaved-before",
+    "url": "http://127.0.0.1:54534/team/admin/access",
+    "tab": "Members\n(unsaved)"
+  },
+  {
+    "label": "access-unsaved-return",
+    "url": "http://127.0.0.1:54534/team/admin/access",
+    "before": "Fixture Office",
+    "after": "Fixture Office",
+    "warnings": []
+  },
+  {
+    "label": "access-reverted-still-dirty",
+    "url": "http://127.0.0.1:54534/team/admin/access",
+    "value": "Fixture Office",
+    "tab": "Members\n(unsaved)"
+  },
+  {
+    "label": "policy-search-business",
+    "url": "http://127.0.0.1:54534/team/admin/policy",
+    "noMatch": true,
+    "visibleCards": 0
+  },
+  {
+    "label": "policy-search-all",
+    "url": "http://127.0.0.1:54534/team/admin/policy",
+    "visibleCards": 1,
+    "found": true
+  },
+  {
+    "label": "policy-unsaved-before",
+    "url": "http://127.0.0.1:54534/team/admin/policy#company_profile"
+  },
+  {
+    "label": "policy-unsaved",
+    "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('#company_profile input[name=\"businessName\"]')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 5000ms\n  - waiting for locator('#company_profile input[name=\"businessName\"]')\n"
+  },
+  {
+    "label": "email-typed-short",
+    "url": "http://127.0.0.1:54534/team/inbox?threadId=00000000-0000-4000-8000-000000000101",
+    "geometry": {
+      "textarea": {
+        "top": 356,
+        "bottom": 420,
+        "height": 64,
+        "scrollTop": 64,
+        "scrollHeight": 136
+      },
+      "scroller": {
+        "top": 321,
+        "bottom": 419,
+        "height": 98,
+        "scrollTop": 17,
+        "scrollHeight": 116
+      },
+      "visibleHeight": 63
+    }
+  }
+]

@@ -257,7 +257,7 @@ export async function AutomationSection(): Promise<React.ReactElement> {
   const readinessTotal = Object.values(facebookReadiness).length;
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-6 [&_input:not([type=checkbox])]:min-w-0 [&_input:not([type=checkbox])]:w-full [&_label]:min-w-0 [&_select]:min-w-0 [&_select]:max-w-full">
       <header className="rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-xl shadow-slate-200/60 backdrop-blur">
         <h2
           id="automation-heading"
@@ -294,7 +294,7 @@ export async function AutomationSection(): Promise<React.ReactElement> {
         </div>
       </header>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-xl shadow-slate-200/50 backdrop-blur">
           <h3 className="text-base font-semibold text-slate-900">
             Sales Autopilot

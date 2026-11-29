@@ -1,0 +1,53 @@
+/* Customer-facing palette only. Staff and partner application themes are independent. */
+.customer-theme {
+  color-scheme: light;
+  --color-primary-50: #eef4f1;
+  --color-primary-100: #e0ece6;
+  --color-primary-200: #c5d9d0;
+  --color-primary-300: #a0beb1;
+  --color-primary-400: #749b8d;
+  --color-primary-500: #4c7b6e;
+  --color-primary-600: #285c50;
+  --color-primary-700: #184b42;
+  --color-primary-800: #143c3a;
+  --color-primary-900: #102e2c;
+  --color-accent-200: #eee2c4;
+  --color-accent-500: #98701f;
+  --color-accent-600: #85611c;
+  --color-accent-700: #76551a;
+  --color-accent-800: #624516;
+  --color-sand-100: #f8f6ef;
+  --color-sand-300: #eee7d7;
+  --color-neutral-50: #fbfaf6;
+  --color-neutral-100: #f3f0e7;
+  --color-neutral-200: #e4e3d9;
+  --color-neutral-300: #d2d6ca;
+  --color-neutral-400: #919c91;
+  --color-neutral-500: #616e66;
+  --color-neutral-600: #4f5e56;
+  --color-neutral-700: #384c43;
+  --color-neutral-800: #243e35;
+  --color-neutral-900: #172e28;
+  --gradient-hero: linear-gradient(135deg, #143c3a, #285c50);
+  background: var(--color-sand-100);
+  color: var(--color-neutral-900);
+}
+
+.customer-theme > header,
+.customer-theme > footer {
+  background-color: #fbfaf6;
+}
+
+.customer-theme .partner-public-shell {
+  background-color: var(--color-sand-100);
+}
+
+.customer-theme .partner-public-shell :is(.text-slate-950, .text-slate-900) {
+  color: var(--color-primary-900);
+}
+
+/* Keep the existing quote form's feedback colors distinct from the brand palette. */
+.customer-theme ::selection {
+  background: var(--color-primary-700);
+  color: #fff;
+}

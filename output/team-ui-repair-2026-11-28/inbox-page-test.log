@@ -1,0 +1,8 @@
+Disposable Next server ready; loading real /team/inbox page.
+Direct thread identity and lazy optional reads verified.
+Customer/channel navigation and Back/Forward preserve separate text and attached files.
+Collapsed filters preserve inputs and reset pagination correctly.
+AI channel handoff appends to the correct saved draft and preserves the source draft.
+Failed pages and verified empty pages are distinct; retry keeps drafts.
+Stalled optional customer details do not block the conversation.
+{"ok":true,"viewports":["1440x900","390x900","320x900","390x664","320x568"],"externalWrites":0,"apiRequests":133,"artifacts":"/Users/jeffreyhacker/StonegateOS/artifacts/team-inbox-page"}

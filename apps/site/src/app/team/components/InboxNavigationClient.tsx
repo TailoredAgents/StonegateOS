@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, Plus } from "lucide-react";
+import { CompanyMessageRecipients } from "./CompanyMessageRecipients";
 import { TeamWorkflowDrawer } from "./TeamWorkflowDrawer";
 import { TEAM_INPUT_COMPACT, TEAM_SELECT, teamButtonClass } from "./team-ui";
 import {
@@ -193,7 +194,11 @@ export function InboxSearchFiltersClient({
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search customers or messages"
+              placeholder={
+                input.segment === "partners"
+                  ? "Search companies or messages"
+                  : "Search customers or messages"
+              }
               className={TEAM_INPUT_COMPACT + " w-full"}
             />
           </label>
@@ -249,10 +254,10 @@ export function InboxSearchFiltersClient({
             >
               <option value="all">All conversations</option>
               <option value="needs_reply">Needs a reply</option>
-                <option value="failed">Delivery problems</option>
+              <option value="failed">Delivery problems</option>
             </select>
           </label>
-          {showSourceFilter ? (
+          {showSourceFilter && input.segment !== "partners" ? (
             <label className="block text-xs">
               Source
               <select
@@ -293,7 +298,12 @@ export function InboxSearchFiltersClient({
           </button>
         </div>
       </form>
-      {newMessage ? (
+      {newMessage && input.segment === "partners" ? (
+        <CompanyMessageRecipients
+          href={href}
+          onClose={() => setNewMessage(false)}
+        />
+      ) : newMessage ? (
         <InboxNewMessageClient
           href={href}
           onClose={() => setNewMessage(false)}

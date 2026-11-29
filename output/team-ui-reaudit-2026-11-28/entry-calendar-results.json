@@ -1,0 +1,58 @@
+[
+  {
+    "label": "signed-out-login",
+    "url": "http://127.0.0.1:54534/team/login?error=invalid_credentials",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": []
+  },
+  {
+    "label": "signed-out-login",
+    "url": "http://127.0.0.1:54534/team/login?error=invalid_credentials",
+    "width": 1024,
+    "docWidth": 1024,
+    "violations": []
+  },
+  {
+    "label": "signed-out-login",
+    "url": "http://127.0.0.1:54534/team/login?error=invalid_credentials",
+    "width": 375,
+    "docWidth": 375,
+    "violations": []
+  },
+  {
+    "label": "signed-out-login",
+    "url": "http://127.0.0.1:54534/team/login?error=invalid_credentials",
+    "width": 320,
+    "docWidth": 320,
+    "violations": []
+  },
+  {
+    "label": "calendar-open-event",
+    "url": "http://127.0.0.1:54534/team/calendar?cal=2026-11-28&view=day&calView=week&eventId=00000000-0000-4000-8000-000000000900",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": []
+  },
+  {
+    "label": "calendar-open-event",
+    "url": "http://127.0.0.1:54534/team/calendar?cal=2026-11-28&view=day&calView=week&eventId=00000000-0000-4000-8000-000000000900",
+    "width": 1024,
+    "docWidth": 1024,
+    "violations": []
+  },
+  {
+    "label": "calendar-open-event",
+    "url": "http://127.0.0.1:54534/team/calendar?cal=2026-11-28&view=day&calView=day&eventId=00000000-0000-4000-8000-000000000900",
+    "width": 375,
+    "docWidth": 375,
+    "violations": []
+  },
+  {
+    "label": "calendar-open-event",
+    "url": "http://127.0.0.1:54534/team/calendar?cal=2026-11-28&view=day&calView=day&eventId=00000000-0000-4000-8000-000000000900",
+    "width": 320,
+    "docWidth": 320,
+    "violations": []
+  }
+]

@@ -1,0 +1,257 @@
+
+> @myst-os/monorepo@0.1.0 test:team-inbox /Users/jeffreyhacker/StonegateOS
+> tsx --test apps/site/test/inbox-loader.test.ts scripts/test-inbox-composer-actions.mts scripts/test-inbox-composer.mts scripts/test-inbox-workspace-shell.mts scripts/test-inbox-automation-notice.mts
+
+TAP version 13
+# Subtest: valid detail fixtures satisfy the strict completeness contract
+ok 1 - valid detail fixtures satisfy the strict completeness contract
+  ---
+  duration_ms: 10.819166
+  ...
+# Subtest: contact/channel selection resolves the newest matching thread before fetching its strict detail
+ok 2 - contact/channel selection resolves the newest matching thread before fetching its strict detail
+  ---
+  duration_ms: 11.598958
+  ...
+# Subtest: an explicit failed thread remains selected and never falls back to another customer's timeline
+ok 3 - an explicit failed thread remains selected and never falls back to another customer's timeline
+  ---
+  duration_ms: 0.163709
+  ...
+# Subtest: HTTP 401 is an explicit conversation failure, not an empty conversation
+ok 4 - HTTP 401 is an explicit conversation failure, not an empty conversation
+  ---
+  duration_ms: 0.18075
+  ...
+# Subtest: HTTP 403 is an explicit conversation failure, not an empty conversation
+ok 5 - HTTP 403 is an explicit conversation failure, not an empty conversation
+  ---
+  duration_ms: 0.096625
+  ...
+# Subtest: HTTP 409 is an explicit conversation failure, not an empty conversation
+ok 6 - HTTP 409 is an explicit conversation failure, not an empty conversation
+  ---
+  duration_ms: 0.085
+  ...
+# Subtest: HTTP 422 is an explicit conversation failure, not an empty conversation
+ok 7 - HTTP 422 is an explicit conversation failure, not an empty conversation
+  ---
+  duration_ms: 0.085917
+  ...
+# Subtest: a verified empty conversation remains different from malformed, unreadable, or unavailable messages
+ok 8 - a verified empty conversation remains different from malformed, unreadable, or unavailable messages
+  ---
+  duration_ms: 0.750375
+  ...
+# Subtest: a missing channel conversation keeps the selected customer without borrowing messages from another channel
+ok 9 - a missing channel conversation keeps the selected customer without borrowing messages from another channel
+  ---
+  duration_ms: 0.303
+  ...
+# Subtest: resolution refuses mismatched customer, channel, or partner-job detail
+ok 10 - resolution refuses mismatched customer, channel, or partner-job detail
+  ---
+  duration_ms: 0.929208
+  ...
+# Subtest: malformed customer resolution does not trigger a guessed detail request
+ok 11 - malformed customer resolution does not trigger a guessed detail request
+  ---
+  duration_ms: 0.458166
+  ...
+# Subtest: explicit partner messages use web identity without inheriting a customer recipient
+ok 12 - explicit partner messages use web identity without inheriting a customer recipient
+  ---
+  duration_ms: 0.196083
+  ...
+# Subtest: history parameters retain exact opaque cursor values and require a matching complete history receipt
+ok 13 - history parameters retain exact opaque cursor values and require a matching complete history receipt
+  ---
+  duration_ms: 2.162208
+  ...
+# Subtest: conversation and list loads only depend on their core endpoints
+ok 14 - conversation and list loads only depend on their core endpoints
+  ---
+  duration_ms: 1.690625
+  ...
+# Subtest: outbound prospect scope stays attached to list, timeline, and detail reads
+ok 15 - outbound prospect scope stays attached to list, timeline, and detail reads
+  ---
+  duration_ms: 0.712083
+  ...
+# Subtest: outbound reads without a company-type filter do not inherit residential categories
+ok 16 - outbound reads without a company-type filter do not inherit residential categories
+  ---
+  duration_ms: 2.988584
+  ...
+# Subtest: filter normalization and paging preserve the user's selected queue and search
+ok 17 - filter normalization and paging preserve the user's selected queue and search
+  ---
+  duration_ms: 3.777417
+  ...
+# Subtest: verified empty lists remain distinct from failed or incomplete list responses
+ok 18 - verified empty lists remain distinct from failed or incomplete list responses
+  ---
+  duration_ms: 8.261708
+  ...
+# Subtest: customer grouping combines staff channels but keeps every web and anonymous thread separate
+ok 19 - customer grouping combines staff channels but keeps every web and anonymous thread separate
+  ---
+  duration_ms: 0.243042
+  ...
+# Subtest: unnamed customers use a usable phone or email label
+ok 20 - unnamed customers use a usable phone or email label
+  ---
+  duration_ms: 0.11025
+  ...
+# Subtest: one person remains separate across residential and multiple companies
+ok 21 - one person remains separate across residential and multiple companies
+  ---
+  duration_ms: 0.052542
+  ...
+# Subtest: Inbox automation context is optional, scoped and read-only when required
+    # Subtest: pending, failed and off-mode reads leave messages and draft available without filler
+    ok 1 - pending, failed and off-mode reads leave messages and draft available without filler
+      ---
+      duration_ms: 448.625166
+      ...
+    # Subtest: only actual concern states produce a short passive notice
+    ok 2 - only actual concern states produce a short passive notice
+      ---
+      duration_ms: 587.977041
+      ...
+    # Subtest: recipient switches abort reads and reject late previous-recipient or wrong-channel notices
+    ok 3 - recipient switches abort reads and reject late previous-recipient or wrong-channel notices
+      ---
+      duration_ms: 142.703083
+      ...
+    # Subtest: read-only full and compact details retain hold context without mutation controls
+    ok 4 - read-only full and compact details retain hold context without mutation controls
+      ---
+      duration_ms: 302.83725
+      ...
+    # Subtest: authorized details retain refresh and human-review controls
+    ok 5 - authorized details retain refresh and human-review controls
+      ---
+      duration_ms: 261.038792
+      ...
+    1..5
+ok 22 - Inbox automation context is optional, scoped and read-only when required
+  ---
+  duration_ms: 2027.077417
+  ...
+# Subtest: inline inbox send prepares once, verifies receipts and preserves exact uncertain replay
+ok 23 - inline inbox send prepares once, verifies receipts and preserves exact uncertain replay
+  ---
+  duration_ms: 58.118
+  ...
+# Subtest: inbox composer preserves scoped drafts and exact sends through navigation and recovery
+    # Subtest: typing, additive insertion, employee/channel/thread isolation and reload
+    ok 1 - typing, additive insertion, employee/channel/thread isolation and reload
+      ---
+      duration_ms: 775.746375
+      ...
+    # Subtest: attachments survive in-app switches and honestly require reattachment after reload
+    ok 2 - attachments survive in-app switches and honestly require reattachment after reload
+      ---
+      duration_ms: 285.177541
+      ...
+    # Subtest: expired unresolved draft replays exact prepared uploads/key after reload and preserves later edits
+    ok 3 - expired unresolved draft replays exact prepared uploads/key after reload and preserves later edits
+      ---
+      duration_ms: 175.051917
+      ...
+    # Subtest: rapid clicks dispatch once and confirmed send clears only submitted text
+    ok 4 - rapid clicks dispatch once and confirmed send clears only submitted text
+      ---
+      duration_ms: 192.961958
+      ...
+    # Subtest: slow preparation stays locked across recipient remounts
+    ok 5 - slow preparation stays locked across recipient remounts
+      ---
+      duration_ms: 292.444375
+      ...
+    # Subtest: partner audience drafts stay separate and opening does not send
+    ok 6 - partner audience drafts stay separate and opening does not send
+      ---
+      duration_ms: 125.376292
+      ...
+    # Subtest: ordinary text-only drafts still expire after seven days
+    ok 7 - ordinary text-only drafts still expire after seven days
+      ---
+      duration_ms: 63.983834
+      ...
+    # Subtest: storage failure preserves drafts in memory across navigation
+    ok 8 - storage failure preserves drafts in memory across navigation
+      ---
+      duration_ms: 200.502917
+      ...
+    # Subtest: new messages preserve historical reading position and never scroll the page
+    ok 9 - new messages preserve historical reading position and never scroll the page
+      ---
+      duration_ms: 620.8185
+      ...
+    1..9
+ok 24 - inbox composer preserves scoped drafts and exact sends through navigation and recovery
+  ---
+  duration_ms: 3170.891584
+  ...
+# Subtest: Inbox shell and customer drawers remain compact, lazy, accessible and recipient-scoped
+    # Subtest: viewport fits phones and desktops; account tools and optional navigation are collapsed
+    ok 1 - viewport fits phones and desktops; account tools and optional navigation are collapsed
+      ---
+      duration_ms: 614.870292
+      ...
+    # Subtest: details loads on demand, sections stay closed, reschedule is attached to an actual appointment
+    ok 2 - details loads on demand, sections stay closed, reschedule is attached to an actual appointment
+      ---
+      duration_ms: 319.548541
+      ...
+    # Subtest: booking choices distinguish units at the same street address
+    ok 3 - booking choices distinguish units at the same street address
+      ---
+      duration_ms: 269.856167
+      ...
+    # Subtest: optional detail failure stays local and retries without affecting the reply
+    ok 4 - optional detail failure stays local and retries without affecting the reply
+      ---
+      duration_ms: 404.593792
+      ...
+    # Subtest: quote form preserves its existing validation and inserts a scoped draft after success
+    ok 5 - quote form preserves its existing validation and inserts a scoped draft after success
+      ---
+      duration_ms: 324.372208
+      ...
+    # Subtest: name editing refreshes cached contact details without leaving the drawer
+    ok 6 - name editing refreshes cached contact details without leaving the drawer
+      ---
+      duration_ms: 448.511625
+      ...
+    # Subtest: read-only customer details have no write controls
+    ok 7 - read-only customer details have no write controls
+      ---
+      duration_ms: 207.857792
+      ...
+    # Subtest: compact actions preserve native submission and open the chosen drawer
+    ok 8 - compact actions preserve native submission and open the chosen drawer
+      ---
+      duration_ms: 283.987291
+      ...
+    # Subtest: saved expanded navigation preference wins over the new default
+    ok 9 - saved expanded navigation preference wins over the new default
+      ---
+      duration_ms: 132.760833
+      ...
+    1..9
+ok 25 - Inbox shell and customer drawers remain compact, lazy, accessible and recipient-scoped
+  ---
+  duration_ms: 5199.881666
+  ...
+1..25
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5705.80075

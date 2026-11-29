@@ -1,0 +1,13 @@
+apps/site/src/app/team/components/ContactsAddContactClient.tsx 49ms
+apps/site/src/app/team/components/ContactsSection.tsx 72ms
+apps/site/src/app/team/components/TeamAppShell.tsx 50ms
+apps/site/src/app/team/components/CalendarGrid.tsx 14ms
+apps/site/src/app/team/components/CalendarMonthGrid.tsx 14ms
+apps/site/src/app/team/components/InboxView.tsx 41ms
+apps/site/src/app/team/components/InboxComposerClient.tsx 24ms
+apps/site/src/app/team/components/InboxCustomerWorkspaceClient.tsx 46ms
+apps/site/src/app/team/components/AccessWorkspaceClient.tsx 9ms
+apps/site/src/app/team/components/AccessSection.tsx 33ms
+apps/site/src/app/team/components/PolicyCenterWorkspaceClient.tsx 9ms
+apps/site/src/app/team/components/QuotesHubSection.tsx 8ms
+apps/site/src/app/team/components/QuoteV2ComposerClient.tsx 113ms

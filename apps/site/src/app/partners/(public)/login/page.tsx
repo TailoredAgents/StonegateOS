@@ -54,6 +54,9 @@ export default async function PartnerLoginPage({
 
   return (
     <div className="partner-login-card mx-auto w-full max-w-lg">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-primary-700">
+        Stonegate Partner Portal
+      </p>
       <div>
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-slate-950">

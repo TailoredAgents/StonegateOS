@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { TeamUnsavedChangesProvider } from "./components/TeamUnsavedChanges";
 
 export const metadata: Metadata = {
   // Native same-origin mutation forms need a non-opaque Origin so the Site can
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function TeamLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <TeamUnsavedChangesProvider>{children}</TeamUnsavedChangesProvider>;
 }

@@ -1268,6 +1268,20 @@
       "when": 1796688000000,
       "tag": "0183_outbound_import_history_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "7",
+      "when": 1796774400000,
+      "tag": "0184_commercial_company_inboxes",
+      "breakpoints": true
+    },
+    {
+      "idx": 182,
+      "version": "7",
+      "when": 1796860800000,
+      "tag": "0185_outbound_call_sessions",
+      "breakpoints": true
     }
   ]
 }

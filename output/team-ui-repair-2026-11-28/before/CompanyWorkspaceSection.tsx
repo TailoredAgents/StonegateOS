@@ -1,0 +1,33 @@
+import {
+  hasTeamPermission,
+  requireCurrentTeamPrincipal,
+} from "@/lib/team-principal";
+import { CompanyWorkspace } from "./CompanyWorkspace";
+export async function CompanyWorkspaceSection({
+  mobile = false,
+}: {
+  mobile?: boolean;
+}) {
+  const principal = await requireCurrentTeamPrincipal();
+  if (!hasTeamPermission(principal, "partners.accounts.read"))
+    return <p role="alert">You do not have access to companies.</p>;
+  return (
+    <CompanyWorkspace
+      memberId={principal.memberId}
+      mobile={mobile}
+      access={{
+        calls: hasTeamPermission(principal, "outbound.read") && hasTeamPermission(principal, "outbound.write"),
+        manage: hasTeamPermission(principal, "partners.accounts.manage"),
+        contacts: hasTeamPermission(principal, "contacts.write"),
+        messages: hasTeamPermission(principal, "messages.write"),
+        invite: hasTeamPermission(principal, "partners.invitations.send"),
+        rates: hasTeamPermission(principal, "partners.rates"),
+        readRates: hasTeamPermission(principal, "partners.rates"),
+        configureBilling: hasTeamPermission(
+          principal,
+          "partners.commercial.manage",
+        ),
+      }}
+    />
+  );
+}

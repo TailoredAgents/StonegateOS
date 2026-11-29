@@ -55,6 +55,8 @@ function isAbortReason(reason: unknown): boolean {
 }
 
 export function InboxLiveUpdatesClient(props: {
+  segment?: string;
+  accountId?: string | null;
   threadId: string | null;
   contactId: string | null;
   channel: "sms" | "email" | "dm" | "web";
@@ -87,6 +89,8 @@ export function InboxLiveUpdatesClient(props: {
     setHasUpdate(false);
     setPollError(null);
   }, [
+    props.segment,
+    props.accountId,
     props.threadId,
     props.channel,
     props.initialTimelineSignature,
@@ -133,6 +137,10 @@ export function InboxLiveUpdatesClient(props: {
                 window.location.origin,
               );
               url.searchParams.set("contactId", props.contactId);
+              if (props.scope !== "outbound")
+                url.searchParams.set("segment", props.segment ?? "residential");
+              if (props.accountId)
+                url.searchParams.set("accountId", props.accountId);
               url.searchParams.set("snapshot", "1");
               if (props.scope) url.searchParams.set("scope", props.scope);
               if (props.outboundCampaign)
@@ -149,6 +157,13 @@ export function InboxLiveUpdatesClient(props: {
           "/api/team/inbox/threads",
           window.location.origin,
         );
+        if (props.scope !== "outbound")
+          threadsUrl.searchParams.set(
+            "segment",
+            props.segment ?? "residential",
+          );
+        if (props.accountId)
+          threadsUrl.searchParams.set("accountId", props.accountId);
         threadsUrl.searchParams.set("limit", "50");
         threadsUrl.searchParams.set("snapshot", "1");
         threadsUrl.searchParams.set("queue", props.queue);

@@ -14,6 +14,8 @@ export async function GET(request: NextRequest): Promise<Response> {
   const input = request.nextUrl.searchParams;
 
   const passthroughKeys = [
+    "segment",
+    "accountId",
     "q",
     "queue",
     "status",

@@ -1,0 +1,4977 @@
+[
+  {
+    "role": "owner",
+    "route": "/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "url": "http://127.0.0.1:54534/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "New message",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Call",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "QuoteCreate quote",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Book",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "DetailsCustomer details",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Draft a reply",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Attach photos or videos",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Attach",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Press and hold to speak",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Send",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nMARKETING\nOWNER\nADMINISTRATION\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture owner\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nNew message\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCu"
+  },
+  {
+    "role": "owner",
+    "route": "/team/contacts",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "text": "Add contact",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search name, email, phone, address",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerNew+12025550123casey@example.invalidAssigned: UnassignedNov 28, 9:00 AM",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture owner\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nRecovery\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nNov 28, 9:00 AM"
+  },
+  {
+    "role": "owner",
+    "route": "/team/quotes/create",
+    "url": "http://127.0.0.1:54534/team/quotes/create",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Create quote",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Manage quotes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Instant quotes",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Step 1ClientClient and project",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Step 2ItemsItems and scope",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Step 3TermsTerms and fulfillment",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Step 4ReviewReview and send",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Quick-create client",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Name, company, email, phone, or address",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "text": "Choose a property",
+        "disabled": true
+      },
+      {
+        "tag": "SELECT",
+        "text": "Choose a zoneCore Service Area · no travel chargeExtended Service Area · $25.00 travelPremium Servic",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "checkbox",
+        "disabled": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "Example: North warehouse cleanout",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "text",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "text",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Continue",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nQuotes\nSettings\nDark\nFixture owner\nfixture@example.invalid\nCreate quote\nCreate quote\nManage quotes\nInstant quotes\n\nBuild your quote below. Nothing is sent until you review and send it.\n\nSaved in this browser\n\nSaved locally until the client, property, and project are complete.\n\nStep 1\nClient and project\nStep 2\nItems and scope\nStep 3\nTerms and fulfillment\nStep 4\nReview and send\nClient and project\n\nChoose the exact client, property, and project context.\n\nProposal presentation\nResidential\nSimple client language and self-scheduling defaults\nCommercial\nCompany, attention, PO, and staff follow-up defaults\nClient and service property\n\nSearch clients, then choose a service property.\n\nQuick-create client\nSearch clients\nEnter at least two characters.\n\nSELECTED CLIENT\n\nNo client selected\n\nService property\nChoose a property\nService zone and travel\n\nThis property cannot be mapped automatically from the current postal policy. Choose the correct zone and confirm it; any configured travel charge is added visibly.\n\nService zone\nChoose a zone\nCore Service Area · no travel charge\nExtended Service Area · $25.00 travel\nPremium Service Area · $50.00 travel\nI confirmed this zone against the service-area policy\nProject name\nProject reference (optional)\nPO number (optional)\nPrevious\nContinue\n\nQUOTE SUMMARY\n\n$0.00\n\nSubtotal\n$0.00\nDeposit\n$0.00\nBalance\n$0.00\nReadiness\n2/8\n\nEstimated total—confirmed when saved."
+  },
+  {
+    "role": "owner",
+    "route": "/team/admin/policy",
+    "url": "http://127.0.0.1:54534/team/admin/policy",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "text": "Try booking, SMS, pricing, or reviews",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "All",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Business",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Service Area",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Booking",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Messaging",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Pricing",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Templates",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Reviews",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Business hoursDefine operating hours per weekday and default timezone.Open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Company profileEditable facts and sales playbook used by Inbox AI.Open",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPolicy Center\nSettings\nDark\nFixture owner\nfixture@example.invalid\nPolicy Center\n\nUpdate business rules and templates without code changes. Changes are logged automatically.\n\nFind a policy\n\nSearch by rule or choose a category. Filtering never discards unsaved input.\n\nSearch policies\n\n2 of 14 policies shown\n\nAll\nBusiness\nService Area\nBooking\nMessaging\nPricing\nTemplates\nReviews\n\nConcurrent edits are protected\n\nEach save includes the version loaded with that card. If another teammate saves first, your stale change is rejected and your input remains available for review instead of overwriting their work.\n\nBusiness hours\nDefine operating hours per weekday and default timezone.\nOpen\nCompany profile\nEditable facts and sales playbook used by Inbox AI.\nOpen"
+  },
+  {
+    "role": "owner",
+    "route": "/team/admin/access",
+    "url": "http://127.0.0.1:54534/team/admin/access",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "text": "Members",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Roles",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Routing",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sessions",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "text",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "devon@stonegatejunkremoval.com",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Copy",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Active access for Fixture Office",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "text": "No roleOwner",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "SMS phone for Fixture Office",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Update",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Manage team access",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Manage team access",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Capture appointment photos and media",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Capture appointment photos and media",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Manage appointment photos and media",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Manage appointment photos and media",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Override appointment conflicts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Override appointment conflicts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View appointments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View appointments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Update appointments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Update appointments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Export redacted audit history",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Export redacted audit history",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View audit history",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View audit history",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View automation",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View automation",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Simulate automation",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Simulate automation",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Change automation controls",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Change automation controls",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Manage bookings",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Manage bookings",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Place calls",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Place calls",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Resolve uncertain call outcomes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Resolve uncertain call outcomes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Manage commission payouts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Manage commission payouts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Mark commission payouts paid",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Mark commission payouts paid",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View commission payouts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View commission payouts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Delete contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Delete contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Merge duplicate contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Merge duplicate contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Restore contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Restore contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit contacts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Export expenses",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Export expenses",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View expenses",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View expenses",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Submit expenses for review",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Submit expenses for review",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit expenses",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit expenses",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View financial reports",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View financial reports",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Apply advertising changes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Apply advertising changes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Publish marketing content",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Publish marketing content",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View marketing",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View marketing",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit marketing",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit marketing",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Delete conversation messages",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Delete conversation messages",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Export customer conversations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Export customer conversations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View conversations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View conversations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Send customer messages",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Send customer messages",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Upload conversation attachments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Upload conversation attachments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit conversations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit conversations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Import outbound accounts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Import outbound accounts",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View outbound sales",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View outbound sales",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit outbound sales",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit outbound sales",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Dispatch queued provider operations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Dispatch queued provider operations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Change partner account lifecycle state",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Change partner account lifecycle state",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Manage partner company profiles",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Manage partner company profiles",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner companies",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner companies",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Approve partner access applications",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Approve partner access applications",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Decline partner access applications",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Decline partner access applications",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner access applications",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner access applications",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Request partner application information",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Request partner application information",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Classify partner billing-dispute requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Classify partner billing-dispute requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner billing-dispute requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner billing-dispute requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Approve or decline partner cancellation requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Approve or decline partner cancellation requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner cancellation-review requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner cancellation-review requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Resolve partner job change requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Resolve partner job change requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner job change requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner job change requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Manage partner commercial configuration",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Manage partner commercial configuration",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner commercial configuration",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner commercial configuration",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Domains partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Domains partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Domains partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Domains partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Domains partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Domains partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Domains partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Domains partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner account invitations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner account invitations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Revoke partner account invitations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Revoke partner account invitations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Send partner account invitations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Send partner account invitations",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Approve partner company join requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Approve partner company join requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Decline partner company join requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Decline partner company join requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner company join requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner company join requests",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Request join-request information",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Request join-request information",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Manage partner membership roles and scopes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Manage partner membership roles and scopes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Memberships partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Memberships partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner company memberships",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner company memberships",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Suspend partner account memberships",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Suspend partner account memberships",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View registered partner identities",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View registered partner identities",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Open read-only partner previews",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Open read-only partner previews",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Quarantine unsafe partner records",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Quarantine unsafe partner records",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View quarantined partner records",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View quarantined partner records",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Resolve partner delivery reconciliation",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Resolve partner delivery reconciliation",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Manage partner CRM relationships",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Manage partner CRM relationships",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View partner security posture",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View partner security posture",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Revoke partner sessions",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Revoke partner sessions",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Collect payments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Collect payments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Manage payment records",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Manage payment records",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View payments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View payments",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Resolve payment mismatches",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Resolve payment mismatches",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View the sales pipeline",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View the sales pipeline",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit the sales pipeline",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit the sales pipeline",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View business policies",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View business policies",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit business policies",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit business policies",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Delete properties",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Delete properties",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View properties",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View properties",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit properties",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit properties",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Delete quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Delete quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Send quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Send quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Update quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Update quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit quotes",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant View sales work",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny View sales work",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Reset sales coaching state",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Reset sales coaching state",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Grant Create and edit sales work",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Deny Create and edit sales work",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Confirm deletion of Fixture Office",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Delete",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "text",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "email",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "6785551234",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "text": "No roleOwner",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Active access for new team member",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Add member",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nAccess\nSettings\nDark\nFixture owner\nfixture@example.invalid\nAccess Control\n\nAssign roles, permissions, and active access for the team.\n\nMembers\nRoles\nRouting\nSessions\nTeam members\n\nAssign a role and mark active access.\n\nNAME\nEMAIL\nID:\n00000000-0000-4000-8000-000000000001\nCopy\nEffective access (0)\nActive\nNo role\nOwner\nUpdate\nIndividual permission overrides\nDanger zone\nName\nEmail\nPhone\nRole\nNo role\nOwner\nActive\nAdd member"
+  },
+  {
+    "role": "office",
+    "route": "/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "url": "http://127.0.0.1:54534/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "New message",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Call",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "QuoteCreate quote",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Book",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "DetailsCustomer details",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Draft a reply",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Attach photos or videos",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Attach",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Press and hold to speak",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Send",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nADMINISTRATION\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture office\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nNew message\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCustomer 21 lates"
+  },
+  {
+    "role": "office",
+    "route": "/team/contacts",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "text": "Add contact",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search name, email, phone, address",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerNew+12025550123casey@example.invalidAssigned: UnassignedNov 28, 9:00 AM",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nADMINISTRATION\nPolicy Center\nMessaging Automation\nAudit Log\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture office\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nAdd contact\nVIEW\nInbound\nAll\nOutbound\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nNov 28, 9:00 AM"
+  },
+  {
+    "role": "office",
+    "route": "/team/quotes/create",
+    "url": "http://127.0.0.1:54534/team/quotes/create",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Create quote",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Manage quotes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Instant quotes",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Step 1ClientClient and project",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Step 2ItemsItems and scope",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Step 3TermsTerms and fulfillment",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Step 4ReviewReview and send",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Quick-create client",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Name, company, email, phone, or address",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "text": "Choose a property",
+        "disabled": true
+      },
+      {
+        "tag": "SELECT",
+        "text": "Choose a zoneCore Service Area · no travel chargeExtended Service Area · $25.00 travelPremium Servic",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "checkbox",
+        "disabled": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "Example: North warehouse cleanout",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "text",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "text",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Previous",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Continue",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nADMINISTRATION\nPolicy Center\nMessaging Automation\nAudit Log\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nQuotes\nSettings\nDark\nFixture office\nfixture@example.invalid\nCreate quote\nCreate quote\nManage quotes\nInstant quotes\n\nBuild your quote below. Nothing is sent until you review and send it.\n\nSaved in this browser\n\nSaved locally until the client, property, and project are complete.\n\nStep 1\nClient and project\nStep 2\nItems and scope\nStep 3\nTerms and fulfillment\nStep 4\nReview and send\nClient and project\n\nChoose the exact client, property, and project context.\n\nProposal presentation\nResidential\nSimple client language and self-scheduling defaults\nCommercial\nCompany, attention, PO, and staff follow-up defaults\nClient and service property\n\nSearch clients, then choose a service property.\n\nQuick-create client\nSearch clients\nEnter at least two characters.\n\nSELECTED CLIENT\n\nNo client selected\n\nService property\nChoose a property\nService zone and travel\n\nThis property cannot be mapped automatically from the current postal policy. Choose the correct zone and confirm it; any configured travel charge is added visibly.\n\nService zone\nChoose a zone\nCore Service Area · no travel charge\nExtended Service Area · $25.00 travel\nPremium Service Area · $50.00 travel\nI confirmed this zone against the service-area policy\nProject name\nProject reference (optional)\nPO number (optional)\nPrevious\nContinue\n\nQUOTE SUMMARY\n\n$0.00\n\nSubtotal\n$0.00\nDeposit\n$0.00\nBalance\n$0.00\nReadiness\n2/8\n\nEstimated total—confirmed when saved."
+  },
+  {
+    "role": "office",
+    "route": "/team/admin/policy",
+    "url": "http://127.0.0.1:54534/team/admin/policy",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "text": "Try booking, SMS, pricing, or reviews",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "All",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Business",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Service Area",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Booking",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Messaging",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Pricing",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Templates",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Reviews",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Business hoursDefine operating hours per weekday and default timezone.Open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Company profileEditable facts and sales playbook used by Inbox AI.Open",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nADMINISTRATION\nPolicy Center\nMessaging Automation\nAudit Log\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nPolicy Center\nSettings\nDark\nFixture office\nfixture@example.invalid\nPolicy Center\n\nUpdate business rules and templates without code changes. Changes are logged automatically.\n\nFind a policy\n\nSearch by rule or choose a category. Filtering never discards unsaved input.\n\nSearch policies\n\n2 of 14 policies shown\n\nAll\nBusiness\nService Area\nBooking\nMessaging\nPricing\nTemplates\nReviews\n\nConcurrent edits are protected\n\nEach save includes the version loaded with that card. If another teammate saves first, your stale change is rejected and your input remains available for review instead of overwriting their work.\n\nBusiness hours\nDefine operating hours per weekday and default timezone.\nOpen\nCompany profile\nEditable facts and sales playbook used by Inbox AI.\nOpen"
+  },
+  {
+    "role": "office",
+    "route": "/team/admin/access",
+    "url": "http://127.0.0.1:54534/team/inbox",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "New message",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nADMINISTRATION\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture office\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nNew message\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCustomer 21 lates"
+  },
+  {
+    "role": "crew",
+    "route": "/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "url": "http://127.0.0.1:54534/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Call",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Attach photos or videos",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Attach",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Press and hold to speak",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Send",
+        "disabled": true
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture crew\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCustomer 21 latest sms message\n\nSep 13, 9:50 AM\nCustomer 22\n\nCustomer 22 late"
+  },
+  {
+    "role": "crew",
+    "route": "/team/contacts",
+    "url": "http://127.0.0.1:54534/team/inbox",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture crew\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCustomer 21 latest sms message\n\nSep 13, 9:50 AM\nCustomer 22\n\nCustomer 22 late"
+  },
+  {
+    "role": "crew",
+    "route": "/team/quotes/create",
+    "url": "http://127.0.0.1:54534/team/inbox",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture crew\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCustomer 21 latest sms message\n\nSep 13, 9:50 AM\nCustomer 22\n\nCustomer 22 late"
+  },
+  {
+    "role": "crew",
+    "route": "/team/admin/policy",
+    "url": "http://127.0.0.1:54534/team/inbox",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture crew\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCustomer 21 latest sms message\n\nSep 13, 9:50 AM\nCustomer 22\n\nCustomer 22 late"
+  },
+  {
+    "role": "crew",
+    "route": "/team/admin/access",
+    "url": "http://127.0.0.1:54534/team/inbox",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture crew\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCustomer 21 latest sms message\n\nSep 13, 9:50 AM\nCustomer 22\n\nCustomer 22 late"
+  },
+  {
+    "role": "read_only",
+    "route": "/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "url": "http://127.0.0.1:54534/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "DetailsCustomer details",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Attach photos or videos",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Attach",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Press and hold to speak",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Send",
+        "disabled": true
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nMARKETING\nOWNER\nADMINISTRATION\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture read_only\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCustomer 2"
+  },
+  {
+    "role": "read_only",
+    "route": "/team/contacts",
+    "url": "http://127.0.0.1:54534/team/contacts",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "text": "Search name, email, phone, address",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "radio",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerNew+12025550123casey@example.invalidAssigned: UnassignedNov 28, 9:00 AM",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAudit Log\nADVANCED TOOLS\nAgent\nCollapse\nClassic layout\nTEAM WORKSPACE\nContacts\nSettings\nDark\nFixture read_only\nfixture@example.invalid\nContacts\n\nSearch, assign, and keep follow-ups tight.\n\nVIEW\nInbound\nAll\nOutbound\nSearch\nShowing 1-1 of 1\nPrevious\nNext\nCasey Customer\nNEW\n+12025550123\ncasey@example.invalid\nAssigned: Unassigned\nNov 28, 9:00 AM"
+  },
+  {
+    "role": "read_only",
+    "route": "/team/quotes/create",
+    "url": "http://127.0.0.1:54534/team/quotes/create",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Create quote",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Manage quotes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Instant quotes",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Open quote management",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAudit Log\nADVANCED TOOLS\nAgent\nCollapse\nClassic layout\nTEAM WORKSPACE\nQuotes\nSettings\nDark\nFixture read_only\nfixture@example.invalid\nCreate quote\nCreate quote\nManage quotes\nInstant quotes\nQuote creation is read-only\n\nYou can review quotes, but your current access does not allow creating or editing them.\n\nOpen quote management"
+  },
+  {
+    "role": "read_only",
+    "route": "/team/admin/policy",
+    "url": "http://127.0.0.1:54534/team/admin/policy",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "text": "Try booking, SMS, pricing, or reviews",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "All",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Business",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Service Area",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Booking",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Messaging",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Pricing",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Templates",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Reviews",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Business hoursDefine operating hours per weekday and default timezone.Open",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Company profileEditable facts and sales playbook used by Inbox AI.Open",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAudit Log\nADVANCED TOOLS\nAgent\nCollapse\nClassic layout\nTEAM WORKSPACE\nPolicy Center\nSettings\nDark\nFixture read_only\nfixture@example.invalid\nPolicy Center\n\nUpdate business rules and templates without code changes. Changes are logged automatically.\n\nFind a policy\n\nSearch by rule or choose a category. Filtering never discards unsaved input.\n\nSearch policies\n\n2 of 14 policies shown\n\nAll\nBusiness\nService Area\nBooking\nMessaging\nPricing\nTemplates\nReviews\n\nConcurrent edits are protected\n\nEach save includes the version loaded with that card. If another teammate saves first, your stale change is rejected and your input remains available for review instead of overwriting their work.\n\nYou can review policies, but your current permissions do not allow policy changes. Editing and save controls are disabled.\nBusiness hours\nDefine operating hours per weekday and default timezone.\nOpen\nCompany profile\nEditable facts and sales playbook used by Inbox AI.\nOpen"
+  },
+  {
+    "role": "read_only",
+    "route": "/team/admin/access",
+    "url": "http://127.0.0.1:54534/team/inbox",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Needs Reply2",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Waiting1",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Failed0",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "All60",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Residential",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Partners",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "text": "Search customers or messages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Casey CustomerCasey Customer latest sms messageSep 13, 10:20 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "SMS",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Email",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Taylor CustomerTaylor Customer latest sms messageSep 13, 10:18 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Empty CustomerEmpty Customer latest sms messageSep 13, 10:17 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Error CustomerError Customer latest sms messageSep 13, 10:16 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 1Customer 1 latest sms messageSep 13, 10:10 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 2Customer 2 latest sms messageSep 13, 10:09 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 3Customer 3 latest sms messageSep 13, 10:08 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 4Customer 4 latest sms messageSep 13, 10:07 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 5Customer 5 latest sms messageSep 13, 10:06 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 6Customer 6 latest sms messageSep 13, 10:05 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 7Customer 7 latest sms messageSep 13, 10:04 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 8Customer 8 latest sms messageSep 13, 10:03 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 9Customer 9 latest sms messageSep 13, 10:02 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 10Customer 10 latest sms messageSep 13, 10:01 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 11Customer 11 latest sms messageSep 13, 10:00 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 12Customer 12 latest sms messageSep 13, 9:59 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 13Customer 13 latest sms messageSep 13, 9:58 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 14Customer 14 latest sms messageSep 13, 9:57 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 15Customer 15 latest sms messageSep 13, 9:56 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 16Customer 16 latest sms messageSep 13, 9:55 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 17Customer 17 latest sms messageSep 13, 9:54 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 18Customer 18 latest sms messageSep 13, 9:53 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 19Customer 19 latest sms messageSep 13, 9:52 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 20Customer 20 latest sms messageSep 13, 9:51 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 21Customer 21 latest sms messageSep 13, 9:50 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 22Customer 22 latest sms messageSep 13, 9:49 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 23Customer 23 latest sms messageSep 13, 9:48 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 24Customer 24 latest sms messageSep 13, 9:47 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 25Customer 25 latest sms messageSep 13, 9:46 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 26Customer 26 latest sms messageSep 13, 9:45 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 27Customer 27 latest sms messageSep 13, 9:44 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 28Customer 28 latest sms messageSep 13, 9:43 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 29Customer 29 latest sms messageSep 13, 9:42 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 30Customer 30 latest sms messageSep 13, 9:41 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 31Customer 31 latest sms messageSep 13, 9:40 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 32Customer 32 latest sms messageSep 13, 9:39 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 33Customer 33 latest sms messageSep 13, 9:38 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 34Customer 34 latest sms messageSep 13, 9:37 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 35Customer 35 latest sms messageSep 13, 9:36 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 36Customer 36 latest sms messageSep 13, 9:35 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 37Customer 37 latest sms messageSep 13, 9:34 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 38Customer 38 latest sms messageSep 13, 9:33 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 39Customer 39 latest sms messageSep 13, 9:32 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 40Customer 40 latest sms messageSep 13, 9:31 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 41Customer 41 latest sms messageSep 13, 9:30 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 42Customer 42 latest sms messageSep 13, 9:29 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 43Customer 43 latest sms messageSep 13, 9:28 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 44Customer 44 latest sms messageSep 13, 9:27 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Customer 45Customer 45 latest sms messageSep 13, 9:26 AM",
+        "disabled": false
+      },
+      {
+        "tag": "A",
+        "text": "Next",
+        "disabled": false
+      }
+    ],
+    "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nMARKETING\nOWNER\nADMINISTRATION\nADVANCED TOOLS\nCollapse\nTEAM WORKSPACE\nInbox\nFixture read_only\nNeeds Reply\n2\nWaiting\n1\nFailed\n0\nAll\n60\nResidential\nPartners\nSearch conversations\nFilters\nCasey Customer\n\nCasey Customer latest sms message\n\nSep 13, 10:20 AM\nSMS\nEmail\nTaylor Customer\n\nTaylor Customer latest sms message\n\nSep 13, 10:18 AM\nEmpty Customer\n\nEmpty Customer latest sms message\n\nSep 13, 10:17 AM\nError Customer\n\nError Customer latest sms message\n\nSep 13, 10:16 AM\nCustomer 1\n\nCustomer 1 latest sms message\n\nSep 13, 10:10 AM\nCustomer 2\n\nCustomer 2 latest sms message\n\nSep 13, 10:09 AM\nCustomer 3\n\nCustomer 3 latest sms message\n\nSep 13, 10:08 AM\nCustomer 4\n\nCustomer 4 latest sms message\n\nSep 13, 10:07 AM\nCustomer 5\n\nCustomer 5 latest sms message\n\nSep 13, 10:06 AM\nCustomer 6\n\nCustomer 6 latest sms message\n\nSep 13, 10:05 AM\nCustomer 7\n\nCustomer 7 latest sms message\n\nSep 13, 10:04 AM\nCustomer 8\n\nCustomer 8 latest sms message\n\nSep 13, 10:03 AM\nCustomer 9\n\nCustomer 9 latest sms message\n\nSep 13, 10:02 AM\nCustomer 10\n\nCustomer 10 latest sms message\n\nSep 13, 10:01 AM\nCustomer 11\n\nCustomer 11 latest sms message\n\nSep 13, 10:00 AM\nCustomer 12\n\nCustomer 12 latest sms message\n\nSep 13, 9:59 AM\nCustomer 13\n\nCustomer 13 latest sms message\n\nSep 13, 9:58 AM\nCustomer 14\n\nCustomer 14 latest sms message\n\nSep 13, 9:57 AM\nCustomer 15\n\nCustomer 15 latest sms message\n\nSep 13, 9:56 AM\nCustomer 16\n\nCustomer 16 latest sms message\n\nSep 13, 9:55 AM\nCustomer 17\n\nCustomer 17 latest sms message\n\nSep 13, 9:54 AM\nCustomer 18\n\nCustomer 18 latest sms message\n\nSep 13, 9:53 AM\nCustomer 19\n\nCustomer 19 latest sms message\n\nSep 13, 9:52 AM\nCustomer 20\n\nCustomer 20 latest sms message\n\nSep 13, 9:51 AM\nCustomer 21\n\nCustomer 2"
+  },
+  {
+    "role": "expired",
+    "route": "/team/inbox?threadId=00000000-0000-4000-8000-000000000100",
+    "url": "http://127.0.0.1:54534/team/login?returnTo=%2Fteam%2Finbox%3FthreadId%3D00000000-0000-4000-8000-000000000100",
+    "controls": [],
+    "body": "Stonegate Team Console\n\nSign in with your work email (magic link) or password.\n\nMagic link\n\nWe'll send a secure link via email or SMS (if your phone is on file).\n\nEmail or phone\nSend login link\nPassword sign-in\n\nIf you've set a password, sign in here.\n\nEmail\nPassword\nSign in with password\nNeed account recovery?\n\nContact an active owner to restore access. Legacy shared owner and crew keys do not directly authorize the Team Console."
+  },
+  {
+    "role": "expired",
+    "route": "/team/contacts",
+    "url": "http://127.0.0.1:54534/team/login?returnTo=%2Fteam%2Fcontacts",
+    "controls": [],
+    "body": "Stonegate Team Console\n\nSign in with your work email (magic link) or password.\n\nMagic link\n\nWe'll send a secure link via email or SMS (if your phone is on file).\n\nEmail or phone\nSend login link\nPassword sign-in\n\nIf you've set a password, sign in here.\n\nEmail\nPassword\nSign in with password\nNeed account recovery?\n\nContact an active owner to restore access. Legacy shared owner and crew keys do not directly authorize the Team Console."
+  },
+  {
+    "role": "expired",
+    "route": "/team/quotes/create",
+    "url": "http://127.0.0.1:54534/team/login?returnTo=%2Fteam%2Fquotes%2Fcreate",
+    "controls": [],
+    "body": "Stonegate Team Console\n\nSign in with your work email (magic link) or password.\n\nMagic link\n\nWe'll send a secure link via email or SMS (if your phone is on file).\n\nEmail or phone\nSend login link\nPassword sign-in\n\nIf you've set a password, sign in here.\n\nEmail\nPassword\nSign in with password\nNeed account recovery?\n\nContact an active owner to restore access. Legacy shared owner and crew keys do not directly authorize the Team Console."
+  },
+  {
+    "role": "expired",
+    "route": "/team/admin/policy",
+    "url": "http://127.0.0.1:54534/team/login?returnTo=%2Fteam%2Fadmin%2Fpolicy",
+    "controls": [],
+    "body": "Stonegate Team Console\n\nSign in with your work email (magic link) or password.\n\nMagic link\n\nWe'll send a secure link via email or SMS (if your phone is on file).\n\nEmail or phone\nSend login link\nPassword sign-in\n\nIf you've set a password, sign in here.\n\nEmail\nPassword\nSign in with password\nNeed account recovery?\n\nContact an active owner to restore access. Legacy shared owner and crew keys do not directly authorize the Team Console."
+  },
+  {
+    "role": "expired",
+    "route": "/team/admin/access",
+    "url": "http://127.0.0.1:54534/team/login?returnTo=%2Fteam%2Fadmin%2Faccess",
+    "controls": [],
+    "body": "Stonegate Team Console\n\nSign in with your work email (magic link) or password.\n\nMagic link\n\nWe'll send a secure link via email or SMS (if your phone is on file).\n\nEmail or phone\nSend login link\nPassword sign-in\n\nIf you've set a password, sign in here.\n\nEmail\nPassword\nSign in with password\nNeed account recovery?\n\nContact an active owner to restore access. Legacy shared owner and crew keys do not directly authorize the Team Console."
+  }
+]

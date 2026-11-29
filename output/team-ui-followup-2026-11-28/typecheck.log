@@ -1,0 +1,5 @@
+
+> site@0.1.0 typecheck /Users/jeffreyhacker/StonegateOS/apps/site
+> contentlayer build && tsc --project tsconfig.typecheck.json
+
+Generated 23 documents in .contentlayer

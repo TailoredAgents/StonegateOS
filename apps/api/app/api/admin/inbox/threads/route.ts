@@ -1,3 +1,8 @@
+import {
+  parseInboxSegment,
+  resolveContactContext,
+} from "@/lib/commercial-context";
+import { getVerifiedRequestActor } from "@/lib/verified-actor-context";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { and, desc, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
@@ -190,8 +195,9 @@ export async function GET(request: NextRequest): Promise<Response> {
   if (campaign && (scope !== "outbound" || campaign.length > 160)) {
     return NextResponse.json({ error: "invalid_campaign" }, { status: 422 });
   }
-  const segment = searchParams.get("segment")?.trim() || null;
-  if (segment && (scope !== "outbound" || segment.length > 160)) {
+  const outboundSegment =
+    scope === "outbound" ? searchParams.get("segment")?.trim() || null : null;
+  if (outboundSegment && outboundSegment.length > 160) {
     return NextResponse.json({ error: "invalid_segment" }, { status: 422 });
   }
   const outboundMemberId = searchParams.get("memberId")?.trim() || null;
@@ -201,6 +207,11 @@ export async function GET(request: NextRequest): Promise<Response> {
   ) {
     return NextResponse.json({ error: "invalid_member_id" }, { status: 422 });
   }
+  const segment = parseInboxSegment(searchParams.get("segment"));
+  const accountId = searchParams.get("accountId");
+  if (accountId && !UUID_RE.test(accountId))
+    return NextResponse.json({ error: "invalid_account_id" }, { status: 422 });
+  const memberId = getVerifiedRequestActor(request)?.id ?? null;
   const rawSearch = searchParams.get("q");
   const searchTerm = rawSearch ? normalizeSearch(rawSearch) : null;
   const status = isStatus(searchParams.get("status"))
@@ -294,7 +305,7 @@ export async function GET(request: NextRequest): Promise<Response> {
   )`;
   const activeThreadFilter = sql`${conversationThreads.status} <> 'closed' and coalesce(${contacts.doNotContact}, false) = false`;
   const dueFollowupFilter = sql`(
-    ${leadAutomationStates.nextFollowupAt} is not null
+    ${conversationThreads.inboxSegment} = 'residential' and ${leadAutomationStates.nextFollowupAt} is not null
     and ${leadAutomationStates.nextFollowupAt} <= ${nowIso}::timestamptz
     and coalesce(${leadAutomationStates.paused}, false) = false
     and coalesce(${leadAutomationStates.dnc}, false) = false
@@ -307,7 +318,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     )
   )`;
   const newUnrepliedLeadFilter = sql`(
-    ${conversationThreads.leadId} is not null
+    ${conversationThreads.inboxSegment} = 'residential' and ${conversationThreads.leadId} is not null
     and ${lastOutboundForThread} is null
     and ${conversationThreads.attentionHandledAt} is null
   )`;
@@ -347,15 +358,26 @@ export async function GET(request: NextRequest): Promise<Response> {
   // available when switching queues.
   const outboundProspectFilter =
     scope === "outbound"
-      ? activeOutboundProspectCondition({
-          campaign,
-          segment,
-          memberId: outboundMemberId,
-        })
+      ? and(
+          activeOutboundProspectCondition({
+            campaign,
+            segment: outboundSegment,
+            memberId: outboundMemberId,
+          }),
+          eq(conversationThreads.inboxSegment, "partners"),
+          eq(conversationThreads.partnerAccountId, partnerAccounts.id),
+        )
       : undefined;
   const scopeFilters: Array<SQL | undefined> = [
     genericInboxThreadScopeCondition(),
     outboundProspectFilter,
+    scope === "outbound"
+      ? undefined
+      : eq(conversationThreads.inboxSegment, segment),
+    scope !== "outbound" && segment === "unassigned"
+      ? sql`exists(select 1 from conversation_messages m where m.thread_id=${conversationThreads.id} and coalesce(m.metadata->>'draft','false')<>'true')`
+      : undefined,
+    accountId ? eq(conversationThreads.partnerAccountId, accountId) : undefined,
   ];
   const baseFilters: Array<SQL | undefined> = [...scopeFilters];
 
@@ -369,6 +391,7 @@ export async function GET(request: NextRequest): Promise<Response> {
         ilike(contacts.firstName, likePattern),
         ilike(contacts.lastName, likePattern),
         ilike(contacts.company, likePattern),
+        sql`exists(select 1 from partner_accounts a where a.id=${conversationThreads.partnerAccountId} and a.name ilike ${likePattern})`,
         ilike(contacts.email, likePattern),
         ilike(contacts.phone, likePattern),
         ilike(contacts.phoneE164, likePattern),
@@ -535,6 +558,13 @@ export async function GET(request: NextRequest): Promise<Response> {
   const rowsQuery = db
     .select({
       id: conversationThreads.id,
+      inboxSegment: conversationThreads.inboxSegment,
+      conversationKind: conversationThreads.conversationKind,
+      partnerAccountId: conversationThreads.partnerAccountId,
+      companyName: sql<
+        string | null
+      >`(select a.name from partner_accounts a where a.id=${conversationThreads.partnerAccountId})`,
+      personalFollowUp: sql<boolean>`exists(select 1 from company_follow_ups f where f.account_id=${conversationThreads.partnerAccountId} and f.member_id=${memberId}::uuid)`,
       status: conversationThreads.status,
       state: conversationThreads.state,
       channel: conversationThreads.channel,
@@ -556,9 +586,14 @@ export async function GET(request: NextRequest): Promise<Response> {
       closedReason: conversationThreads.closedReason,
       closedAt: conversationThreads.closedAt,
       contactId: conversationThreads.contactId,
-      leadId: conversationThreads.leadId,
-      propertyId: conversationThreads.propertyId,
+      leadId: sql<
+        string | null
+      >`case when ${conversationThreads.inboxSegment}='residential' then ${conversationThreads.leadId} else null end`,
+      propertyId: sql<
+        string | null
+      >`case when ${conversationThreads.inboxSegment}='residential' or ${conversationThreads.conversationKind}='portal_job' then ${conversationThreads.propertyId} else null end`,
       assignedTo: conversationThreads.assignedTo,
+      contactIsGeneral: sql<boolean>`exists(select 1 from contact_contexts cc where cc.contact_id=${conversationThreads.contactId} and cc.partner_account_id=${conversationThreads.partnerAccountId} and cc.is_general_contact)`,
       contactFirstName: contacts.firstName,
       contactLastName: contacts.lastName,
       contactEmail: contacts.email,
@@ -694,6 +729,9 @@ export async function GET(request: NextRequest): Promise<Response> {
           eq(conversationMessages.direction, "outbound"),
           genericInboxThreadScopeCondition(),
           outboundProspectFilter,
+          scope === "outbound"
+            ? undefined
+            : eq(conversationThreads.inboxSegment, segment),
           sql`coalesce(${conversationMessages.metadata} ->> 'draft', 'false') <> 'true'`,
         ),
       ),
@@ -716,9 +754,22 @@ export async function GET(request: NextRequest): Promise<Response> {
 
   const nextOffset = offset + rows.length;
   const failedMessageSnapshot = failedMessageSnapshotRows[0];
+  const [segmentSummary] = await db
+    .select({
+      residential: sql<number>`count(*) filter (where ${conversationThreads.inboxSegment}='residential' and ${needsReplyQueueFilter})::int`,
+      partners: sql<number>`count(*) filter (where ${conversationThreads.inboxSegment}='partners' and ${needsReplyQueueFilter})::int`,
+      unassigned: sql<number>`count(*) filter (where ${conversationThreads.inboxSegment}='unassigned' and exists(select 1 from conversation_messages m where m.thread_id=${conversationThreads.id} and coalesce(m.metadata->>'draft','false')<>'true'))::int`,
+    })
+    .from(conversationThreads)
+    .leftJoin(contacts, eq(conversationThreads.contactId, contacts.id))
+    .where(genericInboxThreadScopeCondition());
   const snapshotRevision = {
+    segment,
+    memberId,
+    segmentSummary,
     queue: queue ?? null,
     queueCounts,
+    segmentCounts: segmentSummary,
     total,
     limit,
     offset,
@@ -726,6 +777,11 @@ export async function GET(request: NextRequest): Promise<Response> {
     globalLastFailedAt: failedMessageSnapshot?.lastFailedAt ?? null,
     threads: rows.map((row) => ({
       id: row.id,
+      inboxSegment: row.inboxSegment,
+      conversationKind: row.conversationKind,
+      partnerAccountId: row.partnerAccountId,
+      companyName: row.companyName,
+      personalFollowUp: row.personalFollowUp,
       status: row.status,
       state: row.state,
       channel: row.channel,
@@ -825,10 +881,12 @@ export async function GET(request: NextRequest): Promise<Response> {
   };
 
   const threads = rows.map((row) => {
-    const contactName = [row.contactFirstName, row.contactLastName]
-      .filter(Boolean)
-      .join(" ")
-      .trim();
+    const contactName = row.contactIsGeneral
+      ? "General contact"
+      : [row.contactFirstName, row.contactLastName]
+          .filter(Boolean)
+          .join(" ")
+          .trim();
     const normalizedPostalCode = normalizePostalCode(
       row.propertyPostalCode ?? null,
     );
@@ -914,6 +972,11 @@ export async function GET(request: NextRequest): Promise<Response> {
         : null;
     return {
       id: row.id,
+      inboxSegment: row.inboxSegment,
+      conversationKind: row.conversationKind,
+      partnerAccountId: row.partnerAccountId,
+      companyName: row.companyName,
+      personalFollowUp: row.personalFollowUp,
       status: row.status,
       state: row.state,
       channel: row.channel,
@@ -1001,6 +1064,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     scope,
     queue: queue ?? null,
     queueCounts,
+    segmentCounts: segmentSummary,
     snapshot,
     pagination: {
       limit,
@@ -1020,6 +1084,8 @@ export async function POST(request: NextRequest): Promise<Response> {
 
   const payload = (await request.json().catch(() => null)) as {
     contactId?: string;
+    segment?: string;
+    accountId?: string;
     leadId?: string;
     propertyId?: string;
     status?: string;
@@ -1133,11 +1199,25 @@ export async function POST(request: NextRequest): Promise<Response> {
         await requireActiveContactForDirectOutbound(tx, contactId);
       }
 
+      const context = await resolveContactContext(
+        tx,
+        contactId,
+        payload.segment
+          ? {
+              inboxSegment: parseInboxSegment(payload.segment),
+              partnerAccountId: payload.accountId ?? null,
+            }
+          : undefined,
+      );
+      if (context.inboxSegment === "unassigned")
+        throw new Error("Choose a residential or company conversation first.");
       const now = new Date();
       const [thread] = await tx
         .insert(conversationThreads)
         .values({
-          leadId: leadId || null,
+          ...context,
+          leadId:
+            context.inboxSegment === "residential" ? leadId || null : null,
           contactId,
           propertyId: propertyId || null,
           staffScope: "general",

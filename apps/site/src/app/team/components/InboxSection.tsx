@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import React from "react";
 import {
   hasTeamPermission,
@@ -17,10 +18,22 @@ export async function InboxSection(
 ): Promise<React.ReactElement> {
   const principal = await requireCurrentTeamPrincipal();
   const read = (path: string) => callAdminApiAs(principal, path);
-  const [list, conversation] = await Promise.all([
-    loadInboxList(input, read),
-    loadInboxConversation(input, read),
-  ]);
+  const saved = (await cookies()).get(
+    `stonegate-inbox-${principal.memberId}`,
+  )?.value;
+  input = {
+    ...input,
+    segment:
+      input.segment ?? (saved === "partners" ? "partners" : "residential"),
+  };
+  const conversation = await loadInboxConversation(input, read);
+  if (conversation.detail?.thread.inboxSegment)
+    input = {
+      ...input,
+      segment: conversation.detail.thread.inboxSegment,
+      accountId: conversation.detail.thread.partnerAccountId ?? undefined,
+    };
+  const list = await loadInboxList({ ...input, accountId: undefined }, read);
   return (
     <InboxView
       input={input}
@@ -31,6 +44,10 @@ export async function InboxSection(
         canEditContact: hasTeamPermission(principal, "contacts.write"),
         canPlaceCalls: hasTeamPermission(principal, "calls.place"),
         canReadContacts: hasTeamPermission(principal, "contacts.read"),
+        canWriteQuotes: hasTeamPermission(principal, "quotes.write"),
+        canBook: hasTeamPermission(principal, "bookings.manage"),
+        canEditAddress: hasTeamPermission(principal, "properties.write"),
+        canReschedule: hasTeamPermission(principal, "appointments.update"),
       }}
       list={list}
       conversation={conversation}

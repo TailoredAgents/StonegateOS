@@ -54,6 +54,12 @@ type Props = {
   activeChannel: string;
   details?: React.ReactNode;
   primaryActions?: React.ReactNode;
+  compactActions?: boolean;
+  canCreateQuote?: boolean;
+  canBook?: boolean;
+  canEditContact?: boolean;
+  canEditAddress?: boolean;
+  canReschedule?: boolean;
   latestInboundBody?: string | null;
   aiActionType?: string | null;
   services: QuoteServiceOption[];
@@ -108,6 +114,12 @@ export function InboxCustomerWorkspaceClient({
   activeChannel,
   details,
   primaryActions,
+  compactActions = false,
+  canCreateQuote = false,
+  canBook = false,
+  canEditContact = false,
+  canEditAddress = false,
+  canReschedule = false,
   services,
   zones,
   teamMembers,
@@ -247,46 +259,52 @@ export function InboxCustomerWorkspaceClient({
 
   return (
     <div data-inbox-customer-workspace className="min-w-0">
-      <div
-        className="flex flex-wrap items-center gap-1 sm:gap-2"
-        aria-label="Customer actions"
-      >
-        {primaryActions}
-        <button
-          type="button"
-          className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
-          onClick={() => openDrawer("quote")}
-          aria-label="Create quote"
+      <CompactCustomerActions enabled={compactActions}>
+        <div
+          className="flex flex-wrap items-center gap-1 sm:gap-2"
+          aria-label="Customer actions"
         >
-          <FileText
-            className="mr-1 hidden h-4 w-4 sm:block"
-            aria-hidden="true"
-          />
-          <span className="text-xs sm:hidden">Quote</span>
-          <span className="hidden text-xs sm:inline">Create quote</span>
-        </button>
-        <button
-          type="button"
-          className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
-          onClick={() => openDrawer("booking")}
-        >
-          <CalendarClock
-            className="mr-1 hidden h-4 w-4 sm:block"
-            aria-hidden="true"
-          />
-          Book
-        </button>
-        <button
-          type="button"
-          className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
-          onClick={() => openDrawer("details")}
-          aria-haspopup="dialog"
-          aria-label="Customer details"
-        >
-          <span className="text-xs sm:hidden">Details</span>
-          <span className="hidden text-xs sm:inline">Customer details</span>
-        </button>
-      </div>
+          {primaryActions}
+          {canCreateQuote ? (
+            <button
+              type="button"
+              className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
+              onClick={() => openDrawer("quote")}
+              aria-label="Create quote"
+            >
+              <FileText
+                className="mr-1 hidden h-4 w-4 sm:block"
+                aria-hidden="true"
+              />
+              <span className="text-xs sm:hidden">Quote</span>
+              <span className="hidden text-xs sm:inline">Create quote</span>
+            </button>
+          ) : null}
+          {canBook ? (
+            <button
+              type="button"
+              className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
+              onClick={() => openDrawer("booking")}
+            >
+              <CalendarClock
+                className="mr-1 hidden h-4 w-4 sm:block"
+                aria-hidden="true"
+              />
+              Book
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
+            onClick={() => openDrawer("details")}
+            aria-haspopup="dialog"
+            aria-label="Customer details"
+          >
+            <span className="text-xs sm:hidden">Details</span>
+            <span className="hidden text-xs sm:inline">Customer details</span>
+          </button>
+        </div>
+      </CompactCustomerActions>
       {notice && !drawer ? (
         <p
           role="status"
@@ -332,11 +350,13 @@ export function InboxCustomerWorkspaceClient({
                           workspace.contact.phone ||
                           "Customer"}
                       </p>
-                      <ContactNameEditorClient
-                        contactId={contactId}
-                        contactName={workspace.contact.name}
-                        onSaved={() => void loadWorkspace()}
-                      />
+                      {canEditContact ? (
+                        <ContactNameEditorClient
+                          contactId={contactId}
+                          contactName={workspace.contact.name}
+                          onSaved={() => void loadWorkspace()}
+                        />
+                      ) : null}
                       {workspace.contact.phoneE164 ||
                       workspace.contact.phone ? (
                         <p>
@@ -347,13 +367,15 @@ export function InboxCustomerWorkspaceClient({
                       {workspace.contact.email ? (
                         <p>{workspace.contact.email}</p>
                       ) : null}
-                      <button
-                        type="button"
-                        className={teamButtonClass("secondary", "sm")}
-                        onClick={() => openDrawer("contact")}
-                      >
-                        Edit contact
-                      </button>
+                      {canEditContact ? (
+                        <button
+                          type="button"
+                          className={teamButtonClass("secondary", "sm")}
+                          onClick={() => openDrawer("contact")}
+                        >
+                          Edit contact
+                        </button>
+                      ) : null}
                     </div>
                   </details>
                   <details className={disclosureClass}>
@@ -362,14 +384,16 @@ export function InboxCustomerWorkspaceClient({
                       {workspace.properties.map((property) => (
                         <p key={property.id}>{propertyLabel(property)}</p>
                       ))}
-                      <button
-                        type="button"
-                        className={teamButtonClass("secondary", "sm")}
-                        onClick={() => openDrawer("address")}
-                      >
-                        <MapPin className="mr-1 h-4 w-4" aria-hidden="true" />
-                        Add address
-                      </button>
+                      {canEditAddress ? (
+                        <button
+                          type="button"
+                          className={teamButtonClass("secondary", "sm")}
+                          onClick={() => openDrawer("address")}
+                        >
+                          <MapPin className="mr-1 h-4 w-4" aria-hidden="true" />
+                          Add address
+                        </button>
+                      ) : null}
                     </div>
                   </details>
                   {workspace.upcomingAppointments.length ? (
@@ -393,16 +417,18 @@ export function InboxCustomerWorkspaceClient({
                                 </p>
                               ) : null}
                             </div>
-                            <button
-                              type="button"
-                              className={teamButtonClass("secondary", "sm")}
-                              onClick={() => {
-                                setSelectedAppointmentId(appointment.id);
-                                openDrawer("reschedule");
-                              }}
-                            >
-                              Reschedule
-                            </button>
+                            {canReschedule ? (
+                              <button
+                                type="button"
+                                className={teamButtonClass("secondary", "sm")}
+                                onClick={() => {
+                                  setSelectedAppointmentId(appointment.id);
+                                  openDrawer("reschedule");
+                                }}
+                              >
+                                Reschedule
+                              </button>
+                            ) : null}
                           </div>
                         ))}
                       </div>
@@ -454,7 +480,7 @@ export function InboxCustomerWorkspaceClient({
                       </div>
                     </details>
                   ) : null}
-                  {!details ? (
+                  {!details && canEditContact ? (
                     <details className={disclosureClass}>
                       <summary className={summaryClass}>Add a note</summary>
                       <button
@@ -1371,5 +1397,61 @@ function NoteDrawer({
         {saving ? "Saving..." : "Save note"}
       </button>
     </form>
+  );
+}
+
+function CompactCustomerActions({
+  enabled,
+  children,
+}: {
+  enabled: boolean;
+  children: React.ReactNode;
+}) {
+  const [compact, setCompact] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-height: 700px)");
+    const sync = () => {
+      setCompact(enabled && media.matches);
+      setOpen(false);
+    };
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, [enabled]);
+  if (!compact) return <>{children}</>;
+  return (
+    <>
+      <button
+        type="button"
+        className={teamButtonClass("secondary", "sm")}
+        aria-haspopup="dialog"
+        onClick={(event) => {
+          event.currentTarget.focus();
+          setOpen(true);
+        }}
+      >
+        More actions
+      </button>
+      {open ? (
+        <TeamWorkflowDrawer
+          title="Conversation actions"
+          onClose={() => setOpen(false)}
+        >
+          <div
+            onClick={(event) => {
+              // Keep submit actions mounted until the browser has submitted
+              // their form. Only drawer-opening buttons dismiss this menu.
+              if (
+                (event.target as HTMLElement).closest('button[type="button"]')
+              )
+                setOpen(false);
+            }}
+          >
+            {children}
+          </div>
+        </TeamWorkflowDrawer>
+      ) : null}
+    </>
   );
 }

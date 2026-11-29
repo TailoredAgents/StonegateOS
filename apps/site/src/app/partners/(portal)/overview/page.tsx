@@ -79,6 +79,13 @@ export default async function PartnersHomePage() {
       : null;
   const next = overview?.nextJob;
   const saved = overview?.savedRequest;
+  const hasSummary =
+    context.capabilities.jobs ||
+    Boolean(saved && context.capabilities.schedule) ||
+    Boolean(
+      overview?.outstandingBalances?.some((balance) => balance.amountMinor > 0),
+    ) ||
+    overviewError !== null;
   return (
     <div className="space-y-6">
       <PartnerPageRefresh resourceKey={context.accountId} />
@@ -94,153 +101,173 @@ export default async function PartnersHomePage() {
           ) : undefined
         }
       />
-      <PartnerHomeSection
-        key={`overview:${context.accountId}`}
-        title="Job and account summary"
-        error={overviewError}
+      <div
+        className={`grid min-w-0 gap-6 ${hasSummary ? "xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : ""}`}
       >
-        {context.capabilities.jobs ? (
-          <section aria-labelledby="next-job-heading">
-            <h2
-              id="next-job-heading"
-              className="mb-3 flex items-center gap-3 text-lg font-semibold tracking-tight text-slate-950"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-100 bg-primary-50 text-primary-700">
-                <CalendarDays
-                  className="h-[18px] w-[18px]"
-                  aria-hidden="true"
-                />
-              </span>
-              Your next job
-            </h2>
-            <PartnerPanel className="border-l-[3px] border-l-primary-600">
-              {next ? (
-                <Link
-                  href={`/partners/bookings/${next.id}` as Route}
-                  className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-4"
+        <div className="min-w-0" hidden={!hasSummary}>
+          <PartnerHomeSection
+            key={`overview:${context.accountId}`}
+            title="Job and account summary"
+            error={overviewError}
+          >
+            {context.capabilities.jobs ? (
+              <section aria-labelledby="next-job-heading">
+                <h2
+                  id="next-job-heading"
+                  className="mb-3 flex items-center gap-2.5 text-sm font-semibold tracking-wide text-slate-900"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="text-lg font-semibold tracking-tight text-slate-950">
-                      {next.locationName || "Stonegate service"}
-                    </h3>
-                    <PartnerStatusBadge status={next.status} />
-                  </div>
-                  <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-600">
-                    <Clock3
-                      className="mt-1 h-4 w-4 shrink-0 text-primary-600"
+                  <CalendarDays
+                    className="h-4 w-4 shrink-0 text-slate-500"
+                    aria-hidden="true"
+                  />
+                  Your next job
+                </h2>
+                <PartnerPanel>
+                  {next ? (
+                    <Link
+                      href={`/partners/bookings/${next.id}` as Route}
+                      className="group flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-4 sm:flex-row sm:items-center sm:gap-6"
+                    >
+                      <div className="min-w-0">
+                        <h3 className="break-words text-xl font-semibold tracking-tight text-slate-950">
+                          {next.locationName || "Stonegate service"}
+                        </h3>
+                        <p className="mt-2 flex items-start gap-2 text-sm leading-6 text-slate-600">
+                          <Clock3
+                            className="mt-1 h-4 w-4 shrink-0 text-slate-400"
+                            aria-hidden="true"
+                          />
+                          <span className="min-w-0 text-sm">
+                            {arrival(next.startAt, next.endAt, next.timezone)}
+                          </span>
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 sm:shrink-0 sm:flex-col sm:items-end">
+                        <PartnerStatusBadge status={next.status} />
+                        <span className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-800 underline-offset-4 group-hover:underline">
+                          Open job →
+                        </span>
+                      </div>
+                    </Link>
+                  ) : (
+                    <p className="text-sm leading-6 text-slate-600">
+                      {overview
+                        ? "No confirmed upcoming job. Requests awaiting confirmation are listed in My jobs."
+                        : "Your next job could not be loaded."}
+                    </p>
+                  )}
+                </PartnerPanel>
+              </section>
+            ) : null}
+            {saved && context.capabilities.schedule ? (
+              <PartnerPanel>
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <FileText
+                      className="mt-0.5 h-4 w-4 shrink-0 text-slate-500"
                       aria-hidden="true"
                     />
-                    <span>
-                      {arrival(next.startAt, next.endAt, next.timezone)}
-                    </span>
-                  </p>
-                  <span className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-primary-50 px-3.5 text-sm font-semibold text-primary-800 transition-colors group-hover:bg-primary-100 motion-reduce:transition-none">
-                    Open job →
-                  </span>
-                </Link>
-              ) : (
-                <p className="text-sm leading-6 text-slate-600">
-                  {overview
-                    ? "No confirmed upcoming job. Requests awaiting confirmation are listed in My jobs."
-                    : "Your next job could not be loaded."}
-                </p>
-              )}
-            </PartnerPanel>
-          </section>
-        ) : null}
-        {saved && context.capabilities.schedule ? (
-          <PartnerPanel>
-            <div className="flex items-start gap-3 sm:gap-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-stone-50 text-primary-700">
-                <FileText className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h2 className="text-lg font-semibold tracking-tight text-slate-950">
-                  Continue your saved request
-                </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  {saved.locationName || "Your unfinished service request"}
-                </p>
-                <Link
-                  href={`/partners/book?draftId=${saved.id}` as Route}
-                  className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary-800"
-                >
-                  Continue request →
-                </Link>
-              </div>
-            </div>
-          </PartnerPanel>
-        ) : null}
-        {overview?.outstandingBalances?.some(
-          (balance) => balance.amountMinor > 0,
-        ) ? (
-          <PartnerPanel>
-            <h2 className="flex items-center gap-2 font-semibold text-slate-950">
-              <ReceiptText
-                className="h-[18px] w-[18px] text-primary-700"
+                    <div className="min-w-0">
+                      <h2 className="text-sm font-semibold text-slate-950">
+                        Continue your saved request
+                      </h2>
+                      <p className="mt-1 text-sm text-slate-600">
+                        {saved.locationName ||
+                          "Your unfinished service request"}
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href={`/partners/book?draftId=${saved.id}` as Route}
+                    className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-primary-800 underline-offset-4 hover:underline"
+                  >
+                    Continue request →
+                  </Link>
+                </div>
+              </PartnerPanel>
+            ) : null}
+            {overview?.outstandingBalances?.some(
+              (balance) => balance.amountMinor > 0,
+            ) ? (
+              <PartnerPanel>
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
+                  <div>
+                    <h2 className="flex items-center gap-2.5 text-sm font-semibold text-slate-900">
+                      <ReceiptText
+                        className="h-4 w-4 shrink-0 text-slate-500"
+                        aria-hidden="true"
+                      />
+                      Outstanding invoices
+                    </h2>
+                    <p className="mt-2 text-xl font-semibold tabular-nums tracking-tight text-slate-950">
+                      {overview.outstandingBalances
+                        .map((balance) =>
+                          new Intl.NumberFormat("en-US", {
+                            style: "currency",
+                            currency: balance.currency,
+                          }).format(
+                            balance.amountMinor / 10 ** balance.minorUnit,
+                          ),
+                        )
+                        .join(" + ")}
+                    </p>
+                  </div>
+                  <Link
+                    href="/partners/billing"
+                    className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-primary-800 underline-offset-4 hover:underline"
+                  >
+                    View billing →
+                  </Link>
+                </div>
+              </PartnerPanel>
+            ) : null}
+          </PartnerHomeSection>
+        </div>
+        <div className="min-w-0">
+          <PartnerHomeSection
+            key={`updates:${context.accountId}`}
+            title="Your updates"
+            error={
+              updatesResult.status === "error"
+                ? portalLoadErrorMessage(
+                    updatesResult,
+                    "Your updates could not be refreshed. Try again.",
+                  )
+                : null
+            }
+          >
+            <h2 className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-slate-900">
+              <MessageSquare
+                className="h-4 w-4 shrink-0 text-slate-500"
                 aria-hidden="true"
               />
-              Outstanding invoices
+              Your updates
             </h2>
-            <p className="mt-1 text-sm text-slate-700">
-              {overview.outstandingBalances
-                .map((balance) =>
-                  new Intl.NumberFormat("en-US", {
-                    style: "currency",
-                    currency: balance.currency,
-                  }).format(balance.amountMinor / 10 ** balance.minorUnit),
-                )
-                .join(" + ")}
-            </p>
-            <Link
-              href="/partners/billing"
-              className="inline-flex min-h-11 items-center font-semibold text-primary-800"
-            >
-              View billing →
-            </Link>
-          </PartnerPanel>
-        ) : null}
-      </PartnerHomeSection>
-      <PartnerHomeSection
-        key={`updates:${context.accountId}`}
-        title="Your updates"
-        error={
-          updatesResult.status === "error"
-            ? portalLoadErrorMessage(
-                updatesResult,
-                "Your updates could not be refreshed. Try again.",
-              )
-            : null
-        }
-      >
-        <h2 className="flex items-center gap-3 text-lg font-semibold tracking-tight text-slate-950">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-100 bg-primary-50 text-primary-700">
-            <MessageSquare className="h-[18px] w-[18px]" aria-hidden="true" />
-          </span>
-          Your updates
-        </h2>
-        {updates ? (
-          <PartnerPanel>
-            {updates.items.length ? (
-              <PartnerNotificationList
-                key={context.accountId}
-                initialNotifications={updates.items}
-                initialNextCursor={updates.nextCursor}
-              />
-            ) : (
-              <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700">
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <p className="text-sm leading-6 text-slate-600">
-                  You’re all caught up. New messages and service updates will
-                  appear here.
-                </p>
-              </div>
-            )}
-          </PartnerPanel>
-        ) : null}
-      </PartnerHomeSection>
+            {updates ? (
+              <PartnerPanel>
+                {updates.items.length ? (
+                  <PartnerNotificationList
+                    key={context.accountId}
+                    initialNotifications={updates.items}
+                    initialNextCursor={updates.nextCursor}
+                  />
+                ) : (
+                  <div className="flex items-center gap-3">
+                    <Check
+                      className="h-4 w-4 shrink-0 text-primary-700"
+                      aria-hidden="true"
+                    />
+                    <p className="text-sm leading-6 text-slate-600">
+                      You’re all caught up. New messages and service updates
+                      will appear here.
+                    </p>
+                  </div>
+                )}
+              </PartnerPanel>
+            ) : null}
+          </PartnerHomeSection>
+        </div>
+      </div>
       {context.capabilities.jobs ? (
         <PartnerHomeSection
           key={`recent:${context.accountId}`}
@@ -258,33 +285,34 @@ export default async function PartnersHomePage() {
             <div className="mb-2 flex items-center justify-between gap-3">
               <h2
                 id="recent-jobs-heading"
-                className="flex items-center gap-3 text-lg font-semibold tracking-tight text-slate-950"
+                className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-slate-900"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-100 bg-primary-50 text-primary-700">
-                  <History className="h-[18px] w-[18px]" aria-hidden="true" />
-                </span>
+                <History
+                  className="h-4 w-4 shrink-0 text-slate-500"
+                  aria-hidden="true"
+                />
                 Recent jobs
               </h2>
               <Link
                 href="/partners/bookings"
-                className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-primary-800"
+                className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-primary-800 underline-offset-4 hover:underline"
               >
                 My jobs →
               </Link>
             </div>
-            <PartnerPanel>
-              <ul className="divide-y divide-stone-200/80">
+            <PartnerPanel className="overflow-hidden p-0 sm:p-0">
+              <ul className="divide-y divide-slate-200/80">
                 {(recent?.items ?? []).map((job) => (
                   <li key={job.id}>
                     <Link
                       href={`/partners/bookings/${job.id}` as Route}
-                      className="-mx-2 flex min-h-16 flex-wrap items-center justify-between gap-3 rounded-xl px-2 py-4 transition-colors hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 motion-reduce:transition-none sm:-mx-3 sm:px-3"
+                      className="flex min-h-16 flex-wrap items-center justify-between gap-3 px-5 py-4 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-500 motion-reduce:transition-none sm:px-6"
                     >
                       <span>
-                        <span className="block font-semibold text-slate-950">
+                        <span className="block text-sm font-semibold text-slate-950">
                           {job.location.name || "Stonegate service"}
                         </span>
-                        <span className="mt-1 block text-sm text-slate-600">
+                        <span className="mt-1 block text-xs leading-5 text-slate-600">
                           {arrival(
                             job.schedule.arrivalWindow?.startAt,
                             job.schedule.arrivalWindow?.endAt,
@@ -298,7 +326,7 @@ export default async function PartnersHomePage() {
                 ))}
               </ul>
               {recent?.items.length === 0 ? (
-                <p className="py-3 text-sm text-slate-600">
+                <p className="px-5 py-5 text-sm text-slate-600 sm:px-6">
                   Your service requests will appear here.
                 </p>
               ) : null}
@@ -308,7 +336,7 @@ export default async function PartnersHomePage() {
       ) : null}
       <Link
         href={"/partners/updates" as Route}
-        className="inline-flex min-h-11 items-center font-semibold text-primary-800"
+        className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-800 underline-offset-4 hover:underline"
       >
         All updates →
       </Link>

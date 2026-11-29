@@ -539,6 +539,7 @@ export async function prepareManualCallOperation(input: {
   contactId: string;
   taskId: string | null;
   requestedAgentMemberId: string | null;
+  callingSession?: { id: string; version: string; handoffId: string };
   now?: Date;
 }): Promise<PrepareManualCallResult> {
   const actor = requireHumanActor(input.mutation);
@@ -546,6 +547,47 @@ export async function prepareManualCallOperation(input: {
   const now = input.now ?? new Date();
 
   return input.db.transaction(async (tx) => {
+    let calling: { companyId: string; phone: string; mode: string } | null =
+      null;
+    if (input.callingSession) {
+      const [session] = await tx.execute(
+        sql`select * from outbound_call_sessions where id=${input.callingSession.id}::uuid and member_id=${actor.actorId}::uuid for update`,
+      );
+      if (
+        !session ||
+        String(session["version"]) !== input.callingSession.version ||
+        session["state"] !== "ready" ||
+        session["current_operation_id"] ||
+        !session["agent_joined_at"]
+      )
+        throw new TeamMutationFailure(
+          "conflict",
+          "Your calling session changed. Refresh before calling.",
+        );
+      const [handoff] = await tx.execute(
+        sql`select h.*,t.assigned_to,t.due_at from outbound_call_handoffs h join crm_tasks t on t.id=h.task_id join partner_accounts a on a.id=h.company_id where h.id=${input.callingSession.handoffId}::uuid and h.state='open' and t.status='open' and t.due_at<=now() and a.directory_archived_at is null and a.portal_lifecycle_status<>'merged' for update of h,t`,
+      );
+      if (
+        !handoff ||
+        handoff["contact_id"] !== input.contactId ||
+        handoff["task_id"] !== input.taskId ||
+        handoff["assigned_to"] !== actor.actorId
+      )
+        throw new TeamMutationFailure(
+          "conflict",
+          "This handoff is no longer ready to call.",
+        );
+      if (input.requestedAgentMemberId !== actor.actorId)
+        throw new TeamMutationFailure(
+          "forbidden",
+          "Use your own calling session.",
+        );
+      calling = {
+        companyId: String(handoff["company_id"]),
+        phone: String(handoff["phone_e164"]),
+        mode: String(session["mode"]),
+      };
+    }
     await tx.execute(
       sql`SELECT pg_advisory_xact_lock(hashtextextended(${input.contactId}, 0))`,
     );
@@ -621,13 +663,24 @@ export async function prepareManualCallOperation(input: {
         "This contact is marked Do Not Contact. No call was placed.",
       );
     }
-    if (!normalizedPhone(contact.phoneE164 ?? contact.phone)) {
+    const customerPhone = normalizedPhone(
+      calling?.phone ?? contact.phoneE164 ?? contact.phone,
+    );
+    if (!customerPhone) {
       throw new TeamMutationFailure(
         "invalid",
         "The contact does not have a valid calling phone.",
         { fieldErrors: { contactId: "Correct the contact phone first." } },
       );
     }
+    const restrictions = await tx.execute(
+      sql`select id from outbound_phone_restrictions where phone_e164=${customerPhone} and (contact_id is null or contact_id=${contact.id}::uuid) limit 1`,
+    );
+    if (restrictions?.length)
+      throw new TeamMutationFailure(
+        "conflict",
+        "This phone is suppressed or needs correction. No call was placed.",
+      );
 
     const existingActive = await tx
       .select({
@@ -664,6 +717,26 @@ export async function prepareManualCallOperation(input: {
         { fieldErrors: { agentMemberId: "Choose an active salesperson." } },
       );
     }
+    // Coordinate the old manual-call buttons and the shared Calls session for this caller.
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtext(${"calling-member:" + agentMemberId}))`,
+    );
+    const controlling = await tx.execute(
+      sql`select id from outbound_call_sessions where member_id=${agentMemberId}::uuid and state<>'ended' and id is distinct from ${input.callingSession?.id ?? null}::uuid limit 1`,
+    );
+    if (controlling.length)
+      throw new TeamMutationFailure(
+        "conflict",
+        "Use or end this caller's existing Calls session first.",
+      );
+    const otherCall = await tx.execute(
+      sql`select id from team_call_operations where agent_member_id=${agentMemberId}::uuid and guard_released_at is null limit 1`,
+    );
+    if (otherCall.length)
+      throw new TeamMutationFailure(
+        "conflict",
+        "This caller already has an active or uncertain call. Finish or reconcile it first.",
+      );
     const [agent] = await tx
       .select({
         id: teamMembers.id,
@@ -682,7 +755,7 @@ export async function prepareManualCallOperation(input: {
       );
     }
     const agentPhone = normalizedPhone(agent.phoneE164);
-    if (!agentPhone) {
+    if (!agentPhone && calling?.mode !== "browser") {
       throw new TeamMutationFailure(
         "invalid",
         "The selected salesperson has no valid calling phone. Correct it in Access before calling.",
@@ -729,19 +802,21 @@ export async function prepareManualCallOperation(input: {
       });
     }
 
-    const speedTasks = await tx
-      .select({ id: crmTasks.id, updatedAt: crmTasks.updatedAt })
-      .from(crmTasks)
-      .where(
-        and(
-          eq(crmTasks.contactId, contact.id),
-          eq(crmTasks.assignedTo, agent.id),
-          eq(crmTasks.status, "open"),
-          isNotNull(crmTasks.notes),
-          ilike(crmTasks.notes, "%kind=speed_to_lead%"),
-        ),
-      )
-      .for("update");
+    const speedTasks = calling
+      ? []
+      : await tx
+          .select({ id: crmTasks.id, updatedAt: crmTasks.updatedAt })
+          .from(crmTasks)
+          .where(
+            and(
+              eq(crmTasks.contactId, contact.id),
+              eq(crmTasks.assignedTo, agent.id),
+              eq(crmTasks.status, "open"),
+              isNotNull(crmTasks.notes),
+              ilike(crmTasks.notes, "%kind=speed_to_lead%"),
+            ),
+          )
+          .for("update");
     for (const task of speedTasks) {
       taskIntents.push({
         taskId: task.id,
@@ -750,27 +825,33 @@ export async function prepareManualCallOperation(input: {
       });
     }
 
-    const [followupTask] = await tx
-      .select({ id: crmTasks.id, updatedAt: crmTasks.updatedAt })
-      .from(crmTasks)
-      .where(
-        and(
-          eq(crmTasks.contactId, contact.id),
-          eq(crmTasks.assignedTo, agent.id),
-          eq(crmTasks.status, "open"),
-          isNotNull(crmTasks.dueAt),
-          lte(crmTasks.dueAt, now),
-          isNotNull(crmTasks.notes),
-          or(
-            ilike(crmTasks.notes, "%[auto] leadId=%"),
-            ilike(crmTasks.notes, "%[auto] contactId=%"),
-          ),
-          ilike(crmTasks.notes, "%kind=follow_up%"),
-        ),
-      )
-      .orderBy(asc(crmTasks.dueAt), asc(crmTasks.createdAt), asc(crmTasks.id))
-      .for("update")
-      .limit(1);
+    const [followupTask] = calling
+      ? []
+      : await tx
+          .select({ id: crmTasks.id, updatedAt: crmTasks.updatedAt })
+          .from(crmTasks)
+          .where(
+            and(
+              eq(crmTasks.contactId, contact.id),
+              eq(crmTasks.assignedTo, agent.id),
+              eq(crmTasks.status, "open"),
+              isNotNull(crmTasks.dueAt),
+              lte(crmTasks.dueAt, now),
+              isNotNull(crmTasks.notes),
+              or(
+                ilike(crmTasks.notes, "%[auto] leadId=%"),
+                ilike(crmTasks.notes, "%[auto] contactId=%"),
+              ),
+              ilike(crmTasks.notes, "%kind=follow_up%"),
+            ),
+          )
+          .orderBy(
+            asc(crmTasks.dueAt),
+            asc(crmTasks.createdAt),
+            asc(crmTasks.id),
+          )
+          .for("update")
+          .limit(1);
     if (followupTask) {
       taskIntents.push({
         taskId: followupTask.id,
@@ -791,6 +872,9 @@ export async function prepareManualCallOperation(input: {
         actorLabel: input.mutation.actor.label ?? null,
         actorRole: input.mutation.actor.role ?? null,
         sessionId: actor.sessionId,
+        callingSessionId: input.callingSession?.id ?? null,
+        callingCompanyId: calling?.companyId ?? null,
+        customerPhoneE164: customerPhone,
         authMethod: actor.authMethod,
         correlationId: input.mutation.correlationId,
         idempotencyKeyHash: evidence.idempotencyKeyHash,
@@ -892,6 +976,11 @@ export async function prepareManualCallOperation(input: {
       );
     }
 
+    if (input.callingSession)
+      await tx.execute(
+        sql`update outbound_call_sessions set current_handoff_id=${input.callingSession.handoffId}::uuid,current_operation_id=${dispatched.id}::uuid,state='calling',version=version+1,last_activity_at=now(),last_error=null,draft_notes='',draft_version=draft_version+1 where id=${input.callingSession.id}::uuid`,
+      );
+
     return {
       kind: "dispatch" as const,
       operation: {
@@ -901,7 +990,7 @@ export async function prepareManualCallOperation(input: {
         taskId: input.taskId,
         version: dispatched.version,
         providerRequestKey,
-        agentPhone,
+        agentPhone: agentPhone ?? "",
       },
     };
   });

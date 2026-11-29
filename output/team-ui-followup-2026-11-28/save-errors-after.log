@@ -1,0 +1,205 @@
+[
+  {
+    kind: 'access',
+    value: 'Keep this failed save',
+    text: 'Skip to main content\n' +
+      'STONEGATE\n' +
+      'Team Console\n' +
+      'QUICK\n' +
+      'Calendar\n' +
+      'Inbox\n' +
+      'Contacts\n' +
+      'Quotes\n' +
+      'Expenses\n' +
+      'SALES\n' +
+      'Partner Outreach\n' +
+      'Partners\n' +
+      'MARKETING\n' +
+      'Ads\n' +
+      'Website\n' +
+      'SEO\n' +
+      'OWNER\n' +
+      'Owner HQ\n' +
+      'ADMINISTRATION\n' +
+      'Policy Center\n' +
+      'Messaging Automation\n' +
+      'Commissions\n' +
+      'Access\n' +
+      'Audit Log\n' +
+      'Merge Queue\n' +
+      'ADVANCED TOOLS\n' +
+      'Agent\n' +
+      'Simulator\n' +
+      'Collapse\n' +
+      'Classic layout\n' +
+      'TEAM WORKSPACE\n' +
+      'Access\n' +
+      'Settings\n' +
+      'Dark\n' +
+      'Crew\n' +
+      'Access\n' +
+      'Office\n' +
+      'Access\n' +
+      'Owner\n' +
+      'Access\n' +
+      'Fixture Office\n' +
+      'fixture@example.invalid\n' +
+      'Access Control\n' +
+      '\n' +
+      'Assign roles, permissions, and active access for the team.\n' +
+      '\n' +
+      'Members\n' +
+      '(unsaved)\n' +
+      'Roles\n' +
+      'Routing\n' +
+      'Sessions\n' +
+      '\n' +
+      'Saving changes…\n' +
+      '\n' +
+      'Team members\n' +
+      '\n' +
+      'Assign a role and mark active access.\n' +
+      '\n' +
+      'NAME\n' +
+      'EMAIL\n' +
+      'ID:\n' +
+      '00000000-0000-4000-8000-000000000001\n' +
+      'Copy\n' +
+      'Effective access (0)\n' +
+      'Active\n' +
+      'No role\n' +
+      'Owner\n' +
+      'Update\n' +
+      'Individual permission overrides\n' +
+      'Danger zone\n' +
+      'Name\n' +
+      'Email\n' +
+      'Phone\n' +
+      'Role\n' +
+      'No role\n' +
+      'Owner\n' +
+      'Active\n' +
+      'Add member\n' +
+      'Unsaved changes\n' +
+      '\n' +
+      'Saving this form will leave this page and discard changes in other forms.\n' +
+      '\n' +
+      'Stay\n' +
+      'Save and discard other changes'
+  },
+  {
+    kind: 'policy',
+    value: 'Stonegate Junk Removal',
+    text: 'Skip to main content\n' +
+      'STONEGATE\n' +
+      'Team Console\n' +
+      'QUICK\n' +
+      'Calendar\n' +
+      'Inbox\n' +
+      'Contacts\n' +
+      'Quotes\n' +
+      'Expenses\n' +
+      'SALES\n' +
+      'Partner Outreach\n' +
+      'Partners\n' +
+      'MARKETING\n' +
+      'Ads\n' +
+      'Website\n' +
+      'SEO\n' +
+      'OWNER\n' +
+      'Owner HQ\n' +
+      'ADMINISTRATION\n' +
+      'Policy Center\n' +
+      'Messaging Automation\n' +
+      'Commissions\n' +
+      'Access\n' +
+      'Audit Log\n' +
+      'Merge Queue\n' +
+      'ADVANCED TOOLS\n' +
+      'Agent\n' +
+      'Simulator\n' +
+      'Collapse\n' +
+      'Classic layout\n' +
+      'TEAM WORKSPACE\n' +
+      'Policy Center\n' +
+      'Settings\n' +
+      'Dark\n' +
+      'Crew\n' +
+      'Access\n' +
+      'Office\n' +
+      'Access\n' +
+      'Owner\n' +
+      'Access\n' +
+      'Fixture Office\n' +
+      'fixture@example.invalid\n' +
+      'Unexpected fixture request. The service could not confirm the change. Keep your input, wait a moment, then retry.\n' +
+      'Policy Center\n' +
+      '\n' +
+      'Update business rules and templates without code changes. Changes are logged automatically.\n' +
+      '\n' +
+      'Find a policy\n' +
+      '\n' +
+      'Search by rule or choose a category. Filtering never discards unsaved input.\n' +
+      '\n' +
+      'Search policies in Business\n' +
+      '\n' +
+      '2 of 14 policies shown\n' +
+      '\n' +
+      'All\n' +
+      'Business\n' +
+      'Service Area\n' +
+      'Booking\n' +
+      'Messaging\n' +
+      'Pricing\n' +
+      'Templates\n' +
+      'Reviews\n' +
+      '\n' +
+      'Concurrent edits are protected\n' +
+      '\n' +
+      'Each save includes the version loaded with that card. If another teammate saves first, your stale change is rejected and your input remains available for review instead of overwriting their work.\n' +
+      '\n' +
+      'Business hours\n' +
+      'Define operating hours per weekday and default timezone.\n' +
+      'Open\n' +
+      'Company profile\n' +
+      'Editable facts and sales playbook used by Inbox AI.\n' +
+      'Close\n' +
+      'Company profile\n' +
+      '\n' +
+      'Editable facts and sales playbook used by Inbox AI.\n' +
+      '\n' +
+      'BUSINESS NAME\n' +
+      'PRIMARY PHONE\n' +
+      'INSTANT QUOTE DISCOUNT (%)\n' +
+      '\n' +
+      'Enter 15 for a 15% discount (used by /quote).\n' +
+      '\n' +
+      'SERVICE AREA SUMMARY\n' +
+      'TRAILER AND PRICING SUMMARY\n' +
+      'WHAT WE DO\n' +
+      'WHAT WE DO NOT DO\n' +
+      'BOOKING STYLE\n' +
+      'AGENT NOTES\n' +
+      'OUTBOUND CALL RECORDING NOTICE\n' +
+      '\n' +
+      'Leave blank to skip the notice. This is spoken to the customer on CRM initiated outbound calls.\n' +
+      '\n' +
+      'Last updated Not saved yet (using the system default)\n' +
+      'Save company profile\n' +
+      '\n' +
+      'DOWNSTREAM EFFECT PREVIEW\n' +
+      '\n' +
+      'A successful save can change: Inbox · Booking · Simulator. Existing in-progress work should be refreshed before relying on the new rule.\n' +
+      '\n' +
+      'Last saved\n' +
+      'Not saved yet (using the system default)\n' +
+      'Editor\n' +
+      'System default\n' +
+      '\n' +
+      'No unsaved changes\n' +
+      '\n' +
+      'Saving Company profile. Keep this page open.\n' +
+      '\n' +
+      'Revert unsaved changes'
+  }
+]

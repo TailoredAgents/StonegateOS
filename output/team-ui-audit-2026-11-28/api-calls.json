@@ -1,0 +1,1132 @@
+{
+  "apiCalls": [
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/seo/status",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts",
+      "query": {
+        "limit": "25",
+        "excludeOutbound": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/calendar/feed",
+      "query": {
+        "start": "2026-11-22T05:00:00.000Z",
+        "end": "2026-11-29T05:00:00.000Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts",
+      "query": {
+        "limit": "100"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/calendar/feed",
+      "query": {
+        "start": "2026-11-01T04:00:00.000Z",
+        "end": "2026-12-13T05:00:00.000Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/calendar/feed",
+      "query": {
+        "start": "2026-11-28T05:00:00.000Z",
+        "end": "2026-11-29T05:00:00.000Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100",
+      "query": {
+        "limit": "50"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "limit": "50",
+        "queue": "all",
+        "segment": "residential"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/timeline",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "segment": "residential",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "segment": "residential",
+        "queue": "all",
+        "limit": "50",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts/00000000-0000-4000-8000-000000000002/sales-agent-next-action",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100/suggest",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts",
+      "query": {
+        "limit": "12"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/appointments",
+      "query": {
+        "status": "confirmed,requested",
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "limit": "25"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/quotes",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000101",
+      "query": {
+        "limit": "50"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "limit": "50",
+        "queue": "all",
+        "segment": "residential"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100",
+      "query": {
+        "limit": "50"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "limit": "50",
+        "queue": "all",
+        "segment": "residential"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts/00000000-0000-4000-8000-000000000002/sales-agent-next-action",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/timeline",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "segment": "residential",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "segment": "residential",
+        "queue": "all",
+        "limit": "50",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100/suggest",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts/00000000-0000-4000-8000-000000000002/sales-agent-next-action",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/timeline",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "segment": "residential",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "segment": "residential",
+        "queue": "all",
+        "limit": "50",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000101/suggest",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/appointments",
+      "query": {
+        "status": "confirmed,requested",
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "limit": "25"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/quotes",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/outbound/calls",
+      "query": {
+        "filter": "due",
+        "assigneeId": "00000000-0000-4000-8000-000000000001",
+        "offset": "0"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100",
+      "query": {
+        "limit": "50"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "limit": "50",
+        "queue": "all",
+        "segment": "residential"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts/00000000-0000-4000-8000-000000000002/sales-agent-next-action",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/timeline",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "segment": "residential",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "segment": "residential",
+        "queue": "all",
+        "limit": "50",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100/suggest",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/appointments",
+      "query": {
+        "status": "confirmed,requested",
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "limit": "25"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/quotes",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100",
+      "query": {
+        "limit": "50"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "limit": "50",
+        "queue": "all",
+        "segment": "residential"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts/00000000-0000-4000-8000-000000000002/sales-agent-next-action",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/timeline",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "segment": "residential",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "segment": "residential",
+        "queue": "all",
+        "limit": "50",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100/suggest",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100",
+      "query": {
+        "limit": "50"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "limit": "50",
+        "queue": "all",
+        "segment": "residential"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts/00000000-0000-4000-8000-000000000002/sales-agent-next-action",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/timeline",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "segment": "residential",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "segment": "residential",
+        "queue": "all",
+        "limit": "50",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100/suggest",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/calendar/feed",
+      "query": {
+        "start": "2026-11-22T05:00:00.000Z",
+        "end": "2026-11-29T05:00:00.000Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts",
+      "query": {
+        "limit": "25",
+        "excludeOutbound": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/expenses",
+      "query": {
+        "limit": "25"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100",
+      "query": {
+        "limit": "50"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "limit": "50",
+        "queue": "all",
+        "segment": "residential"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts/00000000-0000-4000-8000-000000000002/sales-agent-next-action",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/inbox/threads/00000000-0000-4000-8000-000000000100/suggest",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/timeline",
+      "query": {
+        "contactId": "00000000-0000-4000-8000-000000000002",
+        "segment": "residential",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/inbox/threads",
+      "query": {
+        "segment": "residential",
+        "queue": "all",
+        "limit": "50",
+        "snapshot": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts",
+      "query": {
+        "limit": "25",
+        "q": "no-such-customer",
+        "excludeOutbound": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts",
+      "query": {
+        "limit": "25",
+        "excludeOutbound": "1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session",
+      "query": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox",
+      "query": {
+        "limit": "1"
+      }
+    }
+  ],
+  "unexpected": [
+    "GET /api/admin/outbound/calls"
+  ]
+}

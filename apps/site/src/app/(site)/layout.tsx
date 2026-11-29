@@ -6,10 +6,11 @@ import { SiteChatBot } from "@/components/SiteChatBot";
 import { SiteStructuredData } from "@/components/StructuredData";
 import { WebAnalyticsClient } from "@/components/WebAnalyticsClient";
 import { PublicMarketingTags } from "@/components/PublicMarketingTags";
+import "../customer-theme.css";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-b from-white via-neutral-100 to-white">
+    <div className="customer-theme flex min-h-screen flex-col">
       <PublicMarketingTags includeMetaPixel />
       <WebAnalyticsClient />
       <SiteStructuredData />

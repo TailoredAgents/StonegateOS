@@ -156,7 +156,7 @@ describe("Outbound operator experience", () => {
     };
     const queue = buildOutboundHref({ memberId: MEMBER_ID, filters });
     expect(String(queue)).toBe(
-      `/team/sales/outbound?memberId=${MEMBER_ID}&out_q=Acme+%26+Sons&out_campaign=property+management&out_attempt=2&out_due=today&out_has=both&out_disposition=callback_requested&out_taskId=${TASK_ID}&out_account=${ACCOUNT_ID}&out_cursor=${CURSOR}&out_direction=next`,
+      `/team/sales/outbound?memberId=${MEMBER_ID}&view=queue&out_q=Acme+%26+Sons&out_campaign=property+management&out_attempt=2&out_due=today&out_has=both&out_disposition=callback_requested&out_taskId=${TASK_ID}&out_account=${ACCOUNT_ID}&out_cursor=${CURSOR}&out_direction=next`,
     );
 
     const communication = buildOutboundCommunicationHref({
@@ -167,7 +167,7 @@ describe("Outbound operator experience", () => {
       threadId: THREAD_ID,
     });
     expect(String(communication)).toBe(
-      `/team/sales/outbound?memberId=${MEMBER_ID}&out_q=Acme+%26+Sons&out_campaign=property+management&out_attempt=2&out_due=today&out_has=both&out_disposition=callback_requested&out_taskId=${TASK_ID}&out_account=${ACCOUNT_ID}&out_cursor=${CURSOR}&out_direction=next&contactId=${CONTACT_ID}&channel=email&threadId=${THREAD_ID}#outbound-communication`,
+      `/team/sales/outbound?memberId=${MEMBER_ID}&view=queue&out_q=Acme+%26+Sons&out_campaign=property+management&out_attempt=2&out_due=today&out_has=both&out_disposition=callback_requested&out_taskId=${TASK_ID}&out_account=${ACCOUNT_ID}&out_cursor=${CURSOR}&out_direction=next&contactId=${CONTACT_ID}&channel=email&threadId=${THREAD_ID}#outbound-communication`,
     );
 
     const importHref = outboundSubviewHrefFromReturn(queue, "import");
@@ -202,7 +202,7 @@ describe("Outbound operator experience", () => {
     }
     expect(
       String(outboundSubviewHrefFromReturn("https://evil.example", "queue")),
-    ).toBe("/team/sales/outbound");
+    ).toBe("/team/sales/outbound?view=queue");
   });
 
   it("fails the queue closed when DNC, assignee, task binding, or completeness facts are missing", () => {

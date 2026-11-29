@@ -2,7 +2,9 @@
 
 Management policies are selected using the job's completion timestamp (scheduled start is the legacy fallback). They do not change crew or sales commissions. Before the first dated policy, the existing 17% pool and configured 12:5 management split remain applicable.
 
-The owner-approved policy effective **September 7, 2026, 00:00 America/New_York** is Austin 0% and Jeffrey 5%. Activation is a separate database operation after the API deployment; the schema migration does not activate this business policy.
+The owner-approved policy effective **September 7, 2026, 00:00 America/New_York** is Austin 0% and Jeffrey 5%. Effective **September 28, 2026, 00:00 America/New_York**, Austin's management commission is restored to 5%; Jeffrey remains at 5%, for a 10% management pool. The September 28 policy was activated in production on October 3, 2026, with the week's completed jobs recalculated and its draft payout report refreshed. Prior commission history and crew/sales pay were verified unchanged.
+
+The expense overview includes these commissions in **Labor → Management** while payroll is a draft and uses the frozen payout amounts after finalization. The ordinary paid-payroll expense does not add a second Labor charge. Activation is a separate database operation after the API deployment; the schema migration does not activate a business policy.
 
 ## Apply a policy
 

@@ -1,3 +1,4 @@
+import { residentialMessageAllowed } from "./commercial-context";
 import { DateTime } from "luxon";
 import { resolveOpenAiApiEndpoint } from "@myst-os/sdk";
 import { and, desc, eq, gt, gte, isNotNull, ne, or, sql } from "drizzle-orm";
@@ -664,6 +665,8 @@ export async function handleInboundSalesAutopilot(
   messageId: string,
 ): Promise<OutboxOutcome> {
   const db = getDb();
+  if (!(await residentialMessageAllowed(messageId)))
+    return { status: "skipped" };
   const policy = await getSalesAutopilotPolicy(db);
 
   const config = getOpenAIConfig();
@@ -712,21 +715,6 @@ export async function handleInboundSalesAutopilot(
 
   if (inbound.direction !== "inbound") {
     return { status: "skipped" };
-  }
-
-  const partnerStatus =
-    typeof inbound.contactPartnerStatus === "string"
-      ? inbound.contactPartnerStatus
-      : null;
-  if (partnerStatus === "partner") {
-    await recordAuditEvent({
-      actor: { type: "system", label: "sales-autopilot" },
-      action: "sales.autopilot.skipped",
-      entityType: "conversation_message",
-      entityId: messageId,
-      meta: { reason: "partner_contact" },
-    });
-    return { status: "processed" };
   }
 
   const replyChannel = inbound.threadChannel as ReplyChannel;
@@ -1202,6 +1190,7 @@ async function hasRecentActivityAcrossChannels(
     .where(
       and(
         eq(conversationThreads.contactId, contactId),
+        eq(conversationThreads.inboxSegment, "residential"),
         gte(conversationMessages.createdAt, since),
       ),
     )
@@ -1228,6 +1217,7 @@ async function hasHumanTouchSince(
     .where(
       and(
         eq(conversationThreads.contactId, contactId),
+        eq(conversationThreads.inboxSegment, "residential"),
         eq(conversationMessages.direction, "outbound"),
         eq(conversationParticipants.participantType, "team"),
         isNotNull(conversationParticipants.teamMemberId),
@@ -1288,6 +1278,8 @@ export async function handleSalesAutopilotAutosend(input: {
   draftMessageId: string;
   inboundMessageId?: string | null;
 }): Promise<OutboxOutcome> {
+  if (!(await residentialMessageAllowed(input.draftMessageId)))
+    return { status: "skipped" };
   const db = getDb();
   const [row] = await db
     .select({
@@ -1476,6 +1468,7 @@ export async function handleSalesAutopilotAutosend(input: {
       .where(
         and(
           eq(conversationThreads.contactId, contactId),
+          eq(conversationThreads.inboxSegment, "residential"),
           eq(conversationMessages.direction, "inbound"),
           eq(conversationMessages.channel, "dm"),
           gt(conversationMessages.createdAt, row.createdAt),
@@ -1522,6 +1515,7 @@ export async function handleSalesAutopilotAutosend(input: {
       .where(
         and(
           eq(conversationThreads.contactId, contactId),
+          eq(conversationThreads.inboxSegment, "residential"),
           eq(conversationMessages.direction, "inbound"),
         ),
       )
@@ -1690,6 +1684,7 @@ export async function handleSalesAutopilotAutosend(input: {
     .where(
       and(
         eq(conversationThreads.contactId, contactId),
+        eq(conversationThreads.inboxSegment, "residential"),
         eq(conversationMessages.direction, "outbound"),
         sql`${conversationMessages.metadata} ->> 'salesAutopilot' = 'true'`,
         sql`${conversationMessages.metadata} ->> 'draft' = 'true'`,

@@ -346,6 +346,7 @@ async function queueAccessDecisionNotifications(input: {
         )
       : null;
   const messageId = await queueSystemOutboundMessage({
+    context:{inboxSegment:"partners",partnerAccountId:target.accountId},
     db: input.tx,
     contactId: target.userContactId,
     channel: "email",

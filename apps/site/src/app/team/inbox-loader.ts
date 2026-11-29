@@ -11,6 +11,11 @@ import {
 } from "./inbox-thread-page";
 
 export type ThreadSummary = {
+  inboxSegment?: "residential" | "partners" | "unassigned";
+  partnerAccountId?: string | null;
+  conversationKind?: "contact" | "portal_job" | "billing";
+  companyName?: string | null;
+  personalFollowUp?: boolean;
   id: string;
   status: string;
   state?: string | null;
@@ -70,6 +75,11 @@ export type ThreadSummary = {
 };
 
 export type ThreadDetail = {
+  inboxSegment?: "residential" | "partners" | "unassigned";
+  partnerAccountId?: string | null;
+  conversationKind?: "contact" | "portal_job" | "billing";
+  companyName?: string | null;
+  personalFollowUp?: boolean;
   id: string;
   partnerJob?: { accountId: string; jobId: string } | null;
   status: string;
@@ -152,6 +162,9 @@ export type InboxLoadError = {
 };
 
 export type InboxInput = {
+  segment?: string;
+  accountId?: string;
+  surface?: "team" | "mobile";
   queue?: string;
   threadId?: string;
   status?: string;
@@ -182,6 +195,11 @@ export function inboxFilters(input: InboxInput) {
         ? "needs_reply"
         : "all";
   return {
+    segment:
+      input.segment === "partners" || input.segment === "unassigned"
+        ? input.segment
+        : "residential",
+    accountId: input.accountId,
     queue,
     view: input.view === "google" ? "google" : "all",
     q: (input.q ?? "").trim().replace(/\s+/g, " "),
@@ -276,6 +294,9 @@ export async function loadInboxConversation(
   // Customer/channel links must resolve an existing thread before requesting its strict message page.
   if (!selectedThreadId && contactId) {
     const timelineParams = new URLSearchParams({ contactId, limit: "50" });
+    if (input.scope !== "outbound")
+      timelineParams.set("segment", inboxFilters(input).segment);
+    if (input.accountId) timelineParams.set("accountId", input.accountId);
     if (input.scope) timelineParams.set("scope", input.scope);
     if (input.outboundCampaign?.trim())
       timelineParams.set("campaign", input.outboundCampaign.trim());
@@ -422,13 +443,23 @@ export async function loadInboxList(input: InboxInput, read: ReadInbox) {
   if (input.outboundMemberId?.trim())
     params.set("memberId", input.outboundMemberId.trim());
   for (const [key, value] of Object.entries(filters))
-    if (value && value !== "all") params.set(key, value);
+    if (
+      value &&
+      value !== "all" &&
+      !(key === "segment" && input.scope === "outbound")
+    )
+      params.set(key, value);
   if (offset) params.set("offset", String(offset));
   const result: {
     threads: ThreadSummary[];
     pagination: InboxPagination;
     queueCounts: InboxQueueCounts;
     signature: string | null;
+    segmentCounts?: {
+      residential: number;
+      partners: number;
+      unassigned: number;
+    };
     error: InboxLoadError | null;
   } = {
     threads: [],
@@ -453,6 +484,11 @@ export async function loadInboxList(input: InboxInput, read: ReadInbox) {
   const payload = (await response.json().catch(() => null)) as {
     threads?: unknown[];
     queueCounts?: unknown;
+    segmentCounts?: {
+      residential: number;
+      partners: number;
+      unassigned: number;
+    };
     snapshot?: { signature?: unknown };
     pagination?: unknown;
   } | null;
@@ -473,6 +509,7 @@ export async function loadInboxList(input: InboxInput, read: ReadInbox) {
     };
     return result;
   }
+  result.segmentCounts = payload.segmentCounts;
   result.threads = payload.threads;
   result.pagination = payload.pagination;
   result.queueCounts = payload.queueCounts;
@@ -494,9 +531,9 @@ export function groupInboxThreads(threads: ThreadSummary[]) {
   const groups = new Map<string, ThreadSummary[]>();
   for (const thread of threads) {
     const key =
-      thread.channel === "web"
+      thread.channel === "web" || !thread.contact?.id
         ? `thread:${thread.id}`
-        : (thread.contact?.id ?? `thread:${thread.id}`);
+        : `${thread.inboxSegment ?? "residential"}:${thread.partnerAccountId ?? ""}:${thread.contact?.id ? `contact:${thread.contact.id}` : `thread:${thread.id}`}`;
     groups.set(key, [...(groups.get(key) ?? []), thread]);
   }
   const activity = (t: ThreadSummary) =>

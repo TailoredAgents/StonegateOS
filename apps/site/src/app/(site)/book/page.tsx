@@ -1,6 +1,7 @@
 import { Badge, Section } from "@myst-os/ui";
 import { LeadForm } from "@/components/LeadForm";
 import { absoluteUrl } from "@/lib/metadata";
+import { parseHomePickup } from "@/lib/homepage-quote";
 
 export const metadata = {
   title: "Junk removal quote request",
@@ -16,7 +17,12 @@ export const metadata = {
   },
 };
 
-export default function BookPage() {
+export default async function BookPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ pickup?: string | string[] }>;
+}) {
+  const initialPickup = parseHomePickup((await searchParams).pickup);
   return (
     <Section>
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[420px_1fr] lg:items-start">
@@ -37,7 +43,11 @@ export default function BookPage() {
           </ul>
         </header>
 
-        <LeadForm requireName />
+        <LeadForm
+          key={initialPickup ?? "default"}
+          requireName
+          initialPickup={initialPickup}
+        />
       </div>
     </Section>
   );

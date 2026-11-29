@@ -1,0 +1,572 @@
+[
+  {
+    "route": "/team/quotes/instant",
+    "label": "quotes-instant",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Quotes",
+          "Instant quotes",
+          "Instant quote handoffs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nQuotes\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\n\nQUOTE WORKSPACE\n\nInstant quotes\n\nCreate accurate proposals, manage their lifecycle, and convert instant estimates without loading unrelated workspaces.\n\nCreate quote\nManage quotes\nInstant quotes\nInstant quote handoffs\n\nReview only the newest photo/AI estimates that may need a professional proposal or booking follow-up.\n\nNo instant quote handoffs need review.",
+        "axe": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".flex-wrap.justify-between.gap-3 > div > p"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<p class=\"text-xs text-[color:var(--team-text-soft)]\">Review only the newest photo/AI estimates that may need a professional proposal or booking follow-up.</p>"
+              },
+              {
+                "target": [
+                  ".border-dashed"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<div class=\"rounded-xl border border-dashed border-[color:var(--team-border)] p-5 text-sm text-[color:var(--team-text-soft)]\">No instant quote handoffs need review.</div>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "Quotes",
+          "Instant quotes",
+          "Instant quote handoffs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nQuotes\nSettings\nDark\nFixture Office\nfixture@example.invalid\n\nQUOTE WORKSPACE\n\nInstant quotes\n\nCreate accurate proposals, manage their lifecycle, and convert instant estimates without loading unrelated workspaces.\n\nCreate quote\nManage quotes\nInstant quotes\nInstant quote handoffs\n\nReview only the newest photo/AI estimates that may need a professional proposal or booking follow-up.\n\nNo instant quote handoffs need review."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 971,
+        "headings": [
+          "Quotes",
+          "Instant quotes",
+          "Instant quote handoffs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nQuotes\nSettings\nDark\n\nQUOTE WORKSPACE\n\nInstant quotes\n\nCreate accurate proposals, manage their lifecycle, and convert instant estimates without loading unrelated workspaces.\n\nCreate quote\nManage quotes\nInstant quotes\nInstant quote handoffs\n\nReview only the newest photo/AI estimates that may need a professional proposal or booking follow-up.\n\nNo instant quote handoffs need review.\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 967,
+        "headings": [
+          "Quotes",
+          "Instant quotes",
+          "Instant quote handoffs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nQuotes\n\nQUOTE WORKSPACE\n\nInstant quotes\n\nCreate accurate proposals, manage their lifecycle, and convert instant estimates without loading unrelated workspaces.\n\nCreate quote\nManage quotes\nInstant quotes\nInstant quote handoffs\n\nReview only the newest photo/AI estimates that may need a professional proposal or booking follow-up.\n\nNo instant quote handoffs need review.\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".flex-wrap.justify-between.gap-3 > div > p"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<p class=\"text-xs text-[color:var(--team-text-soft)]\">Review only the newest photo/AI estimates that may need a professional proposal or booking follow-up.</p>"
+              },
+              {
+                "target": [
+                  ".border-dashed"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #6b7d86, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<div class=\"rounded-xl border border-dashed border-[color:var(--team-border)] p-5 text-sm text-[color:var(--team-text-soft)]\">No instant quote handoffs need review.</div>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/quotes/instant",
+    "errors": []
+  },
+  {
+    "route": "/team/owner",
+    "label": "owner",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Owner HQ",
+          "Partner requests",
+          "Owner HQ",
+          "Needs attention",
+          "Weekly operating snapshot",
+          "Booked jobs by source",
+          "Recent source-attributed jobs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nOwner HQ\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nPartner requests\n\nNo requests need attention.\n\nReview requests\nOwner HQ\n\nRevenue, expenses, payroll, profit, and owner tools.\n\nCURRENT VIEW\nOverview\nOverview\nCash flow, alerts, and next actions\nJob revenue\nCompleted jobs and final job totals\nPayments\nProvider reconciliation and refunds\nExpenses\nSpend totals and recent receipts\nPayroll\nCommissions, tips, and payout timing\nP&L\nProfit and margin snapshots\nAssistant\nAsk live owner questions\nCurrent data snapshot\nChecked Nov 28, 8:32 PM\nCompleted appointments and final job totals · Available\n. Available from the local system of record.\nPosted expense ledger summary · Available\n. Available from the local system of record.\nCurrent commission projection · Available\n. Available from the local system of record.\nAppointment booking attribution · Available\n. Available from the local system of record.\n\nSnapshot time is when Owner HQ fetched the local system of record; upstream-provider freshness is shown separately when available.\n\nNeeds attention\n\nWeekly issues and payout items that need a quick look.\n\nNo completed jobs are missing a recorded quote or range\nThese jobs were completed this week but do not have clean quote/range data for comparison.\nAll comparable jobs finished within their recorded quote or range\nA flagged job finished outside its quote or range and may reflect a discount, upsell, or pricing drift.\nPayroll currently owed: $0.00\nCard tips waiting with payouts: $0.00\nWeekly operating snapshot\n\nCompleted job revenue, logged costs, and payroll for this week.\n\nCOMPLETED JOB REVENUE\n$0.00\n$0.00 vs same pace last week\nEXPENSES LOGGED\n$0.00\n0 expenses this week\nPAYROLL OWED\n$0.00\nCurrent week payout before tips\nNET AFTER PAYOUT\n$0.00\nCompleted job revenue minus logged expenses and payroll\nBooked jobs by source\n\nLast 7 days, counting confirmed and completed jobs. Quote-only visits are excluded.\n\nRevenue\nFACEBOOK\n0\n$0.00 quoted/final totals\nGOOGLE\n0\n$0.00 quoted/final totals\nALL BOOKED\n0\nSince Nov 28, 9:00 AM\nRecent source-attributed jobs\n\nFacebook and Google bookings from the same 7-day window.\n\nNo Facebook or Google bookings in this window.\nCOMPLETED JOB REVENUE\n$0.00\n0 completed jobs this week\nEXPENSE REVIEW\n$0.00\n0 expenses this week\nPAYROLL REVIEW\n$0.00\nCurrent payout before card tips\nP&L SNAPSHOT\n$0.00\nWeek net after expenses and payroll",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 2162,
+        "headings": [
+          "Owner HQ",
+          "Partner requests",
+          "Owner HQ",
+          "Needs attention",
+          "Weekly operating snapshot",
+          "Booked jobs by source",
+          "Recent source-attributed jobs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nOwner HQ\nSettings\nDark\nFixture Office\nfixture@example.invalid\nPartner requests\n\nNo requests need attention.\n\nReview requests\nOwner HQ\n\nRevenue, expenses, payroll, profit, and owner tools.\n\nCURRENT VIEW\nOverview\nOverview\nCash flow, alerts, and next actions\nJob revenue\nCompleted jobs and final job totals\nPayments\nProvider reconciliation and refunds\nExpenses\nSpend totals and recent receipts\nPayroll\nCommissions, tips, and payout timing\nP&L\nProfit and margin snapshots\nAssistant\nAsk live owner questions\nCurrent data snapshot\nChecked Nov 28, 8:32 PM\nCompleted appointments and final job totals · Available\n. Available from the local system of record.\nPosted expense ledger summary · Available\n. Available from the local system of record.\nCurrent commission projection · Available\n. Available from the local system of record.\nAppointment booking attribution · Available\n. Available from the local system of record.\n\nSnapshot time is when Owner HQ fetched the local system of record; upstream-provider freshness is shown separately when available.\n\nNeeds attention\n\nWeekly issues and payout items that need a quick look.\n\nNo completed jobs are missing a recorded quote or range\nThese jobs were completed this week but do not have clean quote/range data for comparison.\nAll comparable jobs finished within their recorded quote or range\nA flagged job finished outside its quote or range and may reflect a discount, upsell, or pricing drift.\nPayroll currently owed: $0.00\nCard tips waiting with payouts: $0.00\nWeekly operating snapshot\n\nCompleted job revenue, logged costs, and payroll for this week.\n\nCOMPLETED JOB REVENUE\n$0.00\n$0.00 vs same pace last week\nEXPENSES LOGGED\n$0.00\n0 expenses this week\nPAYROLL OWED\n$0.00\nCurrent week payout before tips\nNET AFTER PAYOUT\n$0.00\nCompleted job revenue minus logged expenses and payroll\nBooked jobs by source\n\nLast 7 days, counting confirmed and completed jobs. Quote-only visits are excluded.\n\nRevenue\nFACEBOOK\n0\n$0.00 quoted/final totals\nGOOGLE\n0\n$0.00 quoted/final totals\nALL BOOKED\n0\nSince Nov 28, 9:00 AM\nRecent source-attributed jobs\n\nFacebook and Google bookings from the same 7-day window.\n\nNo Facebook or Google bookings in this window.\nCOMPLETED JOB REVENUE\n$0.00\n0 completed jobs this week\nEXPENSE REVIEW\n$0.00\n0 expenses this week\nPAYROLL REVIEW\n$0.00\nCurrent payout before card tips\nP&L SNAPSHOT\n$0.00\nWeek net after expenses and payroll"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 2629,
+        "headings": [
+          "Owner HQ",
+          "Partner requests",
+          "Owner HQ",
+          "Needs attention",
+          "Weekly operating snapshot",
+          "Booked jobs by source",
+          "Recent source-attributed jobs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nOwner HQ\nSettings\nDark\nPartner requests\n\nNo requests need attention.\n\nReview requests\nOwner HQ\n\nRevenue, expenses, payroll, profit, and owner tools.\n\nCURRENT VIEW\nOverview\nOverview\nCash flow, alerts, and next actions\nJob revenue\nCompleted jobs and final job totals\nPayments\nProvider reconciliation and refunds\nExpenses\nSpend totals and recent receipts\nPayroll\nCommissions, tips, and payout timing\nP&L\nProfit and margin snapshots\nAssistant\nAsk live owner questions\nCurrent data snapshot\nChecked Nov 28, 8:32 PM\nCompleted appointments and final job totals · Available\n. Available from the local system of record.\nPosted expense ledger summary · Available\n. Available from the local system of record.\nCurrent commission projection · Available\n. Available from the local system of record.\nAppointment booking attribution · Available\n. Available from the local system of record.\n\nSnapshot time is when Owner HQ fetched the local system of record; upstream-provider freshness is shown separately when available.\n\nNeeds attention\n\nWeekly issues and payout items that need a quick look.\n\nNo completed jobs are missing a recorded quote or range\nThese jobs were completed this week but do not have clean quote/range data for comparison.\nAll comparable jobs finished within their recorded quote or range\nA flagged job finished outside its quote or range and may reflect a discount, upsell, or pricing drift.\nPayroll currently owed: $0.00\nCard tips waiting with payouts: $0.00\nWeekly operating snapshot\n\nCompleted job revenue, logged costs, and payroll for this week.\n\nCOMPLETED JOB REVENUE\n$0.00\n$0.00 vs same pace last week\nEXPENSES LOGGED\n$0.00\n0 expenses this week\nPAYROLL OWED\n$0.00\nCurrent week payout before tips\nNET AFTER PAYOUT\n$0.00\nCompleted job revenue minus logged expenses and payroll\nBooked jobs by source\n\nLast 7 days, counting confirmed and completed jobs. Quote-only visits are excluded.\n\nRevenue\nFACEBOOK\n0\n$0.00 quoted/final totals\nGOOGLE\n0\n$0.00 quoted/final totals\nALL BOOKED\n0\nSince Nov 28, 9:00 AM\nRecent source-attributed jobs\n\nFacebook and Google bookings from the same 7-day window.\n\nNo Facebook or Google bookings in this window.\nCOMPLETED JOB REVENUE\n$0.00\n0 completed jobs this week\nEXPENSE REVIEW\n$0.00\n0 expenses this week\nPAYROLL REVIEW\n$0.00\nCurrent payout before card tips\nP&L SNAPSHOT\n$0.00\nWeek net after expenses and payroll\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 3611,
+        "headings": [
+          "Owner HQ",
+          "Partner requests",
+          "Owner HQ",
+          "Needs attention",
+          "Weekly operating snapshot",
+          "Booked jobs by source",
+          "Recent source-attributed jobs"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nOwner HQ\nPartner requests\n\nNo requests need attention.\n\nReview requests\nOwner HQ\n\nRevenue, expenses, payroll, profit, and owner tools.\n\nCURRENT VIEW\nOverview\nOverview\nCash flow, alerts, and next actions\nJob revenue\nCompleted jobs and final job totals\nPayments\nProvider reconciliation and refunds\nExpenses\nSpend totals and recent receipts\nPayroll\nCommissions, tips, and payout timing\nP&L\nProfit and margin snapshots\nAssistant\nAsk live owner questions\nCurrent data snapshot\nChecked Nov 28, 8:32 PM\nCompleted appointments and final job totals · Available\n. Available from the local system of record.\nPosted expense ledger summary · Available\n. Available from the local system of record.\nCurrent commission projection · Available\n. Available from the local system of record.\nAppointment booking attribution · Available\n. Available from the local system of record.\n\nSnapshot time is when Owner HQ fetched the local system of record; upstream-provider freshness is shown separately when available.\n\nNeeds attention\n\nWeekly issues and payout items that need a quick look.\n\nNo completed jobs are missing a recorded quote or range\nThese jobs were completed this week but do not have clean quote/range data for comparison.\nAll comparable jobs finished within their recorded quote or range\nA flagged job finished outside its quote or range and may reflect a discount, upsell, or pricing drift.\nPayroll currently owed: $0.00\nCard tips waiting with payouts: $0.00\nWeekly operating snapshot\n\nCompleted job revenue, logged costs, and payroll for this week.\n\nCOMPLETED JOB REVENUE\n$0.00\n$0.00 vs same pace last week\nEXPENSES LOGGED\n$0.00\n0 expenses this week\nPAYROLL OWED\n$0.00\nCurrent week payout before tips\nNET AFTER PAYOUT\n$0.00\nCompleted job revenue minus logged expenses and payroll\nBooked jobs by source\n\nLast 7 days, counting confirmed and completed jobs. Quote-only visits are excluded.\n\nRevenue\nFACEBOOK\n0\n$0.00 quoted/final totals\nGOOGLE\n0\n$0.00 quoted/final totals\nALL BOOKED\n0\nSince Nov 28, 9:00 AM\nRecent source-attributed jobs\n\nFacebook and Google bookings from the same 7-day window.\n\nNo Facebook or Google bookings in this window.\nCOMPLETED JOB REVENUE\n$0.00\n0 completed jobs this week\nEXPENSE REVIEW\n$0.00\n0 expenses this week\nPAYROLL REVIEW\n$0.00\nCurrent payout before card tips\nP&L SNAPSHOT\n$0.00\nWeek net after expenses and payroll\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/owner",
+    "errors": []
+  },
+  {
+    "route": "/team/admin/automation",
+    "label": "admin-automation",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 4455,
+        "headings": [
+          "Messaging Automation",
+          "Messaging Automation",
+          "Sales Autopilot",
+          "Mode guide",
+          "Lead-level kill switches"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nMessaging Automation\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nMessaging Automation\n\nUse one clear model everywhere: Off, Assist, or Automatic. Safety rules always take priority over the selected mode.\n\nCurrent mode: Automatic\nSales Autopilot\n\nOff prevents automatic work. Assist prepares work for a person to approve. Automatic can perform only the specifically enabled, eligible actions.\n\nGlobal emergency stop\nForces Sales Autopilot messaging and booking decisions off across channels. Drafts and human-approved work remain available.\nGlobal mode\nOff\nAssist\nAutomatic\nChannel mode overrides\n\nSet SMS, Messenger, and email independently. Off blocks automatic work, Assist requires approval, and Automatic can perform eligible actions.\n\nMessenger has one extra guardrail: live DM autopilot stays approval-only until there has been a real back-and-forth, so the system does not treat the first Facebook lead card like a fully trusted conversation.\n\nSMS\nOff\nAssist\nAutomatic\nMessenger\nOff\nAssist\nAutomatic\nEMAIL\nOff\nAssist\nAutomatic\nDaily automatic-send cap\nAuto-send after (minutes)\nActivity window (minutes)\nRetry delay (minutes)\nAgent name\nDM to SMS fallback after (minutes)\nMin DM silence before SMS (minutes)\nDM missing-info delay (minutes)\nDM quote follow-up delay (minutes)\nDM objection / hesitation delay (minutes)\nPlanner follow-up auto-send\n\nControls the newer Sales HQ and Inbox planner drafts for scheduled follow-up behavior. Assist keeps drafts waiting for approval. Automatic may send eligible follow-ups. Off blocks automatic work.\n\nAppointment check-ins use the same planner path. They are separate from the core transactional confirmations and reminders, so you can keep those working while deciding whether the agent is allowed to send extra pre-appointment reassurance touches.\n\nPost-job check-ins also stay separate from the existing review-request automation. Use them if you want the agent to send a human-style satisfaction follow-up without replacing the current Google review request flow.\n\nEnable planner auto-send\nMinimum draft age before send (minutes)\nALLOWED CHANNELS\nSMS\nMessenger DM\nEmail\nALLOWED ACTIONS\nMissed call recovery\nMessenger to SMS handoff\nQuote follow up\nCollect missing info\nClose-loop follow-up actions\n\nThese are the post-booking and post-job planner touches. They still use the same autosend path above, but this grouping makes it easier to turn appointment and after-job behavior on intentionally.\n\nPre-appointment check in\nLight reassurance touch before a booked appointment when the booking looks shaky.\nPost-job check in\nHuman-style satisfaction follow-up after the completed job, separate from review requests.\nLive reply autonomy\n\nThis is the Phase 7 gate for true autonomous salesperson behavior. Keep this off while you tune the system in suggest mode. Even in Automatic, live inbound replies stay approval-only until this block is enabled and scoped.\n\nThis still runs through the same planner autosend worker above, so if planner auto-send is off, live replies will not send even if this block is enabled.\n\nEnable live reply autonomy\nALLOWED LIVE-REPLY CHANNELS\nSMS\nMessenger DM\nEmail\nALLOWED LIVE-REPLY ACTIONS\nPrice objection save (Automatic only)\nImmediate reply (Automatic only)\nClose-loop live-reply actions\n\nThis is the booked-job side of autonomy. Keep it off until you trust the agent with real appointment timing and light reschedule-save conversations.\n\nBooked-job support or reschedule save\nHandles low-risk timing, logistics, and light reschedule-save conversations on booked jobs.\nFacebook Sales Autopilot\n\nJunk removal only. Auto-booking requires a shown price, an offered time, and a clear customer yes.\n\nReady 0/7\nFacebook compatibility behavior\nPreserved internally and governed by the Off, Assist, or Automatic settings above.\nMax auto-book price ($)\nMinimum confidence\nMedium\nHigh\nRequire photos above ($)\nMessenger response window (hours)\nDM-to-SMS fallback\nEmergency stop\nFacebook webhook configured\nCheck\nMessenger token configured\nCheck\nOutbox worker running\nCheck\nOpenAI key configured\nCheck\nBooking endpoint reachable\nCheck\nCalendar configured\nCheck\nService-area policy configured\nCheck\nOwner Coaching\n\nApproved guidance for tone and flow. Keyword guardrails immediately route risky conversations to review.\n\nCoaching active\nTone\nFriendly\nProfessional\nConcise\nApproved playbook\nRequire photos before quote/time offers\nIf no photos are present, the agent asks for photos instead of quoting or offering times.\nHuman review before auto-booking\nThe agent can still draft and offer times, but confirmed bookings wait for review.\nAlways human-review keywords\nBlock auto-reply keywords\nReview pending changes\n\nNo unsaved changes.\n\nI reviewed these settings and their sending impact.\n\nThis form protects against stale saves and duplicate clicks. A newer teammate save is never overwritten; refresh and review it before retrying.\n\nSave reviewed settings\nMode guide\n\nUse this to decide how much authority the system should have while you build trust.\n\nOff: drafts, planning, and recommendations only. No automatic sending.\nAssist: drafts and recommendations are prepared, but a person approves the action before it happens.\nAutomatic: eligible actions may run only when all safety gates and the specific action allowlist pass.\nEffective safety order\n\nThe first matching rule wins. A later mode can never bypass an earlier safety rule.\n\nDo Not Contact\nHuman takeover or lead/channel pause\nQuiet hours or sending cap\nChannel mode override\nGlobal mode\n\nThe global emergency stop forces Off before any automatic action can execute.\n\nRecent Facebook actions\nNo autonomous Facebook decisions recorded yet.\nAdvanced compatibility status\nLead-level kill switches\n\nPause follow-ups, mark Do Not Contact, or force human takeover for a specific lead.\n\nFind a contact or lead\nSearch",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 4577,
+        "headings": [
+          "Messaging Automation",
+          "Messaging Automation",
+          "Sales Autopilot",
+          "Mode guide",
+          "Lead-level kill switches"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nMessaging Automation\nSettings\nDark\nFixture Office\nfixture@example.invalid\nMessaging Automation\n\nUse one clear model everywhere: Off, Assist, or Automatic. Safety rules always take priority over the selected mode.\n\nCurrent mode: Automatic\nSales Autopilot\n\nOff prevents automatic work. Assist prepares work for a person to approve. Automatic can perform only the specifically enabled, eligible actions.\n\nGlobal emergency stop\nForces Sales Autopilot messaging and booking decisions off across channels. Drafts and human-approved work remain available.\nGlobal mode\nOff\nAssist\nAutomatic\nChannel mode overrides\n\nSet SMS, Messenger, and email independently. Off blocks automatic work, Assist requires approval, and Automatic can perform eligible actions.\n\nMessenger has one extra guardrail: live DM autopilot stays approval-only until there has been a real back-and-forth, so the system does not treat the first Facebook lead card like a fully trusted conversation.\n\nSMS\nOff\nAssist\nAutomatic\nMessenger\nOff\nAssist\nAutomatic\nEMAIL\nOff\nAssist\nAutomatic\nDaily automatic-send cap\nAuto-send after (minutes)\nActivity window (minutes)\nRetry delay (minutes)\nAgent name\nDM to SMS fallback after (minutes)\nMin DM silence before SMS (minutes)\nDM missing-info delay (minutes)\nDM quote follow-up delay (minutes)\nDM objection / hesitation delay (minutes)\nPlanner follow-up auto-send\n\nControls the newer Sales HQ and Inbox planner drafts for scheduled follow-up behavior. Assist keeps drafts waiting for approval. Automatic may send eligible follow-ups. Off blocks automatic work.\n\nAppointment check-ins use the same planner path. They are separate from the core transactional confirmations and reminders, so you can keep those working while deciding whether the agent is allowed to send extra pre-appointment reassurance touches.\n\nPost-job check-ins also stay separate from the existing review-request automation. Use them if you want the agent to send a human-style satisfaction follow-up without replacing the current Google review request flow.\n\nEnable planner auto-send\nMinimum draft age before send (minutes)\nALLOWED CHANNELS\nSMS\nMessenger DM\nEmail\nALLOWED ACTIONS\nMissed call recovery\nMessenger to SMS handoff\nQuote follow up\nCollect missing info\nClose-loop follow-up actions\n\nThese are the post-booking and post-job planner touches. They still use the same autosend path above, but this grouping makes it easier to turn appointment and after-job behavior on intentionally.\n\nPre-appointment check in\nLight reassurance touch before a booked appointment when the booking looks shaky.\nPost-job check in\nHuman-style satisfaction follow-up after the completed job, separate from review requests.\nLive reply autonomy\n\nThis is the Phase 7 gate for true autonomous salesperson behavior. Keep this off while you tune the system in suggest mode. Even in Automatic, live inbound replies stay approval-only until this block is enabled and scoped.\n\nThis still runs through the same planner autosend worker above, so if planner auto-send is off, live replies will not send even if this block is enabled.\n\nEnable live reply autonomy\nALLOWED LIVE-REPLY CHANNELS\nSMS\nMessenger DM\nEmail\nALLOWED LIVE-REPLY ACTIONS\nPrice objection save (Automatic only)\nImmediate reply (Automatic only)\nClose-loop live-reply actions\n\nThis is the booked-job side of autonomy. Keep it off until you trust the agent with real appointment timing and light reschedule-save conversations.\n\nBooked-job support or reschedule save\nHandles low-risk timing, logistics, and light reschedule-save conversations on booked jobs.\nFacebook Sales Autopilot\n\nJunk removal only. Auto-booking requires a shown price, an offered time, and a clear customer yes.\n\nReady 0/7\nFacebook compatibility behavior\nPreserved internally and governed by the Off, Assist, or Automatic settings above.\nMax auto-book price ($)\nMinimum confidence\nMedium\nHigh\nRequire photos above ($)\nMessenger response window (hours)\nDM-to-SMS fallback\nEmergency stop\nFacebook webhook configured\nCheck\nMessenger token configured\nCheck\nOutbox worker running\nCheck\nOpenAI key configured\nCheck\nBooking endpoint reachable\nCheck\nCalendar configured\nCheck\nService-area policy configured\nCheck\nOwner Coaching\n\nApproved guidance for tone and flow. Keyword guardrails immediately route risky conversations to review.\n\nCoaching active\nTone\nFriendly\nProfessional\nConcise\nApproved playbook\nRequire photos before quote/time offers\nIf no photos are present, the agent asks for photos instead of quoting or offering times.\nHuman review before auto-booking\nThe agent can still draft and offer times, but confirmed bookings wait for review.\nAlways human-review keywords\nBlock auto-reply keywords\nReview pending changes\n\nNo unsaved changes.\n\nI reviewed these settings and their sending impact.\n\nThis form protects against stale saves and duplicate clicks. A newer teammate save is never overwritten; refresh and review it before retrying.\n\nSave reviewed settings\nMode guide\n\nUse this to decide how much authority the system should have while you build trust.\n\nOff: drafts, planning, and recommendations only. No automatic sending.\nAssist: drafts and recommendations are prepared, but a person approves the action before it happens.\nAutomatic: eligible actions may run only when all safety gates and the specific action allowlist pass.\nEffective safety order\n\nThe first matching rule wins. A later mode can never bypass an earlier safety rule.\n\nDo Not Contact\nHuman takeover or lead/channel pause\nQuiet hours or sending cap\nChannel mode override\nGlobal mode\n\nThe global emergency stop forces Off before any automatic action can execute.\n\nRecent Facebook actions\nNo autonomous Facebook decisions recorded yet.\nAdvanced compatibility status\nLead-level kill switches\n\nPause follow-ups, mark Do Not Contact, or force human takeover for a specific lead.\n\nFind a contact or lead\nSearch"
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 5025,
+        "headings": [
+          "Messaging Automation",
+          "Messaging Automation",
+          "Sales Autopilot",
+          "Mode guide",
+          "Lead-level kill switches"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nMessaging Automation\nSettings\nDark\nMessaging Automation\n\nUse one clear model everywhere: Off, Assist, or Automatic. Safety rules always take priority over the selected mode.\n\nCurrent mode: Automatic\nSales Autopilot\n\nOff prevents automatic work. Assist prepares work for a person to approve. Automatic can perform only the specifically enabled, eligible actions.\n\nGlobal emergency stop\nForces Sales Autopilot messaging and booking decisions off across channels. Drafts and human-approved work remain available.\nGlobal mode\nOff\nAssist\nAutomatic\nChannel mode overrides\n\nSet SMS, Messenger, and email independently. Off blocks automatic work, Assist requires approval, and Automatic can perform eligible actions.\n\nMessenger has one extra guardrail: live DM autopilot stays approval-only until there has been a real back-and-forth, so the system does not treat the first Facebook lead card like a fully trusted conversation.\n\nSMS\nOff\nAssist\nAutomatic\nMessenger\nOff\nAssist\nAutomatic\nEMAIL\nOff\nAssist\nAutomatic\nDaily automatic-send cap\nAuto-send after (minutes)\nActivity window (minutes)\nRetry delay (minutes)\nAgent name\nDM to SMS fallback after (minutes)\nMin DM silence before SMS (minutes)\nDM missing-info delay (minutes)\nDM quote follow-up delay (minutes)\nDM objection / hesitation delay (minutes)\nPlanner follow-up auto-send\n\nControls the newer Sales HQ and Inbox planner drafts for scheduled follow-up behavior. Assist keeps drafts waiting for approval. Automatic may send eligible follow-ups. Off blocks automatic work.\n\nAppointment check-ins use the same planner path. They are separate from the core transactional confirmations and reminders, so you can keep those working while deciding whether the agent is allowed to send extra pre-appointment reassurance touches.\n\nPost-job check-ins also stay separate from the existing review-request automation. Use them if you want the agent to send a human-style satisfaction follow-up without replacing the current Google review request flow.\n\nEnable planner auto-send\nMinimum draft age before send (minutes)\nALLOWED CHANNELS\nSMS\nMessenger DM\nEmail\nALLOWED ACTIONS\nMissed call recovery\nMessenger to SMS handoff\nQuote follow up\nCollect missing info\nClose-loop follow-up actions\n\nThese are the post-booking and post-job planner touches. They still use the same autosend path above, but this grouping makes it easier to turn appointment and after-job behavior on intentionally.\n\nPre-appointment check in\nLight reassurance touch before a booked appointment when the booking looks shaky.\nPost-job check in\nHuman-style satisfaction follow-up after the completed job, separate from review requests.\nLive reply autonomy\n\nThis is the Phase 7 gate for true autonomous salesperson behavior. Keep this off while you tune the system in suggest mode. Even in Automatic, live inbound replies stay approval-only until this block is enabled and scoped.\n\nThis still runs through the same planner autosend worker above, so if planner auto-send is off, live replies will not send even if this block is enabled.\n\nEnable live reply autonomy\nALLOWED LIVE-REPLY CHANNELS\nSMS\nMessenger DM\nEmail\nALLOWED LIVE-REPLY ACTIONS\nPrice objection save (Automatic only)\nImmediate reply (Automatic only)\nClose-loop live-reply actions\n\nThis is the booked-job side of autonomy. Keep it off until you trust the agent with real appointment timing and light reschedule-save conversations.\n\nBooked-job support or reschedule save\nHandles low-risk timing, logistics, and light reschedule-save conversations on booked jobs.\nFacebook Sales Autopilot\n\nJunk removal only. Auto-booking requires a shown price, an offered time, and a clear customer yes.\n\nReady 0/7\nFacebook compatibility behavior\nPreserved internally and governed by the Off, Assist, or Automatic settings above.\nMax auto-book price ($)\nMinimum confidence\nMedium\nHigh\nRequire photos above ($)\nMessenger response window (hours)\nDM-to-SMS fallback\nEmergency stop\nFacebook webhook configured\nCheck\nMessenger token configured\nCheck\nOutbox worker running\nCheck\nOpenAI key configured\nCheck\nBooking endpoint reachable\nCheck\nCalendar configured\nCheck\nService-area policy configured\nCheck\nOwner Coaching\n\nApproved guidance for tone and flow. Keyword guardrails immediately route risky conversations to review.\n\nCoaching active\nTone\nFriendly\nProfessional\nConcise\nApproved playbook\nRequire photos before quote/time offers\nIf no photos are present, the agent asks for photos instead of quoting or offering times.\nHuman review before auto-booking\nThe agent can still draft and offer times, but confirmed bookings wait for review.\nAlways human-review keywords\nBlock auto-reply keywords\nReview pending changes\n\nNo unsaved changes.\n\nI reviewed these settings and their sending impact.\n\nThis form protects against stale saves and duplicate clicks. A newer teammate save is never overwritten; refresh and review it before retrying.\n\nSave reviewed settings\nMode guide\n\nUse this to decide how much authority the system should have while you build trust.\n\nOff: drafts, planning, and recommendations only. No automatic sending.\nAssist: drafts and recommendations are prepared, but a person approves the action before it happens.\nAutomatic: eligible actions may run only when all safety gates and the specific action allowlist pass.\nEffective safety order\n\nThe first matching rule wins. A later mode can never bypass an earlier safety rule.\n\nDo Not Contact\nHuman takeover or lead/channel pause\nQuiet hours or sending cap\nChannel mode override\nGlobal mode\n\nThe global emergency stop forces Off before any automatic action can execute.\n\nRecent Facebook actions\nNo autonomous Facebook decisions recorded yet.\nAdvanced compatibility status\nLead-level kill switches\n\nPause follow-ups, mark Do Not Contact, or force human takeover for a specific lead.\n\nFind a contact or lead\nSearch\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 7547,
+        "headings": [
+          "Messaging Automation",
+          "Messaging Automation",
+          "Sales Autopilot",
+          "Mode guide",
+          "Lead-level kill switches"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nMessaging Automation\nMessaging Automation\n\nUse one clear model everywhere: Off, Assist, or Automatic. Safety rules always take priority over the selected mode.\n\nCurrent mode: Automatic\nSales Autopilot\n\nOff prevents automatic work. Assist prepares work for a person to approve. Automatic can perform only the specifically enabled, eligible actions.\n\nGlobal emergency stop\nForces Sales Autopilot messaging and booking decisions off across channels. Drafts and human-approved work remain available.\nGlobal mode\nOff\nAssist\nAutomatic\nChannel mode overrides\n\nSet SMS, Messenger, and email independently. Off blocks automatic work, Assist requires approval, and Automatic can perform eligible actions.\n\nMessenger has one extra guardrail: live DM autopilot stays approval-only until there has been a real back-and-forth, so the system does not treat the first Facebook lead card like a fully trusted conversation.\n\nSMS\nOff\nAssist\nAutomatic\nMessenger\nOff\nAssist\nAutomatic\nEMAIL\nOff\nAssist\nAutomatic\nDaily automatic-send cap\nAuto-send after (minutes)\nActivity window (minutes)\nRetry delay (minutes)\nAgent name\nDM to SMS fallback after (minutes)\nMin DM silence before SMS (minutes)\nDM missing-info delay (minutes)\nDM quote follow-up delay (minutes)\nDM objection / hesitation delay (minutes)\nPlanner follow-up auto-send\n\nControls the newer Sales HQ and Inbox planner drafts for scheduled follow-up behavior. Assist keeps drafts waiting for approval. Automatic may send eligible follow-ups. Off blocks automatic work.\n\nAppointment check-ins use the same planner path. They are separate from the core transactional confirmations and reminders, so you can keep those working while deciding whether the agent is allowed to send extra pre-appointment reassurance touches.\n\nPost-job check-ins also stay separate from the existing review-request automation. Use them if you want the agent to send a human-style satisfaction follow-up without replacing the current Google review request flow.\n\nEnable planner auto-send\nMinimum draft age before send (minutes)\nALLOWED CHANNELS\nSMS\nMessenger DM\nEmail\nALLOWED ACTIONS\nMissed call recovery\nMessenger to SMS handoff\nQuote follow up\nCollect missing info\nClose-loop follow-up actions\n\nThese are the post-booking and post-job planner touches. They still use the same autosend path above, but this grouping makes it easier to turn appointment and after-job behavior on intentionally.\n\nPre-appointment check in\nLight reassurance touch before a booked appointment when the booking looks shaky.\nPost-job check in\nHuman-style satisfaction follow-up after the completed job, separate from review requests.\nLive reply autonomy\n\nThis is the Phase 7 gate for true autonomous salesperson behavior. Keep this off while you tune the system in suggest mode. Even in Automatic, live inbound replies stay approval-only until this block is enabled and scoped.\n\nThis still runs through the same planner autosend worker above, so if planner auto-send is off, live replies will not send even if this block is enabled.\n\nEnable live reply autonomy\nALLOWED LIVE-REPLY CHANNELS\nSMS\nMessenger DM\nEmail\nALLOWED LIVE-REPLY ACTIONS\nPrice objection save (Automatic only)\nImmediate reply (Automatic only)\nClose-loop live-reply actions\n\nThis is the booked-job side of autonomy. Keep it off until you trust the agent with real appointment timing and light reschedule-save conversations.\n\nBooked-job support or reschedule save\nHandles low-risk timing, logistics, and light reschedule-save conversations on booked jobs.\nFacebook Sales Autopilot\n\nJunk removal only. Auto-booking requires a shown price, an offered time, and a clear customer yes.\n\nReady 0/7\nFacebook compatibility behavior\nPreserved internally and governed by the Off, Assist, or Automatic settings above.\nMax auto-book price ($)\nMinimum confidence\nMedium\nHigh\nRequire photos above ($)\nMessenger response window (hours)\nDM-to-SMS fallback\nEmergency stop\nFacebook webhook configured\nCheck\nMessenger token configured\nCheck\nOutbox worker running\nCheck\nOpenAI key configured\nCheck\nBooking endpoint reachable\nCheck\nCalendar configured\nCheck\nService-area policy configured\nCheck\nOwner Coaching\n\nApproved guidance for tone and flow. Keyword guardrails immediately route risky conversations to review.\n\nCoaching active\nTone\nFriendly\nProfessional\nConcise\nApproved playbook\nRequire photos before quote/time offers\nIf no photos are present, the agent asks for photos instead of quoting or offering times.\nHuman review before auto-booking\nThe agent can still draft and offer times, but confirmed bookings wait for review.\nAlways human-review keywords\nBlock auto-reply keywords\nReview pending changes\n\nNo unsaved changes.\n\nI reviewed these settings and their sending impact.\n\nThis form protects against stale saves and duplicate clicks. A newer teammate save is never overwritten; refresh and review it before retrying.\n\nSave reviewed settings\nMode guide\n\nUse this to decide how much authority the system should have while you build trust.\n\nOff: drafts, planning, and recommendations only. No automatic sending.\nAssist: drafts and recommendations are prepared, but a person approves the action before it happens.\nAutomatic: eligible actions may run only when all safety gates and the specific action allowlist pass.\nEffective safety order\n\nThe first matching rule wins. A later mode can never bypass an earlier safety rule.\n\nDo Not Contact\nHuman takeover or lead/channel pause\nQuiet hours or sending cap\nChannel mode override\nGlobal mode\n\nThe global emergency stop forces Off before any automatic action can execute.\n\nRecent Facebook actions\nNo autonomous Facebook decisions recorded yet.\nAdvanced compatibility status\nLead-level kill switches\n\nPause follow-ups, mark Do Not Contact, or force human takeover for a specific lead.\n\nFind a contact or lead\nSearch\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/admin/automation",
+    "errors": []
+  },
+  {
+    "route": "/team/admin/commissions",
+    "label": "admin-commissions",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Commissions",
+          "Commissions",
+          "Payout runs",
+          "Settings",
+          "Labor override days"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nCommissions\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nCommissions\n\nWeekly payouts use the current Monday-Sunday week. Moving jobs pay each crew member their recorded hourly rate × hours worked. Other jobs split a 20% labor pool for 1–2 people or 30% for 3 or more equally. Management uses the active recipients shown below.\n\nPayout runs\n\nCreate, lock, and mark payouts as paid.\n\nCreate this week's payout\n\nNo payout runs yet.\n\nSettings\n\nThese settings apply to percentage pay. Moving crew rates and hours are recorded when completing each job.\n\nSales\nRetired\nNo new sales commission is generated.\nManagement\n5% total\n\nRecipient setup is incomplete. Completed-job financial changes are blocked until a system administrator repairs it.\n\nLabor pool\n20% for 1–2 people\n30% for 3 or more\nBased on the crew selected at completion. Payroll and job expenses use the same labor total. Moving jobs use recorded hourly pay.\nEqual crew pay\nEveryone selected receives an equal share of the labor pool.\n1 person: 20% of the job total each\n2 people: 10% of the job total each\n3 people: 10% of the job total each\n4 people: 7.50% of the job total each\n\nFixed member rates and crew split overrides are retired for new completions. Saved historical payouts keep their recorded rates unless the crew is explicitly corrected.\n\nLabor override days\n\nRetired. Percentage jobs use the labor pool for their crew size and moving jobs use recorded hourly pay. Saved override days are ignored.\n\nNo labor override days saved yet.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 1694,
+        "headings": [
+          "Commissions",
+          "Commissions",
+          "Payout runs",
+          "Settings",
+          "Labor override days"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nCommissions\nSettings\nDark\nFixture Office\nfixture@example.invalid\nCommissions\n\nWeekly payouts use the current Monday-Sunday week. Moving jobs pay each crew member their recorded hourly rate × hours worked. Other jobs split a 20% labor pool for 1–2 people or 30% for 3 or more equally. Management uses the active recipients shown below.\n\nPayout runs\n\nCreate, lock, and mark payouts as paid.\n\nCreate this week's payout\n\nNo payout runs yet.\n\nSettings\n\nThese settings apply to percentage pay. Moving crew rates and hours are recorded when completing each job.\n\nSales\nRetired\nNo new sales commission is generated.\nManagement\n5% total\n\nRecipient setup is incomplete. Completed-job financial changes are blocked until a system administrator repairs it.\n\nLabor pool\n20% for 1–2 people\n30% for 3 or more\nBased on the crew selected at completion. Payroll and job expenses use the same labor total. Moving jobs use recorded hourly pay.\nEqual crew pay\nEveryone selected receives an equal share of the labor pool.\n1 person: 20% of the job total each\n2 people: 10% of the job total each\n3 people: 10% of the job total each\n4 people: 7.50% of the job total each\n\nFixed member rates and crew split overrides are retired for new completions. Saved historical payouts keep their recorded rates unless the crew is explicitly corrected.\n\nLabor override days\n\nRetired. Percentage jobs use the labor pool for their crew size and moving jobs use recorded hourly pay. Saved override days are ignored.\n\nNo labor override days saved yet."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 1177,
+        "headings": [
+          "Commissions",
+          "Commissions",
+          "Payout runs",
+          "Settings",
+          "Labor override days"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nCommissions\nSettings\nDark\nCommissions\n\nWeekly payouts use the current Monday-Sunday week. Moving jobs pay each crew member their recorded hourly rate × hours worked. Other jobs split a 20% labor pool for 1–2 people or 30% for 3 or more equally. Management uses the active recipients shown below.\n\nPayout runs\n\nCreate, lock, and mark payouts as paid.\n\nCreate this week's payout\n\nNo payout runs yet.\n\nSettings\n\nThese settings apply to percentage pay. Moving crew rates and hours are recorded when completing each job.\n\nSales\nRetired\nNo new sales commission is generated.\nManagement\n5% total\n\nRecipient setup is incomplete. Completed-job financial changes are blocked until a system administrator repairs it.\n\nLabor pool\n20% for 1–2 people\n30% for 3 or more\nBased on the crew selected at completion. Payroll and job expenses use the same labor total. Moving jobs use recorded hourly pay.\nEqual crew pay\nEveryone selected receives an equal share of the labor pool.\n1 person: 20% of the job total each\n2 people: 10% of the job total each\n3 people: 10% of the job total each\n4 people: 7.50% of the job total each\n\nFixed member rates and crew split overrides are retired for new completions. Saved historical payouts keep their recorded rates unless the crew is explicitly corrected.\n\nLabor override days\n\nRetired. Percentage jobs use the labor pool for their crew size and moving jobs use recorded hourly pay. Saved override days are ignored.\n\nNo labor override days saved yet.\n\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 1649,
+        "headings": [
+          "Commissions",
+          "Commissions",
+          "Payout runs",
+          "Settings",
+          "Labor override days"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nCommissions\nCommissions\n\nWeekly payouts use the current Monday-Sunday week. Moving jobs pay each crew member their recorded hourly rate × hours worked. Other jobs split a 20% labor pool for 1–2 people or 30% for 3 or more equally. Management uses the active recipients shown below.\n\nPayout runs\n\nCreate, lock, and mark payouts as paid.\n\nCreate this week's payout\n\nNo payout runs yet.\n\nSettings\n\nThese settings apply to percentage pay. Moving crew rates and hours are recorded when completing each job.\n\nSales\nRetired\nNo new sales commission is generated.\nManagement\n5% total\n\nRecipient setup is incomplete. Completed-job financial changes are blocked until a system administrator repairs it.\n\nLabor pool\n20% for 1–2 people\n30% for 3 or more\nBased on the crew selected at completion. Payroll and job expenses use the same labor total. Moving jobs use recorded hourly pay.\nEqual crew pay\nEveryone selected receives an equal share of the labor pool.\n1 person: 20% of the job total each\n2 people: 10% of the job total each\n3 people: 10% of the job total each\n4 people: 7.50% of the job total each\n\nFixed member rates and crew split overrides are retired for new completions. Saved historical payouts keep their recorded rates unless the crew is explicitly corrected.\n\nLabor override days\n\nRetired. Percentage jobs use the labor pool for their crew size and moving jobs use recorded hourly pay. Saved override days are ignored.\n\nNo labor override days saved yet.\n\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/admin/commissions",
+    "errors": []
+  },
+  {
+    "route": "/team/marketing/website",
+    "label": "marketing-website",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 1694,
+        "headings": [
+          "Website",
+          "Website analytics",
+          "ChatGPT Ads conversions",
+          "Summary",
+          "Booking funnel",
+          "Errors",
+          "Core Web Vitals"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nWebsite\nSettings\nDark\nCrew\nAccess\nOffice\nAccess\nOwner\nAccess\nFixture Office\nfixture@example.invalid\nWebsite analytics\n\nPrivacy-safe first-party public-site events, booking funnel, grouped failures, and real-user performance samples.\n\nOpen Marketing Ads\nToday\n7 days\n14 days\n30 days\nEastern-time range\n\nCalendar days run from midnight through 11:59:59 p.m. in America/New_York, including today. Current period: 2026-11-28T14:00:00.000Z through 2026-11-28T14:00:00.000Z.\n\nComparison definition\n\nThe comparison period is the immediately preceding, equal-length Eastern-time period. It runs 2026-11-28T14:00:00.000Z through 2026-11-28T14:00:00.000Z.\n\nFreshness and privacy\n\nEach section reports its own generated and checked time. Raw first-party events expire after 30 days; provider exports allow only aggregate source, medium, campaign, and service dimensions.\n\nChatGPT Ads conversions\n\nStatus unavailable. Delivery totals for the selected period.\n\nOpen ChatGPT Ads Manager\n\nRefresh this page to try loading conversion delivery status again.\n\nAccepted means OpenAI received the event. Ads Manager determines which events are attributed to an ad; attributed totals may differ. Phone inquiries require a qualifying connected call and a recent website measurement record. Call-button clicks are reported separately in website analytics.\n\nSummary\n\nPublic-site traffic and conversion totals. “Booked any channel” is a separate CRM appointment count and is not presented as a web conversion.\n\nAvailable\nSource: daily first-party aggregates and non-canceled CRM appointments\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nVISITS\n0\nPAGE VIEWS\n0\nCALL CLICKS\n0\nBOOK STEP 1\n0\nNot enough data submit rate\nQUOTES\n0\nNot enough data of submits\nWEB BOOKINGS\n0\nNot enough data of quotes\nBOOKED ANY CHANNEL\n0\nCRM appointments\n\nData is available. A displayed zero means the aggregate query completed and found no matching events; it never means this section failed. Events were present on 7 of 7 selected days.\n\nTop pages\n\nAvailable · no page views in this period.\n\nTop traffic sources\n\nAvailable · no UTM visits in this period.\n\nBooking funnel\n\n/book, /bookbrush, and /bookdemo progression by service-area bucket. Postal codes are converted to a bucket and are never stored here.\n\nAvailable\nSource: first-party raw funnel events\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nBUCKET\tSTEP 1\tSUBMIT\tQUOTE\tBOOK\nAvailable · no funnel events in this period.\nErrors\n\nFailure events grouped by safe event key and public path. Request payload contents are not stored.\n\nAvailable\nSource: daily first-party failure aggregates\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nEVENT\tKEY\tPATH\tCOUNT\nAvailable · no failure events in this period.\nCore Web Vitals\n\np75 first-party real-user samples for /, /book, /bookbrush, and /bookdemo.\n\nAvailable\nSource: first-party real-user performance samples\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nPATH\tMETRIC\tDEVICE\tSAMPLES\tP75\nAvailable · no eligible Vitals samples in this period.",
+        "axe": []
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 2219,
+        "headings": [
+          "Website",
+          "Website analytics",
+          "ChatGPT Ads conversions",
+          "Summary",
+          "Booking funnel",
+          "Errors",
+          "Core Web Vitals"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nSTONEGATE\nTeam Console\nQUICK\nCalendar\nInbox\nContacts\nQuotes\nExpenses\nSALES\nPartner Outreach\nPartners\nMARKETING\nAds\nWebsite\nSEO\nOWNER\nOwner HQ\nADMINISTRATION\nPolicy Center\nMessaging Automation\nCommissions\nAccess\nAudit Log\nMerge Queue\nADVANCED TOOLS\nAgent\nSimulator\nCollapse\nClassic layout\nTEAM WORKSPACE\nWebsite\nSettings\nDark\nFixture Office\nfixture@example.invalid\nWebsite analytics\n\nPrivacy-safe first-party public-site events, booking funnel, grouped failures, and real-user performance samples.\n\nOpen Marketing Ads\nToday\n7 days\n14 days\n30 days\nEastern-time range\n\nCalendar days run from midnight through 11:59:59 p.m. in America/New_York, including today. Current period: 2026-11-28T14:00:00.000Z through 2026-11-28T14:00:00.000Z.\n\nComparison definition\n\nThe comparison period is the immediately preceding, equal-length Eastern-time period. It runs 2026-11-28T14:00:00.000Z through 2026-11-28T14:00:00.000Z.\n\nFreshness and privacy\n\nEach section reports its own generated and checked time. Raw first-party events expire after 30 days; provider exports allow only aggregate source, medium, campaign, and service dimensions.\n\nChatGPT Ads conversions\n\nStatus unavailable. Delivery totals for the selected period.\n\nOpen ChatGPT Ads Manager\n\nRefresh this page to try loading conversion delivery status again.\n\nAccepted means OpenAI received the event. Ads Manager determines which events are attributed to an ad; attributed totals may differ. Phone inquiries require a qualifying connected call and a recent website measurement record. Call-button clicks are reported separately in website analytics.\n\nSummary\n\nPublic-site traffic and conversion totals. “Booked any channel” is a separate CRM appointment count and is not presented as a web conversion.\n\nAvailable\nSource: daily first-party aggregates and non-canceled CRM appointments\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nVISITS\n0\nPAGE VIEWS\n0\nCALL CLICKS\n0\nBOOK STEP 1\n0\nNot enough data submit rate\nQUOTES\n0\nNot enough data of submits\nWEB BOOKINGS\n0\nNot enough data of quotes\nBOOKED ANY CHANNEL\n0\nCRM appointments\n\nData is available. A displayed zero means the aggregate query completed and found no matching events; it never means this section failed. Events were present on 7 of 7 selected days.\n\nTop pages\n\nAvailable · no page views in this period.\n\nTop traffic sources\n\nAvailable · no UTM visits in this period.\n\nBooking funnel\n\n/book, /bookbrush, and /bookdemo progression by service-area bucket. Postal codes are converted to a bucket and are never stored here.\n\nAvailable\nSource: first-party raw funnel events\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nBUCKET\tSTEP 1\tSUBMIT\tQUOTE\tBOOK\nAvailable · no funnel events in this period.\nErrors\n\nFailure events grouped by safe event key and public path. Request payload contents are not stored.\n\nAvailable\nSource: daily first-party failure aggregates\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nEVENT\tKEY\tPATH\tCOUNT\nAvailable · no failure events in this period.\nCore Web Vitals\n\np75 first-party real-user samples for /, /book, /bookbrush, and /bookdemo.\n\nAvailable\nSource: first-party real-user performance samples\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nPATH\tMETRIC\tDEVICE\tSAMPLES\tP75\nAvailable · no eligible Vitals samples in this period."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 2377,
+        "headings": [
+          "Website",
+          "Website analytics",
+          "ChatGPT Ads conversions",
+          "Summary",
+          "Booking funnel",
+          "Errors",
+          "Core Web Vitals"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nWebsite\nSettings\nDark\nWebsite analytics\n\nPrivacy-safe first-party public-site events, booking funnel, grouped failures, and real-user performance samples.\n\nOpen Marketing Ads\nToday\n7 days\n14 days\n30 days\nEastern-time range\n\nCalendar days run from midnight through 11:59:59 p.m. in America/New_York, including today. Current period: 2026-11-28T14:00:00.000Z through 2026-11-28T14:00:00.000Z.\n\nComparison definition\n\nThe comparison period is the immediately preceding, equal-length Eastern-time period. It runs 2026-11-28T14:00:00.000Z through 2026-11-28T14:00:00.000Z.\n\nFreshness and privacy\n\nEach section reports its own generated and checked time. Raw first-party events expire after 30 days; provider exports allow only aggregate source, medium, campaign, and service dimensions.\n\nChatGPT Ads conversions\n\nStatus unavailable. Delivery totals for the selected period.\n\nOpen ChatGPT Ads Manager\n\nRefresh this page to try loading conversion delivery status again.\n\nAccepted means OpenAI received the event. Ads Manager determines which events are attributed to an ad; attributed totals may differ. Phone inquiries require a qualifying connected call and a recent website measurement record. Call-button clicks are reported separately in website analytics.\n\nSummary\n\nPublic-site traffic and conversion totals. “Booked any channel” is a separate CRM appointment count and is not presented as a web conversion.\n\nAvailable\nSource: daily first-party aggregates and non-canceled CRM appointments\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nVISITS\n0\nPAGE VIEWS\n0\nCALL CLICKS\n0\nBOOK STEP 1\n0\nNot enough data submit rate\nQUOTES\n0\nNot enough data of submits\nWEB BOOKINGS\n0\nNot enough data of quotes\nBOOKED ANY CHANNEL\n0\nCRM appointments\n\nData is available. A displayed zero means the aggregate query completed and found no matching events; it never means this section failed. Events were present on 7 of 7 selected days.\n\nTop pages\n\nAvailable · no page views in this period.\n\nTop traffic sources\n\nAvailable · no UTM visits in this period.\n\nBooking funnel\n\n/book, /bookbrush, and /bookdemo progression by service-area bucket. Postal codes are converted to a bucket and are never stored here.\n\nAvailable\nSource: first-party raw funnel events\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nBUCKET\tSTEP 1\tSUBMIT\tQUOTE\tBOOK\nAvailable · no funnel events in this period.\nErrors\n\nFailure events grouped by safe event key and public path. Request payload contents are not stored.\n\nAvailable\nSource: daily first-party failure aggregates\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nEVENT\tKEY\tPATH\tCOUNT\nAvailable · no failure events in this period.\nCore Web Vitals\n\np75 first-party real-user samples for /, /book, /bookbrush, and /bookdemo.\n\nAvailable\nSource: first-party real-user performance samples\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nPATH\tMETRIC\tDEVICE\tSAMPLES\tP75\nAvailable · no eligible Vitals samples in this period.\nCalendar\nInbox\nContacts\nQuotes\nExpenses"
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 3331,
+        "headings": [
+          "Website",
+          "Website analytics",
+          "ChatGPT Ads conversions",
+          "Summary",
+          "Booking funnel",
+          "Errors",
+          "Core Web Vitals"
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Skip to main content\nTEAM WORKSPACE\nWebsite\nWebsite analytics\n\nPrivacy-safe first-party public-site events, booking funnel, grouped failures, and real-user performance samples.\n\nOpen Marketing Ads\nToday\n7 days\n14 days\n30 days\nEastern-time range\n\nCalendar days run from midnight through 11:59:59 p.m. in America/New_York, including today. Current period: 2026-11-28T14:00:00.000Z through 2026-11-28T14:00:00.000Z.\n\nComparison definition\n\nThe comparison period is the immediately preceding, equal-length Eastern-time period. It runs 2026-11-28T14:00:00.000Z through 2026-11-28T14:00:00.000Z.\n\nFreshness and privacy\n\nEach section reports its own generated and checked time. Raw first-party events expire after 30 days; provider exports allow only aggregate source, medium, campaign, and service dimensions.\n\nChatGPT Ads conversions\n\nStatus unavailable. Delivery totals for the selected period.\n\nOpen ChatGPT Ads Manager\n\nRefresh this page to try loading conversion delivery status again.\n\nAccepted means OpenAI received the event. Ads Manager determines which events are attributed to an ad; attributed totals may differ. Phone inquiries require a qualifying connected call and a recent website measurement record. Call-button clicks are reported separately in website analytics.\n\nSummary\n\nPublic-site traffic and conversion totals. “Booked any channel” is a separate CRM appointment count and is not presented as a web conversion.\n\nAvailable\nSource: daily first-party aggregates and non-canceled CRM appointments\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nVISITS\n0\nPAGE VIEWS\n0\nCALL CLICKS\n0\nBOOK STEP 1\n0\nNot enough data submit rate\nQUOTES\n0\nNot enough data of submits\nWEB BOOKINGS\n0\nNot enough data of quotes\nBOOKED ANY CHANNEL\n0\nCRM appointments\n\nData is available. A displayed zero means the aggregate query completed and found no matching events; it never means this section failed. Events were present on 7 of 7 selected days.\n\nTop pages\n\nAvailable · no page views in this period.\n\nTop traffic sources\n\nAvailable · no UTM visits in this period.\n\nBooking funnel\n\n/book, /bookbrush, and /bookdemo progression by service-area bucket. Postal codes are converted to a bucket and are never stored here.\n\nAvailable\nSource: first-party raw funnel events\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nAvailable · no funnel events in this period.\nErrors\n\nFailure events grouped by safe event key and public path. Request payload contents are not stored.\n\nAvailable\nSource: daily first-party failure aggregates\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nAvailable · no failure events in this period.\nCore Web Vitals\n\np75 first-party real-user samples for /, /book, /bookbrush, and /bookdemo.\n\nAvailable\nSource: first-party real-user performance samples\nChecked Nov 28, 8:32 PM EST\nGenerated Nov 28, 9:00 AM EST\nAvailable · no eligible Vitals samples in this period.\nCalendar\nInbox\nContacts\nQuotes\nExpenses",
+        "axe": []
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/marketing/website",
+    "errors": []
+  },
+  {
+    "route": "/team/marketing/seo",
+    "label": "marketing-seo",
+    "samples": [
+      {
+        "width": 1440,
+        "docWidth": 1440,
+        "docHeight": 900,
+        "headings": [
+          "Application error: a client-side exception has occurred while loading 127.0.0.1 (see the browser console for more information)."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Application error: a client-side exception has occurred while loading 127.0.0.1 (see the browser console for more information).",
+        "axe": [
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "description": "Ensure each HTML document contains a non-empty <title> element",
+            "nodes": [
+              {
+                "target": [
+                  "#__next_error__"
+                ],
+                "summary": "Fix any of the following:\n  Document does not have a non-empty <title> element",
+                "html": "<html id=\"__next_error__\">"
+              }
+            ]
+          },
+          {
+            "id": "html-has-lang",
+            "impact": "serious",
+            "description": "Ensure every HTML document has a lang attribute",
+            "nodes": [
+              {
+                "target": [
+                  "#__next_error__"
+                ],
+                "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute",
+                "html": "<html id=\"__next_error__\">"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 1024,
+        "docWidth": 1024,
+        "docHeight": 900,
+        "headings": [
+          "Application error: a client-side exception has occurred while loading 127.0.0.1 (see the browser console for more information)."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Application error: a client-side exception has occurred while loading 127.0.0.1 (see the browser console for more information)."
+      },
+      {
+        "width": 768,
+        "docWidth": 768,
+        "docHeight": 900,
+        "headings": [
+          "Application error: a client-side exception has occurred while loading 127.0.0.1 (see the browser console for more information)."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Application error: a client-side exception has occurred while loading 127.0.0.1 (see the browser console for more information)."
+      },
+      {
+        "width": 375,
+        "docWidth": 375,
+        "docHeight": 900,
+        "headings": [
+          "Application error: a client-side exception has occurred while loading 127.0.0.1 (see the browser console for more information)."
+        ],
+        "alerts": [],
+        "overflow": [],
+        "smallText": [],
+        "unnamedInputs": [],
+        "body": "Application error: a client-side exception has occurred while loading 127.0.0.1 (see the browser console for more information).",
+        "axe": [
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "description": "Ensure each HTML document contains a non-empty <title> element",
+            "nodes": [
+              {
+                "target": [
+                  "#__next_error__"
+                ],
+                "summary": "Fix any of the following:\n  Document does not have a non-empty <title> element",
+                "html": "<html id=\"__next_error__\">"
+              }
+            ]
+          },
+          {
+            "id": "html-has-lang",
+            "impact": "serious",
+            "description": "Ensure every HTML document has a lang attribute",
+            "nodes": [
+              {
+                "target": [
+                  "#__next_error__"
+                ],
+                "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute",
+                "html": "<html id=\"__next_error__\">"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:50220/team/marketing/seo",
+    "errors": [
+      "Loading chunk app/team/[...workspace]/page failed.\n(error: http://127.0.0.1:50220/_next/static/chunks/app/team/%5B...workspace%5D/page.js)"
+    ]
+  }
+]

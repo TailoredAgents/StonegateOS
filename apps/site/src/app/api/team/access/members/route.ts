@@ -1,3 +1,4 @@
+import { withAccessFormResponse } from "@/app/team/lib/access-form-response";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { requireTeamPrincipal } from "@/app/api/team/auth";
@@ -43,7 +44,7 @@ function setFlash(
   });
 }
 
-export async function POST(request: NextRequest): Promise<Response> {
+async function handlePost(request: NextRequest): Promise<Response> {
   if (!isSameOriginAccessFormRequest(request)) {
     return NextResponse.json(
       {
@@ -56,6 +57,7 @@ export async function POST(request: NextRequest): Promise<Response> {
     );
   }
   const auth = await requireTeamPrincipal(request, {
+    returnJson: request.headers.get("accept")?.includes("application/json"),
     permissions: "access.manage",
     redirectTo: new URL("/team/admin/access#members", request.url),
   });
@@ -72,14 +74,15 @@ export async function POST(request: NextRequest): Promise<Response> {
     );
     return response;
   }
-  const name = singleAccessFormValue(form, "name")?.normalize("NFKC").trim() ?? "";
-  const email = singleAccessFormValue(form, "email")?.trim().toLowerCase() ?? "";
+  const name =
+    singleAccessFormValue(form, "name")?.normalize("NFKC").trim() ?? "";
+  const email =
+    singleAccessFormValue(form, "email")?.trim().toLowerCase() ?? "";
   const phone = singleAccessFormValue(form, "phone")?.trim() ?? "";
   const roleId = singleAccessFormValue(form, "roleId")?.trim() ?? "";
   const idempotencyKey =
-    singleAccessFormValue(form, "idempotencyKey")
-      ?.normalize("NFKC")
-      .trim() ?? "";
+    singleAccessFormValue(form, "idempotencyKey")?.normalize("NFKC").trim() ??
+    "";
   const activeValues = form.getAll("active");
   if (
     activeValues.length > 1 ||
@@ -190,3 +193,5 @@ export async function POST(request: NextRequest): Promise<Response> {
   setFlash(response, "ok", "Team member added");
   return response;
 }
+
+export const POST = withAccessFormResponse(handlePost);

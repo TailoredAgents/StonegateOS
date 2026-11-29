@@ -1,3 +1,4 @@
+import { residentialContactCondition } from "@/lib/commercial-context";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import {
@@ -43,6 +44,7 @@ export async function GET(request: NextRequest): Promise<Response> {
   const searchPattern = query.q ? `%${query.q}%` : null;
   const visibilityWhere = and(
     isNull(contacts.deletedAt),
+    residentialContactCondition(),
     query.excludeOutbound
       ? or(isNull(contacts.source), notIlike(contacts.source, "outbound:%"))
       : undefined,

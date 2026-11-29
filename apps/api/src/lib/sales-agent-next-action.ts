@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import type { getDb} from "@/db";
 import { salesAgentNextActions } from "@/db";
 import type { AppointmentPreservationOutcomeSummary } from "@/lib/appointment-preservation-outcomes";
@@ -1405,7 +1405,9 @@ export async function upsertSalesAgentNextAction(
     reason: input.action.reason,
     facts: input.action.facts,
     dueAt,
-    source: input.action.source,
+    source: input.action.source.endsWith("_residential_v1")
+      ? input.action.source
+      : input.action.source + "_residential_v1",
     createdAt: now,
     updatedAt: now,
   };
@@ -1439,7 +1441,12 @@ export async function getSalesAgentNextAction(db: DbExecutor, contactId: string)
   const [row] = await db
     .select()
     .from(salesAgentNextActions)
-    .where(eq(salesAgentNextActions.contactId, contactId))
+    .where(
+      and(
+        eq(salesAgentNextActions.contactId, contactId),
+        sql`(${salesAgentNextActions.source} like '%_residential_v1' or not exists(select 1 from contact_contexts cc where cc.contact_id=${contactId}::uuid and cc.kind='partners'))`,
+      ),
+    )
     .limit(1);
   return row ?? null;
 }

@@ -9,6 +9,7 @@ export type TwilioRecordingFormat = "mp3" | "wav";
 export type TwilioApiEndpoint =
   | { kind: "messages"; accountSid: string }
   | { kind: "calls"; accountSid: string }
+  | { kind: "calls.one"; accountSid: string; callSid: string }
   | { kind: "recordings.list"; accountSid: string; callSid: string }
   | {
       kind: "recordings.download";
@@ -179,6 +180,9 @@ export function resolveTwilioApiEndpoint(
       break;
     case "calls":
       suffix = `/2010-04-01/Accounts/${accountSid}/Calls.json`;
+      break;
+    case "calls.one":
+      suffix = `/2010-04-01/Accounts/${accountSid}/Calls/${encodeURIComponent(requireTwilioCallSid(endpoint.callSid))}.json`;
       break;
     case "recordings.list":
       suffix = `/2010-04-01/Accounts/${accountSid}/Calls/${encodeURIComponent(

@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-28",
+  "scope": "Fresh /team UI re-audit after the prior repairs",
+  "findings": [
+    {
+      "id": "UI-01",
+      "priority": "High",
+      "title": "Existing-contact edit popups run off the screen",
+      "detail": "Opening Edit contact or Edit name puts part of the form outside the right edge. At a 1440px window, Edit contact expands the page to 1693px; at 1024px it expands to 1275px. Email fields and part of the Save control can be cut off. Reproduced in Chromium and WebKit.",
+      "steps": [
+        "Open Contacts and select a contact.",
+        "Click Edit contact or Edit name at 768px, 1024px or 1440px width."
+      ],
+      "evidence": [
+        "chromium-Edit-contact-1440.png",
+        "chromium-Edit-contact-1024.png",
+        "contact-editor-results.json"
+      ],
+      "source": "apps/site/src/app/team/components/ContactPhoneEditorClient.tsx:85; ContactNameEditorClient.tsx:94",
+      "recommendation": "Use a contained editor that stays inside the viewport, ideally the shared workflow drawer.",
+      "status": "open"
+    },
+    {
+      "id": "UI-02",
+      "priority": "High",
+      "title": "A new-contact validation error erases the form",
+      "detail": "Entering a name and only part of an address, then pressing Save contact, closes the popup. An error appears on the main page. Reopening Add contact shows empty name fields, so the person has to start again. This was reproduced through the real local validation route, before any backend create call.",
+      "steps": [
+        "Open Add contact and fill first/last name and lead source.",
+        "Expand the optional address and enter a street but leave city/state/ZIP blank.",
+        "Save, then reopen Add contact."
+      ],
+      "evidence": [
+        "contact-before-invalid-save.png",
+        "contact-invalid-save-result.png",
+        "contact-invalid-save-reopen.png",
+        "deep-results.json"
+      ],
+      "source": "apps/site/src/app/api/team/contacts/route.ts:144; apps/site/src/app/team/components/ContactsAddContactClient.tsx:35",
+      "recommendation": "Show validation errors inside the open form and preserve all entered values.",
+      "status": "open"
+    },
+    {
+      "id": "UI-03",
+      "priority": "High",
+      "title": "Leaving Access or Policy silently loses unsaved edits",
+      "detail": "Switching between panels preserves edits, but clicking another page in the sidebar does not. After changing a member name in Access or a company name in Policy, opening Contacts and going Back restored the old value without a warning. Policy was reproduced in both browser engines.",
+      "steps": [
+        "Change a member name in Access or the company name in Policy.",
+        "Click Contacts in the sidebar without saving.",
+        "Use browser Back and reopen the edited section."
+      ],
+      "evidence": [
+        "access-unsaved-before.png",
+        "access-unsaved-return.png",
+        "policy-unsaved-before.png",
+        "chromium-policy-return.png",
+        "policy-leave-results.json"
+      ],
+      "source": "apps/site/src/app/team/components/TeamAppShell.tsx:750; AccessWorkspaceClient.tsx; PolicyCenterWorkspaceClient.tsx:247",
+      "recommendation": "Warn before internal navigation discards changes, or preserve recoverable drafts.",
+      "status": "open"
+    },
+    {
+      "id": "UI-04",
+      "priority": "Medium",
+      "title": "The existing-contact popups still fail keyboard use",
+      "detail": "Escape does not close Edit contact or Edit name. Opening them does not move focus into the form, and Shift+Tab can reach controls behind the popup. On small screens the backdrop visually blocks the page, but the keyboard is not contained. This affects the older edit popups; the new Add contact drawer passes.",
+      "steps": [
+        "Open Edit contact or Edit name.",
+        "Press Escape, then use Tab and Shift+Tab."
+      ],
+      "evidence": [
+        "chromium-Edit-contact-375.png",
+        "contact-editor-results.json"
+      ],
+      "source": "apps/site/src/app/team/components/ContactPhoneEditorClient.tsx:77; ContactNameEditorClient.tsx:86",
+      "recommendation": "Give the editor dialog semantics, initial focus, keyboard containment, Escape handling and return focus.",
+      "status": "open"
+    },
+    {
+      "id": "UI-05",
+      "priority": "Medium",
+      "title": "Bottom navigation labels are cut off",
+      "detail": "At 320\u2013390px widths, Calendar, Contacts and Expenses lose their endings; Quotes also clips at the narrowest sizes. At 375px, several labels need 68\u201373px but receive only 53px. A global span font-size rule overrides the smaller inherited navigation text size.",
+      "steps": [
+        "Open any main Team screen at 320px, 375px or 390px width.",
+        "Look at the five bottom navigation labels."
+      ],
+      "evidence": [
+        "bottom-nav-375.png",
+        "bottom-nav-320.png",
+        "deep-results.json"
+      ],
+      "source": "apps/site/src/app/globals.css:41; apps/site/src/app/team/components/TeamAppShell.tsx:1499",
+      "recommendation": "Make all five labels fit legibly, and correct the inherited font sizing without shrinking touch targets.",
+      "status": "open"
+    },
+    {
+      "id": "UI-06",
+      "priority": "Low \u2014 usability",
+      "title": "Policy search can hide a policy that exists",
+      "detail": "Policy starts in the Business category. Searching for quiet says No policies match, even though Quiet hours exists. Choosing All immediately finds it. The search is category-filtered, but that scope is easy to miss.",
+      "steps": [
+        "Open Policy with its default Business category.",
+        "Search for quiet.",
+        "Switch to All."
+      ],
+      "evidence": [
+        "policy-search-business.png",
+        "policy-search-all.png",
+        "deep-results.json"
+      ],
+      "source": "apps/site/src/app/team/components/PolicyCenterWorkspaceClient.tsx:38",
+      "recommendation": "Make the search scope explicit, search all categories, or offer matching results outside the selected category.",
+      "status": "open"
+    },
+    {
+      "id": "UI-07",
+      "priority": "Low \u2014 clarity",
+      "title": "Access can say unsaved after the change was undone",
+      "detail": "Typing a different member name and then restoring the exact original name still leaves Members (unsaved). The indicator records that an input event happened rather than whether the values differ from the saved baseline.",
+      "steps": [
+        "Edit a member name in Access.",
+        "Type the exact original value back.",
+        "Read the Members tab label."
+      ],
+      "evidence": [
+        "access-reverted-still-dirty.png",
+        "deep-results.json"
+      ],
+      "source": "apps/site/src/app/team/components/AccessWorkspaceClient.tsx:44",
+      "recommendation": "Compare form values with their saved baseline so undoing all edits clears the unsaved indicator.",
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "primaryViews": 29,
+    "additionalContactSubviews": 5,
+    "widths": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "primaryMatrix": {
+      "browsers": [
+        "Chromium",
+        "WebKit"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "layoutSamples": 696
+    },
+    "expandedAdminCases": 52,
+    "existingContactEditorCases": 20,
+    "expandedPropertyQuoteBookingCases": 12,
+    "roleAndSessionCases": 25,
+    "entryAndOpenCalendarCases": 8,
+    "shortEmailCases": 8,
+    "zoomReflowCases": 20,
+    "passingSuites": [
+      "24 Team UI repair browser scenarios",
+      "Full Inbox workflow: 138 synthetic API requests",
+      "Full Calls workflow: 80 synthetic API requests",
+      "Full commercial workflow: 242 synthetic API requests"
+    ],
+    "defaultViewHorizontalOverflow": 0,
+    "defaultViewAutomatedAccessibilityViolations": 0,
+    "applicationSourceChanged": false
+  },
+  "limitations": [
+    "This was a local simulation using synthetic records and isolated services, not a production audit.",
+    "Real message delivery, payments and calling providers were not exercised.",
+    "Some integration-backed contact intelligence data was unavailable in the fixtures. Those error messages were excluded from product findings.",
+    "200% and 400% reflow were simulated with reduced CSS viewports; physical devices and native browser zoom were not tested.",
+    "Automatic accessibility checks passed in the scanned states, but the manual keyboard checks found UI-04. Passing those automatic checks does not mean every interaction is correct."
+  ],
+  "fixesAppliedDuringThisAudit": false
+}

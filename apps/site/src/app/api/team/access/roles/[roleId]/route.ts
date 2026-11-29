@@ -1,3 +1,4 @@
+import { withAccessFormResponse } from "@/app/team/lib/access-form-response";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import {
@@ -173,7 +174,7 @@ function errorMessage(
     : result.message;
 }
 
-export async function POST(
+async function handlePost(
   request: NextRequest,
   context: { params: Promise<{ roleId: string }> },
 ): Promise<Response> {
@@ -193,6 +194,7 @@ export async function POST(
     );
   }
   const auth = await requireTeamPrincipal(request, {
+    returnJson: request.headers.get("accept")?.includes("application/json"),
     permissions: "access.manage",
     redirectTo: new URL("/team/admin/access#roles", request.url),
   });
@@ -349,3 +351,5 @@ export async function POST(
       : "Role updated. No active sessions required revocation.",
   );
 }
+
+export const POST = withAccessFormResponse(handlePost);

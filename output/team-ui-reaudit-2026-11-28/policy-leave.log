@@ -1,0 +1,14 @@
+{
+  browser: 'chromium',
+  url: 'http://127.0.0.1:54534/team/admin/policy#company_profile',
+  before: 'Stonegate Junk Removal',
+  after: 'Stonegate Junk Removal',
+  prompts: []
+}
+{
+  browser: 'webkit',
+  url: 'http://127.0.0.1:54534/team/admin/policy#company_profile',
+  before: 'Stonegate Junk Removal',
+  after: 'Stonegate Junk Removal',
+  prompts: []
+}

@@ -1,3 +1,4 @@
+import { residentialContactCondition } from "./commercial-context";
 import {
   and,
   asc,
@@ -559,7 +560,13 @@ export async function loadOmniLeadContext(
       salespersonMemberId: contacts.salespersonMemberId,
     })
     .from(contacts)
-    .where(and(eq(contacts.id, contactId), isNull(contacts.deletedAt)))
+    .where(
+      and(
+        eq(contacts.id, contactId),
+        isNull(contacts.deletedAt),
+        residentialContactCondition(),
+      ),
+    )
     .limit(1);
 
   if (!contact?.id) return null;
@@ -631,7 +638,11 @@ export async function loadOmniLeadContext(
       })
       .from(crmTasks)
       .where(
-        and(eq(crmTasks.contactId, contactId), eq(crmTasks.status, "open")),
+        and(
+          eq(crmTasks.contactId, contactId),
+          sql`${crmTasks.partnerAccountId} is null`,
+          eq(crmTasks.status, "open"),
+        ),
       )
       .orderBy(asc(crmTasks.dueAt), asc(crmTasks.createdAt))
       .limit(8),
@@ -646,6 +657,7 @@ export async function loadOmniLeadContext(
       .where(
         and(
           eq(crmTasks.contactId, contactId),
+          sql`${crmTasks.partnerAccountId} is null`,
           eq(crmTasks.status, "completed"),
           sql`${crmTasks.dueAt} is null`,
         ),
@@ -665,7 +677,12 @@ export async function loadOmniLeadContext(
         formPayload: leads.formPayload,
       })
       .from(leads)
-      .where(eq(leads.contactId, contactId))
+      .where(
+        and(
+          eq(leads.contactId, contactId),
+          sql`coalesce(${leads.source},'') not ilike 'outbound:%'`,
+        ),
+      )
       .orderBy(desc(leads.createdAt), desc(leads.updatedAt))
       .limit(1)
       .then((rows) => rows[0] ?? null),
@@ -683,6 +700,7 @@ export async function loadOmniLeadContext(
       .where(
         and(
           eq(callRecords.contactId, contactId),
+          sql`exists(select 1 from conversation_messages cm join conversation_threads ct on ct.id=cm.thread_id where cm.provider_message_id=${callRecords.callSid} and ct.inbox_segment='residential')`,
           isNotNull(callRecords.processedAt),
         ),
       )
@@ -696,7 +714,13 @@ export async function loadOmniLeadContext(
         lastMessageAt: conversationThreads.lastMessageAt,
       })
       .from(conversationThreads)
-      .where(eq(conversationThreads.contactId, contactId))
+      .where(
+        and(
+          eq(conversationThreads.contactId, contactId),
+          eq(conversationThreads.inboxSegment, "residential"),
+          eq(conversationThreads.staffScope, "general"),
+        ),
+      )
       .orderBy(
         desc(conversationThreads.lastMessageAt),
         desc(conversationThreads.updatedAt),
@@ -722,6 +746,8 @@ export async function loadOmniLeadContext(
         and(
           eq(conversationMessages.threadId, conversationThreads.id),
           eq(conversationThreads.contactId, contactId),
+          eq(conversationThreads.inboxSegment, "residential"),
+          eq(conversationThreads.staffScope, "general"),
         ),
       )
       .leftJoin(
@@ -744,7 +770,9 @@ export async function loadOmniLeadContext(
         createdAt: quotes.createdAt,
       })
       .from(quotes)
-      .where(eq(quotes.contactId, contactId))
+      .where(
+        and(eq(quotes.contactId, contactId), isNull(quotes.partnerAccountId)),
+      )
       .orderBy(desc(quotes.createdAt), desc(quotes.updatedAt))
       .limit(1)
       .then((rows) => rows[0] ?? null),
@@ -759,7 +787,12 @@ export async function loadOmniLeadContext(
         source: mediaJobAnalyses.source,
       })
       .from(mediaJobAnalyses)
-      .where(eq(mediaJobAnalyses.contactId, contactId))
+      .where(
+        and(
+          eq(mediaJobAnalyses.contactId, contactId),
+          sql`not exists(select 1 from contact_contexts cc where cc.contact_id=${contactId}::uuid and cc.kind='partners')`,
+        ),
+      )
       .limit(1)
       .then((rows) => rows[0] ?? null),
   ]);
@@ -841,6 +874,8 @@ export async function loadOmniLeadContext(
     .where(
       and(
         eq(appointments.contactId, contactId),
+        isNull(appointments.partnerAccountId),
+        sql`not exists(select 1 from partner_booking_visits v where v.appointment_id=${appointments.id}) and not exists(select 1 from partner_bookings b where b.appointment_id=${appointments.id})`,
         ne(appointments.status, "canceled"),
       ),
     )

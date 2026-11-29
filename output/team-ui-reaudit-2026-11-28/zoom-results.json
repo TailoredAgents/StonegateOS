@@ -1,0 +1,218 @@
+[
+  {
+    "browser": "chromium",
+    "scale": 2,
+    "route": "/team/inbox?threadId=00000000-0000-4000-8000-000000000101",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 695,
+    "send": {
+      "y": 214,
+      "bottom": 258,
+      "reachable": true
+    }
+  },
+  {
+    "browser": "chromium",
+    "scale": 2,
+    "route": "/team/contacts",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 600,
+    "send": null
+  },
+  {
+    "browser": "chromium",
+    "scale": 2,
+    "route": "/team/admin/access",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 1071,
+    "send": null
+  },
+  {
+    "browser": "chromium",
+    "scale": 2,
+    "route": "/team/admin/policy",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 865,
+    "send": null
+  },
+  {
+    "browser": "chromium",
+    "scale": 2,
+    "route": "/team/quotes/create",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 2016,
+    "send": null
+  },
+  {
+    "browser": "chromium",
+    "scale": 4,
+    "route": "/team/inbox?threadId=00000000-0000-4000-8000-000000000101",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 695,
+    "send": {
+      "y": 90,
+      "bottom": 134,
+      "reachable": true
+    }
+  },
+  {
+    "browser": "chromium",
+    "scale": 4,
+    "route": "/team/contacts",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 832,
+    "send": null
+  },
+  {
+    "browser": "chromium",
+    "scale": 4,
+    "route": "/team/admin/access",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 1363,
+    "send": null
+  },
+  {
+    "browser": "chromium",
+    "scale": 4,
+    "route": "/team/admin/policy",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 1065,
+    "send": null
+  },
+  {
+    "browser": "chromium",
+    "scale": 4,
+    "route": "/team/quotes/create",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 2580,
+    "send": null
+  },
+  {
+    "browser": "webkit",
+    "scale": 2,
+    "route": "/team/inbox?threadId=00000000-0000-4000-8000-000000000101",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 694,
+    "send": {
+      "y": 215,
+      "bottom": 259,
+      "reachable": true
+    }
+  },
+  {
+    "browser": "webkit",
+    "scale": 2,
+    "route": "/team/contacts",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 599,
+    "send": null
+  },
+  {
+    "browser": "webkit",
+    "scale": 2,
+    "route": "/team/admin/access",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 1054,
+    "send": null
+  },
+  {
+    "browser": "webkit",
+    "scale": 2,
+    "route": "/team/admin/policy",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 863,
+    "send": null
+  },
+  {
+    "browser": "webkit",
+    "scale": 2,
+    "route": "/team/quotes/create",
+    "width": 720,
+    "docWidth": 720,
+    "height": 450,
+    "docHeight": 1983,
+    "send": null
+  },
+  {
+    "browser": "webkit",
+    "scale": 4,
+    "route": "/team/inbox?threadId=00000000-0000-4000-8000-000000000101",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 694,
+    "send": {
+      "y": 90,
+      "bottom": 134,
+      "reachable": true
+    }
+  },
+  {
+    "browser": "webkit",
+    "scale": 4,
+    "route": "/team/contacts",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 831,
+    "send": null
+  },
+  {
+    "browser": "webkit",
+    "scale": 4,
+    "route": "/team/admin/access",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 1332,
+    "send": null
+  },
+  {
+    "browser": "webkit",
+    "scale": 4,
+    "route": "/team/admin/policy",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 1063,
+    "send": null
+  },
+  {
+    "browser": "webkit",
+    "scale": 4,
+    "route": "/team/quotes/create",
+    "width": 360,
+    "docWidth": 360,
+    "height": 225,
+    "docHeight": 2536,
+    "send": null
+  }
+]

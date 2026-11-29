@@ -1,0 +1,22 @@
+Generated using the built-in image_gen tool. Static approval mockup; no website changes.
+
+Use case: ui-mockup.
+Create ONE polished new Stonegate Junk Removal homepage mockup combining the TWO attached design references. Reference 1 "Premium & Local" is the dominant visual style. Reference 2 "Bold & Modern" contributes ONLY its simple "What needs to go?" service selector. This is the recommended combined design, shown as a high-fidelity desktop and mobile design board.
+
+Format: landscape approximately 1800x1350. Large flat desktop page on left 76%, matching narrow mobile page on right 20%. No physical devices, no perspective. Solid warm gray board background, not transparent. Tiny board title "STONEGATE / REFINED HOMEPAGE" and footer "DESIGN MOCKUP — NOT LIVE".
+
+Use reference 1's warm ivory #F8F6EF, forest green #143C3A, subtle brass accents, editorial serif headlines with italic emphasis, clean sans-serif body text, generous breathing room, fine borders, understated 8px radii. Preserve the recognizable Stonegate arch/S logo and professional horizontal wordmark. DO NOT use reference 2's condensed headlines or dark hero.
+
+Desktop navigation on ivory: Stonegate logo, "Services", "Pricing", "Our work", "Service areas", "(404) 777-2631", forest-green "Get my estimate" button.
+
+Hero is two spacious columns:
+LEFT: small brass eyebrow "WOODSTOCK & NORTH METRO ATLANTA". Large beautifully typeset headline EXACTLY "Less junk. More possibility." with possibility in italic serif, wrapping naturally over two or three lines. Supporting sentence "From one bulky item to a full cleanout, we do the heavy lifting."
+Below, an elegant compact white estimate-starting panel with a thin border integrated into the left column. Label "LET'S GET STARTED", title "What needs to go?", four icon choices in a 2x2 grid: "Furniture", "Appliances", "Cleanout", "Something else". Furniture is selected with pale green fill, green border, small checkmark. Full-width forest-green button "Continue to estimate →". Helper text "A few details next. Final price confirmed before loading." One quiet link below "Prefer to talk? (404) 777-2631". This panel is the main hero action; do not add a redundant large hero button above it. No phone-number or ZIP inputs and no prices.
+RIGHT: large side-by-side before and after garage photographs from reference 1. Preserve the actual room and visible contents faithfully, no fake renovation, no new luxury floor. Small "BEFORE" and "AFTER" tags. Use simple side-by-side photographs with a fine vertical divider, NO slider handle because camera positions differ. Do not obscure the photographs with the estimate panel. Caption "A fresh start for your garage." and subtle link "See more of our work →".
+
+Below hero: a slim ruled trust strip with three restrained brass icons and labels "Local crew", "Clear estimates", "Careful pickup".
+Next lower desktop section: forest-green band with elegant white heading "A clear plan. A clearer space." and three horizontal numbered steps: "01 Tell us what goes", "02 Review your estimate", "03 Book your pickup". Subtle "Ask Stonegate Assist" help pill with no overlap.
+
+Mobile: same ivory logo/menu header, location eyebrow, same serif headline and short supporting text. Place the same service selector and prominent "Continue to estimate →" button directly after headline copy, before the photos. Then show a compact side-by-side before/after garage comparison. Bottom sticky action bar with smaller outlined "Call" and larger forest-green "Get my estimate". Keep content clear of the bottom bar. Realistic touch targets and responsive text wrapping.
+
+Professional typography, readable and correctly spelled copy, authentic brand continuity, inviting and refined. No invented testimonials, stars, review counts, awards, prices, availability or timing promises. No Tailored Agents branding in customer UI. Deliver a cohesive new layout, not two unrelated concepts pasted together.

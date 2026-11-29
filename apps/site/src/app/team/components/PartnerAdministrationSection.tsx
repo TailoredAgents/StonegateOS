@@ -1,3 +1,4 @@
+import { CompanyWorkspaceSection } from "./CompanyWorkspaceSection";
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -1561,6 +1562,36 @@ export async function PartnerAdministrationSection({
     availableViews.find((candidate) => candidate.id === requested)?.id ??
     availableViews[0]?.id ??
     "accounts";
+  if (
+    view === "accounts" &&
+    companySection === "details" &&
+    filters?.setup !== "existing"
+  ) {
+    return (
+      <div className="space-y-5">
+        <nav
+          aria-label="Partner workspace"
+          className="grid grid-cols-3 gap-1 border-b border-[color:var(--team-border)] pb-3"
+        >
+          {[
+            ["Requests", "requests"],
+            ["Companies", "accounts"],
+            ["Administration", "administration"],
+          ].map(([label, key]) => (
+            <Link
+              key={key}
+              href={`/team/partners?p_admin=${key}` as import("next").Route}
+              aria-current={key === "accounts" ? "page" : undefined}
+              className={`inline-flex min-h-11 items-center justify-center rounded-xl px-1 text-xs sm:px-4 sm:text-sm ${key === "accounts" ? "bg-[color:var(--team-surface-muted)] font-semibold" : ""}`}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <CompanyWorkspaceSection />
+      </div>
+    );
+  }
   const activeConfig =
     VIEW_CONFIG.find((candidate) => candidate.id === view) ?? VIEW_CONFIG[0]!;
   const canSuspendMemberships = hasTeamPermission(

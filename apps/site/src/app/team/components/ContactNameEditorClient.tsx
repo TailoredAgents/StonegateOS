@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { TeamWorkflowDrawer } from "./TeamWorkflowDrawer";
 import { SubmitButton } from "@/components/SubmitButton";
 import { TEAM_INPUT_COMPACT, teamButtonClass } from "./team-ui";
 
@@ -31,26 +32,34 @@ export function ContactNameEditorClient({
   const [lastName, setLastName] = useState(initial.lastName);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const savingRef = React.useRef(false);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (saving) return;
+    if (savingRef.current) return;
+    savingRef.current = true;
     setSaving(true);
     setError(null);
 
     try {
       const response = await fetch("/api/team/contacts/name", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        signal: AbortSignal.timeout(30000),
         body: JSON.stringify({
           contactId,
           firstName: firstName.trim(),
-          lastName: lastName.trim()
-        })
+          lastName: lastName.trim(),
+        }),
       });
 
       if (!response.ok) {
-        const data = (await response.json().catch(() => null)) as { message?: string } | null;
+        const data = (await response.json().catch(() => null)) as {
+          message?: string;
+        } | null;
         const message =
           typeof data?.message === "string" && data.message.trim().length > 0
             ? data.message
@@ -63,8 +72,11 @@ export function ContactNameEditorClient({
       onSaved?.();
       router.refresh();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Unable to update contact name");
+      setError(
+        e instanceof Error ? e.message : "Unable to update contact name",
+      );
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }
@@ -73,7 +85,8 @@ export function ContactNameEditorClient({
     <div className="relative inline-flex">
       <button
         type="button"
-        onClick={() => {
+        onClick={(event) => {
+          event.currentTarget.focus();
           setError(null);
           setFirstName(initial.firstName);
           setLastName(initial.lastName);
@@ -84,24 +97,23 @@ export function ContactNameEditorClient({
         Edit name
       </button>
       {open ? (
-        <>
-          <button
-            type="button"
-            className="fixed inset-0 z-40 cursor-default bg-black/20 sm:hidden"
-            aria-label="Close name editor"
-            onClick={() => setOpen(false)}
-          />
-          <div className="fixed inset-x-4 top-24 z-50 mt-0 w-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:absolute sm:left-0 sm:top-auto sm:inset-x-auto sm:z-20 sm:mt-10 sm:w-80">
+        <TeamWorkflowDrawer
+          title="Edit name"
+          onClose={() => setOpen(false)}
+          busy={saving}
+        >
           <form
             onSubmit={(event) => {
               void onSubmit(event);
             }}
             className="space-y-3"
+            aria-busy={saving}
           >
             <div className="grid gap-2 sm:grid-cols-2">
               <label className="text-xs font-semibold text-slate-600">
                 First
                 <input
+                  disabled={saving}
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   className={`mt-1 w-full ${TEAM_INPUT_COMPACT}`}
@@ -111,16 +123,25 @@ export function ContactNameEditorClient({
               <label className="text-xs font-semibold text-slate-600">
                 Last
                 <input
+                  disabled={saving}
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   className={`mt-1 w-full ${TEAM_INPUT_COMPACT}`}
                 />
               </label>
             </div>
-            {error ? <p className="text-xs text-rose-600">{error}</p> : null}
+            {error ? (
+              <p
+                role="alert"
+                className="text-sm text-[color:var(--team-danger-text)]"
+              >
+                {error}
+              </p>
+            ) : null}
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                disabled={saving}
                 onClick={() => setOpen(false)}
                 className={teamButtonClass("secondary", "sm")}
               >
@@ -131,15 +152,14 @@ export function ContactNameEditorClient({
                 pendingLabel="Saving..."
                 disabled={saving}
               >
-                Save
+                {saving ? "Saving..." : "Save"}
               </SubmitButton>
             </div>
             <p className="text-[11px] text-slate-500">
               Updates the contact name everywhere (Inbox, Contacts, Sales HQ).
             </p>
           </form>
-          </div>
-        </>
+        </TeamWorkflowDrawer>
       ) : null}
     </div>
   );

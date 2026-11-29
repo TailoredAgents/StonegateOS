@@ -35,6 +35,8 @@ import {
 import { InboxSpeechToTextButtonClient } from "./InboxSpeechToTextButtonClient";
 
 export type InboxComposerClientProps = {
+  segment?: string;
+  accountId?: string | null;
   employeeId: string;
   threadId: string | null;
   contactId: string | null;
@@ -53,6 +55,8 @@ export function InboxComposerClient(
     <ComposerRecipient
       key={[
         props.employeeId,
+        props.segment ?? "residential",
+        props.accountId ?? "",
         props.threadId ?? props.contactId,
         props.channel,
       ].join(":")}
@@ -66,7 +70,7 @@ function ComposerRecipient(
 ): React.ReactElement {
   const [audience, setAudience] = useState<InboxComposerAudience>("");
   return (
-    <div className={props.className}>
+    <div data-inbox-composer-root className={props.className}>
       {props.isPartnerConversation ? (
         <label className="mb-2 flex items-center gap-2 text-xs font-medium">
           <span>Who can see this message?</span>
@@ -76,7 +80,7 @@ function ComposerRecipient(
             onChange={(event) =>
               setAudience(event.target.value as InboxComposerAudience)
             }
-            className="min-h-10 rounded-xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-3"
+            className="min-h-11 rounded-xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-3"
           >
             <option value="">Choose reply or note</option>
             <option value="partner">Reply to partner</option>
@@ -94,6 +98,8 @@ function ComposerEditor(
 ): React.ReactElement {
   const router = useRouter();
   const scope: InboxDraftScope = {
+    segment: props.segment,
+    accountId: props.accountId,
     employeeId: props.employeeId,
     threadId: props.threadId,
     contactId: props.contactId,
@@ -170,6 +176,8 @@ function ComposerEditor(
       const input = event.detail;
       if (
         input.employeeId !== scope.employeeId ||
+        (input.segment ?? "residential") !== (scope.segment ?? "residential") ||
+        (input.accountId ?? null) !== (scope.accountId ?? null) ||
         input.channel !== scope.channel ||
         (input.audience ?? "") !== scope.audience ||
         (input.threadId
@@ -202,6 +210,9 @@ function ComposerEditor(
       ).detail;
       if (
         sentScope.employeeId !== scope.employeeId ||
+        (sentScope.segment ?? "residential") !==
+          (scope.segment ?? "residential") ||
+        (sentScope.accountId ?? null) !== (scope.accountId ?? null) ||
         sentScope.channel !== scope.channel ||
         sentScope.audience !== scope.audience ||
         (scope.threadId
@@ -281,6 +292,8 @@ function ComposerEditor(
     try {
       if (!prepared) {
         const data = new FormData();
+        data.set("segment", props.segment ?? "residential");
+        data.set("accountId", props.accountId ?? "");
         data.set("threadId", scope.threadId ?? "");
         data.set("contactId", scope.contactId ?? "");
         data.set("channel", scope.channel);
@@ -376,114 +389,119 @@ function ComposerEditor(
         void send();
       }}
     >
-      {props.channel === "email" ? (
-        <label className="flex items-center gap-2 text-xs">
-          <span>Subject</span>
-          <input
-            name="subject"
-            value={draft.subject}
-            onChange={(event) => updateText("subject", event.target.value)}
-            className="min-h-10 flex-1 rounded-xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-3"
-          />
+      <div data-inbox-composer-fields className="space-y-2">
+        {props.channel === "email" ? (
+          <label className="flex items-center gap-2 text-xs">
+            <span>Subject</span>
+            <input
+              name="subject"
+              value={draft.subject}
+              onChange={(event) => updateText("subject", event.target.value)}
+              className="min-h-11 flex-1 rounded-xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-3"
+            />
+          </label>
+        ) : null}
+        <label className="sr-only" htmlFor="inbox-thread-body">
+          Message
         </label>
-      ) : null}
-      <label className="sr-only" htmlFor="inbox-thread-body">
-        Message
-      </label>
-      <textarea
-        ref={textareaRef}
-        id="inbox-thread-body"
-        name="body"
-        rows={3}
-        value={draft.body}
-        onInput={(event) => updateText("body", event.currentTarget.value)}
-        onChange={(event) => updateText("body", event.target.value)}
-        maxLength={props.isPartnerConversation ? 5000 : undefined}
-        placeholder={
-          props.audience === "internal"
-            ? "Write an internal note…"
-            : "Write a reply…"
-        }
-        className="block max-h-48 min-h-20 w-full resize-y rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-3 py-2 text-sm text-[color:var(--team-text)]"
-      />
-      {draft.fileNames.length ? (
-        <ul className="flex flex-wrap gap-2 text-xs" aria-label="Attachments">
-          {draft.fileNames.map((name, index) => (
-            <li
-              key={`${name}:${index}`}
-              className="flex max-w-full items-center gap-1 rounded-lg border border-[color:var(--team-border)] px-2 py-1"
-            >
-              <AttachmentPreview file={attachmentForIndex(index)} />
-              <span className="truncate">{name}</span>
-              <button
-                type="button"
-                aria-label={`Remove ${name}`}
-                disabled={busy || Boolean(draft.pending)}
-                onClick={() => {
-                  const attached = attachmentForIndex(index);
-                  const next = filesRef.current.filter(
-                    (file) => file !== attached,
-                  );
-                  saveFiles(next);
-                  save({
-                    ...draftRef.current,
-                    fileNames: draftRef.current.fileNames.filter(
-                      (_, i) => i !== index,
-                    ),
-                  });
-                }}
-                className="p-1"
+        <textarea
+          ref={textareaRef}
+          id="inbox-thread-body"
+          name="body"
+          rows={3}
+          value={draft.body}
+          onInput={(event) => updateText("body", event.currentTarget.value)}
+          onChange={(event) => updateText("body", event.target.value)}
+          maxLength={props.isPartnerConversation ? 5000 : undefined}
+          placeholder={
+            props.audience === "internal"
+              ? "Write an internal note…"
+              : "Write a reply…"
+          }
+          className="block max-h-48 min-h-20 w-full resize-y rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-3 py-2 text-sm text-[color:var(--team-text)]"
+        />
+        {draft.fileNames.length ? (
+          <ul className="flex flex-wrap gap-2 text-xs" aria-label="Attachments">
+            {draft.fileNames.map((name, index) => (
+              <li
+                key={`${name}:${index}`}
+                className="flex max-w-full items-center gap-1 rounded-lg border border-[color:var(--team-border)] px-2 py-1"
               >
-                <X size={14} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      {missingFiles ? (
-        <p className="text-xs text-amber-800">
-          Your reply is saved. Reattach these files after reopening the page, or
-          remove them.
-        </p>
-      ) : null}
-      {draft.pending ? (
-        <div
-          role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 p-2 text-xs text-amber-900"
-        >
-          <span>
-            A previous send needs confirmation. Your newer edits are kept.
-          </span>
-          <button
-            type="button"
-            disabled={busy || props.disabled}
-            onClick={() => void send()}
-            className="min-h-10 rounded-full border border-amber-300 px-3 font-semibold"
+                <AttachmentPreview file={attachmentForIndex(index)} />
+                <span className="truncate">{name}</span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${name}`}
+                  disabled={busy || Boolean(draft.pending)}
+                  onClick={() => {
+                    const attached = attachmentForIndex(index);
+                    const next = filesRef.current.filter(
+                      (file) => file !== attached,
+                    );
+                    saveFiles(next);
+                    save({
+                      ...draftRef.current,
+                      fileNames: draftRef.current.fileNames.filter(
+                        (_, i) => i !== index,
+                      ),
+                    });
+                  }}
+                  className="p-1"
+                >
+                  <X size={14} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {missingFiles ? (
+          <p className="text-xs text-amber-800">
+            Your reply is saved. Reattach these files after reopening the page,
+            or remove them.
+          </p>
+        ) : null}
+        {draft.pending ? (
+          <div
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 p-2 text-xs text-amber-900"
           >
-            {busy ? "Checking…" : "Check previous send"}
-          </button>
-        </div>
-      ) : null}
-      {error ? (
-        <p role="alert" className="text-xs text-rose-700">
-          {error}
-        </p>
-      ) : null}
-      {notice ? (
-        <p
-          role="status"
-          className="text-xs text-[color:var(--team-text-muted)]"
-        >
-          {notice}
-        </p>
-      ) : null}
-      {!persisted ? (
-        <p role="status" className="text-xs text-amber-800">
-          Draft saved for this open page. Browser storage is unavailable, so
-          keep this page open.
-        </p>
-      ) : null}
-      <div className="flex items-center justify-between gap-2">
+            <span>
+              A previous send needs confirmation. Your newer edits are kept.
+            </span>
+            <button
+              type="button"
+              disabled={busy || props.disabled}
+              onClick={() => void send()}
+              className="min-h-11 rounded-full border border-amber-300 px-3 font-semibold"
+            >
+              {busy ? "Checking…" : "Check previous send"}
+            </button>
+          </div>
+        ) : null}
+        {error ? (
+          <p role="alert" className="text-xs text-rose-700">
+            {error}
+          </p>
+        ) : null}
+        {notice ? (
+          <p
+            role="status"
+            className="text-xs text-[color:var(--team-text-muted)]"
+          >
+            {notice}
+          </p>
+        ) : null}
+        {!persisted ? (
+          <p role="status" className="text-xs text-amber-800">
+            Draft saved for this open page. Browser storage is unavailable, so
+            keep this page open.
+          </p>
+        ) : null}
+      </div>
+      <div
+        data-inbox-send-toolbar
+        className="flex items-center justify-between gap-2"
+      >
         <div className="flex items-center gap-2">
           {props.channel === "sms" || props.channel === "dm" ? (
             <>
@@ -491,6 +509,7 @@ function ComposerEditor(
                 ref={fileInputRef}
                 type="file"
                 name="attachments"
+                aria-label="Attach photos or videos"
                 multiple
                 accept="image/*,video/*"
                 className="sr-only"
@@ -518,7 +537,7 @@ function ComposerEditor(
                 type="button"
                 disabled={busy || Boolean(draft.pending)}
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-xs font-medium"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-xs font-medium"
               >
                 <Paperclip size={16} />
                 Attach
@@ -530,7 +549,7 @@ function ComposerEditor(
         <button
           type="submit"
           disabled={props.disabled || busy || !loaded || Boolean(draft.pending)}
-          className="min-h-10 rounded-full bg-primary-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="min-h-11 rounded-full bg-primary-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           {busy
             ? "Sending…"

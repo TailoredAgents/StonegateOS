@@ -96,6 +96,10 @@ async function ensureManualCallRecordAndRecording(
       from: null,
       to: null,
       contactId: input.operation.contactId,
+      callingCompanyId: input.operation.callingCompanyId,
+      callingOperationId: input.operation.callingSessionId
+        ? input.operation.id
+        : null,
       assignedTo: input.operation.agentMemberId,
       callStatus: input.status,
       callDurationSec: input.durationSec,
@@ -650,6 +654,13 @@ export async function completeSnapshottedTasks(
   completedFollowupTaskId: string | null;
   completedSpeedToLeadCount: number;
 }> {
+  // Session calls keep the task pending until the human saves an outcome.
+  if (operation.callingSessionId)
+    return {
+      completedExplicitTaskId: null,
+      completedFollowupTaskId: null,
+      completedSpeedToLeadCount: 0,
+    };
   const intents = await tx
     .select()
     .from(teamCallOperationTaskIntents)
@@ -903,9 +914,18 @@ export async function handleManualCallConnectCallback(input: {
       .for("update")
       .limit(1);
     const customerPhone = normalizedPhone(
-      contact?.phoneE164 ?? contact?.phone ?? null,
+      operation.customerPhoneE164 ??
+        contact?.phoneE164 ??
+        contact?.phone ??
+        null,
     );
+    const restrictions = operation.customerPhoneE164
+      ? await tx.execute(
+          sql`select id from outbound_phone_restrictions where phone_e164=${operation.customerPhoneE164} and (contact_id is null or contact_id=${operation.contactId}::uuid) limit 1`,
+        )
+      : [];
     const suppressed =
+      restrictions.length > 0 ||
       terminal ||
       operation.state === "reconciliation_required" ||
       !contact ||
@@ -1210,6 +1230,94 @@ export async function handleManualCallDialActionCallback(input: {
             : "reconciliation_required",
       duplicate: false,
     };
+  });
+}
+
+/** A session customer is a direct Calls API leg, not the persistent agent call. */
+export async function handleCallingCustomerStatus(input: {
+  db: DatabaseClient;
+  requestKey: string;
+  callSid: string;
+  status: string;
+  duration: number | null;
+}) {
+  const status = requireCallbackStatus(input.status);
+  const sid = requireCallSid(input.callSid, "customer_call_sid");
+  if (ACTIVE_STATUSES.has(status)) {
+    return handleManualCallStatusCallback({
+      db: input.db,
+      requestKey: input.requestKey,
+      leg: "customer",
+      callSid: sid,
+      parentCallSid: sid,
+      callStatus: status,
+      callDuration: input.duration,
+    });
+  }
+  return input.db.transaction(async (tx) => {
+    const [identity] = await tx
+      .select({ sessionId: teamCallOperations.callingSessionId })
+      .from(teamCallOperations)
+      .where(
+        eq(
+          teamCallOperations.providerRequestKey,
+          requireRequestKey(input.requestKey),
+        ),
+      );
+    if (!identity?.sessionId)
+      throw new ManualCallCallbackError("calling_session_missing");
+    await tx.execute(
+      sql`select id from outbound_call_sessions where id=${identity.sessionId}::uuid for update`,
+    );
+    let operation = await lockOperationByRequestKey(tx, input.requestKey);
+    validateOperationSids(operation, sid, sid);
+    const terminal = [
+      "succeeded",
+      "failed",
+      "reconciliation_required",
+    ].includes(operation.state);
+    await insertCallbackEvent(tx, {
+      operationId: operation.id,
+      kind: "customer_status",
+      leg: "customer",
+      parentCallSid: sid,
+      customerCallSid: sid,
+      status,
+      durationSec: safeDuration(input.duration),
+      bridged: null,
+      applyResult: terminal ? "late" : "applied",
+      receivedAt: new Date(),
+    });
+    if (!terminal) {
+      const now = new Date();
+      operation =
+        status === "completed"
+          ? await settleConnected(tx, operation, {
+              parentCallSid: sid,
+              customerCallSid: sid,
+              durationSec: safeDuration(input.duration) ?? 0,
+              now,
+            })
+          : await settleNotConnected(tx, operation, {
+              parentCallSid: sid,
+              customerCallSid: sid,
+              reason: "customer_" + status.replace(/-/g, "_"),
+              now,
+            });
+      await ensureManualCallRecordAndRecording(tx, {
+        operation,
+        parentCallSid: sid,
+        customerCallSid: sid,
+        status,
+        durationSec: safeDuration(input.duration),
+        enqueueRecording: status === "completed",
+        now,
+      });
+    }
+    await tx.execute(
+      sql`update outbound_call_sessions set state=case when state in ('paused','ended','attention') then state else 'wrapup' end,version=version+1,last_activity_at=now() where id=${identity.sessionId}::uuid and current_operation_id=${operation.id}::uuid and state='calling'`,
+    );
+    return { operationId: operation.id, state: operation.state };
   });
 }
 

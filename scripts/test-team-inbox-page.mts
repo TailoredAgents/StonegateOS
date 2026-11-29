@@ -553,6 +553,7 @@ try {
   for (const viewport of [
     { width: 320, height: 568 },
     { width: 390, height: 664 },
+    { width: 1024, height: 600 },
   ]) {
     await page.setViewportSize(viewport);
     await expect(
@@ -567,7 +568,7 @@ try {
       .boundingBox();
     assert.ok(
       messageBounds && messageBounds.height >= 48,
-      "Email thread retains room to read messages on a short phone",
+      "Email thread retains room to read messages in a short window",
     );
     assert.ok(
       await page.evaluate(
@@ -839,7 +840,7 @@ try {
   console.log(
     JSON.stringify({
       ok: true,
-      viewports: ["1440x900", "390x900", "320x900", "390x664", "320x568"],
+      viewports: ["1440x900", "390x900", "320x900", "390x664", "320x568", "1024x600"],
       externalWrites: 0,
       apiRequests: apiCalls.length,
       artifacts: artifact,

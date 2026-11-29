@@ -1,0 +1,470 @@
+[
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "access-Members",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "access-Members",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "access-Roles",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "access-Roles",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "access-Routing",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "access-Routing",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "access-Sessions",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "access-Sessions",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "policy-all-expanded",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "policy-all-expanded",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "policy-link-retains-edits",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "contact-dialog",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "light",
+    "label": "calendar-month",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "access-Members",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "access-Members",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "access-Roles",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "access-Roles",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "access-Routing",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "access-Routing",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "access-Sessions",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "access-Sessions",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "policy-all-expanded",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "policy-all-expanded",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "policy-link-retains-edits",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "contact-dialog",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "theme": "dark",
+    "label": "calendar-month",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "access-Members",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "access-Members",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "access-Roles",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "access-Roles",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "access-Routing",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "access-Routing",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "access-Sessions",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "access-Sessions",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "policy-all-expanded",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "policy-all-expanded",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "policy-link-retains-edits",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "contact-dialog",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "light",
+    "label": "calendar-month",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "access-Members",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "access-Members",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "access-Roles",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "access-Roles",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "access-Routing",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "access-Routing",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "access-Sessions",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "access-Sessions",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "policy-all-expanded",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "policy-all-expanded",
+    "width": 320,
+    "docWidth": 320,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "policy-link-retains-edits",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "contact-dialog",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "theme": "dark",
+    "label": "calendar-month",
+    "width": 1440,
+    "docWidth": 1440,
+    "violations": [],
+    "errors": []
+  }
+]

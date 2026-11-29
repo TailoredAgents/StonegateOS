@@ -3,7 +3,6 @@ import { Phone } from "lucide-react";
 import type { PublicCompanyProfile } from "@/lib/company";
 import { PartnerPublicHeaderAction } from "./PartnerPublicHeaderAction";
 import { PARTNER_SUPPORT } from "../lib/partner-support";
-import { PartnerArchitecturalAccent } from "./PartnerArchitecturalAccent";
 
 export function PartnerPublicShell({
   company,
@@ -76,7 +75,6 @@ export function PartnerPublicShell({
         tabIndex={-1}
         className="partner-public-main mx-auto flex min-h-0 w-full max-w-6xl flex-1 items-center px-4 py-8 focus:outline-none sm:px-6 sm:py-12 lg:px-8"
       >
-        <PartnerArchitecturalAccent className="partner-public-art" />
         <div className="w-full">{children}</div>
       </main>
       <footer className="border-t border-slate-200 bg-white">

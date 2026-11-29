@@ -1,0 +1,11 @@
+access-form-roundtrip {"width":1440,"docWidth":1440,"violations":[]}
+sidebar-reachable {"width":1440,"docWidth":1440,"violations":[]}
+no-matching-contacts {"width":1440,"docWidth":1440,"violations":[]}
+empty-contacts {"width":1440,"docWidth":1440,"violations":[]}
+long-contact-320 {"width":320,"docWidth":320,"violations":[]}
+long-contact-1024 {"width":1024,"docWidth":1024,"violations":[]}
+long-contact-1440 {"width":1440,"docWidth":1440,"violations":[]}
+calls-error-light {"width":320,"docWidth":320,"violations":[]}
+calls-recovered-light {"width":320,"docWidth":320,"violations":[]}
+calls-error-dark {"width":320,"docWidth":320,"violations":[]}
+calls-recovered-dark {"width":320,"docWidth":320,"violations":[]}

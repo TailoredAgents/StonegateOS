@@ -124,7 +124,7 @@ void test("contact/channel selection resolves the newest matching thread before 
     },
   );
   assert.deepEqual(requests, [
-    `/api/admin/inbox/timeline?contactId=${contactId}&limit=50`,
+    `/api/admin/inbox/timeline?contactId=${contactId}&limit=50&segment=residential`,
     `/api/admin/inbox/threads/${emailId}?limit=50`,
   ]);
   assert.equal(result.selectedThreadId, emailId);
@@ -310,7 +310,9 @@ void test("conversation and list loads only depend on their core endpoints", asy
     paths.push(path);
     if (path === `/api/admin/inbox/threads/${smsId}?limit=50`)
       return json(detail());
-    if (path === "/api/admin/inbox/threads?limit=50&queue=all")
+    if (
+      path === "/api/admin/inbox/threads?limit=50&queue=all&segment=residential"
+    )
       return json(list([summary()]));
     return Promise.reject(
       Error("Optional provider/AI/CRM endpoint is unavailable"),
@@ -383,6 +385,29 @@ void test("outbound prospect scope stays attached to list, timeline, and detail 
   }
 });
 
+void test("outbound reads without a company-type filter do not inherit residential categories", async () => {
+  const requests: string[] = [];
+  const read = (path: string) => {
+    requests.push(path);
+    return json(
+      path.includes("timeline?")
+        ? { contact, threads: [], messages: [] }
+        : list(),
+    );
+  };
+  await loadInboxList({ scope: "outbound", segment: "partners" }, read);
+  await loadInboxConversation(
+    { scope: "outbound", contactId, segment: "partners" },
+    read,
+  );
+  assert.equal(requests.length, 2);
+  for (const path of requests) {
+    const params = new URL(path, "http://example.test").searchParams;
+    assert.equal(params.get("scope"), "outbound");
+    assert.equal(params.has("segment"), false);
+  }
+});
+
 void test("filter normalization and paging preserve the user's selected queue and search", async () => {
   assert.deepEqual(
     inboxFilters({
@@ -391,6 +416,8 @@ void test("filter normalization and paging preserve the user's selected queue an
       firstMessageFrom: " 2026-09-01 ",
     }),
     {
+      segment: "residential",
+      accountId: undefined,
       queue: "needs_reply",
       view: "all",
       q: "rear gate access",
@@ -456,7 +483,7 @@ void test("customer grouping combines staff channels but keeps every web and ano
   assert.equal(groups.length, 4);
   assert.deepEqual(
     groups
-      .find((group) => group.key === contactId)
+      .find((group) => group.key === `residential::contact:${contactId}`)
       ?.threads.map((thread) => thread.id),
     [emailId, smsId],
   );
@@ -491,4 +518,25 @@ void test("unnamed customers use a usable phone or email label", () => {
   );
   assert.equal(inboxContactName(null), "Customer");
   assert.equal(inboxContactName({ ...contact, name: "  Alex  " }), "Alex");
+});
+
+void test("one person remains separate across residential and multiple companies", () => {
+  const rows = [
+    {
+      ...summary(smsId),
+      inboxSegment: "residential" as const,
+      partnerAccountId: null,
+    },
+    {
+      ...summary(emailId),
+      inboxSegment: "partners" as const,
+      partnerAccountId: olderEmailId,
+    },
+    {
+      ...summary(messageId),
+      inboxSegment: "partners" as const,
+      partnerAccountId: smsId,
+    },
+  ];
+  assert.equal(groupInboxThreads(rows).length, 3);
 });

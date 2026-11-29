@@ -1,0 +1,10 @@
+CHECK /team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=properties
+RESULT {"route":"/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=properties","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}
+CHECK /team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=activity
+RESULT {"route":"/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=activity","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}
+CHECK /team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=jobs-quotes
+RESULT {"route":"/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=jobs-quotes","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}
+CHECK /team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=communications
+RESULT {"route":"/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=communications","status":200,"errors":[],"alerts":[],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}
+CHECK /team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=intelligence
+RESULT {"route":"/team/contacts?contactId=00000000-0000-4000-8000-000000000002&subview=intelligence","status":200,"errors":[],"alerts":["agent memory failed on the server. Try again when the service recovers.Retry agent memory","media analysis failed on the server. Try again when the service recovers.Retry media analysis","quote photos failed on the server. Try again when the service recovers.Retry quote photos"],"overflow":[[1440,1440],[1024,1024],[768,768],[390,390],[375,375],[320,320]],"axe":[[1440,[]],[375,[]]]}

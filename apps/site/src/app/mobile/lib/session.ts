@@ -79,6 +79,8 @@ export function buildAllowedMobileScreens(member: MobileTeamMember): string[] {
     screens.add("partners");
   }
 
+  if (hasMobilePermission(permissions, "outbound.read")) screens.add("calls");
+
   return Array.from(screens);
 }
 

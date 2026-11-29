@@ -1,0 +1,1243 @@
+{
+  "apiCalls": [
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/team/members/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/team/members/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/team/members/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/team/members/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/team/members/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/team/members/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/members"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/team/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system/health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/policy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sales/autopilot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/team/session"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/partner-management/v1/request-inbox"
+    }
+  ],
+  "unexpected": [
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "PATCH /api/admin/team/members/00000000-0000-4000-8000-000000000001",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "POST /api/admin/policy",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "PATCH /api/admin/team/members/00000000-0000-4000-8000-000000000001",
+    "PATCH /api/admin/team/members/00000000-0000-4000-8000-000000000001",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "PATCH /api/admin/team/members/00000000-0000-4000-8000-000000000001",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "POST /api/admin/policy",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "PATCH /api/admin/team/members/00000000-0000-4000-8000-000000000001",
+    "PATCH /api/admin/team/members/00000000-0000-4000-8000-000000000001",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox",
+    "GET /api/admin/partner-management/v1/request-inbox"
+  ]
+}

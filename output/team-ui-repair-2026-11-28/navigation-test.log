@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: chromium: Partners and Partner Outreach coexist in desktop and mobile CRM navigation
+ok 1 - chromium: Partners and Partner Outreach coexist in desktop and mobile CRM navigation
+  ---
+  duration_ms: 1259.412375
+  ...
+# Subtest: chromium: Partners remains permission-aware in both CRM policies
+ok 2 - chromium: Partners remains permission-aware in both CRM policies
+  ---
+  duration_ms: 423.201083
+  ...
+# Subtest: chromium: company controls stay focused, accessible, and scoped to the selected company
+ok 3 - chromium: company controls stay focused, accessible, and scoped to the selected company
+  ---
+  duration_ms: 2868.074375
+  ...
+# Subtest: chromium: actual company directory opens only the selected company and handles missing or unavailable records
+ok 4 - chromium: actual company directory opens only the selected company and handles missing or unavailable records
+  ---
+  duration_ms: 991.58275
+  ...
+# Subtest: webkit: Partners and Partner Outreach coexist in desktop and mobile CRM navigation
+ok 5 - webkit: Partners and Partner Outreach coexist in desktop and mobile CRM navigation
+  ---
+  duration_ms: 2775.406209
+  ...
+# Subtest: webkit: Partners remains permission-aware in both CRM policies
+ok 6 - webkit: Partners remains permission-aware in both CRM policies
+  ---
+  duration_ms: 678.840917
+  ...
+# Subtest: webkit: company controls stay focused, accessible, and scoped to the selected company
+ok 7 - webkit: company controls stay focused, accessible, and scoped to the selected company
+  ---
+  duration_ms: 2414.88475
+  ...
+# Subtest: webkit: actual company directory opens only the selected company and handles missing or unavailable records
+ok 8 - webkit: actual company directory opens only the selected company and handles missing or unavailable records
+  ---
+  duration_ms: 1544.449542
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12960.410708
