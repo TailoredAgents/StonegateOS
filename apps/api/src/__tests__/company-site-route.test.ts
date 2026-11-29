@@ -1,7 +1,10 @@
 import type { NextRequest } from "next/server";
 
 const mockRequireTeamPrincipal = jest.fn();
-const mockCallAdminApiAs = jest.fn();
+const mockCallAdminApiAs = jest.fn<
+  Promise<Response>,
+  [Record<string, unknown>, string, RequestInit]
+>();
 jest.mock("@/app/api/team/auth", () => ({
   requireTeamPrincipal: mockRequireTeamPrincipal,
 }));

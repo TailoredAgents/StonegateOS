@@ -332,7 +332,7 @@ test.describe("Quote V2 real composer", () => {
       });
       await expect(page).not.toHaveURL(/\/team\/login/u);
       await expect(
-        page.getByRole("heading", { name: "Create professional quote" }),
+        page.getByRole("heading", { name: "Create quote", exact: true }),
       ).toBeVisible();
 
       await page.getByRole("radio", { name: /commercial/iu }).check();

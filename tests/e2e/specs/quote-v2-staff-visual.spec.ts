@@ -297,7 +297,7 @@ test("staff Create workspace remains visually stable", async ({
   await page.goto("/team/quotes/create", { waitUntil: "domcontentloaded" });
   await expect(page).not.toHaveURL(/\/team\/login/u);
   await expect(
-    page.getByRole("heading", { name: "Create professional quote" }),
+    page.getByRole("heading", { name: "Create quote", exact: true }),
   ).toBeVisible();
   await page.getByRole("radio", { name: /commercial/i }).check();
   await page.getByLabel("Search clients").fill("Northstar");

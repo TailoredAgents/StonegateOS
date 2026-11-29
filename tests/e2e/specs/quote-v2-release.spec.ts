@@ -193,7 +193,7 @@ test.describe("Quote V2 release journeys", () => {
     await page.goto("/team/quotes/create", { waitUntil: "domcontentloaded" });
     await expect(page).not.toHaveURL(/\/team\/login/u);
     await expect(
-      page.getByRole("heading", { name: "Create professional quote" }),
+      page.getByRole("heading", { name: "Create quote", exact: true }),
     ).toBeVisible();
 
     await page.getByRole("radio", { name: /commercial/i }).check();

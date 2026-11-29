@@ -652,5 +652,13 @@ export async function createE2EPhoneOnlyContact(
   const contactId = rows[0]?.id;
   if (!contactId) throw new Error("Unable to create E2E phone-only contact.");
 
+  // This journey represents a caller already confirmed as residential.
+  // Unclassified inbound callers must not be silently assigned a conversation.
+  await sql`
+    INSERT INTO contact_contexts (contact_id, kind)
+    VALUES (${contactId}, 'residential')
+    ON CONFLICT DO NOTHING
+  `;
+
   return { contactId, firstName, lastName, phone, phoneE164 };
 }

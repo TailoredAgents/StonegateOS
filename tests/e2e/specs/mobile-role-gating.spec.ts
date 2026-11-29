@@ -30,7 +30,9 @@ test.describe("Mobile role gating", () => {
       await page.goto("/mobile?screen=owner");
 
       await expect(page.getByRole("heading", { name: "Owner" })).toBeVisible();
-      await expect(page.locator("nav").getByRole("link", { name: /owner/i })).toBeVisible();
+      await page.locator("nav").getByRole("link", { name: "More", exact: true }).click();
+      await page.getByRole("link", { name: "Owner", exact: true }).click();
+      await expect(page.getByRole("heading", { name: "Owner", exact: true })).toBeVisible();
       await expect(page.getByText("E2E Mobile Owner")).toBeVisible();
 
       const meResponse = await request.get("/api/mobile/me");

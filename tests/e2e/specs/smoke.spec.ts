@@ -1,6 +1,6 @@
 import { test, expect } from "../test";
 
-const heroHeading = /less clutter\.\s*more possibility\./i;
+const heroHeading = /junk removal\.\s*we do the lifting\./i;
 
 test.describe("Stonegate smoke", () => {
   test("home hero renders call-to-action", async ({ page }) => {
@@ -11,12 +11,14 @@ test.describe("Stonegate smoke", () => {
       await expect(
         page.getByRole("heading", { name: heroHeading }),
       ).toBeVisible();
-      const primaryCta = page
-        .getByRole("main")
-        .getByRole("link", { name: /get my instant quote/i })
-        .first();
+      const primaryCta = page.getByRole("button", { name: "Continue to estimate", exact: true });
       await expect(primaryCta).toBeVisible();
-      await expect(primaryCta).toHaveAttribute("href", "/book");
+      const furniture = page.getByRole("radio", { name: "Furniture", exact: true });
+      await page.locator("label").filter({ has: furniture }).click();
+      await expect(furniture).toBeChecked();
+      await primaryCta.click();
+      await expect(page).toHaveURL(/\/book\?/);
+      expect(new URL(page.url()).searchParams.get("pickup")).toBe("furniture");
     });
   });
 
