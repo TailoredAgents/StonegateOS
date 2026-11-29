@@ -1,7 +1,7 @@
 services:
   - type: web
     name: stonegate-site
-    autoDeployTrigger: commit
+    autoDeployTrigger: checksPass
     runtime: node
     plan: standard
     region: virginia
@@ -28,6 +28,10 @@ services:
         value: "20"
       - key: AWS_EC2_METADATA_DISABLED
         value: "true"
+      - key: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY
+        sync: false
+      - key: STONEGATE_PRESERVE_SITE_COMPATIBILITY
+        value: "1"
       - key: NEXT_PUBLIC_SITE_URL
         sync: false
       - key: NEXT_PUBLIC_COMPANY_NAME
@@ -93,6 +97,7 @@ services:
     buildFilter:
       paths:
         - apps/site/**
+        - infra/render/**
         - packages/**
         - render.yaml
         - package.json
@@ -100,7 +105,7 @@ services:
         - turbo.json
   - type: web
     name: stonegate-api
-    autoDeployTrigger: commit
+    autoDeployTrigger: checksPass
     runtime: node
     plan: standard
     region: virginia
@@ -423,7 +428,7 @@ services:
         - turbo.json
   - type: worker
     name: stonegate-outbox-worker
-    autoDeployTrigger: commit
+    autoDeployTrigger: checksPass
     runtime: node
     plan: standard
     region: virginia
