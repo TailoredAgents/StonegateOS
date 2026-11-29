@@ -27,6 +27,6 @@ test.describe("Mobile contact messaging", () => {
     await page.getByRole("textbox", { name: "Message", exact: true }).fill(body);
     await page.getByRole("button", { name: "Send", exact: true }).click();
     await expect.poll(() => countOutboundMessagesForContact(contact.contactId, body)).toBe(1);
-    await expect(page.getByText(body)).toBeVisible();
+    await expect(page.getByLabel("Messages", { exact: true }).getByText(body, { exact: true })).toBeVisible();
   });
 });
