@@ -1,19 +1,28 @@
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
+import { createRequire } from "node:module";
 import postgres from "postgres";
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { POST as command } from "../app/api/admin/agent-integrations/route";
-import { POST as payment } from "../app/api/appointments/[id]/manual-payments/route";
-import { GET as candidates } from "../app/api/admin/payments/received/route";
-import { authenticateIntegration } from "../src/lib/agent-integration-auth";
-import {
-  executeAgentOperation,
-  runCatalogTool,
-} from "../src/lib/agent-operations";
-import { ToolInputSchema } from "../src/lib/agent-tool-catalog";
-import { closeDbForWorkerShutdown } from "../src/db";
-import { parseManualPaymentMutationResult } from "../../site/src/app/mobile/payment-collection-mutation";
+// App modules are CommonJS under the Next.js workspace. Use its actual module
+// boundary instead of relying on Node's version-dependent named-export guesses.
+const require = createRequire(import.meta.url);
+const { POST: command } =
+  require("../app/api/admin/agent-integrations/route") as typeof import("../app/api/admin/agent-integrations/route");
+const { POST: payment } =
+  require("../app/api/appointments/[id]/manual-payments/route") as typeof import("../app/api/appointments/[id]/manual-payments/route");
+const { GET: candidates } =
+  require("../app/api/admin/payments/received/route") as typeof import("../app/api/admin/payments/received/route");
+const { authenticateIntegration } =
+  require("../src/lib/agent-integration-auth") as typeof import("../src/lib/agent-integration-auth");
+const { executeAgentOperation, runCatalogTool } =
+  require("../src/lib/agent-operations") as typeof import("../src/lib/agent-operations");
+const { ToolInputSchema } =
+  require("../src/lib/agent-tool-catalog") as typeof import("../src/lib/agent-tool-catalog");
+const { closeDbForWorkerShutdown } =
+  require("../src/db") as typeof import("../src/db");
+const { parseManualPaymentMutationResult } =
+  require("../../site/src/app/mobile/payment-collection-mutation") as typeof import("../../site/src/app/mobile/payment-collection-mutation");
 
 const url = new URL(process.env["DATABASE_URL"] ?? "");
 assert(
