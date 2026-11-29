@@ -507,6 +507,11 @@ try {
             layout.scrollWidth <= width,
             `${path} (consent open=${consentOpen}) overflows at ${width}: ${JSON.stringify(layout)}`,
           );
+          assert.equal(
+            layout.overflow.length,
+            0,
+            `${path} has content outside the page at ${width}: ${JSON.stringify(layout.overflow)}`,
+          );
           const selects = p.locator("main select:visible");
           for (let i = 0; i < (await selects.count()); i++) {
             const rect = await selects.nth(i).boundingBox();

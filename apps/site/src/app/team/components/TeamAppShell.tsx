@@ -1164,7 +1164,7 @@ export function TeamAppShell(props: {
     <div
       className={cn(
         "team-app-canvas bg-[color:var(--team-app-bg)] text-[color:var(--team-text)] transition-colors",
-        inboxViewport ? "h-dvh overflow-hidden" : "min-h-screen",
+        inboxViewport ? "h-dvh overflow-hidden" : "min-h-screen overflow-x-clip",
         themeClass,
       )}
     >

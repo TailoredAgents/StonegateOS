@@ -30,6 +30,43 @@ on:
         default: ""
 
 jobs:
+  team-ui:
+    if: github.event_name != 'workflow_dispatch' || inputs.suite == '' || inputs.suite == 'all' || inputs.suite == 'browser' || inputs.suite == 'browser-core'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version || '24.21.0' }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Team UI browsers
+        run: |
+          sudo sed -E -i 's|https?://[a-z0-9.-]+\.ec2\.archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          pnpm exec playwright install --with-deps chromium webkit
+      - name: Verify Team UI layout, interactions and save recovery
+        env:
+          TEAM_UI_ARTIFACT_DIR: ${{ github.workspace }}/artifacts/team-ui
+        run: |
+          pnpm test:team-ui-repairs
+          pnpm test:team-ui-interactions
+          pnpm test:team-ui-recovery
+          node --test scripts/test-team-api-release.mjs
+      - name: Retain Team UI evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: team-ui-artifacts
+          path: artifacts/team-ui
+
   quote-v2-postgres:
     if: github.event_name != 'workflow_dispatch' || inputs.suite == '' || inputs.suite == 'all' || inputs.suite == 'quote' || inputs.suite == 'database'
     runs-on: ubuntu-24.04
@@ -231,15 +268,6 @@ jobs:
 
       - name: Verify generated system documentation
         run: pnpm docs:check
-
-      - name: Verify Team UI layout and save recovery
-        env:
-          TEAM_UI_ARTIFACT_DIR: ${{ github.workspace }}/artifacts/team-ui
-        run: |
-          pnpm test:team-ui-repairs
-          pnpm test:team-ui-interactions
-          pnpm test:team-ui-recovery
-          node --test scripts/test-team-api-release.mjs
 
       - name: Run API unit tests
         id: api-unit-tests
