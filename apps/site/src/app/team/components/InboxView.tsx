@@ -616,7 +616,7 @@ export function InboxView({
                         {filters.segment === "partners"
                           ? "Partners"
                           : filters.segment === "unassigned"
-                            ? "Choose conversation"
+                            ? "Unassigned"
                             : "Residential"}
                         {filters.segment === "partners" && contact?.name
                           ? ` · ${contact.name}`

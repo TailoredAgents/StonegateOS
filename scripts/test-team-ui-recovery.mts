@@ -474,11 +474,12 @@ try {
         "dark",
       );
     });
-    await check("campaign-and-quote-widths", async (p) => {
+    await check("campaign-quote-and-ads-widths", async (p) => {
       for (const { path, consentOpen } of [
         { path: "/team/marketing/campaigns", consentOpen: false },
         { path: "/team/marketing/campaigns", consentOpen: true },
         { path: "/team/quotes/create", consentOpen: false },
+        { path: "/team/marketing/ads", consentOpen: false },
       ]) {
         if (path.includes("campaigns")) await campaign(p);
         else await go(p, path);
@@ -496,12 +497,31 @@ try {
                 ),
               ),
           );
-          const layout = await p.evaluate(() => ({
+          const layout = await p.evaluate((allowTableScroll) => ({
             width: innerWidth,
             scrollWidth: document.documentElement.scrollWidth,
             overflow: [...document.querySelectorAll("body *")]
               .filter((e) => {
                 const r = e.getBoundingClientRect();
+                // Wide Ads tables have bounded horizontal scrolling; their
+                // surrounding controls must still fit the page itself.
+                if (allowTableScroll && e.closest("table")) {
+                  for (
+                    let parent = e.parentElement;
+                    parent;
+                    parent = parent.parentElement
+                  ) {
+                    const bounds = parent.getBoundingClientRect();
+                    if (
+                      ["auto", "scroll"].includes(
+                        getComputedStyle(parent).overflowX,
+                      ) &&
+                      parent.scrollWidth > parent.clientWidth &&
+                      bounds.left >= 0 &&
+                      bounds.right <= innerWidth + 1
+                    ) return false;
+                  }
+                }
                 return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1);
               })
               .map((e) => ({
@@ -510,7 +530,7 @@ try {
                 class: e.className,
                 rect: e.getBoundingClientRect().toJSON(),
               })),
-          }));
+          }), path === "/team/marketing/ads");
           assert(
             layout.scrollWidth <= width,
             `${path} (consent open=${consentOpen}) overflows at ${width}: ${JSON.stringify(layout)}`,
@@ -531,7 +551,7 @@ try {
         }
       }
       await p.screenshot({
-        path: dir + "/" + engine.name() + "-quote-layout.png",
+        path: dir + "/" + engine.name() + "-responsive-layout.png",
         fullPage: true,
       });
     });

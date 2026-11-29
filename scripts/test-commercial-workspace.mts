@@ -605,7 +605,7 @@ try {
   await expect(
     page.getByRole("textbox", { name: "Message", exact: true }),
   ).toHaveValue("Commercial draft remains here.");
-  await page.getByRole("link", { name: /Choose conversation/ }).click();
+  await page.getByRole("link", { name: /Unassigned conversations/ }).click();
   await page.getByRole("link", { name: /Tuesday works/ }).click();
   await expect(
     page.getByRole("textbox", { name: "Message", exact: true }),

@@ -79,7 +79,7 @@ export function InboxSegmentSwitch({
           href={href("unassigned") as Route}
           className="mt-1 flex min-h-11 items-center px-2 text-sm underline underline-offset-4"
         >
-          Choose conversation
+          Unassigned conversations
           {counts?.unassigned ? ` · ${counts.unassigned}` : ""}
         </Link>
       ) : null}

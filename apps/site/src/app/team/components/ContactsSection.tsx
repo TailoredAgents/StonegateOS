@@ -700,6 +700,7 @@ export async function ContactsSection({
         <input type="hidden" name="offset" value="0" />
         <input
           name="q"
+          aria-label="Search contacts"
           defaultValue={search ?? ""}
           placeholder="Search name, email, phone, address"
           className="w-full flex-1 rounded-xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-4 py-2 text-[color:var(--team-text)] shadow-sm placeholder:text-[color:var(--team-text-soft)] focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100 sm:min-w-[240px]"

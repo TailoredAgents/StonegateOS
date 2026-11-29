@@ -436,8 +436,8 @@ export function QuoteBuilderClient({
           <input type="hidden" name="zoneId" value={zoneId} />
           <input type="hidden" name="contactId" value={contactId} />
 
-          <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)]">
-            <section className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+          <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)]">
+            <section className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
               <div>
                 <h3 className="text-sm font-semibold text-slate-800">
                   Find client
@@ -476,7 +476,7 @@ export function QuoteBuilderClient({
                             : "border-slate-200 bg-white text-slate-700 hover:border-primary-200"
                         }`}
                       >
-                        <span className="block text-sm font-semibold">
+                        <span className="block break-words text-sm font-semibold">
                           {contact.name}
                         </span>
                         <span className="mt-1 block truncate text-xs text-slate-500">
@@ -494,17 +494,17 @@ export function QuoteBuilderClient({
               </div>
             </section>
 
-            <section className="space-y-4">
+            <section className="min-w-0 space-y-4">
               <div className="rounded-2xl border border-slate-200 bg-white p-4">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="text-sm font-semibold text-slate-800">
                       Selected client
                     </h3>
-                    <p className="mt-1 text-lg font-semibold text-slate-950">
+                    <p className="mt-1 break-words text-lg font-semibold text-slate-950">
                       {selectedContact?.name ?? "No client selected"}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 break-words text-xs text-slate-500">
                       {selectedContactMeta ||
                         "Add an email or phone before sending automatically."}
                     </p>

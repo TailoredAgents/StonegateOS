@@ -700,7 +700,7 @@ export async function MarketingSection(props: {
                 Pause high-cost / low-conversion terms and tighten locations.
               </li>
               <li>
-                Run a weekly review request flywheel after completed jobs.
+                Request reviews after completed jobs and review results weekly.
               </li>
             </ul>
           </div>
@@ -708,8 +708,8 @@ export async function MarketingSection(props: {
 
         <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm shadow-slate-200/40">
-            <div className="flex items-start justify-between gap-4">
-              <div>
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
+              <div className="min-w-0">
                 <div className="text-sm font-semibold text-slate-900">
                   AI Marketing Analyst
                 </div>
@@ -777,7 +777,7 @@ export async function MarketingSection(props: {
                 ) : null}
               </div>
 
-              <div className="flex flex-col items-end gap-2">
+              <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
                 <form action={runGoogleAdsAnalystAction}>
                   <SubmitButton className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-800">
                     Generate report
