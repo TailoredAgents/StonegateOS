@@ -1,5 +1,5 @@
 import { test, expect } from "../test";
-import { createE2EPhoneOnlyContact } from "../support/db";
+import { createE2EPhoneOnlyContact, countOutboundMessagesForContact } from "../support/db";
 
 test.describe("Mobile contact messaging", () => {
   test.use({ storageState: "tests/e2e/storage/mobile-sales.json" });
@@ -21,19 +21,12 @@ test.describe("Mobile contact messaging", () => {
 
     await expect(page.getByRole("heading", { name: contactName })).toBeVisible();
     await expect(page.getByText("No messages yet.")).toBeVisible();
-    await expect(page.getByLabel("Reply")).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Message", exact: true })).toBeVisible();
 
     const body = `E2E first mobile message ${Date.now()}`;
-    const sendResponse = page.waitForResponse((response) =>
-      response.url().includes("/api/mobile/inbox/threads/") &&
-      response.url().includes("/messages") &&
-      response.request().method() === "POST"
-    );
-
-    await page.getByLabel("Reply").fill(body);
-    await page.getByRole("button", { name: "Send reply" }).click();
-
-    expect((await sendResponse).ok()).toBe(true);
+    await page.getByRole("textbox", { name: "Message", exact: true }).fill(body);
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+    await expect.poll(() => countOutboundMessagesForContact(contact.contactId, body)).toBe(1);
     await expect(page.getByText(body)).toBeVisible();
   });
 });

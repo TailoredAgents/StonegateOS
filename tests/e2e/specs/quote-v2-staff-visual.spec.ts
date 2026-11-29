@@ -309,7 +309,7 @@ test("staff Create workspace remains visually stable", async ({
   await page.getByRole("checkbox", { name: /I confirmed this zone/i }).check();
   await page.getByLabel("Project name").fill("North warehouse cleanout");
   await expect(
-    page.getByText("Server draft saved", { exact: true }),
+    page.getByText("Draft saved", { exact: true }),
   ).toBeVisible({ timeout: 15_000 });
   await expectStaffVisualMatrix(page, "create", testInfo);
 });

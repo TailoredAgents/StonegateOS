@@ -20,13 +20,14 @@ const jest = import.meta.jest;
 const actualMutation = await import("@/lib/team-mutation");
 const memberId = randomUUID();
 let allowed = true;
+let canQuote = true;
 const mockModule = jest.unstable_mockModule as unknown as (
   path: string,
   factory: () => Record<string, unknown>,
 ) => void;
 mockModule("@/lib/permissions", () => ({
-  requirePermission: (request: NextRequest) => {
-    if (!allowed)
+  requirePermission: (request: NextRequest, permission?: string) => {
+    if (!allowed || (permission === "quotes.write" && !canQuote))
       return Promise.resolve(
         Response.json({ error: "forbidden" }, { status: 403 }),
       );
@@ -85,6 +86,7 @@ mockModule("@/lib/team-mutation", () => ({
   },
 }));
 const list = await import("../../app/api/admin/inbox/threads/route");
+const clientSearch = await import("../../app/api/admin/contacts/route");
 const assignment = await import("../../app/api/admin/inbox/context/route");
 const send = await import(
   "../../app/api/admin/inbox/threads/[threadId]/messages/route"
@@ -224,6 +226,31 @@ beforeAll(async () => {
   });
 });
 afterAll(async () => closeDbForTests());
+it("finds business quote clients without changing residential search or permissions", async () => {
+  const id = randomUUID();
+  const name = `Quote-${id}`;
+  await getDb().insert(contacts).values({
+    id,
+    firstName: name,
+    lastName: "Client",
+    company: "Business quote fixture",
+    source: "commercial_company",
+    partnerAccountId: accountId,
+  });
+  const path = `/api/admin/contacts?q=${name}`;
+  const ordinary = await clientSearch.GET(req(path));
+  expect(ordinary.status).toBe(200);
+  expect((await ordinary.json() as { contacts: unknown[] }).contacts).toEqual([]);
+  const quote = await clientSearch.GET(req(`${path}&purpose=quote`));
+  expect(quote.status).toBe(200);
+  expect((await quote.json() as { contacts: Array<{ id: string }> }).contacts.map(c => c.id)).toEqual([id]);
+  canQuote = false;
+  try {
+    expect((await clientSearch.GET(req(`${path}&purpose=quote`))).status).toBe(403);
+  } finally {
+    canQuote = true;
+  }
+});
 it("defaults old clients to residential and scopes searches, counters and timelines", async () => {
   const r = await list.GET(
     req(`/api/admin/inbox/threads?contactId=${contactId}`),

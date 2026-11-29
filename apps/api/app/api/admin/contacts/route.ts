@@ -115,8 +115,13 @@ export async function GET(request: NextRequest): Promise<Response> {
   const permissionError = await requirePermission(request, "contacts.read");
   if (permissionError) return permissionError;
 
-  const db = getDb();
   const { searchParams } = request.nextUrl;
+  const quoteSearch = searchParams.get("purpose") === "quote";
+  if (quoteSearch) {
+    const quotePermissionError = await requirePermission(request, "quotes.write");
+    if (quotePermissionError) return quotePermissionError;
+  }
+  const db = getDb();
   const deletedOnly = searchParams.get("deleted") === "only";
   if (deletedOnly) {
     const restorePermissionError = await requirePermission(
@@ -205,7 +210,9 @@ export async function GET(request: NextRequest): Promise<Response> {
     );
   }
 
-  if (!onlyOutbound && !contactIdFilter)
+  // Quoting supports both household and business clients. The ordinary
+  // Contacts workspace retains its residential filter and classification.
+  if (!quoteSearch && !onlyOutbound && !contactIdFilter)
     filters.push(residentialContactCondition());
 
   const whereClause =

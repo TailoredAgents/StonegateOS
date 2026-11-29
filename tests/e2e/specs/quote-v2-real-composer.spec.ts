@@ -382,7 +382,7 @@ test.describe("Quote V2 real composer", () => {
         page.getByText("$1,250.00", { exact: true }).first(),
       ).toBeVisible();
       await expect(
-        page.getByText("Server draft saved", { exact: true }),
+        page.getByText("Draft saved", { exact: true }),
       ).toBeVisible({ timeout: 20_000 });
       const issue = page.getByRole("button", {
         name: "Freeze version and send",

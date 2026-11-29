@@ -633,6 +633,18 @@ export async function getE2EDraftPayoutReport(
   };
 }
 
+export async function countOutboundMessagesForContact(contactId: string, body: string): Promise<number> {
+  const sql = getSql();
+  const rows = await sql<{ count: number }[]>`
+    SELECT count(*)::int AS count FROM conversation_messages m
+    JOIN conversation_threads t ON t.id = m.thread_id
+    WHERE t.contact_id = ${contactId} AND m.body = ${body}
+      AND m.direction = 'outbound'
+      AND coalesce((m.metadata->>'draft')::boolean, false) = false
+  `;
+  return rows[0]?.count ?? 0;
+}
+
 export async function createE2EPhoneOnlyContact(
   label = "Direct Caller",
 ): Promise<E2EContactSummary> {

@@ -526,7 +526,7 @@ export class QuoteV2StaffClient {
     contactId?: string;
     signal?: AbortSignal;
   }): Promise<QuoteV2ContactSearchResult[]> {
-    const query = new URLSearchParams({ limit: "20" });
+    const query = new URLSearchParams({ limit: "20", purpose: "quote" });
     if (input.query?.trim()) query.set("q", input.query.trim().slice(0, 200));
     if (input.contactId?.trim()) query.set("contactId", input.contactId.trim());
     const response = await this.fetcher(

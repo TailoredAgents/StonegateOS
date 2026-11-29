@@ -21,13 +21,16 @@ function buildContactsRedirect(
 }
 
 export async function GET(request: NextRequest): Promise<Response> {
+  const quoteSearch = request.nextUrl.searchParams.get("purpose") === "quote";
   const auth = await requireTeamPrincipal(request, {
-    permissions: "contacts.read",
+    permissions: quoteSearch ? ["contacts.read", "quotes.write"] : "contacts.read",
+    permissionMode: "all",
     returnJson: true,
   });
   if (!auth.ok) return auth.response;
 
   const params = new URLSearchParams();
+  if (quoteSearch) params.set("purpose", "quote");
   const q = request.nextUrl.searchParams.get("q")?.trim() ?? "";
   const contactId = request.nextUrl.searchParams.get("contactId")?.trim() ?? "";
   const limit = request.nextUrl.searchParams.get("limit")?.trim() ?? "12";

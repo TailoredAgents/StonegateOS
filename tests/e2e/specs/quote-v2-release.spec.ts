@@ -243,7 +243,7 @@ test.describe("Quote V2 release journeys", () => {
       page.getByText("$1,250.00", { exact: true }).first(),
     ).toBeVisible();
     await expect(
-      page.getByText("Server draft saved", { exact: true }),
+      page.getByText("Draft saved", { exact: true }),
     ).toBeVisible({
       timeout: 15_000,
     });

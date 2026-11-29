@@ -572,6 +572,8 @@ test.describe("Mobile appointment quoted work and payments", () => {
     await card.getByRole("button", { name: /E2E Contact/u }).click();
     await card.getByText("Photos", { exact: true }).click();
 
+    await expect(card.getByText("No photos yet.", { exact: true })).toBeVisible();
+
     const input = page
       .locator("label", { hasText: "Choose photos" })
       .locator('input[type="file"]');
