@@ -6,7 +6,7 @@ Stonegate's public Facebook group review queue is at `/team/sales/intelligence`,
 
 Austin approved a separate $50 monthly allowance across Apify, AI and staff SMS; alerts at priority 70+; Jeffrey at +17705108806; no optional daily alert cap. Start with Acworth Connects, the North Fulton FAMILY & friends group, and Alpharetta-Milton-Roswell Real Estate Connections. Save the remaining research recommendations paused (the handoff has since expanded to 11 candidates). Additional researched groups can be added through Team or MCP without deployment.
 
-The default schedule checks every 30 minutes from 9 AM–6 PM Eastern and every three hours otherwise, with an overlapping 2–48-hour window. Collection is bounded to 20 posts per group and $0.50 per run. The monthly allowance can interrupt this schedule. Coverage is not exhaustive or real-time. Inline comments are incomplete; private groups need separate manual review. Group rules inform the suggested response and do not establish permission to solicit.
+The default schedule checks at 9 AM, noon and 3 PM Eastern, with an overlapping 2-48-hour window and a shared $1.50 daily allowance. Collection is bounded to 20 posts per group and $0.50 per run. The monthly allowance can interrupt this schedule. Coverage is not exhaustive or real-time. Inline comments are incomplete; private groups need separate manual review. Group rules inform the suggested response and do not establish permission to solicit.
 
 Jeffrey receives one staff alert per new qualifying opportunity, containing its score, original post link, short suggested comment and authenticated review link. Longer drafts remain available in the queue. This feature never posts on Facebook, messages prospects, or automatically enrolls/contacts a newly linked CRM contact.
 
@@ -85,3 +85,15 @@ It exercises import/deduplication, AI fit versus buying intent, concurrent once-
 Local API and Site production builds passed; full API/Site TypeScript checks and focused lint passed. The real PostgreSQL/simulated-provider MCP integration passed, all six component/browser combinations passed, and 492 authorization/Twilio/worker/navigation regression tests passed. All 188 migrations, including 0190, applied successfully to a fresh isolated database. GitHub Actions reuses the existing agent integration and Team UI jobs for these checks.
 
 Actor input was verified against the current official build: `onlyPostsNewerThan` is a relative time string; `maxItems` is per group; `includeComments` captures only curated inline comments. References: [actor input contract](https://apify.com/memo23/facebook-public-group-posts-scraper/input-schema), [Apify run API](https://docs.apify.com/api/v2/actors-runs-post).
+
+## Spending and collection update - November 30, 2026
+
+Austin approved $1.50 per Eastern calendar day for this project's collection, AI and SMS combined, retaining the existing monthly allowance. All new paid reservations check both limits under the same workspace row lock, including pending charges. Existing scans and price reconciliation can finish when the allowance is exhausted. These are limits on tracked usage/reservations, not an Apify invoice cap: subscription fees, taxes, unrelated use and unforeseen provider overcharges are separate. Today already exceeded the new daily allowance before this release, so new paid work waits for the next Eastern day.
+
+Saved daytime mode (interval value 30, retained for compatibility) now means 9 AM, noon and 3 PM Eastern. Overdue starts cannot launch overnight; the morning scan covers overnight activity. Other explicitly selected fixed intervals retain their meaning, with the daily cap always enforced. The UI displays today's usage including reservations.
+
+Completed bounded imports now advance the next search window even with skipped-row or coverage warnings. Failed/incomplete runs do not. A new group still requests the initial 48-hour window; subsequent scans overlap their last completed attempt by an hour. The 20-post/group and $0.50/run bounds remain, so this is forward monitoring, not a guarantee of exhaustive group history; coverage warnings remain visible. Duplicate posts are not reassessed or texted again.
+
+Old uncertain starts are reconciled using read-only, paginated actor history after a one-hour settling period. Exact group-set matching can reconnect one original provider run. Complete history proving no matching run releases the unused hold and records collection_start_not_created; ambiguous, malformed or incomplete evidence stays held. No replacement start is sent by reconciliation.
+
+Verification: isolated PostgreSQL concurrency tests cover the daily allowance shared across scraping/AI/SMS, Eastern-day accounting and the existing monthly cap. Scheduling tests cover the morning/day slots and DST. Simulated provider tests cover uncertain-start absence, matching and ambiguity. Deployment and live observation are recorded separately.

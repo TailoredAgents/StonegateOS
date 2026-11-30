@@ -1,29 +1,43 @@
 const HOUR = 60 * 60 * 1000;
-const easternHour = new Intl.DateTimeFormat("en-US", {
+const eastern = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
   hour: "numeric",
+  minute: "numeric",
   hourCycle: "h23",
 });
-/** 30 selects the daytime schedule; legacy fixed intervals retain their meaning. */
+function easternTime(date: Date) {
+  const parts = eastern.formatToParts(date);
+  return {
+    hour: Number(parts.find((p) => p.type === "hour")!.value),
+    minute: Number(parts.find((p) => p.type === "minute")!.value),
+  };
+}
+/** Value 30 is the saved daytime mode: 9 AM, noon, 3 PM Eastern; no overnight scans. */
 export function nextCollectionAt(now: Date, intervalMinutes: number): Date {
   if (intervalMinutes !== 30)
     return new Date(now.getTime() + intervalMinutes * 60000);
-  const hour = Number(easternHour.format(now));
-  const next = new Date(
-    now.getTime() + (hour >= 9 && hour < 18 ? 30 : 180) * 60000,
-  );
-  // Never let an overnight interval skip the 9 AM opening, including DST changes.
-  for (let time = now.getTime() + 60000; time < next.getTime(); time += 60000) {
-    const candidate = new Date(time);
-    if (
-      Number(easternHour.format(candidate)) === 9 &&
-      Number(easternHour.format(new Date(time - 60000))) !== 9
-    )
+  // Search absolute minutes instead of assuming an Eastern UTC offset (DST safe).
+  for (
+    let time = Math.floor(now.getTime() / 60000) * 60000 + 60000;
+    time <= now.getTime() + 27 * HOUR;
+    time += 60000
+  ) {
+    const candidate = new Date(time),
+      local = easternTime(candidate);
+    if ([9, 12, 15].includes(local.hour) && local.minute === 0)
       return candidate;
   }
-  return next;
+  throw Error("collection_schedule_unavailable");
 }
-/** A one-hour overlap, rounded up, allows delayed feed visibility. Recovery stays bounded. */
+export function collectionWindowOpen(
+  now: Date,
+  intervalMinutes: number,
+): boolean {
+  if (intervalMinutes !== 30) return true;
+  const hour = easternTime(now).hour;
+  return hour >= 9 && hour < 18;
+}
+/** Completed bounded scans advance even with coverage warnings; this is not an exhaustive archive. */
 export function collectionHours(
   checkpoints: Array<Date | string | null>,
   now = new Date(),

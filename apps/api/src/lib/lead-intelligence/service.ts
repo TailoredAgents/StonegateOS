@@ -160,7 +160,19 @@ export async function reserve(
       )
     ).rows[0]?.["total"],
   );
-  if (!s.enabled || used + micros > Number(s["monthly_limit_micros"]))
+  const dailyUsed = Number(
+    (
+      await db.query(
+        "SELECT COALESCE(sum(reserved_micros),0) total FROM intelligence_spend WHERE workspace_id=$1 AND created_at >= ((now() AT TIME ZONE 'America/New_York')::date AT TIME ZONE 'America/New_York')",
+        [ws],
+      )
+    ).rows[0]?.["total"] ?? 0,
+  );
+  if (
+    !s.enabled ||
+    dailyUsed + micros > 1500000 ||
+    used + micros > Number(s["monthly_limit_micros"])
+  )
     return null;
   const id = randomUUID();
   await db.query(
@@ -296,6 +308,16 @@ export async function workspace(
         created_at: string;
         provider_id: string | null;
       }[],
+      dailyLimit: 1.5,
+      dailyUsed:
+        Number(
+          (
+            await db.query(
+              "SELECT COALESCE(sum(reserved_micros),0) total FROM intelligence_spend WHERE workspace_id=$1 AND created_at >= ((now() AT TIME ZONE 'America/New_York')::date AT TIME ZONE 'America/New_York')",
+              [ws],
+            )
+          ).rows[0]?.["total"] ?? 0,
+        ) / 1e6,
       used,
       confirmed,
       pending,

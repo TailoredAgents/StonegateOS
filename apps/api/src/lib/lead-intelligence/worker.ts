@@ -1,3 +1,4 @@
+import { inspectUnknownStart } from "./collection-recovery";
 import type { RunRow, SettingsRow, SourceRow, OpportunityRow } from "./rows";
 import { randomUUID } from "node:crypto";
 import { getDatabasePool } from "./db";
@@ -9,6 +10,7 @@ import { runAlert } from "./alerts";
 import { reconcileSmsCosts } from "./sms-costs";
 import {
   collectionHours,
+  collectionWindowOpen,
   nextCollectionAt,
   freshOpportunityOrder,
 } from "./collection-policy";
@@ -49,6 +51,62 @@ export async function collect() {
   await pool.query(
     "UPDATE intelligence_runs SET status='unknown',error_code='collection_start_unknown',updated_at=now() WHERE status='starting' AND lease_until<now()",
   );
+
+  // Resolve an old uncertain start from complete provider history before allowing another paid run.
+  const held = (
+    await pool.query<{
+      id: string;
+      workspace_id: string;
+      spend_id: string;
+      created_at: Date | string;
+      source_snapshot: Source[];
+    }>(
+      "SELECT id,workspace_id,spend_id,created_at,source_snapshot FROM intelligence_runs WHERE status='unknown' AND provider_id IS NULL AND created_at<now()-interval '1 hour' ORDER BY created_at LIMIT 1",
+    )
+  ).rows[0];
+  if (held && process.env["APIFY_API_TOKEN"]) {
+    const result = await inspectUnknownStart(
+      held.created_at,
+      held.source_snapshot.map((s) => s.url),
+      (path) => apify(path),
+    ).catch(() => null);
+    if (result)
+      await transaction(async (db) => {
+        await lockSettings(db, held.workspace_id);
+        const current = (
+          await db.query(
+            "SELECT id FROM intelligence_runs WHERE id=$1 AND status='unknown' AND provider_id IS NULL FOR UPDATE",
+            [held.id],
+          )
+        ).rows[0];
+        if (!current) return;
+        if (result.kind === "found") {
+          if (
+            (
+              await db.query(
+                "SELECT 1 FROM intelligence_runs WHERE provider_id=$1",
+                [result.providerId],
+              )
+            ).rowCount
+          )
+            return;
+          await db.query(
+            "UPDATE intelligence_runs SET provider_id=$2,dataset_id=$3,status='running',error_code=NULL,lease_until=NULL,updated_at=now() WHERE id=$1",
+            [held.id, result.providerId, result.datasetId],
+          );
+        } else {
+          await db.query(
+            "UPDATE intelligence_spend SET reserved_micros=0,actual_micros=0 WHERE id=$1",
+            [held.spend_id],
+          );
+          await db.query(
+            "UPDATE intelligence_runs SET status='failed',error_code='collection_start_not_created',lease_until=NULL,updated_at=now() WHERE id=$1",
+            [held.id],
+          );
+        }
+      });
+  }
+
   const job = await transaction(async (db) => {
     const row = (
       await db.query<RunRow>(
@@ -75,11 +133,12 @@ export async function collect() {
       "UPDATE intelligence_settings SET next_run_at=$2 WHERE workspace_id=$1",
       [s["workspace_id"], nextCollectionAt(now, s["interval_minutes"])],
     );
+    if (!collectionWindowOpen(now, s["interval_minutes"])) return null;
     const spend = await reserve(db, s["workspace_id"], "collection", 500000);
     if (!spend) return null;
     const groups = (
       await db.query<SourceRow>(
-        `SELECT g.id,g.url,(SELECT max(r.created_at) FROM intelligence_runs r WHERE r.workspace_id=g.workspace_id AND r.status='completed' AND r.error_code IS NULL AND r.source_snapshot @> jsonb_build_array(jsonb_build_object('id',g.id::text))) AS checkpoint FROM intelligence_sources g WHERE g.workspace_id=$1 AND g.enabled ORDER BY g.id LIMIT 100`,
+        `SELECT g.id,g.url,(SELECT max(r.created_at) FROM intelligence_runs r WHERE r.workspace_id=g.workspace_id AND r.status='completed' AND r.source_snapshot @> jsonb_build_array(jsonb_build_object('id',g.id::text))) AS checkpoint FROM intelligence_sources g WHERE g.workspace_id=$1 AND g.enabled ORDER BY g.id LIMIT 100`,
         [s["workspace_id"]],
       )
     ).rows;

@@ -152,6 +152,18 @@ export function IntelligenceWorkspace({ initial }: { initial: Workspace }) {
           </small>
         </div>
       </div>
+      {data.dailyUsed !== undefined && (
+        <p className="intel-notice">
+          Today: ${data.dailyUsed.toFixed(2)} / $1.50, including pending
+          reservations. All scraping, AI and alerts share this
+          Eastern-calendar-day limit.{" "}
+          {data.dailyUsed >= 1.5
+            ? "New paid work waits until the daily allowance resets."
+            : data.dailyUsed > 1
+              ? "Less than $0.50 remains, so collection may wait until tomorrow."
+              : ""}
+        </p>
+      )}
       <nav className="intel-tabs" aria-label="Lead Intelligence views">
         {["queue", "groups", "settings"]
           .filter((t) => t !== "settings" || data.admin)
@@ -545,7 +557,7 @@ function SettingsForm({
                 set({ ...s, interval_minutes: Number(e.target.value) })
               }
             >
-              <option value={30}>30 min daytime / 3 hours overnight</option>
+              <option value={30}>9 AM / noon / 3 PM Eastern</option>
               <option value={60}>1 hour</option>
               <option value={180}>3 hours</option>
               <option value={360}>6 hours</option>
@@ -555,10 +567,11 @@ function SettingsForm({
           </label>
         </div>
         <p className="intel-help">
-          The daytime schedule scans every 30 minutes, 9 AM–6 PM Eastern, and
-          every 3 hours overnight. Successful scans narrow the next search
-          window with an overlap; repeat posts do not get another AI review or
-          text. Processing and Facebook visibility add delay.
+          The daytime schedule scans at 9 AM, noon and 3 PM Eastern. The morning
+          scan covers overnight activity. Completed bounded scans narrow the
+          next search window, including scans with coverage warnings; repeat
+          posts do not get another AI review or text. Processing and Facebook
+          visibility add delay.
         </p>
         <p className="intel-help">
           The allowance covers this feature’s tracked runs, AI reservations and

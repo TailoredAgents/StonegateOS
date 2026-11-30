@@ -114,6 +114,8 @@ export type Workspace = {
     created_at: string;
     provider_id: string | null;
   }[];
+  dailyLimit?: number;
+  dailyUsed?: number;
   used: number;
   confirmed: number;
   pending: number;

@@ -31,6 +31,8 @@ const fixture = {
     },
   ],
   runs: [],
+  dailyUsed: 0.58,
+  dailyLimit: 1.5,
   used: 0.58,
   confirmed: 0.57,
   pending: 0.01,
@@ -181,6 +183,7 @@ try {
         await expect(
           page.getByRole("link", { name: "Open original post", exact: true }),
         ).toHaveAttribute("href", opportunity.post_url);
+        await expect(page.getByText("Today: $0.58 / $1.50", {exact:false})).toBeVisible();
         await expect(
           page.getByText("Buying intent", { exact: true }),
         ).toBeVisible();
@@ -219,7 +222,7 @@ try {
         assert.deepEqual(errors, []);
         await page.close();
         console.log(
-          `PASS ${name} ${width}: source link, edit/save, 70 threshold, no daily cap, layout`,
+          `PASS ${name} ${width}: source link, edit/save, 70 threshold, no daily alert cap, daily spending limit, layout`,
         );
       }
     } finally {

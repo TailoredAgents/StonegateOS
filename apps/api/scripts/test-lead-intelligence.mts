@@ -135,7 +135,10 @@ globalThis.fetch = async (input, init) => {
     if (target.includes("/actors/") && init?.method === "POST") {
       starts++;
       const p = JSON.parse(body) as Record<string, unknown>;
-      assert.equal(p["onlyPostsNewerThan"], "48 hours");
+      assert.equal(
+        p["onlyPostsNewerThan"],
+        starts === 1 ? "48 hours" : "2 hours",
+      );
       assert.equal(p["monitoringMode"], false);
       if (unknownStart) throw Error("simulated lost response");
       return Response.json({
@@ -267,7 +270,7 @@ try {
     alerts_enabled: true,
     monthly_limit_micros: 50_000_000,
     minimum_score: 70,
-    interval_minutes: 30,
+    interval_minutes: 360,
     recipient_user_id: ownerId,
     recipient_phone: "+12025550111",
     focus: "Find local moving, cleanout, demolition/debris and referral needs.",
@@ -620,6 +623,30 @@ try {
   console.log(
     "PASS exhausted allowance stops paid work; stale settings and unrelated recovery rejected; owner settings protected",
   );
+
+  const { reserve, transaction } =
+    require("../src/lib/lead-intelligence/service") as typeof TestModule11;
+  await command({ ...settings, monthly_limit_micros: 50000000 });
+  // Move this fixture's earlier holds before the Eastern day boundary, preserving the monthly total.
+  await db.query(
+    "UPDATE intelligence_spend SET created_at=((now() AT TIME ZONE 'America/New_York')::date AT TIME ZONE 'America/New_York')-interval '1 second'",
+  );
+  const reservations = await Promise.all(
+    (["collection", "ai", "sms", "collection"] as const).map((kind) =>
+      transaction((d) => reserve(d, WORKSPACE, kind, 500000)),
+    ),
+  );
+  assert.equal(reservations.filter(Boolean).length, 3);
+  assert.equal(
+    await transaction((d) => reserve(d, WORKSPACE, "ai", 10000)),
+    null,
+  );
+  const daily = await (
+    await GET(request("/api/admin/lead-intelligence"))
+  ).json();
+  assert.equal(daily.dailyUsed, 1.5);
+  assert.equal(daily.dailyLimit, 1.5);
+  console.log("PASS concurrent daily allowance across all paid lanes");
   await command({ ...settings, enabled: false, alerts_enabled: false });
   assert.equal(await runAlert(), false);
   assert.equal(
