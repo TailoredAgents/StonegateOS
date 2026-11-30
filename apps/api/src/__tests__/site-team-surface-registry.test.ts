@@ -24,6 +24,7 @@ const EXPECTED_SURFACE_MODULES: Readonly<Record<string, string>> = {
   quotes: "./components/QuotesHubSection",
   expenses: "./components/ExpensesSection",
   pipeline: "./components/PipelineSection",
+  "lead-intelligence": "./intelligence-surface",
   "sales-hq": "./components/SalesScorecardSection",
   outbound: "./components/OutboundSection",
   partners: "./components/PartnerAdministrationSection",
@@ -57,11 +58,11 @@ function findTsxFiles(directory: string): string[] {
 
 describe("Site Team surface registry", () => {
   it("defines every current surface exactly once with a canonical /team path", () => {
-    expect(TEAM_SURFACES).toHaveLength(24);
-    expect(new Set(TEAM_SURFACES.map((surface) => surface.id)).size).toBe(24);
+    expect(TEAM_SURFACES).toHaveLength(25);
+    expect(new Set(TEAM_SURFACES.map((surface) => surface.id)).size).toBe(25);
     expect(
       new Set(TEAM_SURFACES.map((surface) => surface.canonicalPath)).size,
-    ).toBe(24);
+    ).toBe(25);
 
     for (const surface of TEAM_SURFACES) {
       expect(surface.canonicalPath).toMatch(/^\/team\/(?!login(?:\/|$))/u);

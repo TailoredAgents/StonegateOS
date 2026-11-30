@@ -303,6 +303,7 @@ async function main() {
   const partnerAuthRetentionIntervalMs = Number(
     process.env["PARTNER_AUTH_RETENTION_INTERVAL_MS"] ?? 24 * 60 * 60 * 1000,
   );
+  let nextIntelligenceAt = Date.now();
   let nextOwnerCallsAt = Date.now();
   let nextSeoAt = Date.now();
   let nextGoogleAdsAt = Date.now();
@@ -348,6 +349,14 @@ async function main() {
       // Continuous polling loop
       while (!drain.stopping) {
         const stats = await runOnce(batchSize, { shouldContinue: () => !drain.stopping });
+        if (!drain.stopping && Date.now() >= nextIntelligenceAt) {
+          try {
+            const { runIntelligenceWorker } = await import("../apps/api/src/lib/lead-intelligence/worker");
+            const result = await runIntelligenceWorker();
+            if (result.checked || result.failed) logWorkerEvent("info", "lead_intelligence.checked", result);
+          } catch (error) { logWorkerEvent("warn", "lead_intelligence.failed", {detail:outboxWorkerErrorDetail(error)}); }
+          nextIntelligenceAt = Date.now() + 60_000;
+        }
         if (!drain.stopping && Date.now() >= nextOwnerCallsAt) {
           try {
             await runOwnerCallsOnce();

@@ -59,13 +59,16 @@ jobs:
           pnpm test:team-ui-repairs
           pnpm test:team-ui-interactions
           pnpm test:team-ui-recovery
+          pnpm test:lead-intelligence:ui
           node --test scripts/test-team-api-release.mjs
       - name: Retain Team UI evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: team-ui-artifacts
-          path: artifacts/team-ui
+          path: |
+            artifacts/team-ui
+            artifacts/lead-intelligence
 
   quote-v2-postgres:
     if: github.event_name != 'workflow_dispatch' || inputs.suite == '' || inputs.suite == 'all' || inputs.suite == 'quote' || inputs.suite == 'database'

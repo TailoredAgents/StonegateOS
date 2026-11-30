@@ -1310,6 +1310,13 @@
       "when": 1797206400000,
       "tag": "0189_outbound_call_sessions",
       "breakpoints": true
+    },
+    {
+      "idx": 187,
+      "version": "7",
+      "when": 1797292800000,
+      "tag": "0190_lead_intelligence",
+      "breakpoints": true
     }
   ]
 }

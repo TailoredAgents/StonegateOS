@@ -608,6 +608,76 @@ function callsDelegatedGuard(routeMethod: RouteMethodSource) {
   };
 }
 
+function intelligenceDelegatedGuard(routeMethod: RouteMethodSource) {
+  const permissionsByRoute: Record<string, string[]> = {
+    "app/api/admin/lead-intelligence/route.ts": ["sales.write"],
+  };
+  const permissions = permissionsByRoute[routeMethod.route];
+  if (routeMethod.method !== "POST" || !permissions) return null;
+  const index = routeMethod.methodSource.indexOf("intelligenceAtomic(request,");
+  return {
+    index,
+    permissions,
+    verify: () => {
+      expect(index).toBeGreaterThanOrEqual(0);
+      expect(routeMethod.fileSource).toContain(
+        'import { intelligenceAtomic } from "@/lib/lead-intelligence/http"',
+      );
+      // The only work permitted before delegation is extracting path parameters.
+      const before = routeMethod.methodSource.slice(0, index);
+      expect(before).not.toMatch(
+        /getDb|fetch|request\.(?:json|text|nextUrl|url)|safeParse/u,
+      );
+      expect(
+        before.replace(/const \{ (?:id|taskId) \} = await params;/u, ""),
+      ).not.toMatch(/\bawait\b/u);
+      const call = functionCalls(
+        routeMethod.methodSource,
+        "intelligenceAtomic(",
+      )[0]!;
+      const permissionOption = /permission:\s*(\[[^\]]+\]|"[^"]+")/u.exec(
+        call,
+      )?.[1];
+      expect(
+        permissionOption
+          ? [...permissionOption.matchAll(PERMISSION_LITERAL_PATTERN)].map(
+              (m) => m[1],
+            )
+          : ["sales.write"],
+      ).toEqual(permissions);
+      expect(call).toContain('action: "');
+      expect(call.includes("external: true")).toBe(
+        routeMethod.route === "app/api/admin/call-sessions/route.ts",
+      );
+      const helper = fs.readFileSync(
+        path.join(API_ROOT, "src/lib/lead-intelligence/http.ts"),
+        "utf8",
+      );
+      const boundary = helper.indexOf("await beginTeamMutation(");
+      expect(boundary).toBeGreaterThan(0);
+      for (const marker of [
+        "readBoundedJsonRequest(request",
+        "getDb()",
+        "options.work(",
+      ])
+        expect(boundary).toBeLessThan(helper.indexOf(marker));
+      expect(helper).toContain("if (!boundary.ok) return boundary.response;");
+      expect(helper).toContain('principalTypes: ["human", "service"]');
+      expect(helper).toContain('options.permission ?? "sales.write"');
+      expect(helper).toContain("Array.isArray(options.permission)");
+      expect(helper).toContain(
+        'risk: options.external ? "external" : "normal"',
+      );
+      expect(helper).toContain("requiresIdempotency: true");
+      expect(helper).toContain(
+        'auditAction: "lead_intelligence." + options.action',
+      );
+      expect(helper).toContain("claimTeamMutationIdempotency(");
+      expect(helper).toContain("mutation.audit.insertSuccess(");
+    },
+  };
+}
+
 function findEffectiveGuard(routeMethod: RouteMethodSource): {
   index: number;
   permissions: string[];
@@ -615,7 +685,9 @@ function findEffectiveGuard(routeMethod: RouteMethodSource): {
   verifyDelegated?: () => void;
 } | null {
   const delegated =
-    callsDelegatedGuard(routeMethod) ?? partnerDelegatedGuard(routeMethod);
+    intelligenceDelegatedGuard(routeMethod) ??
+    callsDelegatedGuard(routeMethod) ??
+    partnerDelegatedGuard(routeMethod);
   if (delegated) {
     return {
       index: delegated.index,

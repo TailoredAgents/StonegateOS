@@ -76,6 +76,15 @@ export const TEAM_SURFACES = [
     subviews: ["board", "list"],
   },
   {
+    id: "lead-intelligence",
+    canonicalPath: "/team/sales/intelligence",
+    legacyTabs: ["lead-intelligence"],
+    group: "sales",
+    label: "Lead Intelligence",
+    requiredPermissions: ["sales.read"],
+    subviews: ["queue", "groups", "settings"],
+  },
+  {
     id: "sales-hq",
     canonicalPath: "/team/sales/hq",
     legacyTabs: ["sales-hq"],

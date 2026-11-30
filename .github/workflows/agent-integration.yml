@@ -44,6 +44,14 @@ jobs:
         run: node apps/api/scripts/run-jest-partitions.cjs --runInBand --testPathPattern='agent-integration|payment-received-confirmation|appointment-payment-collection-integrity|team-mutation.test|team-permission|team-route-security-manifest|twilio-provider-source-contract'
       - name: Verify received payments against isolated PostgreSQL
         run: pnpm --filter api exec tsx --tsconfig tsconfig.json scripts/test-received-payments.mts
+      - name: Verify Lead Intelligence with fictional providers
+        env:
+          PGPASSWORD: stonegate_test
+        run: |
+          createdb -h 127.0.0.1 -U stonegate_test stonegate_intelligence_test
+          export DATABASE_URL=postgres://stonegate_test:stonegate_test@127.0.0.1:5432/stonegate_intelligence_test
+          pnpm db:migrate:release-latest
+          pnpm test:lead-intelligence
       - name: Exercise real MCP client, writes, approval and revocation
         run: |
           set -euo pipefail

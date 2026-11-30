@@ -95,7 +95,9 @@
     "test:calls:postgres": "NODE_OPTIONS=--experimental-vm-modules corepack pnpm --filter api exec jest --config jest.calls.config.cjs --runInBand",
     "test:calls:browser": "tsx scripts/test-calls-workspace.mts",
     "test:team-ui-interactions": "tsx scripts/test-team-ui-interactions.mts",
-    "test:team-ui-recovery": "tsx scripts/test-team-ui-recovery.mts"
+    "test:team-ui-recovery": "tsx scripts/test-team-ui-recovery.mts",
+    "test:lead-intelligence": "pnpm --filter api exec tsx --tsconfig tsconfig.json scripts/test-lead-intelligence.mts",
+    "test:lead-intelligence:ui": "tsx scripts/test-lead-intelligence-ui.mts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.5.0",

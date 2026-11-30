@@ -1,5 +1,6 @@
 import type { LineItem, PartnerServiceLineInput } from "@myst-os/pricing";
 export * from "./sms-campaign-schema";
+export * from "./lead-intelligence-schema";
 
 // existing tables...
 import {

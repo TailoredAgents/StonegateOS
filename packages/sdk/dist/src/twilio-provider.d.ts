@@ -4,8 +4,16 @@ export type TwilioApiEndpoint = {
     kind: "messages";
     accountSid: string;
 } | {
+    kind: "messages.one";
+    accountSid: string;
+    messageSid: string;
+} | {
     kind: "calls";
     accountSid: string;
+} | {
+    kind: "calls.one";
+    accountSid: string;
+    callSid: string;
 } | {
     kind: "recordings.list";
     accountSid: string;

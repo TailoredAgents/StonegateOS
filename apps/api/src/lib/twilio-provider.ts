@@ -654,7 +654,7 @@ export async function fetchTwilioProviderMedia(
 }
 
 export async function createTwilioProviderMessage(
-  input: { to: string; body: string; mediaUrls?: readonly string[] | null },
+  input: { to: string; body: string; mediaUrls?: readonly string[] | null; intelligenceAlertId?: string },
   options: TwilioProviderRequestOptions = {},
 ): Promise<TwilioMessageCreateResult> {
   const environment = environmentFor(options);
@@ -687,6 +687,12 @@ export async function createTwilioProviderMessage(
     Body: input.body,
   });
   for (const mediaUrl of mediaUrls) body.append("MediaUrl", mediaUrl);
+  if (input.intelligenceAlertId) {
+    if (!UUID_PATTERN.test(input.intelligenceAlertId)) return stableFailure({ code: "invalid_input" });
+    try {
+      body.set("StatusCallback", `${getTwilioWebhookPublicBaseUrl(environment)}/api/webhooks/twilio/intelligence?alertId=${input.intelligenceAlertId}`);
+    } catch { return stableFailure({ code: "invalid_configuration" }); }
+  }
 
   return executeTwilioRequest<TwilioMessageCreateResult>({
     configuration,
@@ -1058,4 +1064,13 @@ export async function deleteTwilioProviderRecording(
     return { ok: true, deleted: false, alreadyAbsent: true, status: 404 };
   }
   return result;
+}
+
+/** Read-only status/cost lookup; shares the verified account, endpoint and timeout adapter. */
+export async function fetchTwilioProviderMessage(messageSid:string,options:TwilioProviderRequestOptions={}) {
+ const configuration=readTwilioProviderCredentials(environmentFor(options));
+ if(!('accountSid' in configuration))return configuration;
+ if(!isTwilioMessageSid(messageSid))return stableFailure({code:'invalid_input'});
+ return executeTwilioRequest<{ok:true;sid:string;accountSid:string;from:string;to:string;status:string;price:unknown;currency:unknown}>({configuration,endpoint:{kind:'messages.one',accountSid:configuration.accountSid,messageSid},init:{method:'GET'},effectful:false,options,
+ handleResponse:async response=>{const p=await readBoundedJson(response);if(!isRecord(p)||p['sid']!==messageSid||p['account_sid']!==configuration.accountSid||typeof p['from']!=='string'||typeof p['to']!=='string'||typeof p['status']!=='string')return stableFailure({code:'malformed_response'});return {ok:true,sid:messageSid,accountSid:configuration.accountSid,from:p['from'],to:p['to'],status:p['status'],price:p['price'],currency:p['price_unit']};}});
 }

@@ -214,6 +214,10 @@ export const TEAM_SURFACE_LOADERS = {
     const { PipelineSection } = await import("./components/PipelineSection");
     return <PipelineSection {...context.pipeline} />;
   },
+  "lead-intelligence": async () => {
+    const { IntelligenceSurface } = await import("./intelligence-surface");
+    return <IntelligenceSurface />;
+  },
   "sales-hq": async () => {
     const { SalesScorecardSection } = await import(
       "./components/SalesScorecardSection"
@@ -310,6 +314,7 @@ export const TEAM_SURFACE_LOADING_TITLES = {
   quotes: "Loading Quotes",
   expenses: "Loading expenses",
   pipeline: "Loading pipeline",
+  "lead-intelligence": "Loading Lead Intelligence",
   "sales-hq": "Loading Sales HQ",
   outbound: "Loading outbound prospects",
   partners: "Loading partners",

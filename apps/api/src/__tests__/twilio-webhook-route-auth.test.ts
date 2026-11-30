@@ -27,6 +27,7 @@ describe("Twilio webhook route authentication manifest", () => {
     "dial-action": ["POST"],
     escalate: ["GET", "POST"],
     notice: ["GET", "POST"],
+    intelligence: ["POST"],
     sms: ["POST"],
     voice: ["POST"],
   } as const;
