@@ -12,6 +12,7 @@ void test("Partner workspaces are together without restoring retired Sales navig
   );
 
   assert.equal(navigationIds.includes("outbound"), true);
+  assert.equal(navigationIds.includes("lead-intelligence"), true);
   assert.equal(navigationIds.includes("partners"), true);
   assert.equal(
     TEAM_NAVIGATION_SURFACES.find((surface) => surface.id === "partners")

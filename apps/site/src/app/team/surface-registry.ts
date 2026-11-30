@@ -297,12 +297,13 @@ export function isTeamSurfaceId(value: string): value is TeamSurfaceId {
 }
 
 // Keep historical Sales routes resolvable without presenting them in normal
-// navigation. Partner Outreach and Partners remain the supported, discoverable
+// navigation. Lead Intelligence, Partner Outreach and Partners remain discoverable
 // Sales workspaces. This is navigation policy only: permissions, records, and
 // automation are unchanged.
 export const TEAM_NAVIGATION_SURFACES = TEAM_SURFACES.filter(
   (surface) =>
     surface.group !== "sales" ||
+    surface.id === "lead-intelligence" ||
     surface.id === "outbound" ||
     surface.id === "partners",
 );
