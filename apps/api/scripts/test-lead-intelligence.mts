@@ -39,6 +39,7 @@ Object.assign(process.env, {
   LEAD_INTELLIGENCE_ENABLED: "true",
   APIFY_API_TOKEN: "fictional",
   OPENAI_API_KEY: "fictional",
+  OPENAI_API_BASE_URL: "http://127.0.0.1:4011/v1",
   LEAD_INTELLIGENCE_INPUT_USD_PER_MILLION: "0.125",
   LEAD_INTELLIGENCE_OUTPUT_USD_PER_MILLION: "0.5",
   TEAM_KILL_EXTERNAL_SENDS: "false",
@@ -152,7 +153,7 @@ globalThis.fetch = async (input, init) => {
       });
     if (target.includes("/datasets/")) return Response.json([raw]);
   }
-  if (target === "https://api.openai.com/v1/responses") {
+  if (target === "http://127.0.0.1:4011/v1/responses") {
     aiCalls++;
     return Response.json({
       status: "completed",

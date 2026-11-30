@@ -40,7 +40,10 @@ describe("OpenAI provider source and E2E contracts", () => {
       .filter((file) =>
         readFileSync(file, "utf8").includes("resolveOpenAiApiEndpoint"),
       );
-    expect(callSiteFiles).toHaveLength(20);
+    expect(callSiteFiles).toHaveLength(21);
+    expect(callSiteFiles).toContain(
+      join(REPOSITORY_ROOT, "apps/api/src/lib/lead-intelligence/provider.ts"),
+    );
     expect(callSiteFiles).toContain(
       join(REPOSITORY_ROOT, "apps/api/src/lib/expense-receipt-openai.ts"),
     );

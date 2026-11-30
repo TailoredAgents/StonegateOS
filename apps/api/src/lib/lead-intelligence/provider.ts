@@ -1,3 +1,4 @@
+import { resolveOpenAiApiEndpoint } from "@myst-os/sdk";
 import { ACTOR, qualification, type Post } from "./contract";
 import { modelCost } from "./cost";
 import { QUALIFICATION_INSTRUCTIONS } from "./qualification-policy";
@@ -182,7 +183,7 @@ export async function qualifyPost(post: Post, focus: string) {
     output: { content?: { type: string; text?: string }[] }[];
     usage?: { input_tokens: number; output_tokens: number };
   }>(
-    await fetch("https://api.openai.com/v1/responses", {
+    await fetch(resolveOpenAiApiEndpoint("responses", process.env), {
       method: "POST",
       headers: {
         authorization: `Bearer ${key}`,
