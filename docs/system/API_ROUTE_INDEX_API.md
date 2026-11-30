@@ -1,8 +1,8 @@
 # API Route Index (apps/api)
 
-Generated from source. Fingerprint: `fa361f9ee41c255e`.
+Generated from source. Fingerprint: `0404d4ca75cb8e6c`.
 
-Routes discovered: 509
+Routes discovered: 511
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -128,6 +128,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET, DELETE | `/api/admin/instant-quotes/[id]` | `apps/api/app/api/admin/instant-quotes/[id]/route.ts` |
 | GET | `/api/admin/instant-quotes` | `apps/api/app/api/admin/instant-quotes/route.ts` |
 | GET, POST | `/api/admin/integrations/batchdialer` | `apps/api/app/api/admin/integrations/batchdialer/route.ts` |
+| GET, POST | `/api/admin/lead-intelligence` | `apps/api/app/api/admin/lead-intelligence/route.ts` |
 | GET | `/api/admin/merge-recovery/[ledgerId]/assessment` | `apps/api/app/api/admin/merge-recovery/[ledgerId]/assessment/route.ts` |
 | GET, PATCH | `/api/admin/merge-suggestions/[suggestionId]` | `apps/api/app/api/admin/merge-suggestions/[suggestionId]/route.ts` |
 | GET | `/api/admin/merge-suggestions` | `apps/api/app/api/admin/merge-suggestions/route.ts` |
@@ -514,6 +515,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET, POST | `/api/webhooks/twilio/connect` | `apps/api/app/api/webhooks/twilio/connect/route.ts` |
 | POST | `/api/webhooks/twilio/dial-action` | `apps/api/app/api/webhooks/twilio/dial-action/route.ts` |
 | GET, POST | `/api/webhooks/twilio/escalate` | `apps/api/app/api/webhooks/twilio/escalate/route.ts` |
+| POST | `/api/webhooks/twilio/intelligence` | `apps/api/app/api/webhooks/twilio/intelligence/route.ts` |
 | GET, POST | `/api/webhooks/twilio/notice` | `apps/api/app/api/webhooks/twilio/notice/route.ts` |
 | POST | `/api/webhooks/twilio/sms` | `apps/api/app/api/webhooks/twilio/sms/route.ts` |
 | POST | `/api/webhooks/twilio/voice` | `apps/api/app/api/webhooks/twilio/voice/route.ts` |

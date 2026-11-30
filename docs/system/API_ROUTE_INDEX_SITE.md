@@ -1,8 +1,8 @@
 # API Route Index (apps/site)
 
-Generated from source. Fingerprint: `6d0bfb6b25c30216`.
+Generated from source. Fingerprint: `53be55187077b5cc`.
 
-Routes discovered: 134
+Routes discovered: 135
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -113,6 +113,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/team/inbox/threads/[threadId]/suggest` | `apps/site/src/app/api/team/inbox/threads/[threadId]/suggest/route.ts` |
 | GET | `/api/team/inbox/threads` | `apps/site/src/app/api/team/inbox/threads/route.ts` |
 | GET | `/api/team/inbox/timeline` | `apps/site/src/app/api/team/inbox/timeline/route.ts` |
+| GET, POST | `/api/team/lead-intelligence` | `apps/site/src/app/api/team/lead-intelligence/route.ts` |
 | POST | `/api/team/outbound/import` | `apps/site/src/app/api/team/outbound/import/route.ts` |
 | DELETE | `/api/team/pipeline/presets/[presetId]` | `apps/site/src/app/api/team/pipeline/presets/[presetId]/route.ts` |
 | POST | `/api/team/pipeline/presets` | `apps/site/src/app/api/team/pipeline/presets/route.ts` |
