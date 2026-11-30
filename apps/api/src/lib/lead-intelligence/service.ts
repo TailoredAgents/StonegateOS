@@ -163,7 +163,7 @@ export async function reserve(
   const dailyUsed = Number(
     (
       await db.query(
-        "SELECT COALESCE(sum(reserved_micros),0) total FROM intelligence_spend WHERE workspace_id=$1 AND created_at >= ((now() AT TIME ZONE 'America/New_York')::date AT TIME ZONE 'America/New_York')",
+        "SELECT COALESCE(sum(reserved_micros),0) total FROM intelligence_spend WHERE workspace_id=$1 AND created_at >= date_trunc('day',now(),'America/New_York')",
         [ws],
       )
     ).rows[0]?.["total"] ?? 0,
@@ -313,7 +313,7 @@ export async function workspace(
         Number(
           (
             await db.query(
-              "SELECT COALESCE(sum(reserved_micros),0) total FROM intelligence_spend WHERE workspace_id=$1 AND created_at >= ((now() AT TIME ZONE 'America/New_York')::date AT TIME ZONE 'America/New_York')",
+              "SELECT COALESCE(sum(reserved_micros),0) total FROM intelligence_spend WHERE workspace_id=$1 AND created_at >= date_trunc('day',now(),'America/New_York')",
               [ws],
             )
           ).rows[0]?.["total"] ?? 0,

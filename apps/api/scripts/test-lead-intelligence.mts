@@ -629,8 +629,25 @@ try {
   await command({ ...settings, monthly_limit_micros: 50000000 });
   // Move this fixture's earlier holds before the Eastern day boundary, preserving the monthly total.
   await db.query(
-    "UPDATE intelligence_spend SET created_at=((now() AT TIME ZONE 'America/New_York')::date AT TIME ZONE 'America/New_York')-interval '1 second'",
+    "UPDATE intelligence_spend SET created_at=date_trunc('day',now(),'America/New_York')-interval '1 second'",
   );
+  const boundary = (
+    await db.query(
+      "SELECT date_trunc('day','2026-11-30T16:00:00Z'::timestamptz,'America/New_York') winter,date_trunc('day','2026-07-01T16:00:00Z'::timestamptz,'America/New_York') summer",
+    )
+  ).rows[0]!;
+  assert.equal(
+    new Date(boundary["winter"] as string).toISOString(),
+    "2026-11-30T05:00:00.000Z",
+  );
+  assert.equal(
+    new Date(boundary["summer"] as string).toISOString(),
+    "2026-07-01T04:00:00.000Z",
+  );
+  const beforeDaily = await (
+    await GET(request("/api/admin/lead-intelligence"))
+  ).json();
+  assert.equal(beforeDaily.dailyUsed, 0);
   const reservations = await Promise.all(
     (["collection", "ai", "sms", "collection"] as const).map((kind) =>
       transaction((d) => reserve(d, WORKSPACE, kind, 500000)),
