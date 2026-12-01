@@ -851,7 +851,13 @@ export function MobilePaymentPanel({
           <span
             className={`rounded-full px-2 py-1 text-[11px] font-semibold ${statusClass(summary.status)}`}
           >
-            {ledgerAvailable ? statusLabel(summary.status) : "Not enabled"}
+            {ledgerAvailable
+              ? summary.status === "unknown"
+                ? summary.jobTotalCents == null
+                  ? "Total not set"
+                  : "Payment status unavailable"
+                : statusLabel(summary.status)
+              : "Payments not enabled"}
           </span>
         </div>
       </summary>

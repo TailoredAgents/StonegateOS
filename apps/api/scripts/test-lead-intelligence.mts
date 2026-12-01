@@ -644,9 +644,9 @@ try {
     new Date(boundary["summer"] as string).toISOString(),
     "2026-07-01T04:00:00.000Z",
   );
-  const beforeDaily = await (
+  const beforeDaily: { dailyUsed: number } = (await (
     await GET(request("/api/admin/lead-intelligence"))
-  ).json();
+  ).json()) as { dailyUsed: number };
   assert.equal(beforeDaily.dailyUsed, 0);
   const reservations = await Promise.all(
     (["collection", "ai", "sms", "collection"] as const).map((kind) =>
@@ -658,9 +658,9 @@ try {
     await transaction((d) => reserve(d, WORKSPACE, "ai", 10000)),
     null,
   );
-  const daily = await (
+  const daily: { dailyUsed: number; dailyLimit: number } = (await (
     await GET(request("/api/admin/lead-intelligence"))
-  ).json();
+  ).json()) as { dailyUsed: number; dailyLimit: number };
   assert.equal(daily.dailyUsed, 1.5);
   assert.equal(daily.dailyLimit, 1.5);
   console.log("PASS concurrent daily allowance across all paid lanes");

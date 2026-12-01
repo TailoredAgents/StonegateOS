@@ -146,7 +146,7 @@ test.describe("Mobile final-total and payout refresh regressions", () => {
     expect(initialPayload.payoutRunId).toBeTruthy();
     expect(initialPayload.reportGeneratedAt).toBeTruthy();
 
-    await page.goto("/mobile?screen=owner");
+    await page.goto("/mobile?screen=owner&owner_view=payroll");
     const refreshButton = page.getByRole("button", {
       name: "Refresh current payout",
     });

@@ -738,18 +738,43 @@ test.describe("Mobile Spend V2", () => {
     ).toBeVisible();
 
     await page.getByRole("button", { name: "History", exact: true }).click();
+    const expenseRows = page.locator('details[name="expense-history"]');
+    await expenseRows
+      .filter({ hasText: "Excluded from Overview — covered by Office rent" })
+      .locator(":scope > summary")
+      .click();
     await expect(
       page.getByText("Excluded from Overview — covered by Office rent", {
         exact: true,
       }),
     ).toBeVisible();
-    const receiptLinks = page.getByRole("link", {
-      name: "Receipt",
-      exact: true,
-    });
+    const receiptLinks = page
+      .locator('details[name="expense-history"] a')
+      .filter({ hasText: /^Receipt$/ });
     await expect(receiptLinks).toHaveCount(3);
-    await expect(receiptLinks.first()).toBeVisible();
-    await expect(receiptLinks.last()).toBeVisible();
+    for (const link of await receiptLinks.all()) {
+      const row = link.locator(
+        'xpath=ancestor::details[@name="expense-history"]',
+      );
+      if (!(await row.getAttribute("open"))) {
+        if (
+          !(await row.evaluate(
+            (element) => (element as HTMLDetailsElement).open,
+          ))
+        )
+          await row.locator(":scope > summary").click();
+      }
+      await expect(link).toBeVisible();
+    }
+    const dumpRow = expenseRows.filter({
+      has: page.locator("button").filter({ hasText: /^Correct weight$/ }),
+    });
+    if (
+      !(await dumpRow.evaluate(
+        (element) => (element as HTMLDetailsElement).open,
+      ))
+    )
+      await dumpRow.locator(":scope > summary").click();
     await expect(
       page.getByRole("option", { name: "Dump expenses", exact: true }),
     ).toBeAttached();
@@ -818,6 +843,15 @@ test.describe("Mobile Spend V2", () => {
       ),
     ).toBeVisible();
 
+    const reviewRow = expenseRows.filter({
+      has: page.locator("button").filter({ hasText: /^Review$/ }),
+    });
+    if (
+      !(await reviewRow.evaluate(
+        (element) => (element as HTMLDetailsElement).open,
+      ))
+    )
+      await reviewRow.locator(":scope > summary").click();
     await page.getByRole("button", { name: "Review", exact: true }).click();
     const approvalCoverage = page.getByLabel(
       "Already included as a fixed cost?",

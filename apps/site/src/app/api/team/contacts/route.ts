@@ -23,7 +23,9 @@ function buildContactsRedirect(
 export async function GET(request: NextRequest): Promise<Response> {
   const quoteSearch = request.nextUrl.searchParams.get("purpose") === "quote";
   const auth = await requireTeamPrincipal(request, {
-    permissions: quoteSearch ? ["contacts.read", "quotes.write"] : "contacts.read",
+    permissions: quoteSearch
+      ? ["contacts.read", "quotes.write"]
+      : "contacts.read",
     permissionMode: "all",
     returnJson: true,
   });
@@ -37,6 +39,8 @@ export async function GET(request: NextRequest): Promise<Response> {
   if (q) params.set("q", q);
   if (contactId) params.set("contactId", contactId);
   params.set("limit", limit);
+  const offset = request.nextUrl.searchParams.get("offset");
+  if (offset !== null) params.set("offset", offset);
 
   const apiResponse = await callAdminApiAs(
     auth.principal,

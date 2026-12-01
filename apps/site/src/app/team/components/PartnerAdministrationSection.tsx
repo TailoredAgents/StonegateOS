@@ -4605,6 +4605,7 @@ function AdministrationHeader({
   canViewResources?: boolean;
   returnTo?: string;
 }): React.ReactElement {
+  if (returnTo === "/mobile?screen=partners") return <></>;
   return (
     <PartnerAdministrationNavigation
       canCreate={canCreate}

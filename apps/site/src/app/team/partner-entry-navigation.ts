@@ -37,6 +37,7 @@ export const PARTNER_SCHEDULING_HREF = "/team/partners/scheduling" as Route;
 
 /** Accept an internal Team origin while preventing a Partner-to-Partner loop. */
 export function safePartnerReturnPath(value: unknown): string | null {
+  if (value === "/mobile?screen=partners") return value;
   const returnTo = safeTeamReturnPath(value);
   if (!returnTo) return null;
   const target = new URL(returnTo, "https://team-return.invalid");
@@ -84,6 +85,11 @@ export function partnerAdministrationHref(input: {
   if (input.setup) query.set("p_setup", input.setup);
   const returnTo = safePartnerReturnPath(input.returnTo);
   if (returnTo) query.set("p_return", returnTo);
+  if (returnTo === "/mobile?screen=partners") {
+    query.set("screen", "partners");
+    if (input.companyId) query.set("companyId", input.companyId);
+    return `/mobile?${query.toString()}${input.hash ? `#${input.hash}` : ""}` as Route;
+  }
   return teamSurfaceHref("partners", { query, hash: input.hash });
 }
 

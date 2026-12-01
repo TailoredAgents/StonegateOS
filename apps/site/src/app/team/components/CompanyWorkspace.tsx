@@ -34,6 +34,9 @@ import {
 } from "../lib/response-detail";
 
 type Access = {
+  jobs?: boolean;
+  billing?: boolean;
+  people?: boolean;
   calls?: boolean;
   manage: boolean;
   contacts: boolean;
@@ -393,6 +396,7 @@ export function CompanyWorkspace({
   }
   return (
     <section
+      data-company-workspace
       aria-label="Companies"
       style={
         mobile
@@ -730,8 +734,10 @@ export function CompanyWorkspace({
               Add a phone number or email to start a conversation.
             </p>
           ) : null}
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.7fr)]">
-            <div className="space-y-5">
+          <div
+            className={`grid min-w-0 gap-5 ${mobile ? "grid-cols-1" : "lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.7fr)]"}`}
+          >
+            <div className="min-w-0 space-y-5">
               <section className="rounded-2xl border border-[color:var(--team-border)] p-4">
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold">Contacts</h3>
@@ -848,22 +854,59 @@ export function CompanyWorkspace({
                     </div>
                   </form>
                 ) : null}
-                {data?.notes?.map((n) => (
-                  <article
-                    key={n.id}
-                    className="mt-4 border-t border-[color:var(--team-border)] pt-4"
-                  >
-                    <p className="whitespace-pre-wrap break-words text-sm leading-6">
-                      {n.body}
-                    </p>
-                    <p className="mt-2 text-xs opacity-55">
-                      {n.author ?? "Stonegate"} · {date(n.createdAt)}
-                    </p>
-                  </article>
-                ))}
+                {data?.notes
+                  ?.filter(
+                    (n) =>
+                      !/import|migration|legacy|outreach[_ -]id|contact[_ -]id/i.test(
+                        n.body,
+                      ),
+                  )
+                  .map((n) => (
+                    <article
+                      key={n.id}
+                      className="mt-4 border-t border-[color:var(--team-border)] pt-4"
+                    >
+                      <p className="whitespace-pre-wrap break-words text-sm leading-6 [overflow-wrap:anywhere]">
+                        {n.body}
+                      </p>
+                      <p className="mt-2 text-xs opacity-55">
+                        {n.author ?? "Stonegate"} · {date(n.createdAt)}
+                      </p>
+                    </article>
+                  ))}
+                {data?.notes?.some((n) =>
+                  /import|migration|legacy|outreach[_ -]id|contact[_ -]id/i.test(
+                    n.body,
+                  ),
+                ) ? (
+                  <details className="mt-3">
+                    <summary className="min-h-11 cursor-pointer text-sm">
+                      Original import details
+                    </summary>{" "}
+                    {data?.notes
+                      ?.filter((n) =>
+                        /import|migration|legacy|outreach[_ -]id|contact[_ -]id/i.test(
+                          n.body,
+                        ),
+                      )
+                      .map((n) => (
+                        <article
+                          key={n.id}
+                          className="mt-4 border-t border-[color:var(--team-border)] pt-4"
+                        >
+                          <p className="whitespace-pre-wrap break-words text-sm leading-6 [overflow-wrap:anywhere]">
+                            {n.body}
+                          </p>
+                          <p className="mt-2 text-xs opacity-55">
+                            {n.author ?? "Stonegate"} · {date(n.createdAt)}
+                          </p>
+                        </article>
+                      ))}
+                  </details>
+                ) : null}
               </section>
             </div>
-            <div className="space-y-5">
+            <div className="min-w-0 space-y-5">
               <section className="rounded-2xl border border-[color:var(--team-border)] p-4">
                 <h3 className="font-semibold">Relationship</h3>
                 {!company.relationshipActive ? (
@@ -966,17 +1009,29 @@ export function CompanyWorkspace({
                   ["Billing", "billing"],
                   ["Portal access", "people"],
                   ["Settings", "settings"],
-                ].map(([label, key]) => (
-                  <Link
-                    key={key}
-                    className="inline-flex min-h-11 items-center underline underline-offset-4"
-                    href={
-                      `/team/partners?p_admin=${key === "billing" ? "commercial" : key === "jobs" ? "operations" : key === "people" ? "memberships" : "accounts"}&p_company=${company.id}&p_company_section=${key}` as Route
-                    }
-                  >
-                    {label}
-                  </Link>
-                ))}
+                ]
+                  .filter(
+                    ([, key]) =>
+                      !mobile ||
+                      (key === "jobs"
+                        ? access.jobs
+                        : key === "billing"
+                          ? access.billing
+                          : key === "people"
+                            ? access.people
+                            : access.manage),
+                  )
+                  .map(([label, key]) => (
+                    <Link
+                      key={key}
+                      className="inline-flex min-h-11 items-center underline underline-offset-4"
+                      href={
+                        `${mobile ? "/mobile?screen=partners&companyId=" + company.id + "&" : "/team/partners?"}p_admin=${key === "billing" ? "commercial" : key === "jobs" ? "operations" : key === "people" ? "memberships" : "accounts"}&p_company=${company.id}&p_company_section=${key}` as Route
+                      }
+                    >
+                      {label}
+                    </Link>
+                  ))}
               </nav>
             </div>
           </div>

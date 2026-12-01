@@ -19,6 +19,7 @@ type MobileJobViewProps = {
   mapsHref?: string | null;
   scope: string;
   canFinish: boolean;
+  scheduledStart?: string;
   originLocation?: string;
   quickActions?: React.ReactNode;
   children: React.ReactNode;
@@ -70,6 +71,7 @@ export function MobileJobView({
   mapsHref,
   scope,
   canFinish,
+  scheduledStart,
   originLocation,
   quickActions,
   children,
@@ -253,15 +255,20 @@ export function MobileJobView({
 
         {canFinish && hasCompletion && !completionOpen ? (
           <footer className="shrink-0 border-t border-white/10 bg-slate-950 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            {scheduledStart && Date.parse(scheduledStart) > Date.now() ? (
+              <p className="mb-2 text-xs text-slate-300">
+                Scheduled for later. Finish only after the work is complete.
+              </p>
+            ) : null}
             <button
               type="button"
-              onClick={() =>
-                dialogRef.current && revealCompletion(dialogRef.current)
-              }
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 py-3 text-base font-semibold text-slate-950 outline-none hover:bg-cyan-200 focus-visible:ring-2 focus-visible:ring-white"
+              onClick={() => {
+                if (dialogRef.current) revealCompletion(dialogRef.current);
+              }}
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-slate-900 px-4 py-3 text-base font-semibold text-cyan-100 outline-none hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-white"
             >
               <Check className="h-5 w-5" aria-hidden="true" />
-              Finish job
+              Review and finish
             </button>
           </footer>
         ) : null}

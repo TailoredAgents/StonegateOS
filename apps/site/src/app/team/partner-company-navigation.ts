@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import { teamSurfaceHref } from "./surface-registry";
 import { safePartnerReturnPath } from "./partner-entry-navigation";
 
@@ -39,5 +40,10 @@ export function partnerCompanyHref(
   });
   const safeReturnTo = safePartnerReturnPath(returnTo);
   if (safeReturnTo) params.set("p_return", safeReturnTo);
+  if (safeReturnTo === "/mobile?screen=partners") {
+    params.set("screen", "partners");
+    params.set("companyId", accountId);
+    return `/mobile?${params.toString()}` as Route;
+  }
   return teamSurfaceHref("partners", { query: params });
 }

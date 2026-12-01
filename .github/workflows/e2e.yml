@@ -60,6 +60,7 @@ jobs:
           pnpm test:team-ui-interactions
           pnpm test:team-ui-recovery
           pnpm test:mobile-inbox-layout
+          pnpm test:mobile-audit-page
           pnpm test:lead-intelligence:ui
           node --test scripts/test-team-api-release.mjs
       - name: Retain Team UI evidence
@@ -69,6 +70,7 @@ jobs:
           name: team-ui-artifacts
           path: |
             artifacts/team-ui
+            artifacts/mobile-audit-page
             artifacts/lead-intelligence
 
   quote-v2-postgres:
@@ -419,6 +421,7 @@ jobs:
             artifacts/e2e
             artifacts/team-crm-audit
             artifacts/team-ui
+            artifacts/mobile-audit-page
 
       - name: Cleanup e2e data
         if: always()

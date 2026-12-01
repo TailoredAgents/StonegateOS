@@ -1,3 +1,6 @@
+import { PartnerAdministrationSection } from "../team/components/PartnerAdministrationSection";
+import { MobileCustomers } from "./MobileCustomers";
+import { customerLabel } from "./lib/customer-display";
 import { CallsWorkspace } from "@/components/calls/CallsWorkspace";
 import { MobileInboxFrame } from "./MobileInboxFrame";
 import { InboxSection } from "../team/components/InboxSection";
@@ -19,6 +22,7 @@ import {
 import { isMobileBookingCardsV2Enabled } from "./lib/booking-card-feature";
 import {
   mobileBookingHref,
+  readMobileBookingReturn,
   mobileServiceCategory,
   type MobilePartnerAffiliation,
 } from "./lib/booking-presentation";
@@ -89,8 +93,6 @@ import {
   type MobileOwnerSummary,
 } from "./lib/owner-summary";
 import type { AppointmentBookingDetails } from "../team/lib/booking-details";
-import { isQuoteV2StaffFeatureEnabled } from "../team/lib/quote-v2-staff-feature";
-import { quoteWorkspaceHref } from "../team/quotes-workspace";
 
 const navItems: Array<{
   id: string;
@@ -98,12 +100,12 @@ const navItems: Array<{
   href: Route;
   icon: typeof Inbox;
 }> = [
-  { id: "inbox", label: "Inbox", href: "/mobile", icon: Inbox },
+  { id: "inbox", label: "Inbox", href: "/mobile?screen=inbox", icon: Inbox },
   { id: "calls", label: "Calls", href: "/mobile?screen=calls", icon: Phone },
   { id: "myday", label: "Today", href: "/mobile?screen=myday", icon: Home },
   {
     id: "partners",
-    label: "Partners",
+    label: "Companies",
     href: "/mobile?screen=partners",
     icon: Building2,
   },
@@ -115,7 +117,7 @@ const navItems: Array<{
   },
   {
     id: "calendar",
-    label: "Cal",
+    label: "Jobs",
     href: "/mobile?screen=calendar",
     icon: CalendarDays,
   },
@@ -127,7 +129,7 @@ const navItems: Array<{
   },
   {
     id: "expenses",
-    label: "Spend",
+    label: "Expenses",
     href: "/mobile?screen=expenses",
     icon: ReceiptText,
   },
@@ -139,7 +141,7 @@ const navItems: Array<{
   },
   {
     id: "access",
-    label: "Access",
+    label: "Team access",
     href: "/mobile?screen=access",
     icon: UserCog,
   },
@@ -430,20 +432,22 @@ function formatDateTimeInputValue(value: string | null | undefined): string {
 }
 
 function formatUsdCents(value: number | null | undefined): string {
-  if (typeof value !== "number" || !Number.isFinite(value)) return "$0";
+  if (typeof value !== "number" || !Number.isFinite(value)) return "$0.00";
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: 0,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(value / 100);
 }
 
 function formatUsdDollars(value: number | null | undefined): string {
-  if (typeof value !== "number" || !Number.isFinite(value)) return "$0";
+  if (typeof value !== "number" || !Number.isFinite(value)) return "$0.00";
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: 0,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(value);
 }
 
@@ -550,12 +554,12 @@ function normalizeCents(value: number | null | undefined): number | null {
 
 function formatCompactUsdCents(value: number | null | undefined): string {
   if (typeof value !== "number" || !Number.isFinite(value) || value <= 0)
-    return "$0";
+    return "$0.00";
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    notation: "compact",
-    maximumFractionDigits: 1,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(value / 100);
 }
 
@@ -605,14 +609,14 @@ function projectedRangeForEvents(events: CalendarEvent[]): {
 
 function formatProjectedRange(events: CalendarEvent[]): string {
   const range = projectedRangeForEvents(events);
-  if (range.minCents <= 0 && range.maxCents <= 0) return "$0";
+  if (range.minCents <= 0 && range.maxCents <= 0) return "$0.00";
   if (range.minCents === range.maxCents) return formatUsdCents(range.maxCents);
   return `${formatUsdCents(range.minCents)} - ${formatUsdCents(range.maxCents)}`;
 }
 
 function formatCompactProjectedRange(events: CalendarEvent[]): string {
   const range = projectedRangeForEvents(events);
-  if (range.minCents <= 0 && range.maxCents <= 0) return "$0";
+  if (range.minCents <= 0 && range.maxCents <= 0) return "$0.00";
   if (range.minCents === range.maxCents)
     return formatCompactUsdCents(range.maxCents);
   return `${formatCompactUsdCents(range.minCents)}-${formatCompactUsdCents(range.maxCents)}`;
@@ -1040,6 +1044,7 @@ function MobileCompleteAppointmentForm({
             : "Complete job"}
       </summary>
       <MobileCompletionForm
+        scheduledStart={event.start}
         modern={modern}
         employeeId={currentTeamMemberId}
         appointmentId={appointmentId}
@@ -1256,6 +1261,7 @@ function MobileBooking({
       employeeId={currentTeamMemberId}
       appointmentVersion={event.version ?? null}
       modern={modern}
+      scheduledStart={event.start}
       serviceCategoryLabel={mobileServiceCategory(event)}
       partnerAffiliation={event.partnerAffiliation ?? null}
       timeLabel={`${formatTime(event.start)} – ${formatTime(event.end)}`}
@@ -1529,37 +1535,19 @@ function MobileWeekAgenda({
   currentTeamMemberId: string;
   currentTeamMemberName: string;
 }) {
-  const weekProjectedLabel = formatProjectedRange(events);
-  const weekJobCount = events.filter(
-    (event) =>
-      event.source === "db" &&
-      !isQuoteOnlyAppointmentType(event.appointmentType),
-  ).length;
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-3 gap-2">
-        <div className="rounded-md border border-cyan-300/20 bg-cyan-300/10 p-3">
-          <p className="text-xs text-cyan-100">Projected</p>
-          <p className="mt-1 text-lg font-semibold text-cyan-100">
-            {weekProjectedLabel}
-          </p>
-        </div>
-        <div className="rounded-md border border-emerald-300/20 bg-emerald-300/10 p-3">
-          <p className="text-xs text-emerald-100">Jobs</p>
-          <p className="mt-1 text-lg font-semibold text-emerald-100">
-            {weekJobCount}
-          </p>
-        </div>
-        <div className="rounded-md border border-white/10 bg-white/[0.08] p-3">
-          <p className="text-xs text-slate-400">Stops</p>
-          <p className="mt-1 text-lg font-semibold text-white">
-            {events.length}
-          </p>
-        </div>
-      </div>
-
       {days.map((dayKey) => {
         const dayEvents = eventsForDay(events, dayKey);
+        if (!dayEvents.length)
+          return (
+            <p
+              key={dayKey}
+              className="rounded-lg border border-white/10 p-3 text-sm text-slate-300"
+            >
+              {formatDateLabel(dayKey)} · No scheduled jobs
+            </p>
+          );
         const dayProjectedLabel = formatProjectedRange(dayEvents);
         const dayJobCount = dayEvents.filter(
           (event) =>
@@ -1649,23 +1637,6 @@ async function loadMobileContact(
   return payload?.contacts?.[0] ?? payload?.contact ?? null;
 }
 
-async function loadMobileContacts(input: {
-  q: string;
-}): Promise<ContactSummary[]> {
-  const params = new URLSearchParams();
-  params.set("limit", "25");
-  if (input.q) params.set("q", input.q);
-  const response = await callAdminApiForCurrentSession(
-    `/api/admin/contacts?${params.toString()}`,
-    { method: "GET" },
-  );
-  if (!response.ok) return [];
-  const payload = (await response
-    .json()
-    .catch(() => null)) as ContactResponse | null;
-  return Array.isArray(payload?.contacts) ? payload.contacts : [];
-}
-
 type MobileCalendarRangeResult = {
   authoritative: boolean;
   events: CalendarEvent[];
@@ -1703,7 +1674,9 @@ async function loadMobileCalendarRange(
   };
 }
 
-async function loadMobileQuotes(status: string): Promise<QuoteSummary[]> {
+async function loadMobileQuotes(
+  status: string,
+): Promise<QuoteSummary[] | null> {
   const params = new URLSearchParams();
   if (status !== "all") params.set("status", status);
   const query = params.toString();
@@ -1711,17 +1684,17 @@ async function loadMobileQuotes(status: string): Promise<QuoteSummary[]> {
     `/api/quotes${query ? `?${query}` : ""}`,
     { method: "GET" },
   );
-  if (!response.ok) return [];
+  if (!response.ok) return null;
   const payload = (await response
     .json()
     .catch(() => null)) as QuotesResponse | null;
-  return Array.isArray(payload?.quotes) ? payload.quotes : [];
+  return Array.isArray(payload?.quotes) ? payload.quotes : null;
 }
 
 async function loadMobileAccess(): Promise<{
   roles: RoleSummary[];
   members: TeamMemberSummary[];
-}> {
+} | null> {
   const [rolesResponse, membersResponse] = await Promise.all([
     callAdminApiForCurrentSession("/api/admin/roles", { method: "GET" }),
     callAdminApiForCurrentSession("/api/admin/team/members", { method: "GET" }),
@@ -1736,6 +1709,11 @@ async function loadMobileAccess(): Promise<{
         .catch(() => null)) as AccessResponse | null)
     : null;
 
+  if (
+    !Array.isArray(rolesPayload?.roles) ||
+    !Array.isArray(membersPayload?.members)
+  )
+    return null;
   return {
     roles: Array.isArray(rolesPayload?.roles) ? rolesPayload.roles : [],
     members: Array.isArray(membersPayload?.members)
@@ -1760,24 +1738,6 @@ async function loadMobileTeamMembers(): Promise<TeamDirectoryMember[]> {
     : [];
 }
 
-function findLaunchMember(
-  members: TeamMemberSummary[],
-  name: string,
-): TeamMemberSummary | null {
-  const target = name.trim().toLowerCase();
-  return (
-    members.find((member) => {
-      const memberName = member.name.trim().toLowerCase();
-      const email = member.email?.trim().toLowerCase() ?? "";
-      return (
-        memberName === target ||
-        memberName.startsWith(`${target} `) ||
-        email.startsWith(`${target}@`)
-      );
-    }) ?? null
-  );
-}
-
 export default async function MobileHomePage({
   searchParams,
 }: {
@@ -1792,6 +1752,18 @@ export default async function MobileHomePage({
     inbox_message_limit?: string | string[];
     channel?: string;
     screen?: string;
+    owner_view?: string;
+    schedule?: string;
+    member_q?: string;
+    contact_offset?: string;
+    companyId?: string;
+    p_company?: string;
+    p_company_section?: string;
+    p_admin?: string;
+    p_admin_q?: string;
+    p_admin_status?: string;
+    p_admin_cursor?: string;
+    p_selected?: string;
     jobId?: string;
     bookingReturn?: string;
     setup?: string;
@@ -1836,63 +1808,46 @@ export default async function MobileHomePage({
 
   const params = (await searchParams) ?? {};
   const modernBookings = isMobileBookingCardsV2Enabled();
-  const crewNavigation =
-    modernBookings && session.teamMember.roleSlug === "crew";
-  const defaultScreen =
-    crewNavigation && session.allowedScreens.includes("myday")
-      ? "myday"
-      : session.allowedScreens.includes("inbox")
-        ? "inbox"
-        : (session.allowedScreens[0] ?? "settings");
+  const defaultScreen = session.allowedScreens.includes("myday")
+    ? "myday"
+    : (session.allowedScreens[0] ?? "settings");
   const selectedJobId = params.jobId?.trim() ?? "";
+  const aliases: Record<string, string> = {
+    today: "myday",
+    jobs: "calendar",
+    customers: "contacts",
+    more: "settings",
+  };
   const requestedScreen =
     typeof params.screen === "string"
-      ? params.screen
-      : params.threadId
+      ? (aliases[params.screen] ?? params.screen)
+      : params.threadId || params.contactId
         ? "inbox"
         : defaultScreen;
   const activeScreen = session.allowedScreens.includes(requestedScreen)
     ? requestedScreen
     : defaultScreen;
-  if (activeScreen === "quotes" && isQuoteV2StaffFeatureEnabled()) {
-    redirect(quoteWorkspaceHref("manage"));
-  }
-
   const allowedNav = navItems.filter((item) =>
     session.allowedScreens.includes(item.id),
   );
-  const salesNavigation =
-    ["owner", "sales"].includes(session.teamMember.roleSlug ?? "") &&
-    session.allowedScreens.includes("calls");
-  const visibleNav = crewNavigation
-    ? ["myday", "calendar", "inbox", "settings"].flatMap((id) => {
-        const item = allowedNav.find((entry) => entry.id === id);
-        return item
-          ? [
-              {
-                ...item,
-                href:
-                  id === "inbox"
-                    ? ("/mobile?screen=inbox" as Route)
-                    : item.href,
-                label:
-                  id === "calendar"
-                    ? "Schedule"
-                    : id === "inbox"
-                      ? "Messages"
-                      : item.label,
-              },
-            ]
-          : [];
-      })
-    : salesNavigation
-      ? ["inbox", "calls", "myday", "partners", "settings"].flatMap((id) => {
-          const item = allowedNav.find((n) => n.id === id);
-          return item ? [item] : [];
-        })
-      : allowedNav;
-  const activeLabel =
-    navItems.find((item) => item.id === activeScreen)?.label ?? "Inbox";
+  const customerScreen = session.allowedScreens.includes("contacts")
+    ? "contacts"
+    : "partners";
+  const primaryIds = ["myday", "inbox", "calendar", customerScreen, "settings"];
+  const visibleNav = primaryIds.flatMap((id) => {
+    const item = allowedNav.find((entry) => entry.id === id);
+    return item
+      ? [{ ...item, label: id === customerScreen ? "Customers" : item.label }]
+      : [];
+  });
+  const activeGroup = ["contacts", "partners"].includes(activeScreen)
+    ? customerScreen
+    : primaryIds.includes(activeScreen)
+      ? activeScreen
+      : "settings";
+  const activeLabel = ["contacts", "partners"].includes(activeScreen)
+    ? "Customers"
+    : (navItems.find((item) => item.id === activeScreen)?.label ?? "Today");
   const needsPasswordSetup =
     params.setup === "1" && !session.teamMember.passwordSet;
   const threadId =
@@ -1954,10 +1909,6 @@ export default async function MobileHomePage({
     typeof params.error === "string" && params.error.trim().length
       ? params.error.trim()
       : null;
-  const contacts =
-    activeScreen === "contacts" || activeScreen === "quotes"
-      ? await loadMobileContacts({ q: inboxQuery })
-      : [];
   const contactDetail =
     activeScreen === "contacts" && contactId
       ? await loadMobileContact(contactId)
@@ -1996,8 +1947,9 @@ export default async function MobileHomePage({
     (activeScreen === "expenses" && session.isOwner)
       ? await loadMobileTeamMembers()
       : [];
-  const allQuotes =
+  const quotesResult =
     activeScreen === "quotes" ? await loadMobileQuotes("all") : [];
+  const allQuotes = quotesResult ?? [];
   const quotes =
     quoteStatus === "all"
       ? allQuotes
@@ -2103,32 +2055,30 @@ export default async function MobileHomePage({
           : 0),
       0,
     );
-  const ownerRole =
-    accessData?.roles.find((role) => role.slug === "owner") ?? null;
-  const salesRole =
-    accessData?.roles.find((role) => role.slug === "sales") ?? null;
-  const launchAccounts = accessData
-    ? [
-        {
-          name: "Jeffrey",
-          expectedRole: "owner",
-          role: ownerRole,
-          member: findLaunchMember(accessData.members, "Jeffrey"),
-        },
-        {
-          name: "Austin",
-          expectedRole: "owner",
-          role: ownerRole,
-          member: findLaunchMember(accessData.members, "Austin"),
-        },
-        {
-          name: "Devon",
-          expectedRole: "sales",
-          role: salesRole,
-          member: findLaunchMember(accessData.members, "Devon"),
-        },
-      ]
-    : [];
+  const accessQuery =
+    typeof params.member_q === "string"
+      ? params.member_q.trim().toLowerCase()
+      : "";
+  const launchAccounts = (accessData?.members ?? [])
+    .filter((member) =>
+      `${member.name} ${member.email ?? ""}`
+        .toLowerCase()
+        .includes(accessQuery),
+    )
+    .map((member) => ({
+      name: member.name,
+      member,
+      role: member.role,
+      expectedRole:
+        (
+          { jeffrey: "owner", austin: "owner", devon: "sales" } as Record<
+            string,
+            string
+          >
+        )[member.name.split(" ")[0]?.toLowerCase() ?? ""] ??
+        member.role?.slug ??
+        "",
+    }));
   const mobileJobEvents = visibleTodayEvents.filter(
     (event) =>
       event.source === "db" &&
@@ -2229,19 +2179,22 @@ export default async function MobileHomePage({
   );
 
   return (
-    <main className={`${activeScreen === "inbox" ? "h-dvh overflow-hidden" : "min-h-dvh"} bg-slate-950 text-white`}>
+    <main
+      data-mobile-shell
+      data-mobile-screen={activeScreen}
+      className={`${activeScreen === "inbox" ? "h-dvh overflow-hidden" : "min-h-dvh"} bg-slate-950 text-white`}
+    >
       <MobileBookingReturnRestore
         employeeId={session.teamMember.id}
         appointmentId={selectedJobId}
         paymentReturn={Boolean(params.payment)}
       />
-      <div className={`mx-auto flex ${activeScreen === "inbox" ? "h-full min-h-0" : "min-h-dvh"} w-full max-w-md flex-col`}>
-        <header className="sticky top-0 z-10 shrink-0 border-b border-white/10 bg-slate-950/95 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur">
+      <div
+        className={`mx-auto flex ${activeScreen === "inbox" ? "h-full min-h-0" : "min-h-dvh"} w-full max-w-2xl flex-col`}
+      >
+        <header className="sticky top-0 z-10 shrink-0 border-b border-white/10 bg-slate-950/95 px-3 pb-2 pt-[max(.5rem,env(safe-area-inset-top))] backdrop-blur">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
-                StonegateOS
-              </p>
               <h1 className="mt-1 text-xl font-semibold">{activeLabel}</h1>
             </div>
             <div className="min-w-0 rounded-md border border-white/10 bg-white/[0.08] px-3 py-2 text-right">
@@ -2255,7 +2208,9 @@ export default async function MobileHomePage({
           </div>
         </header>
 
-        <section className={`${activeScreen === "inbox" ? "flex min-h-0 flex-col gap-4 overflow-hidden" : "space-y-4"} flex-1 px-4 py-4`}>
+        <section
+          className={`${activeScreen === "inbox" ? "flex min-h-0 flex-col gap-2 overflow-hidden" : "space-y-4"} min-w-0 flex-1 px-3 py-2`}
+        >
           <OfflineBanner />
           <MobileOfflineRuntime
             showStorageGuidance={
@@ -2268,6 +2223,22 @@ export default async function MobileHomePage({
             authoritative={offlineTodayResult.authoritative}
             snapshots={offlineSnapshots}
           />
+          {["contacts", "partners"].includes(activeScreen) ? (
+            <nav aria-label="Customer views" className="flex gap-2">
+              {allowedNav
+                .filter((item) => ["contacts", "partners"].includes(item.id))
+                .map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    aria-current={activeScreen === item.id ? "page" : undefined}
+                    className={`flex min-h-11 flex-1 items-center justify-center rounded-lg border border-white/10 ${activeScreen === item.id ? "bg-cyan-300 text-slate-950" : "bg-slate-900"}`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+            </nav>
+          ) : null}
           {activeScreen === "calls" ? (
             <CallsWorkspace
               memberId={session.teamMember.id}
@@ -2282,7 +2253,28 @@ export default async function MobileHomePage({
               )}
             />
           ) : activeScreen === "partners" ? (
-            <CompanyWorkspaceSection mobile />
+            params.p_company_section &&
+            params.p_company_section !== "details" ? (
+              <div
+                data-mobile-company-tools
+                className="min-w-0 rounded-xl bg-white p-3 text-slate-900 [color-scheme:light]"
+              >
+                <PartnerAdministrationSection
+                  filters={{
+                    companyId: params.companyId ?? params.p_company,
+                    companySection: params.p_company_section,
+                    adminView: params.p_admin,
+                    adminQuery: params.p_admin_q,
+                    adminStatus: params.p_admin_status,
+                    adminCursor: params.p_admin_cursor,
+                    selectedId: params.p_selected,
+                    returnTo: "/mobile?screen=partners",
+                  }}
+                />
+              </div>
+            ) : (
+              <CompanyWorkspaceSection mobile />
+            )
           ) : null}
 
           {needsPasswordSetup ? (
@@ -2485,6 +2477,9 @@ export default async function MobileHomePage({
             <MobileInboxFrame>
               <InboxSection
                 surface="mobile"
+                bookingReturn={
+                  readMobileBookingReturn(params.bookingReturn) ?? undefined
+                }
                 segment={
                   typeof params.segment === "string"
                     ? params.segment
@@ -2526,10 +2521,30 @@ export default async function MobileHomePage({
                 messageLimit={params.inbox_message_limit}
               />
             </MobileInboxFrame>
+          ) : (["myday", "calendar"].includes(activeScreen) &&
+              !calendarWeekResult?.authoritative) ||
+            (activeScreen === "quotes" && !quotesResult) ||
+            (activeScreen === "access" && !accessData) ||
+            (activeScreen === "contacts" && contactId && !contactDetail) ? (
+            <div
+              role="alert"
+              className="rounded-lg border border-amber-300/30 p-4"
+            >
+              <p>
+                {activeLabel} could not be loaded. This does not mean there are
+                no records.
+              </p>
+              <a
+                className="mt-2 inline-flex min-h-11 items-center underline"
+                href={`/mobile?${new URLSearchParams(Object.entries(params).filter((entry): entry is [string, string] => typeof entry[1] === "string"))}`}
+              >
+                Retry {activeLabel.toLowerCase()}
+              </a>
+            </div>
           ) : activeScreen === "myday" ? (
             <div className="space-y-4">
               <MobileWeekStrip
-                compact={modernBookings}
+                compact
                 activeDay={calendarDay}
                 days={calendarWeekDays}
                 events={calendarWeekEvents}
@@ -2596,7 +2611,7 @@ export default async function MobileHomePage({
                       href="/mobile?screen=calendar"
                       className="rounded-md border border-cyan-300 bg-cyan-300 px-3 py-2 text-center text-sm font-semibold text-slate-950"
                     >
-                      Calendar
+                      Jobs
                     </Link>
                   </div>
                 </div>
@@ -2665,7 +2680,9 @@ export default async function MobileHomePage({
               {contactDetail ? (
                 <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
                   <Link
-                    href="/mobile?screen=contacts"
+                    href={
+                      `/mobile?screen=contacts&q=${encodeURIComponent(inboxQuery)}&contact_offset=${encodeURIComponent(params.contact_offset ?? "0")}#customer-${contactId}` as Route
+                    }
                     className="text-sm font-semibold text-cyan-200"
                   >
                     Back to contacts
@@ -2676,7 +2693,7 @@ export default async function MobileHomePage({
                         Contact
                       </p>
                       <h2 className="mt-1 truncate text-lg font-semibold">
-                        {contactDetail.name}
+                        {customerLabel(contactDetail)}
                       </h2>
                       <p className="mt-1 text-sm text-slate-300">
                         {contactDetail.phoneE164 ??
@@ -2977,71 +2994,10 @@ export default async function MobileHomePage({
                 </div>
               ) : (
                 <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-base font-semibold">Contacts</h2>
-                    <span className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">
-                      {contacts.length}
-                    </span>
-                  </div>
-                  <form action="/mobile" className="mt-4">
-                    <input type="hidden" name="screen" value="contacts" />
-                    <label className="block">
-                      <span className="text-xs font-semibold text-slate-300">
-                        Search
-                      </span>
-                      <input
-                        name="q"
-                        defaultValue={inboxQuery}
-                        className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
-                        placeholder="Name, phone, email, address..."
-                      />
-                    </label>
-                    <button
-                      type="submit"
-                      className="mt-3 w-full rounded-md bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-950"
-                    >
-                      Search contacts
-                    </button>
-                  </form>
-                  <div className="mt-4 space-y-2">
-                    {contacts.length > 0 ? (
-                      contacts.map((contact) => (
-                        <Link
-                          key={contact.id}
-                          href={
-                            `/mobile?screen=contacts&contactId=${encodeURIComponent(contact.id)}` as Route
-                          }
-                          className="block rounded-md border border-white/10 bg-slate-900 p-3"
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-white">
-                                {contact.name}
-                              </p>
-                              <p className="mt-1 truncate text-sm text-slate-300">
-                                {contact.phoneE164 ??
-                                  contact.phone ??
-                                  contact.email ??
-                                  "No contact info"}
-                              </p>
-                              {contact.properties?.[0]?.addressLine1 ? (
-                                <p className="mt-1 truncate text-xs text-slate-400">
-                                  {formatPropertyStreet(contact.properties[0])}
-                                </p>
-                              ) : null}
-                            </div>
-                            <span className="shrink-0 rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">
-                              {formatStage(contact.pipeline?.stage)}
-                            </span>
-                          </div>
-                        </Link>
-                      ))
-                    ) : (
-                      <div className="rounded-md border border-dashed border-white/15 bg-slate-900 p-4 text-sm leading-6 text-slate-300">
-                        No contacts found.
-                      </div>
-                    )}
-                  </div>
+                  <MobileCustomers
+                    initialQuery={inboxQuery}
+                    restoreOffset={Number(params.contact_offset) || 0}
+                  />
                 </div>
               )}
             </div>
@@ -3101,29 +3057,7 @@ export default async function MobileHomePage({
                       name="idempotencyKey"
                       value={`quote-mobile-create:${randomUUID()}`}
                     />
-                    <label className="block">
-                      <span className="text-xs font-semibold text-slate-300">
-                        Contact / property
-                      </span>
-                      <select
-                        name="contactProperty"
-                        required
-                        className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
-                      >
-                        <option value="">Choose contact</option>
-                        {contacts.flatMap((contact) =>
-                          (contact.properties ?? []).map((property) => (
-                            <option
-                              key={`${contact.id}:${property.id}`}
-                              value={`${contact.id}:${property.id}`}
-                            >
-                              {contact.name} - {formatPropertyStreet(property)},{" "}
-                              {property.city}
-                            </option>
-                          )),
-                        )}
-                      </select>
-                    </label>
+                    <MobileCustomers picker />
                     <div className="space-y-2">
                       {mobileQuoteServices.map((service) => (
                         <div
@@ -3243,7 +3177,10 @@ export default async function MobileHomePage({
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-cyan-200">
-                              {quote.contact.name}
+                              {customerLabel({
+                                ...quote.contact,
+                                id: quote.id,
+                              })}
                             </p>
                             <h3 className="mt-1 text-xl font-semibold">
                               {formatUsdDollars(quote.total)}
@@ -3268,6 +3205,14 @@ export default async function MobileHomePage({
                         <p className="mt-3 text-sm text-slate-300">
                           {quote.services.map(formatStage).join(", ")}
                         </p>
+                        {quote.contact.email &&
+                        quote.contact.email.toLowerCase() ===
+                          session.teamMember.email?.toLowerCase() ? (
+                          <p className="my-2 rounded-lg border border-amber-300/30 p-2 text-sm text-amber-200">
+                            Review recipient: this quote is addressed to your
+                            own account. Confirm the customer before sending.
+                          </p>
+                        ) : null}
                         {quote.notes ? (
                           <p className="mt-2 text-sm leading-5 text-slate-400">
                             {quote.notes}
@@ -3580,7 +3525,7 @@ export default async function MobileHomePage({
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">
-                      Calendar
+                      Jobs
                     </p>
                     <h2 className="mt-1 text-lg font-semibold">
                       {formatDateLabel(calendarWeekDays[0] ?? calendarDay)} -{" "}
@@ -3639,15 +3584,33 @@ export default async function MobileHomePage({
               </div>
 
               <MobileWeekStrip
-                compact={modernBookings}
+                compact
                 activeDay={calendarDay}
                 days={calendarWeekDays}
                 events={calendarWeekEvents}
                 screen="calendar"
               />
 
+              <nav aria-label="Job schedule view" className="flex gap-2">
+                {["day", "week"].map((view) => (
+                  <Link
+                    key={view}
+                    href={
+                      `/mobile?screen=calendar&date=${calendarDay}&schedule=${view}` as Route
+                    }
+                    aria-current={
+                      (params.schedule ?? "day") === view ? "page" : undefined
+                    }
+                    className={`flex min-h-11 flex-1 items-center justify-center rounded-lg capitalize ${(params.schedule ?? "day") === view ? "bg-cyan-300 text-slate-950" : "bg-slate-900"}`}
+                  >
+                    {view}
+                  </Link>
+                ))}
+              </nav>
               <MobileWeekAgenda
-                days={calendarWeekDays}
+                days={
+                  params.schedule === "week" ? calendarWeekDays : [calendarDay]
+                }
                 events={calendarWeekEvents}
                 canUpdateAppointments={canUpdateAppointments}
                 canOpenMessageThreads={canOpenMessageThreads}
@@ -3669,540 +3632,673 @@ export default async function MobileHomePage({
             </div>
           ) : activeScreen === "owner" && ownerSummary ? (
             <div className="space-y-4">
-              <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">
-                  Owner Snapshot
-                </p>
-                <h2 className="mt-1 text-lg font-semibold">
-                  {formatDateLabel(ownerSummary.todayKey)}
-                </h2>
-                <p className="mt-1 text-sm text-slate-300">
-                  Completed job revenue, payments, projected work, payouts,
-                  leads, and provider health.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-lg border border-emerald-300/20 bg-emerald-300/10 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200">
-                    Today Job Revenue
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold">
-                    {formatUsdCents(ownerSummary.collectedTodayCents)}
-                  </p>
-                  <p className="mt-1 text-xs text-emerald-100">
-                    {ownerSummary.collectedTodayCount} completed jobs
-                  </p>
-                </div>
-                <div className="rounded-lg border border-cyan-300/20 bg-cyan-300/10 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-200">
-                    Projected
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold">
-                    {formatUsdCents(ownerSummary.projectedTodayCents)}
-                  </p>
-                  <p className="mt-1 text-xs text-cyan-100">
-                    {ownerSummary.bookedJobsToday} booked jobs today
-                  </p>
-                </div>
-                <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
-                    Week Job Revenue
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold">
-                    {formatUsdCents(ownerSummary.collectedWeekCents)}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    {ownerSummary.collectedWeekCount} completed jobs
-                  </p>
-                </div>
-                <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
-                    Month Job Revenue
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold">
-                    {formatUsdCents(ownerSummary.collectedMonthCents)}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    {ownerSummary.collectedMonthCount} completed jobs
-                  </p>
-                </div>
-                <Link
-                  href="/mobile"
-                  className="rounded-lg border border-white/10 bg-white/[0.08] p-4"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
-                    Open Leads
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold">
-                    {ownerSummary.openInboxLeads}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">Inbox threads</p>
-                </Link>
-                <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
-                    30-Day Job Revenue
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold">
-                    {formatUsdCents(ownerSummary.collectedLast30DaysCents)}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    {ownerSummary.collectedLast30DaysCount} completed jobs
-                  </p>
-                </div>
-                <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
-                    Year Job Revenue
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold">
-                    {formatUsdCents(ownerSummary.collectedYearCents)}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    {ownerSummary.collectedYearCount} completed jobs
-                  </p>
-                </div>
-                <div className="rounded-lg border border-emerald-300/20 bg-emerald-300/10 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200">
-                    Lifetime Job Revenue
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold">
-                    {formatUsdCents(ownerSummary.collectedLifetimeCents)}
-                  </p>
-                  <p className="mt-1 text-xs text-emerald-100">
-                    {ownerSummary.collectedLifetimeCount} completed jobs
-                  </p>
-                </div>
-              </div>
-
-              {ownerSummary.paymentLedger ? (
-                <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <div>
-                    <h2 className="text-base font-semibold">Payment Ledger</h2>
+              <nav aria-label="Owner views" className="grid grid-cols-4 gap-1">
+                {["summary", "payments", "payroll", "system"].map((view) => (
+                  <Link
+                    key={view}
+                    href={`/mobile?screen=owner&owner_view=${view}` as Route}
+                    aria-current={
+                      (params.owner_view ?? "summary") === view
+                        ? "page"
+                        : undefined
+                    }
+                    className={`flex min-h-11 items-center justify-center rounded-lg text-sm capitalize ${(params.owner_view ?? "summary") === view ? "bg-cyan-300 text-slate-950" : "bg-slate-900"}`}
+                  >
+                    {view}
+                  </Link>
+                ))}
+              </nav>
+              {(params.owner_view ?? "summary") === "summary" ? (
+                <>
+                  <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">
+                      Owner Snapshot
+                    </p>
+                    <h2 className="mt-1 text-lg font-semibold">
+                      {formatDateLabel(ownerSummary.todayKey)}
+                    </h2>
                     <p className="mt-1 text-sm text-slate-300">
-                      Recorded payments, kept separate from completed job
-                      revenue.
+                      Completed job revenue, payments, projected work, payouts,
+                      leads, and provider health.
                     </p>
                   </div>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                    <div className="rounded-md border border-emerald-300/20 bg-emerald-300/10 p-3">
-                      <p className="text-emerald-100">Payments collected</p>
-                      <p className="mt-1 text-lg font-semibold text-white">
-                        {formatUsdCents(
-                          ownerSummary.paymentLedger.paymentsCollectedCents,
-                        )}
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-lg border border-emerald-300/20 bg-emerald-300/10 p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200">
+                        Today Job Revenue
+                      </p>
+                      <p className="mt-2 text-2xl font-semibold">
+                        {formatUsdCents(ownerSummary.collectedTodayCents)}
+                      </p>
+                      <p className="mt-1 text-xs text-emerald-100">
+                        {ownerSummary.collectedTodayCount} completed jobs
                       </p>
                     </div>
-                    <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                      <p className="text-slate-400">Toward jobs</p>
-                      <p className="mt-1 text-lg font-semibold text-slate-100">
-                        {formatUsdCents(
-                          ownerSummary.paymentLedger.paidTowardJobsCents,
-                        )}
+                    <div className="rounded-lg border border-cyan-300/20 bg-cyan-300/10 p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-200">
+                        Projected
+                      </p>
+                      <p className="mt-2 text-2xl font-semibold">
+                        {formatUsdCents(ownerSummary.projectedTodayCents)}
+                      </p>
+                      <p className="mt-1 text-xs text-cyan-100">
+                        {ownerSummary.bookedJobsToday} booked jobs today
                       </p>
                     </div>
-                    <div className="rounded-md border border-amber-300/20 bg-amber-300/10 p-3">
-                      <p className="text-amber-100">Outstanding balance</p>
-                      <p className="mt-1 text-lg font-semibold text-white">
-                        {formatUsdCents(
-                          ownerSummary.paymentLedger.outstandingBalanceCents,
-                        )}
+                    <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
+                        Week Job Revenue
+                      </p>
+                      <p className="mt-2 text-2xl font-semibold">
+                        {formatUsdCents(ownerSummary.collectedWeekCents)}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        {ownerSummary.collectedWeekCount} completed jobs
                       </p>
                     </div>
-                    <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                      <p className="text-slate-400">Tips collected</p>
-                      <p className="mt-1 text-lg font-semibold text-slate-100">
-                        {formatUsdCents(
-                          ownerSummary.paymentLedger.tipsCollectedCents,
-                        )}
+                    <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
+                        Month Job Revenue
+                      </p>
+                      <p className="mt-2 text-2xl font-semibold">
+                        {formatUsdCents(ownerSummary.collectedMonthCents)}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        {ownerSummary.collectedMonthCount} completed jobs
                       </p>
                     </div>
-                    <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                      <p className="text-slate-400">Refunded</p>
-                      <p className="mt-1 text-lg font-semibold text-slate-100">
-                        {formatUsdCents(
-                          ownerSummary.paymentLedger.refundedCents,
-                        )}
+                    <Link
+                      href="/mobile?screen=inbox"
+                      className="rounded-lg border border-white/10 bg-white/[0.08] p-4"
+                    >
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
+                        Open Leads
+                      </p>
+                      <p className="mt-2 text-2xl font-semibold">
+                        {ownerSummary.openInboxLeads}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        Inbox threads
+                      </p>
+                    </Link>
+                    <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
+                        30-Day Job Revenue
+                      </p>
+                      <p className="mt-2 text-2xl font-semibold">
+                        {formatUsdCents(ownerSummary.collectedLast30DaysCents)}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        {ownerSummary.collectedLast30DaysCount} completed jobs
                       </p>
                     </div>
-                    <div className="rounded-md border border-rose-300/20 bg-rose-300/10 p-3">
-                      <p className="text-rose-100">Needs review</p>
-                      <p className="mt-1 text-lg font-semibold text-white">
-                        {formatUsdCents(
-                          ownerSummary.paymentLedger.needsReviewCents,
-                        )}
+                    <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
+                        Year Job Revenue
                       </p>
-                      <p className="mt-1 text-rose-100">
-                        {ownerSummary.paymentLedger.needsReviewCount} records
+                      <p className="mt-2 text-2xl font-semibold">
+                        {formatUsdCents(ownerSummary.collectedYearCents)}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        {ownerSummary.collectedYearCount} completed jobs
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-emerald-300/20 bg-emerald-300/10 p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200">
+                        Lifetime Job Revenue
+                      </p>
+                      <p className="mt-2 text-2xl font-semibold">
+                        {formatUsdCents(ownerSummary.collectedLifetimeCents)}
+                      </p>
+                      <p className="mt-1 text-xs text-emerald-100">
+                        {ownerSummary.collectedLifetimeCount} completed jobs
                       </p>
                     </div>
                   </div>
-                </div>
+                </>
               ) : null}
-
-              {session.isOwner &&
-              canReadPayments &&
-              canCollectPayments &&
-              canManagePayments ? (
-                <MobileReceivedPayments ownerId={session.teamMember.id} />
-              ) : null}
-
-              <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-base font-semibold">Payout Runs</h2>
-                    <p className="mt-1 text-sm text-slate-300">
-                      Current payroll{" "}
-                      {ownerSummary.currentPayout
-                        ? formatUsdCents(
-                            ownerSummary.currentPayout.totalsCents.total,
-                          )
-                        : "$0"}{" "}
-                      before card tips and reimbursements.
-                    </p>
-                  </div>
-                  <MobilePayoutCreateButton
-                    hasCurrentDraft={ownerSummary.payoutRuns.some(
-                      (run) =>
-                        run.status === "draft" &&
-                        run.periodStart ===
-                          ownerSummary.currentPayout?.periodStart &&
-                        run.periodEnd === ownerSummary.currentPayout?.periodEnd,
-                    )}
-                  />
-                </div>
-                {ownerSummary.currentPayout ? (
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                    <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                      <p className="text-slate-500">Sales</p>
-                      <p className="mt-1 font-semibold text-slate-100">
-                        {formatUsdCents(
-                          ownerSummary.currentPayout.totalsCents.sales,
-                        )}
-                      </p>
-                    </div>
-                    <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                      <p className="text-slate-500">Crew</p>
-                      <p className="mt-1 font-semibold text-slate-100">
-                        {formatUsdCents(
-                          ownerSummary.currentPayout.totalsCents.crew,
-                        )}
-                      </p>
-                    </div>
-                    <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                      <p className="text-slate-500">Management</p>
-                      <p className="mt-1 font-semibold text-slate-100">
-                        {formatUsdCents(
-                          ownerSummary.currentPayout.totalsCents.marketing,
-                        )}
-                      </p>
-                    </div>
-                    {ownerSummary.currentPayout.totalsCents.adjustments !==
-                    0 ? (
-                      <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                        <p className="text-slate-500">Other payroll</p>
-                        <p className="mt-1 font-semibold text-slate-100">
-                          {formatUsdCents(
-                            ownerSummary.currentPayout.totalsCents.adjustments,
-                          )}
+              {params.owner_view === "payments" ? (
+                <>
+                  {ownerSummary.paymentLedger ? (
+                    <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                      <div>
+                        <h2 className="text-base font-semibold">
+                          Payment Ledger
+                        </h2>
+                        <p className="mt-1 text-sm text-slate-300">
+                          Recorded payments, kept separate from completed job
+                          revenue.
                         </p>
                       </div>
-                    ) : null}
-                    <div className="rounded-md border border-white/10 bg-slate-900 p-3">
-                      <p className="text-slate-500">Card tips</p>
-                      <p className="mt-1 font-semibold text-slate-100">
-                        {formatUsdCents(
-                          ownerSummary.currentPayout.cardTipsCents,
-                        )}
-                      </p>
+                      <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                        <div className="rounded-md border border-emerald-300/20 bg-emerald-300/10 p-3">
+                          <p className="text-emerald-100">Payments collected</p>
+                          <p className="mt-1 text-lg font-semibold text-white">
+                            {formatUsdCents(
+                              ownerSummary.paymentLedger.paymentsCollectedCents,
+                            )}
+                          </p>
+                        </div>
+                        <div className="rounded-md border border-white/10 bg-slate-900 p-3">
+                          <p className="text-slate-400">Toward jobs</p>
+                          <p className="mt-1 text-lg font-semibold text-slate-100">
+                            {formatUsdCents(
+                              ownerSummary.paymentLedger.paidTowardJobsCents,
+                            )}
+                          </p>
+                        </div>
+                        <div className="rounded-md border border-amber-300/20 bg-amber-300/10 p-3">
+                          <p className="text-amber-100">Outstanding balance</p>
+                          <p className="mt-1 text-lg font-semibold text-white">
+                            {formatUsdCents(
+                              ownerSummary.paymentLedger
+                                .outstandingBalanceCents,
+                            )}
+                          </p>
+                        </div>
+                        <div className="rounded-md border border-white/10 bg-slate-900 p-3">
+                          <p className="text-slate-400">Tips collected</p>
+                          <p className="mt-1 text-lg font-semibold text-slate-100">
+                            {formatUsdCents(
+                              ownerSummary.paymentLedger.tipsCollectedCents,
+                            )}
+                          </p>
+                        </div>
+                        <div className="rounded-md border border-white/10 bg-slate-900 p-3">
+                          <p className="text-slate-400">Refunded</p>
+                          <p className="mt-1 text-lg font-semibold text-slate-100">
+                            {formatUsdCents(
+                              ownerSummary.paymentLedger.refundedCents,
+                            )}
+                          </p>
+                        </div>
+                        <div className="rounded-md border border-rose-300/20 bg-rose-300/10 p-3">
+                          <p className="text-rose-100">Needs review</p>
+                          <p className="mt-1 text-lg font-semibold text-white">
+                            {formatUsdCents(
+                              ownerSummary.paymentLedger.needsReviewCents,
+                            )}
+                          </p>
+                          <p className="mt-1 text-rose-100">
+                            {ownerSummary.paymentLedger.needsReviewCount}{" "}
+                            records
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                ) : null}
-                <div className="mt-4 space-y-3">
-                  {ownerSummary.payoutRuns.length > 0 ? (
-                    ownerSummary.payoutRuns.map((run) => (
-                      <div
-                        key={run.id}
-                        className="rounded-md border border-white/10 bg-slate-900 p-3"
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="min-w-0">
-                            <p className="font-semibold">
-                              {run.status.toUpperCase()} -{" "}
-                              {formatUsdCents(run.totalCents)}
-                            </p>
-                            <p className="mt-1 text-xs text-slate-400">
-                              {formatMobileDateTime(
-                                run.periodStart,
-                                run.timezone,
-                              )}{" "}
-                              to{" "}
-                              {formatMobileDateTime(
-                                run.periodEnd,
-                                run.timezone,
+                  ) : null}
+
+                  {session.isOwner &&
+                  canReadPayments &&
+                  canCollectPayments &&
+                  canManagePayments ? (
+                    <MobileReceivedPayments ownerId={session.teamMember.id} />
+                  ) : null}
+                </>
+              ) : null}
+              {params.owner_view === "payroll" ? (
+                <>
+                  <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h2 className="text-base font-semibold">Payout Runs</h2>
+                        <p className="mt-1 text-sm text-slate-300">
+                          Current payroll{" "}
+                          {ownerSummary.currentPayout
+                            ? formatUsdCents(
+                                ownerSummary.currentPayout.totalsCents.total,
+                              )
+                            : "$0"}{" "}
+                          before card tips and reimbursements.
+                        </p>
+                      </div>
+                      <MobilePayoutCreateButton
+                        hasCurrentDraft={ownerSummary.payoutRuns.some(
+                          (run) =>
+                            run.status === "draft" &&
+                            run.periodStart ===
+                              ownerSummary.currentPayout?.periodStart &&
+                            run.periodEnd ===
+                              ownerSummary.currentPayout?.periodEnd,
+                        )}
+                      />
+                    </div>
+                    {ownerSummary.currentPayout ? (
+                      <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                        <div className="rounded-md border border-white/10 bg-slate-900 p-3">
+                          <p className="text-slate-500">Sales</p>
+                          <p className="mt-1 font-semibold text-slate-100">
+                            {formatUsdCents(
+                              ownerSummary.currentPayout.totalsCents.sales,
+                            )}
+                          </p>
+                        </div>
+                        <div className="rounded-md border border-white/10 bg-slate-900 p-3">
+                          <p className="text-slate-500">Crew</p>
+                          <p className="mt-1 font-semibold text-slate-100">
+                            {formatUsdCents(
+                              ownerSummary.currentPayout.totalsCents.crew,
+                            )}
+                          </p>
+                        </div>
+                        <div className="rounded-md border border-white/10 bg-slate-900 p-3">
+                          <p className="text-slate-500">Management</p>
+                          <p className="mt-1 font-semibold text-slate-100">
+                            {formatUsdCents(
+                              ownerSummary.currentPayout.totalsCents.marketing,
+                            )}
+                          </p>
+                        </div>
+                        {ownerSummary.currentPayout.totalsCents.adjustments !==
+                        0 ? (
+                          <div className="rounded-md border border-white/10 bg-slate-900 p-3">
+                            <p className="text-slate-500">Other payroll</p>
+                            <p className="mt-1 font-semibold text-slate-100">
+                              {formatUsdCents(
+                                ownerSummary.currentPayout.totalsCents
+                                  .adjustments,
                               )}
                             </p>
-                            {run.status === "draft" ? (
-                              <p
-                                className={`mt-1 text-xs ${
-                                  run.reportGeneratedAt
-                                    ? "text-emerald-200"
-                                    : "text-amber-200"
-                                }`}
+                          </div>
+                        ) : null}
+                        <div className="rounded-md border border-white/10 bg-slate-900 p-3">
+                          <p className="text-slate-500">Card tips</p>
+                          <p className="mt-1 font-semibold text-slate-100">
+                            {formatUsdCents(
+                              ownerSummary.currentPayout.cardTipsCents,
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                    ) : null}
+                    <div className="mt-4 space-y-3">
+                      {ownerSummary.payoutRuns.length > 0 ? (
+                        ownerSummary.payoutRuns.map((run) => (
+                          <div
+                            key={run.id}
+                            className="rounded-md border border-white/10 bg-slate-900 p-3"
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <p className="font-semibold">
+                                  {run.status.toUpperCase()} -{" "}
+                                  {formatUsdCents(run.totalCents)}
+                                </p>
+                                <p className="mt-1 text-xs text-slate-400">
+                                  {formatMobileDateTime(
+                                    run.periodStart,
+                                    run.timezone,
+                                  )}{" "}
+                                  to{" "}
+                                  {formatMobileDateTime(
+                                    run.periodEnd,
+                                    run.timezone,
+                                  )}
+                                </p>
+                                {run.status === "draft" ? (
+                                  <p
+                                    className={`mt-1 text-xs ${
+                                      run.reportGeneratedAt
+                                        ? "text-emerald-200"
+                                        : "text-amber-200"
+                                    }`}
+                                  >
+                                    {run.reportGeneratedAt
+                                      ? `Report ready ${formatMobileDateTime(
+                                          run.reportGeneratedAt,
+                                          run.timezone,
+                                        )}`
+                                      : "Report has not finished generating yet."}
+                                  </p>
+                                ) : null}
+                              </div>
+                              <span className="shrink-0 rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold capitalize text-slate-300">
+                                {run.status}
+                              </span>
+                            </div>
+                            <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                              <span className="rounded-md border border-white/10 px-2 py-1 text-slate-300">
+                                Reimbursements{" "}
+                                {formatUsdCents(run.reimbursementTotalCents)}
+                              </span>
+                              <span className="rounded-md border border-white/10 px-2 py-1 text-slate-300">
+                                Adjustments{" "}
+                                {formatUsdCents(run.otherAdjustmentsTotalCents)}
+                              </span>
+                            </div>
+                            <div className="mt-3 grid grid-cols-2 gap-2">
+                              <a
+                                href={`/api/team/commissions/payout-runs/${run.id}/report`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-center text-sm font-semibold text-slate-200"
                               >
-                                {run.reportGeneratedAt
-                                  ? `Report ready ${formatMobileDateTime(
-                                      run.reportGeneratedAt,
-                                      run.timezone,
-                                    )}`
-                                  : "Report has not finished generating yet."}
+                                Report
+                              </a>
+                              {run.status !== "draft" ? (
+                                <a
+                                  href={`/api/team/commissions/payout-runs/${run.id}/export`}
+                                  className="rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-center text-sm font-semibold text-slate-200"
+                                >
+                                  CSV
+                                </a>
+                              ) : null}
+                              {run.status === "draft" ? (
+                                <form action={runMobilePayoutAction}>
+                                  <input
+                                    type="hidden"
+                                    name="action"
+                                    value="lock"
+                                  />
+                                  <input
+                                    type="hidden"
+                                    name="payoutRunId"
+                                    value={run.id}
+                                  />
+                                  <input
+                                    type="hidden"
+                                    name="expectedVersion"
+                                    value={run.version}
+                                  />
+                                  <input
+                                    type="hidden"
+                                    name="idempotencyKey"
+                                    value={`commissions:mobile:lock:${run.id}:${randomUUID()}`}
+                                  />
+                                  <button
+                                    type="submit"
+                                    className="w-full rounded-md border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-sm font-semibold text-amber-100"
+                                  >
+                                    Lock
+                                  </button>
+                                </form>
+                              ) : null}
+                              {run.status === "locked" ? (
+                                <form action={runMobilePayoutAction}>
+                                  <input
+                                    type="hidden"
+                                    name="action"
+                                    value="paid"
+                                  />
+                                  <input
+                                    type="hidden"
+                                    name="payoutRunId"
+                                    value={run.id}
+                                  />
+                                  <input
+                                    type="hidden"
+                                    name="expectedVersion"
+                                    value={run.version}
+                                  />
+                                  <input
+                                    type="hidden"
+                                    name="idempotencyKey"
+                                    value={`commissions:mobile:paid:${run.id}:${randomUUID()}`}
+                                  />
+                                  <button
+                                    type="submit"
+                                    className="w-full rounded-md border border-emerald-300 bg-emerald-300 px-3 py-2 text-sm font-semibold text-slate-950"
+                                  >
+                                    Mark Paid
+                                  </button>
+                                </form>
+                              ) : null}
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="rounded-md border border-dashed border-white/15 bg-slate-900 p-3 text-sm text-slate-300">
+                          No payout runs yet.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </>
+              ) : null}
+              {params.owner_view === "system" ? (
+                <>
+                  <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <h2 className="text-base font-semibold">
+                        Provider Health
+                      </h2>
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                          ownerSummary.health.blockers > 0
+                            ? "bg-rose-300/15 text-rose-100"
+                            : ownerSummary.health.warnings > 0
+                              ? "bg-amber-300/15 text-amber-100"
+                              : "bg-emerald-300/15 text-emerald-100"
+                        }`}
+                      >
+                        {ownerSummary.health.blockers > 0
+                          ? `${ownerSummary.health.blockers} ${ownerSummary.health.blockers === 1 ? "blocker" : "blockers"}`
+                          : ownerSummary.health.warnings > 0
+                            ? `${ownerSummary.health.warnings} ${ownerSummary.health.warnings === 1 ? "warning" : "warnings"}`
+                            : ownerSummary.health.providers.length === 0
+                              ? "Unavailable"
+                              : ownerSummary.health.providers.some(
+                                    (provider) => provider.status !== "healthy",
+                                  )
+                                ? "Check providers"
+                                : "Healthy"}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs text-slate-300">
+                      Report loaded{" "}
+                      {formatMobileDateTime(ownerSummary.generatedAt)}. Provider
+                      checks may be older.
+                    </p>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      {ownerSummary.health.providers.length > 0 ? (
+                        ownerSummary.health.providers.map((provider) => (
+                          <div
+                            key={provider.provider}
+                            className={`rounded-md border px-3 py-2 text-xs font-semibold ${ownerHealthClass(provider.status)}`}
+                          >
+                            <p>{formatProviderLabel(provider.provider)}</p>
+                            <p className="mt-1 capitalize opacity-80">
+                              {provider.status}
+                            </p>
+                            {provider.status !== "healthy" ? (
+                              <p className="mt-2 font-normal">
+                                {provider.detail ||
+                                  "Reason unavailable. Ask the owner to review this provider’s connection and recent failures."}
                               </p>
                             ) : null}
                           </div>
-                          <span className="shrink-0 rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold capitalize text-slate-300">
-                            {run.status}
-                          </span>
-                        </div>
-                        <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                          <span className="rounded-md border border-white/10 px-2 py-1 text-slate-300">
-                            Reimbursements{" "}
-                            {formatUsdCents(run.reimbursementTotalCents)}
-                          </span>
-                          <span className="rounded-md border border-white/10 px-2 py-1 text-slate-300">
-                            Adjustments{" "}
-                            {formatUsdCents(run.otherAdjustmentsTotalCents)}
-                          </span>
-                        </div>
-                        <div className="mt-3 grid grid-cols-2 gap-2">
-                          <a
-                            href={`/api/team/commissions/payout-runs/${run.id}/report`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-center text-sm font-semibold text-slate-200"
-                          >
-                            Report
-                          </a>
-                          {run.status !== "draft" ? (
-                            <a
-                              href={`/api/team/commissions/payout-runs/${run.id}/export`}
-                              className="rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-center text-sm font-semibold text-slate-200"
-                            >
-                              CSV
-                            </a>
-                          ) : null}
-                          {run.status === "draft" ? (
-                            <form action={runMobilePayoutAction}>
-                              <input type="hidden" name="action" value="lock" />
-                              <input
-                                type="hidden"
-                                name="payoutRunId"
-                                value={run.id}
-                              />
-                              <input
-                                type="hidden"
-                                name="expectedVersion"
-                                value={run.version}
-                              />
-                              <input
-                                type="hidden"
-                                name="idempotencyKey"
-                                value={`commissions:mobile:lock:${run.id}:${randomUUID()}`}
-                              />
-                              <button
-                                type="submit"
-                                className="w-full rounded-md border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-sm font-semibold text-amber-100"
-                              >
-                                Lock
-                              </button>
-                            </form>
-                          ) : null}
-                          {run.status === "locked" ? (
-                            <form action={runMobilePayoutAction}>
-                              <input type="hidden" name="action" value="paid" />
-                              <input
-                                type="hidden"
-                                name="payoutRunId"
-                                value={run.id}
-                              />
-                              <input
-                                type="hidden"
-                                name="expectedVersion"
-                                value={run.version}
-                              />
-                              <input
-                                type="hidden"
-                                name="idempotencyKey"
-                                value={`commissions:mobile:paid:${run.id}:${randomUUID()}`}
-                              />
-                              <button
-                                type="submit"
-                                className="w-full rounded-md border border-emerald-300 bg-emerald-300 px-3 py-2 text-sm font-semibold text-slate-950"
-                              >
-                                Mark Paid
-                              </button>
-                            </form>
-                          ) : null}
-                        </div>
-                      </div>
-                    ))
-                  ) : (
-                    <p className="rounded-md border border-dashed border-white/15 bg-slate-900 p-3 text-sm text-slate-300">
-                      No payout runs yet.
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-base font-semibold">Provider Health</h2>
-                  <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-                      ownerSummary.health.blockers > 0
-                        ? "bg-rose-300/15 text-rose-100"
-                        : ownerSummary.health.warnings > 0
-                          ? "bg-amber-300/15 text-amber-100"
-                          : "bg-emerald-300/15 text-emerald-100"
-                    }`}
-                  >
-                    {ownerSummary.health.blockers > 0
-                      ? `${ownerSummary.health.blockers} blockers`
-                      : ownerSummary.health.warnings > 0
-                        ? `${ownerSummary.health.warnings} warnings`
-                        : "Healthy"}
-                  </span>
-                </div>
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  {ownerSummary.health.providers.length > 0 ? (
-                    ownerSummary.health.providers.map((provider) => (
-                      <div
-                        key={provider.provider}
-                        className={`rounded-md border px-3 py-2 text-xs font-semibold ${ownerHealthClass(provider.status)}`}
-                      >
-                        <p>{formatProviderLabel(provider.provider)}</p>
-                        <p className="mt-1 capitalize opacity-80">
-                          {provider.status}
+                        ))
+                      ) : (
+                        <p className="col-span-2 text-sm text-slate-300">
+                          Provider health is unavailable.
                         </p>
-                      </div>
-                    ))
-                  ) : (
-                    <p className="col-span-2 text-sm text-slate-300">
-                      Provider health is unavailable.
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-base font-semibold">Today&apos;s Work</h2>
-                  <Link
-                    href="/mobile?screen=calendar"
-                    className="text-sm font-semibold text-cyan-200"
-                  >
-                    Calendar
-                  </Link>
-                </div>
-                <div className="mt-3 space-y-2">
-                  {ownerSummary.nextAppointments.length > 0 ? (
-                    ownerSummary.nextAppointments.map((appointment) => {
-                      const mapsHref = buildMapsDirectionsHref(
-                        appointment.address,
-                      );
-                      return (
-                        <div
-                          key={appointment.id}
-                          className="rounded-md border border-white/10 bg-slate-900 p-3"
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold">
-                                {appointment.contactName ?? appointment.title}
-                              </p>
-                              <p className="mt-1 text-xs text-slate-400">
-                                {appointment.time}
-                              </p>
-                              {mapsHref && appointment.address ? (
-                                <a
-                                  href={mapsHref}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="mt-1 block text-xs font-semibold leading-5 text-cyan-100 underline-offset-4 hover:underline"
-                                >
-                                  {appointment.address}
-                                </a>
-                              ) : null}
-                            </div>
-                            <span className="shrink-0 text-sm font-semibold text-cyan-100">
-                              {formatUsdCents(appointment.projectedCents)}
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })
-                  ) : (
-                    <p className="rounded-md border border-dashed border-white/15 bg-slate-900 p-3 text-sm text-slate-300">
-                      No booked work today.
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-base font-semibold">Open Leads</h2>
-                  <Link
-                    href="/mobile"
-                    className="text-sm font-semibold text-cyan-200"
-                  >
-                    Inbox
-                  </Link>
-                </div>
-                <div className="mt-3 space-y-2">
-                  {ownerSummary.inboxLeads.length > 0 ? (
-                    ownerSummary.inboxLeads.map((lead) => (
+                      )}
+                    </div>
+                  </div>
+                </>
+              ) : null}
+              {(params.owner_view ?? "summary") === "summary" ? (
+                <>
+                  <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <h2 className="text-base font-semibold">
+                        Today&apos;s Work
+                      </h2>
                       <Link
-                        key={lead.id}
-                        href={
-                          `/mobile?threadId=${encodeURIComponent(lead.id)}` as Route
-                        }
-                        className="block rounded-md border border-white/10 bg-slate-900 p-3"
+                        href="/mobile?screen=calendar"
+                        className="text-sm font-semibold text-cyan-200"
                       >
-                        <div className="flex items-center justify-between gap-3">
-                          <p className="truncate text-sm font-semibold">
-                            {lead.contactName}
-                          </p>
-                          <span className="text-xs text-slate-500">
-                            {formatRelativeTime(lead.lastMessageAt)}
-                          </span>
-                        </div>
-                        <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-400">
-                          {lead.preview}
-                        </p>
+                        Jobs
                       </Link>
-                    ))
-                  ) : (
-                    <p className="rounded-md border border-dashed border-white/15 bg-slate-900 p-3 text-sm text-slate-300">
-                      No open inbox leads.
-                    </p>
-                  )}
-                </div>
-              </div>
+                    </div>
+                    <div className="mt-3 space-y-2">
+                      {ownerSummary.nextAppointments.length > 0 ? (
+                        ownerSummary.nextAppointments.map((appointment) => {
+                          const mapsHref = buildMapsDirectionsHref(
+                            appointment.address,
+                          );
+                          return (
+                            <div
+                              key={appointment.id}
+                              className="rounded-md border border-white/10 bg-slate-900 p-3"
+                            >
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="min-w-0">
+                                  <p className="truncate text-sm font-semibold">
+                                    {appointment.contactName ??
+                                      appointment.title}
+                                  </p>
+                                  <p className="mt-1 text-xs text-slate-400">
+                                    {appointment.time}
+                                  </p>
+                                  {mapsHref && appointment.address ? (
+                                    <a
+                                      href={mapsHref}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="mt-1 block text-xs font-semibold leading-5 text-cyan-100 underline-offset-4 hover:underline"
+                                    >
+                                      {appointment.address}
+                                    </a>
+                                  ) : null}
+                                </div>
+                                <span className="shrink-0 text-sm font-semibold text-cyan-100">
+                                  {formatUsdCents(appointment.projectedCents)}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })
+                      ) : (
+                        <p className="rounded-md border border-dashed border-white/15 bg-slate-900 p-3 text-sm text-slate-300">
+                          No booked work today.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <h2 className="text-base font-semibold">Open Leads</h2>
+                      <Link
+                        href="/mobile?screen=inbox"
+                        className="text-sm font-semibold text-cyan-200"
+                      >
+                        Inbox
+                      </Link>
+                    </div>
+                    <div className="mt-3 space-y-2">
+                      {ownerSummary.inboxLeads.length > 0 ? (
+                        ownerSummary.inboxLeads.map((lead) => (
+                          <Link
+                            key={lead.id}
+                            href={
+                              `/mobile?threadId=${encodeURIComponent(lead.id)}` as Route
+                            }
+                            className="block rounded-md border border-white/10 bg-slate-900 p-3"
+                          >
+                            <div className="flex items-center justify-between gap-3">
+                              <p className="truncate text-sm font-semibold">
+                                {lead.contactName}
+                              </p>
+                              <span className="text-xs text-slate-500">
+                                {formatRelativeTime(lead.lastMessageAt)}
+                              </span>
+                            </div>
+                            <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-400">
+                              {lead.preview}
+                            </p>
+                          </Link>
+                        ))
+                      ) : (
+                        <p className="rounded-md border border-dashed border-white/15 bg-slate-900 p-3 text-sm text-slate-300">
+                          No open inbox leads.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </>
+              ) : null}
             </div>
           ) : activeScreen === "access" && accessData ? (
             <div className="space-y-4">
               <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">
-                  Launch Accounts
+                  Team access
                 </p>
-                <h2 className="mt-1 text-lg font-semibold">
-                  Owner-only access setup
-                </h2>
+                <h2 className="mt-1 text-lg font-semibold">Team accounts</h2>
                 <p className="mt-1 text-sm leading-6 text-slate-300">
-                  Confirm Jeffrey and Austin are owners, Devon is sales, and
-                  each person has an active account.
+                  Review account access and login details. Role discrepancies
+                  are flagged for review; permissions are never changed
+                  automatically.
                 </p>
               </div>
 
+              <details className="rounded-lg border border-white/10 p-3">
+                <summary className="cursor-pointer font-semibold">
+                  Add team account
+                </summary>
+                <form
+                  action={createMobileTeamMemberAction}
+                  className="mt-3 space-y-3"
+                >
+                  <input
+                    type="hidden"
+                    name="idempotencyKey"
+                    value={`mobile-access-create:${randomUUID()}`}
+                  />
+                  <label className="block">
+                    Name
+                    <input
+                      name="name"
+                      required
+                      className="mt-1 w-full rounded-lg bg-slate-900 p-3"
+                    />
+                  </label>
+                  <label className="block">
+                    Email
+                    <input
+                      name="email"
+                      type="email"
+                      required
+                      className="mt-1 w-full rounded-lg bg-slate-900 p-3"
+                    />
+                  </label>
+                  <label className="block">
+                    Role
+                    <select
+                      name="roleId"
+                      required
+                      defaultValue=""
+                      className="mt-1 w-full rounded-lg bg-slate-900 p-3"
+                    >
+                      <option value="">Choose role</option>
+                      {accessData.roles.map((role) => (
+                        <option key={role.id} value={role.id}>
+                          {role.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button className="min-h-11 rounded-lg bg-cyan-300 px-3 text-slate-950">
+                    Create account
+                  </button>
+                </form>
+              </details>
+              <form action="/mobile" className="flex gap-2">
+                <input type="hidden" name="screen" value="access" />
+                <input
+                  name="member_q"
+                  defaultValue={accessQuery}
+                  aria-label="Search team accounts"
+                  placeholder="Name or email"
+                  className="min-w-0 flex-1 rounded-lg border border-white/20 bg-slate-900 px-3"
+                />
+                <button className="rounded-lg bg-cyan-300 px-3 text-slate-950">
+                  Search
+                </button>
+              </form>
               <div className="space-y-3">
                 {launchAccounts.map((entry) => {
                   const member = entry.member;
@@ -4214,19 +4310,20 @@ export default async function MobileHomePage({
                       member.passwordSet,
                   );
                   return (
-                    <div
-                      key={entry.name}
+                    <details
+                      name="team-account"
+                      key={member.id}
                       className="rounded-lg border border-white/10 bg-white/[0.08] p-4"
                     >
-                      <div className="flex items-start justify-between gap-3">
+                      <summary className="flex min-h-11 cursor-pointer items-start justify-between gap-3">
                         <div>
                           <h2 className="text-base font-semibold">
                             {entry.name}
                           </h2>
                           <p className="mt-1 text-sm text-slate-300">
-                            Expected role:{" "}
+                            Current role:{" "}
                             <span className="font-semibold capitalize text-slate-100">
-                              {entry.expectedRole}
+                              {member.role?.slug ?? "No role assigned"}
                             </span>
                           </p>
                         </div>
@@ -4245,8 +4342,14 @@ export default async function MobileHomePage({
                               ? "Needs review"
                               : "Missing"}
                         </span>
-                      </div>
-
+                      </summary>
+                      {!roleOk ? (
+                        <p className="my-2 text-sm text-amber-200">
+                          Review needed: the previous setup expected{" "}
+                          {entry.expectedRole}. Current permissions are
+                          unchanged.
+                        </p>
+                      ) : null}
                       {member ? (
                         <form
                           action={updateMobileTeamMemberAction}
@@ -4351,48 +4454,7 @@ export default async function MobileHomePage({
                             Save account
                           </button>
                         </form>
-                      ) : (
-                        <form
-                          action={createMobileTeamMemberAction}
-                          className="mt-4 space-y-3"
-                        >
-                          <input
-                            type="hidden"
-                            name="idempotencyKey"
-                            value={`mobile-access-member-create:${randomUUID()}`}
-                          />
-                          <input type="hidden" name="name" value={entry.name} />
-                          <input
-                            type="hidden"
-                            name="roleId"
-                            value={entry.role?.id ?? ""}
-                          />
-                          <label className="block">
-                            <span className="text-xs font-semibold text-slate-300">
-                              {entry.name} email
-                            </span>
-                            <input
-                              name="email"
-                              type="email"
-                              required
-                              placeholder={`${entry.name.toLowerCase()}@stonegatejunkremoval.com`}
-                              className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white"
-                            />
-                          </label>
-                          <button
-                            type="submit"
-                            disabled={!entry.role}
-                            className="w-full rounded-md border border-cyan-300 bg-cyan-300 px-3 py-2 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
-                          >
-                            Create {entry.name}
-                          </button>
-                          {!entry.role ? (
-                            <p className="text-xs text-rose-100">
-                              Required role is missing.
-                            </p>
-                          ) : null}
-                        </form>
-                      )}
+                      ) : null}
 
                       {member?.email || member?.phone ? (
                         <form
@@ -4412,35 +4474,9 @@ export default async function MobileHomePage({
                           </button>
                         </form>
                       ) : null}
-                    </div>
+                    </details>
                   );
                 })}
-              </div>
-
-              <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                <h2 className="text-base font-semibold">All Team Accounts</h2>
-                <div className="mt-3 space-y-2">
-                  {accessData.members.map((member) => (
-                    <div
-                      key={member.id}
-                      className="rounded-md border border-white/10 bg-slate-900 p-3"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold">
-                            {member.name}
-                          </p>
-                          <p className="mt-1 truncate text-xs text-slate-400">
-                            {member.email ?? member.phone ?? "No login contact"}
-                          </p>
-                        </div>
-                        <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.08] px-2 py-1 text-xs font-semibold capitalize text-slate-200">
-                          {member.role?.slug ?? "none"}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
           ) : activeScreen === "expenses" ? (
@@ -4463,12 +4499,14 @@ export default async function MobileHomePage({
             </MobileSpendErrorBoundary>
           ) : activeScreen === "settings" ? (
             <div className="space-y-4">
-              {crewNavigation || salesNavigation ? (
+              {allowedNav.length > 0 ? (
                 <div className="grid grid-cols-2 gap-2">
                   {allowedNav
                     .filter(
                       (item) =>
-                        !visibleNav.some((visible) => visible.id === item.id),
+                        !primaryIds.includes(item.id) &&
+                        item.id !== "partners" &&
+                        item.id !== "contacts",
                     )
                     .map((item) => (
                       <Link
@@ -4515,19 +4553,22 @@ export default async function MobileHomePage({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                <h2 className="text-base font-semibold">Access</h2>
+              <details className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                <summary className="min-h-11 cursor-pointer text-base font-semibold">
+                  Access details
+                </summary>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {session.allowedScreens.map((screen) => (
                     <span
                       key={screen}
                       className="rounded-full border border-white/10 bg-slate-900 px-3 py-1 text-xs font-semibold capitalize text-slate-200"
                     >
-                      {screen}
+                      {navItems.find((item) => item.id === screen)?.label ??
+                        screen}
                     </span>
                   ))}
                 </div>
-              </div>
+              </details>
 
               {!session.teamMember.passwordSet ? (
                 <div className="rounded-lg border border-amber-300/30 bg-amber-300/10 p-4">
@@ -4589,46 +4630,27 @@ export default async function MobileHomePage({
               </div>
             </div>
           )}
-
-          {!modernBookings || activeScreen === "settings" ? (
-            <div className="rounded-lg border border-white/10 bg-slate-900 p-4">
-              <h2 className="text-base font-semibold">
-                Allowed mobile screens
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {session.allowedScreens.map((screen) => (
-                  <span
-                    key={screen}
-                    className="rounded-full border border-white/10 bg-white/[0.08] px-3 py-1 text-xs font-semibold capitalize text-slate-200"
-                  >
-                    {screen}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ) : null}
         </section>
 
         <nav
           data-mobile-navigation
           className="sticky bottom-0 shrink-0 border-t border-white/10 bg-slate-950/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur"
         >
-          <div className="grid grid-flow-col auto-cols-[minmax(3.75rem,1fr)] gap-1 overflow-x-auto">
+          <div className="grid grid-flow-col auto-cols-fr gap-1">
             {visibleNav.map((item) => {
               const Icon = item.icon;
-              const active = item.id === activeScreen;
+              const active = item.id === activeGroup;
               return (
                 <Link
                   key={item.id}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={`flex min-h-14 flex-col items-center justify-center rounded-md px-1 text-[10px] font-semibold leading-none ${
                     active ? "bg-cyan-300 text-slate-950" : "text-slate-300"
                   }`}
                 >
                   <Icon className="mb-1 h-5 w-5" aria-hidden="true" />
-                  <span
-                    className={`max-w-full truncate whitespace-nowrap ${salesNavigation ? "text-xs" : ""}`}
-                  >
+                  <span className="max-w-full whitespace-nowrap text-[10px]">
                     {item.label}
                   </span>
                 </Link>

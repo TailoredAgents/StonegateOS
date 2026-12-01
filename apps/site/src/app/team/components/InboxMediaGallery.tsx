@@ -41,6 +41,7 @@ export function InboxMediaGallery({
     Record<number, ProbeStatus>
   >({});
   const [shouldProbe, setShouldProbe] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const galleryRef = useRef<HTMLDivElement | null>(null);
   const activeContentType =
     activeIndex !== null ? (contentTypes[activeIndex] ?? null) : null;
@@ -81,7 +82,9 @@ export function InboxMediaGallery({
     if (!shouldProbe || safeCount <= 0) return;
     let cancelled = false;
     let nextIndex = 0;
+    setProbeStatuses({});
     const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
 
     async function loadTypes(): Promise<void> {
       const nextTypes: Record<number, string> = {};
@@ -94,10 +97,14 @@ export function InboxMediaGallery({
           const href = mediaUrls[index];
           if (!href) return;
           try {
-            const response = await fetch(href, {
+            let response = await fetch(href, {
               method: "HEAD",
               signal: controller.signal,
             });
+            if (response.status === 405) {
+              response = await fetch(href, { signal: controller.signal });
+              await response.body?.cancel();
+            }
             const contentType = response.ok
               ? (response.headers.get("content-type") ?? "")
               : "";
@@ -108,7 +115,7 @@ export function InboxMediaGallery({
               nextStatuses[index] = "failed";
             }
           } catch {
-            if (!controller.signal.aborted) nextStatuses[index] = "failed";
+            if (!cancelled) nextStatuses[index] = "failed";
           }
         }
       };
@@ -118,6 +125,7 @@ export function InboxMediaGallery({
       );
       await Promise.all(Array.from({ length: workerCount }, () => worker()));
 
+      clearTimeout(timeout);
       if (cancelled) return;
       setContentTypes(nextTypes);
       setProbeStatuses(nextStatuses);
@@ -126,9 +134,10 @@ export function InboxMediaGallery({
     void loadTypes();
     return () => {
       cancelled = true;
+      clearTimeout(timeout);
       controller.abort();
     };
-  }, [mediaUrls, safeCount, shouldProbe]);
+  }, [mediaUrls, safeCount, shouldProbe, attempt]);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -154,7 +163,10 @@ export function InboxMediaGallery({
   if (safeCount <= 0) return null;
 
   return (
-    <div ref={galleryRef} className="mt-3 space-y-2">
+    <div
+      ref={galleryRef}
+      className="mt-3 w-[min(280px,65vw)] max-w-full space-y-2"
+    >
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {mediaUrls.map((href, index) => {
           const type = contentTypes[index] ?? null;
@@ -182,6 +194,10 @@ export function InboxMediaGallery({
                 <div className="flex h-28 w-full items-center justify-center bg-amber-50 px-3 text-center text-xs font-semibold text-amber-800">
                   Preview unavailable · Attachment {index + 1}
                 </div>
+              ) : type && !type.startsWith("image/") && !isVideo ? (
+                <div className="flex h-28 items-center justify-center text-xs text-slate-700">
+                  Attachment {index + 1}
+                </div>
               ) : isVideo ? (
                 <div className="flex h-28 w-full items-center justify-center bg-slate-900 text-white">
                   <div className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
@@ -195,6 +211,12 @@ export function InboxMediaGallery({
                   fill
                   sizes="(min-width: 640px) 33vw, 50vw"
                   unoptimized
+                  onError={() =>
+                    setProbeStatuses((current) => ({
+                      ...current,
+                      [index]: "failed",
+                    }))
+                  }
                   className="object-cover transition group-hover:opacity-90"
                 />
               )}
@@ -204,25 +226,36 @@ export function InboxMediaGallery({
       </div>
 
       {Object.values(probeStatuses).some((status) => status === "failed") ? (
-        <p className="text-[11px] font-medium text-amber-700" role="status">
-          One or more previews could not be loaded. Use Open to retry the
-          attachment directly.
-        </p>
+        <div className="text-xs text-amber-700" role="status">
+          <p>Some previews could not be loaded.</p>
+          <button
+            type="button"
+            className="min-h-11 underline"
+            onClick={() => setAttempt((value) => value + 1)}
+          >
+            Retry previews
+          </button>
+        </div>
       ) : null}
 
-      <div className="flex flex-wrap gap-2 text-[11px] text-slate-500">
-        {mediaUrls.map((href, index) => (
-          <a
-            key={`${messageId}-download-${index}`}
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-600 hover:border-primary-300 hover:text-primary-700"
-          >
-            Open {index + 1}
-          </a>
-        ))}
-      </div>
+      <details className="text-xs">
+        <summary className="min-h-11 cursor-pointer">
+          Original attachments
+        </summary>
+        <div className="flex flex-wrap gap-2">
+          {mediaUrls.map((href, index) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center underline"
+            >
+              Open original {index + 1}
+            </a>
+          ))}
+        </div>
+      </details>
 
       {activeIndex !== null && activeMediaUrl ? (
         <div
@@ -269,6 +302,17 @@ export function InboxMediaGallery({
                     Open attachment
                   </a>
                 </div>
+              ) : activeContentType &&
+                !activeContentType.startsWith("image/") &&
+                !activeIsVideo ? (
+                <a
+                  className="flex min-h-24 items-center justify-center text-slate-900 underline"
+                  href={activeMediaUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open attachment
+                </a>
               ) : activeIsVideo ? (
                 <video
                   controls

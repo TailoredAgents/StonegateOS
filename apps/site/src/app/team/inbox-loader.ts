@@ -165,6 +165,7 @@ export type InboxInput = {
   segment?: string;
   accountId?: string;
   surface?: "team" | "mobile";
+  bookingReturn?: string;
   queue?: string;
   threadId?: string;
   status?: string;

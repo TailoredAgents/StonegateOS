@@ -1,0 +1,809 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { spawn, type ChildProcess } from "node:child_process";
+import { cp, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { setTimeout as delay } from "node:timers/promises";
+import { chromium, webkit, expect } from "@playwright/test";
+
+// Real Next route, SSR and client navigation. Only synthetic loopback services.
+// The disposable Site excludes every .env file and cannot fetch external hosts.
+const repo = fileURLToPath(new URL("../", import.meta.url)).replace(/\/$/u, "");
+const siteRequire = createRequire(`${repo}/apps/site/package.json`);
+const artifact = join(repo, "artifacts/mobile-audit-page");
+const fixture = await mkdtemp(join(tmpdir(), "stonegate-mobile-audit-"));
+const fixtureSite = join(fixture, "apps/site");
+const directoryLinkType = process.platform === "win32" ? "junction" : "dir";
+const id = (n: number) =>
+  `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const employeeId = id(1),
+  contactId = id(2),
+  otherContactId = id(3),
+  threadId = id(100),
+  emailThreadId = id(101),
+  otherThreadId = id(102),
+  emptyThreadId = id(103),
+  errorThreadId = id(104);
+const member = {
+  id: employeeId,
+  name: "Fixture Office",
+  email: "fixture@example.invalid",
+  roleSlug: "owner",
+  passwordSet: true,
+  permissions: ["*"],
+};
+const contact = {
+  id: contactId,
+  name: "Casey Customer",
+  firstName: "Casey",
+  lastName: "Customer",
+  email: "casey@example.invalid",
+  phone: "+12025550123",
+  phoneE164: "+12025550123",
+  source: null,
+  properties: [],
+};
+const otherContact = {
+  ...contact,
+  id: otherContactId,
+  name: "Taylor Customer",
+  firstName: "Taylor",
+  email: "taylor@example.invalid",
+  phone: "+12025550124",
+  phoneE164: "+12025550124",
+};
+const at = (n: number) => new Date(Date.UTC(2026, 8, 13, 14, n)).toISOString();
+function makeThread(n: number, c: typeof contact, channel = "sms") {
+  return {
+    id: id(n),
+    status: n === 102 ? "pending" : "open",
+    state: "new",
+    channel,
+    subject: `${c.name} ${channel}`,
+    lastMessageAt: at(120 - n),
+    lastMessagePreview: `${c.name} latest ${channel} message`,
+    contact: c,
+    property: null,
+    messageCount: 35,
+    failedMessageCount: 0,
+  };
+}
+const threads = [
+  makeThread(100, contact),
+  makeThread(102, otherContact),
+  makeThread(101, contact, "email"),
+  makeThread(103, { ...contact, id: id(4), name: "Empty Customer" }),
+  makeThread(104, { ...contact, id: id(5), name: "Error Customer" }),
+  ...Array.from({ length: 55 }, (_, i) =>
+    makeThread(110 + i, {
+      ...contact,
+      id: id(200 + i),
+      name: `Customer ${i + 1}`,
+    }),
+  ),
+];
+const apiCalls: Array<{
+  method: string;
+  path: string;
+  query: Record<string, string>;
+}> = [];
+const unexpected: string[] = [];
+let failMessages = false;
+let failHistory = false;
+let stallOptional = false;
+let stallAutomation = false;
+let handoffDraft = false;
+const stalled = new Set<import("node:http").ServerResponse>();
+const stalledAutomation = new Set<import("node:http").ServerResponse>();
+function messagesFor(thread: (typeof threads)[number]) {
+  if (thread.id === emptyThreadId) return [];
+  const prefix =
+    thread.id === threadId
+      ? "Casey SMS"
+      : thread.id === emailThreadId
+        ? "Casey EMAIL"
+        : thread.id === otherThreadId
+          ? "Taylor SMS"
+          : "Recovered SMS";
+  return Array.from({ length: 35 }, (_, i) => ({
+    id: id(Number(thread.id.slice(-12)) * 100 + i),
+    threadId: thread.id,
+    direction: i % 2 === 0 ? "inbound" : "outbound",
+    channel: thread.channel,
+    subject: thread.channel === "email" ? "Email subject" : null,
+    body: `${prefix} message ${i + 1}: Please remove the old furniture from the garage.`,
+    mediaUrls: ["fixture-photo-1", "fixture-photo-2"],
+    deliveryStatus: i % 2 === 0 ? "received" : "delivered",
+    participantName: null,
+    createdAt: at(i),
+    metadata: null,
+  }));
+}
+const api = createServer(async (req, res) => {
+  const url = new URL(req.url ?? "/", "http://127.0.0.1"),
+    path = url.pathname,
+    method = req.method ?? "GET";
+  let rawBody = "";
+  for await (const chunk of req) rawBody += String(chunk);
+  const body = rawBody ? JSON.parse(rawBody) : null;
+  apiCalls.push({ method, path, query: Object.fromEntries(url.searchParams) });
+  const send = (data: unknown, status = 200) => {
+    res.statusCode = status;
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify(data));
+  };
+  if (method === "GET" && path === "/api/public/team/session")
+    return send({
+      ok: true,
+      sessionId: "fixture-session",
+      authMethod: "team_session",
+      teamMember: member,
+    });
+  if (
+    method === "GET" &&
+    path === "/api/admin/partner-management/v1/request-inbox"
+  )
+    return send({
+      ok: true,
+      requests: [],
+      counts: {
+        needsAttention: 0,
+        waitingOnClient: 0,
+        handled: 0,
+        byKind: {
+          service: 0,
+          reschedule: 0,
+          cancellation: 0,
+          change: 0,
+          billing: 0,
+          address: 0,
+        },
+        byCompany: {},
+      },
+      page: { nextCursor: null },
+      generatedAt: new Date().toISOString(),
+      group: null,
+    });
+  if (method === "GET" && path === "/api/admin/inbox/threads") {
+    let filtered = threads;
+    const q = url.searchParams.get("q");
+    if (q)
+      filtered = filtered.filter((t) =>
+        `${t.contact.name} ${t.lastMessagePreview}`
+          .toLowerCase()
+          .includes(q.toLowerCase()),
+      );
+    const offset = Number(url.searchParams.get("offset") ?? 0),
+      limit = Number(url.searchParams.get("limit") ?? 50),
+      rows = filtered.slice(offset, offset + limit);
+    return send({
+      ok: true,
+      threads: rows,
+      queueCounts: {
+        all: filtered.length,
+        needsReply: 2,
+        waiting: 1,
+        failed: 0,
+      },
+      snapshot: { signature: `list-${q ?? "all"}-${offset}` },
+      pagination: {
+        limit,
+        offset,
+        total: filtered.length,
+        nextOffset:
+          offset + rows.length < filtered.length ? offset + rows.length : null,
+      },
+    });
+  }
+  if (method === "GET" && path === "/api/admin/inbox/timeline") {
+    const c = threads.find(
+      (t) => t.contact.id === url.searchParams.get("contactId"),
+    )?.contact;
+    if (!c) return send({ error: "not_found" }, 404);
+    return send({
+      ok: true,
+      contact: c,
+      threads: threads.filter((t) => t.contact.id === c.id),
+      messages: [],
+      snapshot: { signature: `timeline-${c.id}`, messageCount: 35 },
+    });
+  }
+  if (method === "GET" && /^\/api\/admin\/inbox\/threads\/[^/]+$/u.test(path)) {
+    const t = threads.find((t) => path.endsWith(t.id));
+    if (!t) return send({ error: "not_found" }, 404);
+    if (url.searchParams.has("cursor") && failHistory)
+      return send({ error: "stale_message_page" }, 409);
+    if (t.id === errorThreadId && failMessages)
+      return send({ error: "fixture_unavailable" }, 503);
+    const allMessages = messagesFor(t),
+      limit = Number(url.searchParams.get("limit") ?? 50),
+      messages = allMessages.slice(-limit),
+      last = messages.at(-1),
+      history = url.searchParams.has("cursor");
+    return send({
+      ok: true,
+      thread: t,
+      participants: [],
+      messages,
+      messagePage: {
+        version: 1,
+        state: messages.length ? "available" : "empty",
+        complete: true,
+        order: "oldest_to_newest",
+        position: history ? "history" : "newest",
+        limit,
+        returned: messages.length,
+        snapshot: last ? { createdAt: last.createdAt, id: last.id } : null,
+        hasOlder: allMessages.length > limit,
+        hasNewer: history,
+        olderCursor: allMessages.length > limit ? "fixture_older" : null,
+        newerCursor: history ? "fixture_newer" : null,
+      },
+    });
+  }
+  if (method === "POST" && /\/inbox\/threads\/[^/]+\/suggest$/u.test(path)) {
+    if (handoffDraft && body?.auto !== true)
+      return send({
+        ok: true,
+        created: true,
+        threadId: emailThreadId,
+        channel: "email",
+        draft: { body: "Prepared email handoff.", subject: "Email handoff" },
+      });
+    return send({ ok: true, created: false });
+  }
+  if (
+    method === "GET" &&
+    /^\/api\/admin\/contacts\/[^/]+\/sales-agent-next-action$/u.test(path)
+  ) {
+    if (stallAutomation) {
+      stalledAutomation.add(res);
+      res.once("close", () => stalledAutomation.delete(res));
+      return;
+    }
+    const dnc = path.includes(otherContactId);
+    return send({
+      ok: true,
+      nextAction: { channel: "sms", actionType: dnc ? "do_not_contact" : null },
+      autopilot: { mode: "off", channelMode: "off", channel: "sms" },
+      executionState: {
+        code: dnc ? "blocked" : "off",
+        label: dnc ? "Do not contact" : "Off mode",
+      },
+      liveContext: {
+        automation: [
+          { channel: "sms", dnc, paused: false, humanTakeover: false },
+        ],
+      },
+    });
+  }
+  if (
+    method === "GET" &&
+    [
+      "/api/admin/contacts",
+      "/api/appointments",
+      "/api/quotes",
+      "/api/admin/team/directory",
+      "/api/admin/crm/tasks",
+      "/api/admin/messaging/providers",
+    ].includes(path)
+  ) {
+    if (stallOptional) {
+      stalled.add(res);
+      res.once("close", () => stalled.delete(res));
+      return;
+    }
+    if (path === "/api/admin/contacts") {
+      const c =
+        threads.find((t) => t.contact.id === url.searchParams.get("contactId"))
+          ?.contact ?? contact;
+      if (url.searchParams.has("contactId")) return send({ contacts: [c] });
+      const offset = Number(url.searchParams.get("offset") ?? 0);
+      const customers = Array.from({ length: 30 }, (_, i) => ({
+        ...contact,
+        id: id(900 + i),
+        name: i === 0 ? "Unknown Contact" : `Person ${i + 1}`,
+        properties: [
+          {
+            id: id(800 + i),
+            addressLine1: "123 Fixture Street",
+            city: "Woodstock",
+            state: "GA",
+            postalCode: "30188",
+          },
+        ],
+      }));
+      return send({
+        contacts: customers.slice(offset, offset + 25),
+        pagination: { total: 30, nextOffset: offset === 0 ? 25 : null },
+      });
+    }
+    if (path === "/api/appointments") return send({ appointments: [] });
+    if (path === "/api/quotes") return send({ quotes: [] });
+    if (path === "/api/admin/team/directory")
+      return send({ members: [member] });
+    if (path === "/api/admin/crm/tasks") return send({ tasks: [] });
+    return send({ providers: [] });
+  }
+  if (path === "/api/admin/calendar/feed")
+    return send({ ok: true, appointments: [], externalEvents: [] });
+  if (
+    path === "/api/mobile/offline-media-queue-health" ||
+    path === "/api/admin/expenses/queue-health"
+  )
+    return send({ ok: true });
+  if (path.includes("/inbox/messages/") && path.includes("/media/")) {
+    res.setHeader("Content-Type", "image/svg+xml");
+    return res.end(
+      method === "HEAD"
+        ? ""
+        : '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60"><rect width="80" height="60" fill="blue"/></svg>',
+    );
+  }
+  if (path === "/api/revenue/summary") return send({ ok: true, windows: {} });
+  if (path === "/api/admin/commissions/summary") return send({ ok: true });
+  if (path === "/api/admin/commissions/payout-runs")
+    return send({ ok: true, runs: [] });
+  if (path === "/api/admin/system/health")
+    return send({
+      ok: true,
+      blockers: [],
+      warnings: [
+        {
+          id: "warning-one",
+          title: "Connection needs review",
+          detail: "Fixture connection",
+        },
+      ],
+      providers: [
+        { provider: "fixture", status: "unknown", lastFailureDetail: null },
+      ],
+    });
+  if (path === "/api/admin/roles")
+    return send({ roles: [{ id: id(88), name: "Owner", slug: "owner" }] });
+  if (path === "/api/admin/team/members")
+    return send({
+      members: [
+        {
+          ...member,
+          active: true,
+          phone: null,
+          role: { id: id(88), name: "Owner", slug: "owner" },
+          updatedAt: at(1),
+        },
+      ],
+    });
+  if (path === "/api/admin/partner-management/v1/companies")
+    return send({
+      items: [
+        {
+          id: id(888),
+          name: "Fixture Company With A Long Name",
+          revision: 1,
+          relationshipActive: false,
+          archivedAt: null,
+          ownerId: null,
+          lastActivityAt: null,
+          followUp: false,
+          contacts: [
+            {
+              id: contactId,
+              name: contact.name,
+              phone: contact.phone,
+              email: "a-very-long-address-to-test-wrapping@example.invalid",
+              primary: true,
+              general: false,
+              updatedAt: at(1),
+            },
+          ],
+          portalAccepted: false,
+          portalSetupStarted: false,
+          portalEnabled: false,
+          portalSetupStatus: "none",
+          portalLifecycle: "none",
+          invitationPending: false,
+        },
+      ],
+      page: { offset: 0, nextOffset: null },
+      owners: [],
+      outbound: [],
+      threads: [],
+      notes: [
+        {
+          id: id(777),
+          body: "Imported contact_id: " + "long-import-data".repeat(40),
+          createdAt: at(1),
+          author: null,
+        },
+      ],
+    });
+  unexpected.push(`${method} ${path}`);
+  return send({ error: "Unexpected fixture request" }, 501);
+});
+let next: ChildProcess | undefined;
+let nextLog = "";
+const pageErrors: string[] = [];
+const consoleErrors: string[] = [];
+let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
+try {
+  await mkdir(artifact, { recursive: true });
+  await mkdir(join(fixture, "apps"), { recursive: true });
+  await cp(`${repo}/apps/site`, fixtureSite, {
+    recursive: true,
+    filter: (path) =>
+      !["node_modules", ".next", ".contentlayer"].includes(basename(path)) &&
+      !basename(path).startsWith(".env"),
+  });
+  await symlink(
+    `${repo}/packages`,
+    join(fixture, "packages"),
+    directoryLinkType,
+  );
+  await symlink(
+    `${repo}/node_modules`,
+    join(fixture, "node_modules"),
+    directoryLinkType,
+  );
+  await symlink(
+    `${repo}/apps/site/node_modules`,
+    join(fixtureSite, "node_modules"),
+    directoryLinkType,
+  );
+  await cp(`${repo}/package.json`, join(fixture, "package.json"));
+  const guard = join(fixture, "local-network-only.cjs");
+  await writeFile(
+    guard,
+    `const actualFetch=globalThis.fetch;globalThis.fetch=(input,init)=>{const url=new URL(typeof input==='string'?input:input.url??String(input));if(!['127.0.0.1','localhost','[::1]'].includes(url.hostname))throw new Error('Smoke test blocked external fetch: '+url.origin);return actualFetch(input,init);};`,
+  );
+  await new Promise<void>((resolve) => api.listen(0, "127.0.0.1", resolve));
+  const apiAddress = api.address();
+  if (!apiAddress || typeof apiAddress === "string")
+    throw Error("No mock API port");
+  const base = `http://127.0.0.1:${apiAddress.port}`;
+  const portServer = createServer();
+  await new Promise<void>((resolve) =>
+    portServer.listen(0, "127.0.0.1", resolve),
+  );
+  const siteAddress = portServer.address();
+  if (!siteAddress || typeof siteAddress === "string")
+    throw Error("No site port");
+  const sitePort = siteAddress.port;
+  await new Promise<void>((resolve) => portServer.close(() => resolve()));
+  const siteBase = `http://127.0.0.1:${sitePort}`;
+  next = spawn(
+    process.execPath,
+    [
+      siteRequire.resolve("next/dist/bin/next"),
+      "dev",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      String(sitePort),
+    ],
+    {
+      cwd: fixtureSite,
+      env: {
+        PATH: process.env.PATH,
+        HOME: process.env.HOME,
+        TMPDIR: process.env.TMPDIR,
+        NODE_ENV: "development",
+        API_BASE_URL: base,
+        NEXT_PUBLIC_API_BASE_URL: base,
+        ADMIN_API_KEY: "fixture-only",
+        SITE_URL: siteBase,
+        NEXT_PUBLIC_SITE_URL: siteBase,
+
+        NEXT_TELEMETRY_DISABLED: "1",
+        CONTENTLAYER_TELEMETRY_DISABLED: "1",
+        NODE_OPTIONS: `--require ${guard}`,
+      },
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  );
+  next.stdout?.on("data", (chunk) => {
+    nextLog += String(chunk);
+  });
+  next.stderr?.on("data", (chunk) => {
+    nextLog += String(chunk);
+  });
+  for (let tries = 0; tries < 180; tries++) {
+    if (next.exitCode !== null)
+      throw Error(`Next stopped: ${nextLog.slice(-5000)}`);
+    if (nextLog.includes("Ready in")) break;
+    if (tries === 179)
+      throw Error(`Next startup timed out: ${nextLog.slice(-5000)}`);
+    await delay(500);
+  }
+  console.log("Disposable Next server ready; loading real /mobile pages.");
+  browser = await chromium.launch();
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    serviceWorkers: "block",
+  });
+  await context.addCookies([
+    {
+      name: "myst-team-session",
+      value: "fixture-session-token",
+      url: siteBase,
+      httpOnly: true,
+      sameSite: "Lax",
+    },
+  ]);
+  await context.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    return ["127.0.0.1", "localhost"].includes(url.hostname)
+      ? route.continue()
+      : route.abort("blockedbyclient");
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  for (const engine of [chromium, webkit]) {
+    const testBrowser = engine === chromium ? browser : await engine.launch();
+    const testContext =
+      engine === chromium
+        ? context
+        : await testBrowser.newContext({ serviceWorkers: "block" });
+    if (engine !== chromium) {
+      await testContext.addCookies([
+        {
+          name: "myst-team-session",
+          value: "fixture-session-token",
+          url: siteBase,
+        },
+      ]);
+      await testContext.route("**/*", (route) =>
+        ["127.0.0.1", "localhost"].includes(
+          new URL(route.request().url()).hostname,
+        )
+          ? route.continue()
+          : route.abort(),
+      );
+    }
+    const mobile = engine === chromium ? page : await testContext.newPage();
+    mobile.setDefaultTimeout(20000);
+    for (const viewport of [
+      { width: 320, height: 568 },
+      { width: 375, height: 667 },
+      { width: 390, height: 664 },
+      { width: 430, height: 800 },
+      { width: 844, height: 390 },
+      { width: 768, height: 1024 },
+      { width: 1440, height: 900 },
+    ]) {
+      await mobile.setViewportSize(viewport);
+      await mobile.goto(
+        `${siteBase}/mobile?screen=inbox&threadId=${threadId}&inbox_message_limit=20`,
+        { waitUntil: "domcontentloaded", timeout: 120000 },
+      );
+      const history = mobile.locator("#inbox-thread-scroll");
+      await expect(history).toContainText("Casey SMS message 35");
+      const minimum = viewport.height >= 568 ? 160 : 80;
+      await expect
+        .poll(() => history.evaluate((element) => element.clientHeight))
+        .toBeGreaterThanOrEqual(minimum);
+      await expect(
+        mobile.getByRole("link", { name: "← Back", exact: true }),
+      ).toBeVisible({ timeout: 20000 });
+      assert(
+        await mobile.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        "No horizontal overflow",
+      );
+      await expect(
+        mobile.getByRole("button", { name: "Send", exact: true }),
+      ).toBeEnabled({ timeout: 20000 });
+      await mobile.waitForTimeout(250);
+      await history.evaluate((element) => {
+        element.scrollTop = 0;
+      });
+      await expect(history.locator("img").first()).toBeVisible({
+        timeout: 20000,
+      });
+      await expect
+        .poll(() =>
+          history
+            .locator("img")
+            .first()
+            .evaluate(
+              (element: HTMLImageElement) =>
+                element.complete &&
+                element.naturalWidth > 0 &&
+                element.clientHeight > 0,
+            ),
+        )
+        .toBe(true);
+      const before = await history.evaluate((element) => element.scrollTop);
+      await mobile.waitForTimeout(200);
+      assert(
+        Math.abs(
+          (await history.evaluate((element) => element.scrollTop)) - before,
+        ) < 3,
+      );
+      await mobile
+        .getByRole("link", { name: "Older messages", exact: true })
+        .click();
+      await expect(
+        mobile.getByRole("link", { name: "Latest messages", exact: true }),
+      ).toBeVisible({ timeout: 20000 });
+      await expect(
+        mobile.getByText("No messages yet.", { exact: true }),
+      ).toHaveCount(0);
+      await mobile
+        .getByRole("link", { name: "Latest messages", exact: true })
+        .click();
+      await mobile.getByRole("link", { name: "← Back", exact: true }).click();
+      await expect(mobile.locator("[data-inbox-list-scroll]")).toBeVisible({
+        timeout: 20000,
+      });
+      await expect
+        .poll(() =>
+          mobile
+            .locator("[data-inbox-list-scroll]")
+            .evaluate((element) => element.clientHeight),
+        )
+        .toBeGreaterThan(viewport.height >= 568 ? 130 : 40);
+      await mobile.screenshot({
+        path: join(
+          artifact,
+          `${engine.name()}-${viewport.width}-${viewport.height}.png`,
+        ),
+      });
+      console.log("PASS real mobile Inbox", engine.name(), viewport);
+    }
+    if (engine !== chromium) await testBrowser.close();
+  }
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto(
+    `${siteBase}/mobile?screen=inbox&threadId=${threadId}&inbox_message_limit=20`,
+  );
+  await expect(page.locator("#inbox-thread-scroll")).toContainText(
+    "Casey SMS message 35",
+  );
+  failHistory = true;
+  await page.locator("#inbox-thread-scroll").evaluate((element) => {
+    element.scrollTop = 0;
+  });
+  await page.getByRole("link", { name: "Older messages", exact: true }).click();
+  await expect(
+    page.getByText("Messages could not be loaded", { exact: true }),
+  ).toBeVisible({ timeout: 20000 });
+  await expect(page.getByLabel("Previously loaded messages")).toContainText(
+    "Casey SMS message 35",
+  );
+  await expect(page.getByText("No messages yet.", { exact: true })).toHaveCount(
+    0,
+  );
+  failHistory = false;
+  await page.goto(`${siteBase}/mobile?screen=contacts`);
+  await expect(page.getByRole("link", { name: /Person 25/ })).toBeVisible({
+    timeout: 20000,
+  });
+  await page.getByRole("button", { name: "Load more customers" }).click();
+  await expect(page.getByRole("link", { name: /Person 30/ })).toBeVisible({
+    timeout: 20000,
+  });
+  assert(
+    apiCalls.some(
+      (call) =>
+        call.path === "/api/admin/contacts" && call.query.offset === "25",
+    ),
+  );
+  await page.goto(`${siteBase}/mobile?screen=settings`);
+  await expect(
+    page.locator("[data-mobile-navigation] a[aria-current=page]"),
+  ).toHaveText("More");
+  assert.deepEqual(
+    await page.locator("[data-mobile-navigation] a").allTextContents(),
+    ["Today", "Inbox", "Jobs", "Customers", "More"],
+  );
+  await page.goto(`${siteBase}/mobile?screen=calendar`);
+  await expect(
+    page.getByRole("navigation", { name: "Job schedule view" }),
+  ).toBeVisible({ timeout: 20000 });
+  await expect(
+    page.locator("[data-mobile-navigation] a[aria-current=page]"),
+  ).toHaveText("Jobs");
+  await page.goto(`${siteBase}/mobile?screen=owner&owner_view=system`);
+  await expect(page.getByText("1 warning", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Reason unavailable/)).toBeVisible();
+  await expect(page.getByText("Payout Runs", { exact: true })).toHaveCount(0);
+  await expect(
+    page.locator("[data-mobile-navigation] a[aria-current=page]"),
+  ).toHaveText("More");
+  await page.goto(`${siteBase}/mobile?screen=access`);
+  await expect(
+    page.getByText("Fixture Office", { exact: true }).last(),
+  ).toBeVisible();
+  await expect(page.getByText("Launch Accounts", { exact: true })).toHaveCount(
+    0,
+  );
+  await page.goto(`${siteBase}/mobile?screen=quotes`);
+  await page.locator("summary").filter({ hasText: "Create quote" }).click();
+  await page
+    .getByRole("button", { name: /Person 2 / })
+    .first()
+    .click();
+  await page
+    .getByRole("combobox", { name: /Property for/ })
+    .selectOption({ index: 1 });
+  await expect(
+    page.getByRole("combobox", { name: /Property for/ }),
+  ).not.toHaveValue("");
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${siteBase}/mobile?screen=partners&companyId=${id(888)}`);
+    await expect(
+      page.getByRole("heading", { name: "Fixture Company With A Long Name" }),
+    ).toBeVisible({ timeout: 20000 });
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      "Company stays within viewport",
+    );
+    await expect(
+      page
+        .getByRole("navigation", { name: "Company tools" })
+        .getByRole("link", { name: "Jobs", exact: true }),
+    ).toHaveAttribute("href", /\/mobile\?screen=partners&companyId=/);
+    await expect(
+      page.getByText("Original import details", { exact: true }),
+    ).toBeVisible();
+  }
+  assert.deepEqual(unexpected, []);
+  assert.deepEqual(pageErrors, []);
+  console.log(
+    JSON.stringify({
+      ok: true,
+      realMobilePages: true,
+      engines: 2,
+      viewportChecks: 14,
+      externalWrites: 0,
+    }),
+  );
+} catch (error) {
+  const failed = browser?.contexts()[0]?.pages()[0];
+  if (failed && !failed.isClosed()) {
+    await failed
+      .screenshot({ path: join(artifact, "failure.png") })
+      .catch(() => undefined);
+    await writeFile(
+      join(artifact, "failure.html"),
+      await failed.content(),
+    ).catch(() => undefined);
+  }
+  console.error("Browser errors:", pageErrors);
+  console.error(nextLog.slice(-12000));
+  throw error;
+} finally {
+  await writeFile(join(artifact, "next.log"), nextLog).catch(() => undefined);
+  await writeFile(
+    join(artifact, "mock-api-requests.json"),
+    JSON.stringify({ apiCalls, unexpected }, null, 2),
+  ).catch(() => undefined);
+  await writeFile(
+    join(artifact, "browser-errors.json"),
+    JSON.stringify({ pageErrors, consoleErrors }, null, 2),
+  ).catch(() => undefined);
+  await browser?.close();
+  if (next && next.exitCode === null) {
+    next.kill("SIGTERM");
+    await Promise.race([
+      new Promise<void>((resolve) => next!.once("exit", () => resolve())),
+      delay(3000),
+    ]);
+    if (next.exitCode === null) next.kill("SIGKILL");
+  }
+  for (const response of [...stalled, ...stalledAutomation]) response.destroy();
+  api.closeAllConnections();
+  await new Promise<void>((resolve) => api.close(() => resolve()));
+  await rm(fixture, { recursive: true, force: true });
+}

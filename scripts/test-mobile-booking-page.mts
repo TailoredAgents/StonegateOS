@@ -416,10 +416,10 @@ try {
   ).toBeVisible();
   await expect(page.getByText("Demo", { exact: true })).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Schedule", exact: true }),
+    page.getByRole("link", { name: "Jobs", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Messages", exact: true }),
+    page.getByRole("link", { name: "Inbox", exact: true }),
   ).toBeVisible();
   await expect(page.getByText("Finished (1)", { exact: true })).toBeVisible();
   await page.screenshot({
@@ -439,7 +439,9 @@ try {
   await expect(dialog.getByText("Take photo", { exact: true })).toBeVisible();
   await expect(dialog.locator('input[capture="environment"]')).toHaveCount(1);
   assert.ok(page.url().includes(`jobId=${jobId}`));
-  await dialog.getByRole("button", { name: "Finish job", exact: true }).click();
+  await dialog
+    .getByRole("button", { name: "Review and finish", exact: true })
+    .click();
   await expect(
     dialog.getByRole("button", { name: "Change crew", exact: true }),
   ).toBeVisible();
@@ -514,7 +516,7 @@ try {
     .click();
   await page
     .getByRole("dialog")
-    .getByRole("button", { name: "Finish job", exact: true })
+    .getByRole("button", { name: "Review and finish", exact: true })
     .click();
   await expect(
     page.getByRole("dialog").getByLabel("Final job total", { exact: true }),
@@ -600,7 +602,7 @@ try {
     .getByRole("dialog")
     .getByRole("button", { name: "Back to jobs", exact: true })
     .click();
-  await page.getByRole("link", { name: "Schedule", exact: true }).click();
+  await page.getByRole("link", { name: "Jobs", exact: true }).click();
   await expect(page).toHaveURL(/screen=calendar/u);
   await expect(
     page.getByRole("button", { name: "Open job", exact: true }).first(),

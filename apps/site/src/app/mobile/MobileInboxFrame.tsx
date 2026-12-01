@@ -81,10 +81,17 @@ export function MobileInboxFrame({ children }: { children: React.ReactNode }) {
       }
     >
       <style>{`
-        [data-mobile-inbox-frame] [data-inbox-conversation-header]{max-height:35%;overflow-y:auto;overscroll-behavior:contain}
-        [data-mobile-inbox-frame] [data-inbox-reply]{max-height:40%;overflow-y:auto;overscroll-behavior:contain}
+        [data-mobile-inbox-frame] [data-inbox-conversation-header]{max-height:30%;overflow-y:auto;overscroll-behavior:contain}
+        [data-mobile-inbox-frame] [data-inbox-reply]{max-height:36%;overflow-y:auto;overscroll-behavior:contain}
+        [data-mobile-inbox-frame] [data-inbox-conversation-header]{padding:4px 10px}
+        [data-mobile-inbox-frame] [data-inbox-conversation-header] summary{min-height:32px;display:flex;align-items:center}
+        [data-mobile-inbox-frame] [data-inbox-conversation-header] [role=status]{padding:4px 8px;margin-top:4px}
+        [data-mobile-inbox-frame] [data-inbox-reply]{padding:4px 8px}
+        [data-mobile-inbox-frame] [data-inbox-search] form{display:flex;flex-wrap:wrap;gap:4px}
+        [data-mobile-inbox-frame] [data-inbox-search] form>div:first-child{flex:1 0 100%}
+        [data-mobile-inbox-frame] [data-inbox-search]{padding:8px}
         [data-mobile-inbox-frame] input,[data-mobile-inbox-frame] select,[data-mobile-inbox-frame] textarea{font-size:16px}
-        [data-mobile-inbox-frame] [data-inbox-composer] textarea{min-height:44px;height:64px;max-height:96px}
+        [data-mobile-inbox-frame] [data-inbox-composer] textarea{min-height:44px;height:44px;max-height:96px}
         [data-mobile-inbox-frame][data-keyboard="open"] [data-inbox-context-actions]{display:none}[data-mobile-inbox-frame][data-keyboard="open"] [data-inbox-composer] textarea{min-height:44px;height:64px;max-height:80px}`}</style>
       {children}
     </div>

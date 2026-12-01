@@ -771,7 +771,13 @@ export function MobileQuotedWorkPanel({
                 {modern ? "Work details needed" : "Scope needed"}
               </span>
             ) : (
-              <span className="text-xs font-semibold text-cyan-100">Open</span>
+              <span className="text-xs font-semibold text-cyan-100">
+                {summary.readyCount > 0
+                  ? "View photos"
+                  : canCapture
+                    ? "Add photos"
+                    : "No photos"}
+              </span>
             )}
           </div>
         </summary>
@@ -815,7 +821,10 @@ export function MobileQuotedWorkPanel({
           ) : null}
 
           {(!modern || managing || summary.needsScope) &&
-          (managing || summary.needsScope || !partnerRequestDescription?.trim() || scope.trim() !== partnerRequestDescription.trim()) ? (
+          (managing ||
+            summary.needsScope ||
+            !partnerRequestDescription?.trim() ||
+            scope.trim() !== partnerRequestDescription.trim()) ? (
             <section>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
                 {modern ? "Work details" : "Quoted to remove"}

@@ -60,7 +60,8 @@ function formatMoney(cents: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(cents / 100);
 }
 
@@ -156,6 +157,7 @@ function paymentChip(
 export function MobileAppointmentCard({
   cardId,
   timeLabel,
+  scheduledStart,
   customerName,
   statusLabel,
   statusTone,
@@ -175,6 +177,7 @@ export function MobileAppointmentCard({
 }: {
   cardId: string;
   timeLabel: string;
+  scheduledStart?: string;
   customerName: string;
   statusLabel: string;
   statusTone: AppointmentCardStatusTone;
@@ -592,6 +595,7 @@ export function MobileAppointmentCard({
             address={address}
             mapsHref={mapsHref}
             scope={scope}
+            scheduledStart={scheduledStart}
             canFinish={statusTone !== "completed" && statusTone !== "canceled"}
             originLocation={openedFromList.current?.returnLocation}
             quickActions={quickActions}

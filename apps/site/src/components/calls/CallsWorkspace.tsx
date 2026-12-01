@@ -569,17 +569,21 @@ export function CallsWorkspace({
         </div>
       ) : (
         <div className="calls-layout">
-          <button
-            className={
-              "calls-browse" +
-              (session?.current_operation_id ? " calls-browse-hidden" : "")
-            }
-            disabled={Boolean(session?.current_operation_id)}
-            aria-expanded={browse}
-            onClick={() => setBrowse(!browse)}
-          >
-            {browse ? "Close list" : "Browse calls"}
-          </button>
+          {data.items.some(
+            (item) => !session?.skipped_ids.includes(item.id),
+          ) ? (
+            <button
+              className={
+                "calls-browse" +
+                (session?.current_operation_id ? " calls-browse-hidden" : "")
+              }
+              disabled={Boolean(session?.current_operation_id)}
+              aria-expanded={browse}
+              onClick={() => setBrowse(!browse)}
+            >
+              {browse ? "Close list" : "Browse calls"}
+            </button>
+          ) : null}
           <aside
             className={"calls-list" + (browse ? " calls-list-open" : "")}
             aria-label="Call queue"

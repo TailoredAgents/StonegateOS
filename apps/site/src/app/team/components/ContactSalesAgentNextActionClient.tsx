@@ -424,55 +424,60 @@ export function ContactSalesAgentNextActionClient({
                 {executionState.detail}
               </div>
             ) : null}
-            {lifecycleStage ? (
-              <div className="mt-2 rounded-xl border border-sky-200 bg-sky-50 px-2 py-1 text-[11px] text-sky-800">
-                <div className="font-medium">{lifecycleStage.label}</div>
-                <div className="mt-1">{lifecycleStage.detail}</div>
-              </div>
-            ) : null}
-            {closeLoopPolicySummary?.label ? (
-              <div
-                className={`mt-2 rounded-xl border px-2 py-1 text-[11px] ${toneClasses(closeLoopPolicySummary.tone)}`}
-              >
-                <div className="font-medium">
-                  {closeLoopPolicySummary.label}
+            <details>
+              <summary className="cursor-pointer py-2">
+                Automation context and history
+              </summary>{" "}
+              {lifecycleStage ? (
+                <div className="mt-2 rounded-xl border border-sky-200 bg-sky-50 px-2 py-1 text-[11px] text-sky-800">
+                  <div className="font-medium">{lifecycleStage.label}</div>
+                  <div className="mt-1">{lifecycleStage.detail}</div>
                 </div>
-                {closeLoopPolicySummary.detail ? (
-                  <div className="mt-1">{closeLoopPolicySummary.detail}</div>
-                ) : null}
-              </div>
-            ) : null}
-            {learningSignalFact ? (
-              <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
-                {learningSignalFact}
-              </div>
-            ) : null}
-            {recentHumanReview?.active ? (
-              <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] text-amber-900">
-                <div className="font-medium">
-                  {recentHumanReview.label ?? "Recently reviewed"}
+              ) : null}
+              {closeLoopPolicySummary?.label ? (
+                <div
+                  className={`mt-2 rounded-xl border px-2 py-1 text-[11px] ${toneClasses(closeLoopPolicySummary.tone)}`}
+                >
+                  <div className="font-medium">
+                    {closeLoopPolicySummary.label}
+                  </div>
+                  {closeLoopPolicySummary.detail ? (
+                    <div className="mt-1">{closeLoopPolicySummary.detail}</div>
+                  ) : null}
                 </div>
-                {recentHumanReviewDetail ? (
-                  <div className="mt-1">{recentHumanReviewDetail}</div>
-                ) : null}
-                {recentHumanReviewUpdatedAt ? (
-                  <div className="mt-1 text-amber-800">
-                    {recentHumanReviewUpdatedAt}
+              ) : null}
+              {learningSignalFact ? (
+                <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
+                  {learningSignalFact}
+                </div>
+              ) : null}
+              {recentHumanReview?.active ? (
+                <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] text-amber-900">
+                  <div className="font-medium">
+                    {recentHumanReview.label ?? "Recently reviewed"}
                   </div>
-                ) : null}
-              </div>
-            ) : null}
-            {exceptionSummary ? (
-              <div className="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] text-rose-800">
-                <div className="font-medium">Human review hold</div>
-                <div className="mt-1">{exceptionSummary.headline}</div>
-                {exceptionSummary.details.slice(0, 2).map((detail) => (
-                  <div key={detail} className="mt-1">
-                    {detail}
-                  </div>
-                ))}
-              </div>
-            ) : null}
+                  {recentHumanReviewDetail ? (
+                    <div className="mt-1">{recentHumanReviewDetail}</div>
+                  ) : null}
+                  {recentHumanReviewUpdatedAt ? (
+                    <div className="mt-1 text-amber-800">
+                      {recentHumanReviewUpdatedAt}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+              {exceptionSummary ? (
+                <div className="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] text-rose-800">
+                  <div className="font-medium">Human review hold</div>
+                  <div className="mt-1">{exceptionSummary.headline}</div>
+                  {exceptionSummary.details.slice(0, 2).map((detail) => (
+                    <div key={detail} className="mt-1">
+                      {detail}
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </details>
             {!readOnly && isHumanReviewHold ? (
               <div className="mt-2 space-y-2">
                 <textarea
@@ -564,34 +569,6 @@ export function ContactSalesAgentNextActionClient({
                   <div className="mt-1 normal-case tracking-normal">
                     {executionState.detail}
                   </div>
-                ) : null}
-              </div>
-            ) : null}
-
-            {nextAction.summary ? (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-700">
-                {nextAction.summary}
-              </div>
-            ) : null}
-
-            {lifecycleStage ? (
-              <div className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-[11px] text-sky-900">
-                <div className="font-semibold uppercase tracking-wide text-sky-700">
-                  {lifecycleStage.label}
-                </div>
-                <div className="mt-1">{lifecycleStage.detail}</div>
-              </div>
-            ) : null}
-
-            {closeLoopPolicySummary?.label ? (
-              <div
-                className={`rounded-xl border px-3 py-2 text-[11px] ${toneClasses(closeLoopPolicySummary.tone)}`}
-              >
-                <div className="font-semibold uppercase tracking-wide">
-                  {closeLoopPolicySummary.label}
-                </div>
-                {closeLoopPolicySummary.detail ? (
-                  <div className="mt-1">{closeLoopPolicySummary.detail}</div>
                 ) : null}
               </div>
             ) : null}
@@ -721,135 +698,160 @@ export function ContactSalesAgentNextActionClient({
               </div>
             ) : null}
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-              {contactOverrideMode === "dnc"
-                ? "This lead is DNC, so automation is blocked until that status is changed elsewhere."
-                : contactOverrideMode === "human_takeover"
-                  ? "Human only keeps the agent visible, but stops it from acting until you hand the lead back."
-                  : contactOverrideMode === "drafts_only"
-                    ? "Drafts only pauses automation for this lead while still letting the agent prepare drafts and plans."
-                    : "Normal mode follows the current channel autopilot setting."}
-            </div>
-
-            {(isPaused || isHumanTakeover || automationState?.dnc) && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
-                {automationState?.dnc
-                  ? "Automation is effectively blocked because this lead is DNC."
-                  : isHumanTakeover
-                    ? "Human takeover is active on the planner channel."
-                    : "Automation is paused on the planner channel."}
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div>
-                <div className="font-semibold text-slate-700">Global mode</div>
-                <div>{formatLabel(autopilot?.mode)}</div>
-              </div>
-              <div>
-                <div className="font-semibold text-slate-700">Channel mode</div>
-                <div>{formatLabel(autopilot?.channelMode)}</div>
-              </div>
-              <div>
-                <div className="font-semibold text-slate-700">Action</div>
-                <div>{formatActionLabel(nextAction.actionType)}</div>
-              </div>
-              <div>
-                <div className="font-semibold text-slate-700">Channel</div>
-                <div>{formatLabel(nextAction.channel)}</div>
-              </div>
-              {dmEntrySource ? (
-                <div>
-                  <div className="font-semibold text-slate-700">
-                    Messenger entry
-                  </div>
-                  <div>{formatLabel(dmEntrySource)}</div>
+            <details>
+              <summary className="cursor-pointer py-2 font-semibold">
+                Automation context and history
+              </summary>{" "}
+              {nextAction.summary ? (
+                <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-700">
+                  {nextAction.summary}
                 </div>
               ) : null}
-              <div>
-                <div className="font-semibold text-slate-700">Priority</div>
-                <div>{formatLabel(nextAction.priority)}</div>
-              </div>
-              <div>
-                <div className="font-semibold text-slate-700">Confidence</div>
-                <div>{formatLabel(nextAction.confidence)}</div>
-              </div>
-              <div>
-                <div className="font-semibold text-slate-700">Status</div>
-                <div>{formatLabel(nextAction.status)}</div>
-              </div>
-              <div>
-                <div className="font-semibold text-slate-700">Due</div>
-                <div>{dueAt ?? "No due time"}</div>
-              </div>
-            </div>
-
-            {closeLoopPolicySummary ? null : (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-                {autopilot?.channelMode === "off"
-                  ? "Off mode: the agent can draft, but nothing on this channel should send automatically."
-                  : autopilot?.channelMode === "partial"
-                    ? "Partial mode: scheduled follow-ups may automate when allowed, but live conversation replies stay approval-only."
-                    : autopilot?.channelMode === "full"
-                      ? autopilot?.liveReplyAutonomyEnabled
-                        ? "Full mode: this channel can run live autopilot where supported and approved."
-                        : "Full mode is set, but live reply autonomy is still off until you enable it in Automation."
-                      : "Autopilot mode not available."}
-              </div>
-            )}
-
-            {nextAction.reason ? (
-              <div>
-                <div className="font-semibold text-slate-700">Why</div>
-                <div>{nextAction.reason}</div>
-              </div>
-            ) : null}
-
-            {learningSignalFact ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
-                Learned signal: {learningSignalFact}
-              </div>
-            ) : null}
-
-            {recentHumanReview?.active ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
-                <div className="font-semibold">
-                  {recentHumanReview.label ?? "Recently reviewed"}
+              {lifecycleStage ? (
+                <div className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-[11px] text-sky-900">
+                  <div className="font-semibold uppercase tracking-wide text-sky-700">
+                    {lifecycleStage.label}
+                  </div>
+                  <div className="mt-1">{lifecycleStage.detail}</div>
                 </div>
-                {recentHumanReviewDetail ? (
-                  <div className="mt-1">{recentHumanReviewDetail}</div>
-                ) : null}
-                {recentHumanReviewUpdatedAt ? (
-                  <div className="mt-1 text-amber-800">
-                    Saved {recentHumanReviewUpdatedAt}
+              ) : null}
+              {closeLoopPolicySummary?.label ? (
+                <div
+                  className={`rounded-xl border px-3 py-2 text-[11px] ${toneClasses(closeLoopPolicySummary.tone)}`}
+                >
+                  <div className="font-semibold uppercase tracking-wide">
+                    {closeLoopPolicySummary.label}
+                  </div>
+                  {closeLoopPolicySummary.detail ? (
+                    <div className="mt-1">{closeLoopPolicySummary.detail}</div>
+                  ) : null}
+                </div>
+              ) : null}
+              <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+                {contactOverrideMode === "dnc"
+                  ? "This lead is DNC, so automation is blocked until that status is changed elsewhere."
+                  : contactOverrideMode === "human_takeover"
+                    ? "Human only keeps the agent visible, but stops it from acting until you hand the lead back."
+                    : contactOverrideMode === "drafts_only"
+                      ? "Drafts only pauses automation for this lead while still letting the agent prepare drafts and plans."
+                      : "Normal mode follows the current channel autopilot setting."}
+              </div>
+              {(isPaused || isHumanTakeover || automationState?.dnc) && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
+                  {automationState?.dnc
+                    ? "Automation is effectively blocked because this lead is DNC."
+                    : isHumanTakeover
+                      ? "Human takeover is active on the planner channel."
+                      : "Automation is paused on the planner channel."}
+                </div>
+              )}
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div>
+                  <div className="font-semibold text-slate-700">
+                    Global mode
+                  </div>
+                  <div>{formatLabel(autopilot?.mode)}</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-slate-700">
+                    Channel mode
+                  </div>
+                  <div>{formatLabel(autopilot?.channelMode)}</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-slate-700">Action</div>
+                  <div>{formatActionLabel(nextAction.actionType)}</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-slate-700">Channel</div>
+                  <div>{formatLabel(nextAction.channel)}</div>
+                </div>
+                {dmEntrySource ? (
+                  <div>
+                    <div className="font-semibold text-slate-700">
+                      Messenger entry
+                    </div>
+                    <div>{formatLabel(dmEntrySource)}</div>
                   </div>
                 ) : null}
+                <div>
+                  <div className="font-semibold text-slate-700">Priority</div>
+                  <div>{formatLabel(nextAction.priority)}</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-slate-700">Confidence</div>
+                  <div>{formatLabel(nextAction.confidence)}</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-slate-700">Status</div>
+                  <div>{formatLabel(nextAction.status)}</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-slate-700">Due</div>
+                  <div>{dueAt ?? "No due time"}</div>
+                </div>
               </div>
-            ) : null}
-
-            {exceptionSummary ? (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] text-rose-800">
-                <div className="font-semibold">Human review summary</div>
-                <div className="mt-1">{exceptionSummary.headline}</div>
-                {exceptionSummary.details.map((detail) => (
-                  <div key={detail} className="mt-1">
-                    {detail}
+              {closeLoopPolicySummary ? null : (
+                <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+                  {autopilot?.channelMode === "off"
+                    ? "Off mode: the agent can draft, but nothing on this channel should send automatically."
+                    : autopilot?.channelMode === "partial"
+                      ? "Partial mode: scheduled follow-ups may automate when allowed, but live conversation replies stay approval-only."
+                      : autopilot?.channelMode === "full"
+                        ? autopilot?.liveReplyAutonomyEnabled
+                          ? "Full mode: this channel can run live autopilot where supported and approved."
+                          : "Full mode is set, but live reply autonomy is still off until you enable it in Automation."
+                        : "Autopilot mode not available."}
+                </div>
+              )}
+              {nextAction.reason ? (
+                <div>
+                  <div className="font-semibold text-slate-700">Why</div>
+                  <div>{nextAction.reason}</div>
+                </div>
+              ) : null}
+              {learningSignalFact ? (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
+                  Learned signal: {learningSignalFact}
+                </div>
+              ) : null}
+              {recentHumanReview?.active ? (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+                  <div className="font-semibold">
+                    {recentHumanReview.label ?? "Recently reviewed"}
                   </div>
-                ))}
-              </div>
-            ) : null}
-
-            {facts.length > 0 ? (
-              <div>
-                <div className="font-semibold text-slate-700">Facts</div>
-                <div className="space-y-1">
-                  {facts.slice(0, 4).map((fact) => (
-                    <div key={fact}>{fact}</div>
+                  {recentHumanReviewDetail ? (
+                    <div className="mt-1">{recentHumanReviewDetail}</div>
+                  ) : null}
+                  {recentHumanReviewUpdatedAt ? (
+                    <div className="mt-1 text-amber-800">
+                      Saved {recentHumanReviewUpdatedAt}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+              {exceptionSummary ? (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] text-rose-800">
+                  <div className="font-semibold">Human review summary</div>
+                  <div className="mt-1">{exceptionSummary.headline}</div>
+                  {exceptionSummary.details.map((detail) => (
+                    <div key={detail} className="mt-1">
+                      {detail}
+                    </div>
                   ))}
                 </div>
-              </div>
-            ) : null}
-
+              ) : null}
+              {facts.length > 0 ? (
+                <div>
+                  <div className="font-semibold text-slate-700">Facts</div>
+                  <div className="space-y-1">
+                    {facts.slice(0, 4).map((fact) => (
+                      <div key={fact}>{fact}</div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </details>
             {updatedAt ? (
               <div className="text-[11px] text-slate-500">
                 Updated {updatedAt}

@@ -80,7 +80,7 @@ async function openCompletionReview(
   const dialog = openedJob(page, appointmentId);
   await dialog
     .locator("footer")
-    .getByRole("button", { name: "Finish job", exact: true })
+    .getByRole("button", { name: "Review and finish", exact: true })
     .click();
   await expect(dialog.locator("[data-mobile-completion]")).toHaveAttribute(
     "open",
@@ -245,6 +245,16 @@ async function expectNoEtaControls(card: Locator): Promise<void> {
 }
 
 test.describe("Mobile appointment quoted work and payments", () => {
+  test.beforeEach(async ({ page }) => {
+    page.on("dialog", async (dialog) => {
+      if (
+        dialog.type() === "confirm" &&
+        dialog.message() === "Complete this job before its scheduled time?"
+      )
+        await dialog.accept();
+      else await dialog.dismiss();
+    });
+  });
   test.use({
     storageState: "tests/e2e/storage/mobile-owner.json",
     // This describe exercises the foreground PWA runtime. WebKit can route a
@@ -328,7 +338,7 @@ test.describe("Mobile appointment quoted work and payments", () => {
       await expectNoEtaControls(card);
       const finish = card
         .locator("footer")
-        .getByRole("button", { name: "Finish job", exact: true });
+        .getByRole("button", { name: "Review and finish", exact: true });
       await expect(finish).toBeEnabled();
       await expectMinimumTapHeight(finish);
       await closeBooking(page, appointmentId);
@@ -578,7 +588,9 @@ test.describe("Mobile appointment quoted work and payments", () => {
     await card.getByRole("button", { name: /E2E Contact/u }).click();
     await card.getByText("Photos", { exact: true }).click();
 
-    await expect(card.getByText("No photos yet.", { exact: true })).toBeVisible();
+    await expect(
+      card.getByText("No photos yet.", { exact: true }),
+    ).toBeVisible();
 
     const input = page
       .locator("label", { hasText: "Choose photos" })

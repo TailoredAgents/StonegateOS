@@ -170,7 +170,7 @@ void test("mobile cards keep identity clear and open an accessible job with dire
       });
 
       await dialog
-        .getByRole("button", { name: "Finish job", exact: true })
+        .getByRole("button", { name: "Review and finish", exact: true })
         .focus();
       await page.keyboard.press("Tab");
       await expect(
@@ -178,7 +178,7 @@ void test("mobile cards keep identity clear and open an accessible job with dire
       ).toBeFocused();
 
       await dialog
-        .getByRole("button", { name: "Finish job", exact: true })
+        .getByRole("button", { name: "Review and finish", exact: true })
         .click();
       await expect(dialog.locator("[data-mobile-completion]")).toHaveAttribute(
         "open",
@@ -193,11 +193,13 @@ void test("mobile cards keep identity clear and open an accessible job with dire
       await expect(dialog.locator("footer")).toHaveCount(0);
       await dialog.getByText("Completion review", { exact: true }).click();
       await expect(
-        dialog.locator("footer").getByRole("button", { name: "Finish job" }),
+        dialog
+          .locator("footer")
+          .getByRole("button", { name: "Review and finish" }),
       ).toBeVisible();
       await dialog
         .locator("footer")
-        .getByRole("button", { name: "Finish job" })
+        .getByRole("button", { name: "Review and finish" })
         .click();
       await expect(dialog.locator("footer")).toHaveCount(0);
       await expect(

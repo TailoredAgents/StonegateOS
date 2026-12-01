@@ -246,3 +246,48 @@ void test("legacy partner route and preview bookmarks retain relationship contex
   );
   assert.doesNotMatch(preview, /teamSurfaceHref\("partners"/);
 });
+
+void test("mobile company sections preserve their host and company scope", async () => {
+  const { partnerCompanyHref } = await import(
+    "../src/app/team/partner-company-navigation"
+  );
+  for (const section of [
+    "details",
+    "jobs",
+    "billing",
+    "people",
+    "settings",
+  ] as const) {
+    const url = parse(
+      partnerCompanyHref(
+        "company-one",
+        section,
+        undefined,
+        "/mobile?screen=partners",
+      ),
+    );
+    assert.equal(url.pathname, "/mobile");
+    assert.equal(url.searchParams.get("companyId"), "company-one");
+    assert.equal(url.searchParams.get("p_company_section"), section);
+    assert.equal(url.searchParams.get("screen"), "partners");
+  }
+  assert.equal(
+    parse(partnerCompanyHref("company-one", "jobs")).pathname,
+    "/team/partners",
+  );
+  assert.equal(
+    parse(
+      partnerAdministrationHref({
+        view: "accounts",
+        returnTo: "/mobile?screen=partners",
+      }),
+    ).pathname,
+    "/mobile",
+  );
+  assert.equal(
+    safePartnerReturnPath(
+      "/mobile?screen=partners&redirect=https://example.invalid",
+    ),
+    null,
+  );
+});

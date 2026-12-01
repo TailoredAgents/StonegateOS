@@ -32,6 +32,14 @@ export function MobileCompletionForm({
     <MobileCompletionDraftForm {...props} />
   ) : (
     <form
+      onSubmit={(event) => {
+        if (
+          props.scheduledStart &&
+          Date.parse(props.scheduledStart) > Date.now() &&
+          !window.confirm("Complete this job before its scheduled time?")
+        )
+          event.preventDefault();
+      }}
       action={updateMobileAppointmentStatusAction}
       className="mt-3 space-y-3"
     >
@@ -126,6 +134,7 @@ export function MobileCompletionDraftForm({
   appointmentId,
   appointmentVersion,
   appointmentCompleted = false,
+  scheduledStart,
   serverValues,
   children,
 }: {
@@ -133,6 +142,7 @@ export function MobileCompletionDraftForm({
   appointmentId: string;
   appointmentVersion: string | null;
   appointmentCompleted?: boolean;
+  scheduledStart?: string;
   serverValues?: MobileCompletionDraftValues;
   children: React.ReactNode;
 }) {
@@ -351,6 +361,13 @@ export function MobileCompletionDraftForm({
         onSubmit={(event) => {
           if (event.defaultPrevented) return;
           event.preventDefault();
+          if (
+            !appointmentCompleted &&
+            scheduledStart &&
+            Date.parse(scheduledStart) > Date.now() &&
+            !window.confirm("Complete this job before its scheduled time?")
+          )
+            return;
           void submitForm(event.currentTarget);
         }}
         onInput={capture}

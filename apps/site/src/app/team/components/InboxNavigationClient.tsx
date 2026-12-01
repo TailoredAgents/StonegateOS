@@ -181,7 +181,10 @@ export function InboxSearchFiltersClient({
     );
   }
   return (
-    <div className="max-h-[60dvh] shrink-0 space-y-2 overflow-y-auto overscroll-contain border-b border-[color:var(--team-border)] p-3">
+    <div
+      data-inbox-search
+      className="max-h-[60dvh] shrink-0 space-y-2 overflow-y-auto overscroll-contain border-b border-[color:var(--team-border)] p-3"
+    >
       <form
         onSubmit={(event) => {
           event.preventDefault();

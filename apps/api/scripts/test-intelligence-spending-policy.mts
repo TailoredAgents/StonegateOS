@@ -1,15 +1,14 @@
+import type * as CollectionPolicy from "../src/lib/lead-intelligence/collection-policy";
+import type * as CollectionRecovery from "../src/lib/lead-intelligence/collection-recovery";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 const require = createRequire(import.meta.url);
-const {
-  nextCollectionAt,
-  collectionWindowOpen,
-} = require("../src/lib/lead-intelligence/collection-policy");
-const {
-  inspectUnknownStart,
-} = require("../src/lib/lead-intelligence/collection-recovery");
-test("Eastern daytime slots, overnight, winter and summer DST", () => {
+const { nextCollectionAt, collectionWindowOpen } =
+  require("../src/lib/lead-intelligence/collection-policy") as typeof CollectionPolicy;
+const { inspectUnknownStart } =
+  require("../src/lib/lead-intelligence/collection-recovery") as typeof CollectionRecovery;
+await test("Eastern daytime slots, overnight, winter and summer DST", () => {
   for (const [from, to] of [
     ["2026-11-30T13:00:00Z", "2026-11-30T14:00:00.000Z"],
     ["2026-11-30T14:00:00Z", "2026-11-30T17:00:00.000Z"],
@@ -35,11 +34,11 @@ const run = {
   defaultDatasetId: "data12345",
   defaultKeyValueStoreId: "store12345",
 };
-test("read-only reconciliation retains uncertain or ambiguous starts and matches exact sources", async () => {
+await test("read-only reconciliation retains uncertain or ambiguous starts and matches exact sources", async () => {
   let calls = 0;
-  const empty = async () => {
+  const empty = () => {
     calls++;
-    return { data: { total: 0, items: [] } };
+    return Promise.resolve({ data: { total: 0, items: [] } });
   };
   assert.equal(
     await inspectUnknownStart(
@@ -54,32 +53,38 @@ test("read-only reconciliation retains uncertain or ambiguous starts and matches
   assert.deepEqual(await inspectUnknownStart(created, urls, empty, now), {
     kind: "absent",
   });
-  const read = async (path: string) =>
-    path.includes("/runs?")
-      ? { data: { total: 1, items: [run] } }
-      : { startUrls: urls.map((url) => ({ url })) };
+  const read = (path: string) =>
+    Promise.resolve(
+      path.includes("/runs?")
+        ? { data: { total: 1, items: [run] } }
+        : { startUrls: urls.map((url) => ({ url })) },
+    );
   assert.deepEqual(await inspectUnknownStart(created, urls, read, now), {
     kind: "found",
     providerId: run.id,
     datasetId: run.defaultDatasetId,
   });
-  const ambiguous = async (path: string) =>
-    path.includes("/runs?")
-      ? { data: { total: 2, items: [run, { ...run, id: "run67890" }] } }
-      : { startUrls: urls.map((url) => ({ url })) };
+  const ambiguous = (path: string) =>
+    Promise.resolve(
+      path.includes("/runs?")
+        ? { data: { total: 2, items: [run, { ...run, id: "run67890" }] } }
+        : { startUrls: urls.map((url) => ({ url })) },
+    );
   assert.equal(await inspectUnknownStart(created, urls, ambiguous, now), null);
   await assert.rejects(() =>
     inspectUnknownStart(
       created,
       urls,
-      async () => ({ data: { items: [] } }),
+      () => Promise.resolve({ data: { items: [] } }),
       now,
     ),
   );
-  const other = async (path: string) =>
-    path.includes("/runs?")
-      ? { data: { total: 1, items: [run] } }
-      : { startUrls: [{ url: "https://www.facebook.com/groups/999/" }] };
+  const other = (path: string) =>
+    Promise.resolve(
+      path.includes("/runs?")
+        ? { data: { total: 1, items: [run] } }
+        : { startUrls: [{ url: "https://www.facebook.com/groups/999/" }] },
+    );
   assert.deepEqual(await inspectUnknownStart(created, urls, other, now), {
     kind: "absent",
   });

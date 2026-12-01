@@ -16,7 +16,14 @@ export async function CompanyWorkspaceSection({
       memberId={principal.memberId}
       mobile={mobile}
       access={{
-        calls: hasTeamPermission(principal, "outbound.read") && hasTeamPermission(principal, "outbound.write"),
+        jobs: hasTeamPermission(principal, "appointments.read"),
+        billing: hasTeamPermission(principal, "partners.commercial.read"),
+        people:
+          hasTeamPermission(principal, "partners.memberships.read") ||
+          hasTeamPermission(principal, "partners.invitations.read"),
+        calls:
+          hasTeamPermission(principal, "outbound.read") &&
+          hasTeamPermission(principal, "outbound.write"),
         manage: hasTeamPermission(principal, "partners.accounts.manage"),
         contacts: hasTeamPermission(principal, "contacts.write"),
         messages: hasTeamPermission(principal, "messages.write"),
