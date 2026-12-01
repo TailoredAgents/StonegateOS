@@ -71,8 +71,8 @@ test.describe("Quote V2 200% zoom reflow", () => {
     await expectTeamStateToPassAutomatedWcag({
       page,
       testInfo,
-      surface: "Quote V2 customer proposal at effective 200% zoom",
-      state: "scope expanded",
+      surface: "Quote V2 customer proposal with scope expanded at effective 200% zoom",
+      state: "normal",
       context: "main",
     });
   });

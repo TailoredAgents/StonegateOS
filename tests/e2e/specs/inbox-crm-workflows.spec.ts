@@ -95,6 +95,7 @@ function workspaceFixture(
             latestChangeRequest: null,
             property: {
               addressLine1: "123 E2E Lane",
+              addressLine2: null,
               city: "Atlanta",
               state: "GA",
               postalCode: "30301",
