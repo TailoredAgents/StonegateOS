@@ -12,6 +12,7 @@ outcomes for delivery through the Conversions API by the outbox worker.
 | Site           | `NEXT_PUBLIC_OPENAI_ADS_REQUIRE_CONSENT` | `true`. Shared website Advertising consent is always required, regardless of this legacy flag.             |
 | API and worker | `OPENAI_ADS_PIXEL_ID`                    | Same Pixel ID as the browser.                                                                             |
 | API and worker | `OPENAI_ADS_CONVERSIONS_API_KEY`         | Ads Manager Conversions API secret. Store in Render environment settings, never Git or browser variables. |
+| API            | `OPENAI_ADS_API_KEY`                     | Separate Advertiser API secret for read-only campaign reporting. Store only on the API server.            |
 | API and worker | `OPENAI_ADS_ENABLED`                     | Set `true` after configuring the conversion credentials.                                                  |
 | API and worker | `OPENAI_ADS_PHONE_MIN_DURATION_SECONDS`  | Minimum connected inbound call duration; defaults to 30 seconds.                                          |
 
@@ -222,9 +223,18 @@ Controlled test/audit runtimes and external-send kill switches prevent live
 conversion delivery. Public ad scripts are excluded from authenticated CRM,
 partner, mobile, and private quote surfaces.
 
-Campaign spend, cost per conversion, and return on ad spend require the
-separate Advertiser API credentials; conversion delivery credentials alone do
-not enable that reporting integration.
+Campaign reporting uses the separate `OPENAI_ADS_API_KEY` through the
+authenticated `/api/admin/openai/ads/reporting` endpoint and the Website
+analytics page. It only reads account and campaign insights; it does not change
+budgets, bidding, or creative. Without this key, the page explains that reporting
+is not configured and keeps the other analytics sections available.
+
+The report shows spend, delivery metrics, and click-attributed conversions for
+the selected account-local date period. Missing metrics remain unavailable,
+rather than being treated as zero. Attribution can arrive late or be revised,
+and is separate from conversion delivery acceptance. Booking and phone inquiry
+conversions are combined by the provider; return on ad spend is not calculated
+because these events do not send sales revenue.
 
 ## References
 

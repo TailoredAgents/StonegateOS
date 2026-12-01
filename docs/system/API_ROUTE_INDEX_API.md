@@ -1,8 +1,8 @@
 # API Route Index (apps/api)
 
-Generated from source. Fingerprint: `0404d4ca75cb8e6c`.
+Generated from source. Fingerprint: `24a9ca7433451120`.
 
-Routes discovered: 511
+Routes discovered: 512
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -136,6 +136,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET, POST | `/api/admin/merge` | `apps/api/app/api/admin/merge/route.ts` |
 | GET | `/api/admin/meta/ads/summary` | `apps/api/app/api/admin/meta/ads/summary/route.ts` |
 | POST | `/api/admin/meta/ads/sync` | `apps/api/app/api/admin/meta/ads/sync/route.ts` |
+| GET | `/api/admin/openai/ads/reporting` | `apps/api/app/api/admin/openai/ads/reporting/route.ts` |
 | GET | `/api/admin/openai/ads/status` | `apps/api/app/api/admin/openai/ads/status/route.ts` |
 | POST | `/api/admin/outbound/accounts/backfill` | `apps/api/app/api/admin/outbound/accounts/backfill/route.ts` |
 | POST | `/api/admin/outbound/bulk` | `apps/api/app/api/admin/outbound/bulk/route.ts` |

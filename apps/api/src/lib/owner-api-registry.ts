@@ -162,6 +162,7 @@ export const OWNER_API_OPERATIONS: OwnerApiOperation[] = [
   { operation: "POST /api/admin/merge", path: "/api/admin/merge", method: "POST", params: [], query: [], load: () => import("../../app/api/admin/merge/route") },
   { operation: "GET /api/admin/meta/ads/summary", path: "/api/admin/meta/ads/summary", method: "GET", params: [], query: ["since","until","level"], load: () => import("../../app/api/admin/meta/ads/summary/route") },
   { operation: "POST /api/admin/meta/ads/sync", path: "/api/admin/meta/ads/sync", method: "POST", params: [], query: [], load: () => import("../../app/api/admin/meta/ads/sync/route") },
+  { operation: "GET /api/admin/openai/ads/reporting", path: "/api/admin/openai/ads/reporting", method: "GET", params: [], query: ["rangeDays"], load: () => import("../../app/api/admin/openai/ads/reporting/route") },
   { operation: "GET /api/admin/openai/ads/status", path: "/api/admin/openai/ads/status", method: "GET", params: [], query: ["rangeDays"], load: () => import("../../app/api/admin/openai/ads/status/route") },
   { operation: "POST /api/admin/outbound/accounts/backfill", path: "/api/admin/outbound/accounts/backfill", method: "POST", params: [], query: ["limit"], load: () => import("../../app/api/admin/outbound/accounts/backfill/route") },
   { operation: "POST /api/admin/outbound/bulk", path: "/api/admin/outbound/bulk", method: "POST", params: [], query: [], load: () => import("../../app/api/admin/outbound/bulk/route") },
