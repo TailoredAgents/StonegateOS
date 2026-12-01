@@ -547,6 +547,8 @@ try {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
+  // The disposable dev server compiles these real routes on first navigation.
+  page.setDefaultNavigationTimeout(120000);
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("console", (message) => {
     if (message.type() === "error") consoleErrors.push(message.text());

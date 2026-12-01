@@ -247,7 +247,7 @@ describe("Site Team surface registry", () => {
       ownerNavigation
         .filter((surface) => surface.group === "sales")
         .map((surface) => surface.id),
-    ).toEqual(["outbound", "partners"]);
+    ).toEqual(["lead-intelligence", "outbound", "partners"]);
     expect(teamPage).not.toContain('tab === "partners" ? "outbound"');
   });
 
@@ -258,7 +258,7 @@ describe("Site Team surface registry", () => {
       TEAM_NAVIGATION_SURFACES.filter(
         (surface) => surface.group === "sales",
       ).map((surface) => surface.id),
-    ).toEqual(["outbound", "partners"]);
+    ).toEqual(["lead-intelligence", "outbound", "partners"]);
     expect(teamSurfaceHref("partners")).toBe("/team/partners");
     for (const permissions of [
       ["*"],
@@ -296,7 +296,7 @@ describe("Site Team surface registry", () => {
         "outbound.read",
         "pipeline.read",
       ]),
-    ).toBe("outbound");
+    ).toBe("lead-intelligence");
   });
 
   it("encodes a direct Add partner link without carrying old Sales selection state", () => {

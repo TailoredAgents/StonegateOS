@@ -821,6 +821,14 @@ test.describe("Mobile Spend V2", () => {
       ),
     ).toBeVisible();
 
+    // Returning from the correction form remounts the compact history list.
+    if (
+      !(await dumpRow.evaluate(
+        (element) => (element as HTMLDetailsElement).open,
+      ))
+    ) {
+      await dumpRow.locator(":scope > summary").click();
+    }
     await page
       .getByRole("button", { name: "Correct weight", exact: true })
       .click();
