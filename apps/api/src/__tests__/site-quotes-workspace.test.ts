@@ -74,6 +74,27 @@ describe("canonical Team quote workspaces", () => {
     }
   });
 
+  it("keeps mobile quote navigation local only for the exact mobile origin", () => {
+    expect(
+      quoteWorkspaceHref("create", { returnTo: "/mobile?screen=quotes" }),
+    ).toBe("/mobile?screen=quotes&quote_mode=create");
+    expect(
+      quoteWorkspaceHref("manage", {
+        returnTo: "/mobile?screen=quotes",
+        query: { retry: "1" },
+      }),
+    ).toBe("/mobile?retry=1&screen=quotes&quote_mode=manage");
+    for (const returnTo of [
+      "//evil.example/mobile?screen=quotes",
+      "/mobile?screen=quotes&next=https://evil.example",
+      "/mobile%3Fscreen=quotes",
+    ]) {
+      expect(quoteWorkspaceHref("manage", { returnTo })).toBe(
+        "/team/quotes/manage",
+      );
+    }
+  });
+
   it("loads only the active quote workspace and canonicalizes legacy input", () => {
     const hub = read("apps/site/src/app/team/components/QuotesHubSection.tsx");
     const route = read("apps/site/src/app/team/[...workspace]/page.tsx");

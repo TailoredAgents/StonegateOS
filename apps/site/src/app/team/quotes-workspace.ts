@@ -89,6 +89,11 @@ export function quoteWorkspaceHref(
   options: QuoteWorkspaceHrefOptions = {},
 ): Route {
   const query = copyQuery(options.query);
+  if (options.returnTo === "/mobile?screen=quotes" && mode !== "instant") {
+    query.set("screen", "quotes");
+    query.set("quote_mode", mode);
+    return `/mobile?${query.toString()}` as Route;
+  }
   const returnTo = safeQuoteWorkspaceReturnPath(options.returnTo);
   if (returnTo) query.set(QUOTE_RETURN_QUERY_KEY, returnTo);
   const canonicalManageHref = String(

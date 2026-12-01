@@ -100,11 +100,19 @@ function lifecycleDetail(): Record<string, unknown> {
 }
 
 describe("Quote V2 staff management UI", () => {
-  it("routes mobile Quotes to the shared responsive V2 workspace", () => {
+  it("keeps the enabled V2 workspace inside the mobile shell", () => {
     const mobile = source("apps/site/src/app/mobile/page.tsx");
     expect(mobile).toContain('activeScreen === "quotes"');
     expect(mobile).toContain("isQuoteV2StaffFeatureEnabled()");
-    expect(mobile).toContain('redirect(quoteWorkspaceHref("manage"))');
+    expect(mobile).toContain("<MobileVersionedQuotes");
+    const workspace = source(
+      "apps/site/src/app/mobile/MobileVersionedQuotes.tsx",
+    );
+    expect(workspace).toContain(
+      "QuoteV2BuilderSection({ principal, returnTo })",
+    );
+    expect(workspace).toContain("QuotesSection({ returnTo })");
+    expect(workspace).toContain('"quotes.write"');
   });
 
   it("keeps Instant Quotes compact and moves learning into Sales HQ", () => {
@@ -117,9 +125,7 @@ describe("Quote V2 staff management UI", () => {
     const sales = source(
       "apps/site/src/app/team/components/SalesScorecardSection.tsx",
     );
-    expect(hub).toContain(
-      "InstantQuotesSection({ compact: true, returnTo })",
-    );
+    expect(hub).toContain("InstantQuotesSection({ compact: true, returnTo })");
     expect(instant).toContain("Instant quote handoffs");
     expect(sales).toContain('hasTeamPermission(principal, "quotes.read")');
     expect(sales).toContain("await InstantQuotesSection()");

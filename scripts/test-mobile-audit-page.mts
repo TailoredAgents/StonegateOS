@@ -13,7 +13,13 @@ import { chromium, webkit, expect } from "@playwright/test";
 // The disposable Site excludes every .env file and cannot fetch external hosts.
 const repo = fileURLToPath(new URL("../", import.meta.url)).replace(/\/$/u, "");
 const siteRequire = createRequire(`${repo}/apps/site/package.json`);
-const artifact = join(repo, "artifacts/mobile-audit-page");
+const versionedQuotes = process.argv.includes("--versioned-quotes");
+const artifact = join(
+  repo,
+  versionedQuotes
+    ? "artifacts/mobile-audit-quotes-v2"
+    : "artifacts/mobile-audit-page",
+);
 const fixture = await mkdtemp(join(tmpdir(), "stonegate-mobile-audit-"));
 const fixtureSite = join(fixture, "apps/site");
 const directoryLinkType = process.platform === "win32" ? "junction" : "dir";
@@ -322,7 +328,7 @@ const api = createServer(async (req, res) => {
       });
     }
     if (path === "/api/appointments") return send({ appointments: [] });
-    if (path === "/api/quotes") return send({ quotes: [] });
+    if (path === "/api/quotes") return send({ quotes: [], nextCursor: null });
     if (path === "/api/admin/team/directory")
       return send({ members: [member] });
     if (path === "/api/admin/crm/tasks") return send({ tasks: [] });
@@ -490,6 +496,7 @@ try {
         HOME: process.env.HOME,
         TMPDIR: process.env.TMPDIR,
         NODE_ENV: "development",
+        QUOTE_V2_STAFF_ENABLED: versionedQuotes ? "1" : "0",
         API_BASE_URL: base,
         NEXT_PUBLIC_API_BASE_URL: base,
         ADMIN_API_KEY: "fixture-only",
@@ -544,219 +551,263 @@ try {
   page.on("console", (message) => {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
-  for (const engine of [chromium, webkit]) {
-    const testBrowser = engine === chromium ? browser : await engine.launch();
-    const testContext =
-      engine === chromium
-        ? context
-        : await testBrowser.newContext({ serviceWorkers: "block" });
-    if (engine !== chromium) {
-      await testContext.addCookies([
-        {
-          name: "myst-team-session",
-          value: "fixture-session-token",
-          url: siteBase,
-        },
-      ]);
-      await testContext.route("**/*", (route) =>
-        ["127.0.0.1", "localhost"].includes(
-          new URL(route.request().url()).hostname,
-        )
-          ? route.continue()
-          : route.abort(),
-      );
-    }
-    const mobile = engine === chromium ? page : await testContext.newPage();
-    mobile.setDefaultTimeout(20000);
-    for (const viewport of [
-      { width: 320, height: 568 },
-      { width: 375, height: 667 },
-      { width: 390, height: 664 },
-      { width: 430, height: 800 },
-      { width: 844, height: 390 },
-      { width: 768, height: 1024 },
-      { width: 1440, height: 900 },
-    ]) {
-      await mobile.setViewportSize(viewport);
-      await mobile.goto(
-        `${siteBase}/mobile?screen=inbox&threadId=${threadId}&inbox_message_limit=20`,
-        { waitUntil: "domcontentloaded", timeout: 120000 },
-      );
-      const history = mobile.locator("#inbox-thread-scroll");
-      await expect(history).toContainText("Casey SMS message 35");
-      const minimum = viewport.height >= 568 ? 160 : 80;
-      await expect
-        .poll(() => history.evaluate((element) => element.clientHeight))
-        .toBeGreaterThanOrEqual(minimum);
-      await expect(
-        mobile.getByRole("link", { name: "← Back", exact: true }),
-      ).toBeVisible({ timeout: 20000 });
-      assert(
-        await mobile.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-        "No horizontal overflow",
-      );
-      await expect(
-        mobile.getByRole("button", { name: "Send", exact: true }),
-      ).toBeEnabled({ timeout: 20000 });
-      await mobile.waitForTimeout(250);
-      await history.evaluate((element) => {
-        element.scrollTop = 0;
-      });
-      await expect(history.locator("img").first()).toBeVisible({
-        timeout: 20000,
-      });
-      await expect
-        .poll(() =>
-          history
-            .locator("img")
-            .first()
-            .evaluate(
-              (element: HTMLImageElement) =>
-                element.complete &&
-                element.naturalWidth > 0 &&
-                element.clientHeight > 0,
-            ),
-        )
-        .toBe(true);
-      const before = await history.evaluate((element) => element.scrollTop);
-      await mobile.waitForTimeout(200);
-      assert(
-        Math.abs(
-          (await history.evaluate((element) => element.scrollTop)) - before,
-        ) < 3,
-      );
-      await mobile
-        .getByRole("link", { name: "Older messages", exact: true })
-        .click();
-      await expect(
-        mobile.getByRole("link", { name: "Latest messages", exact: true }),
-      ).toBeVisible({ timeout: 20000 });
-      await expect(
-        mobile.getByText("No messages yet.", { exact: true }),
-      ).toHaveCount(0);
-      await mobile
-        .getByRole("link", { name: "Latest messages", exact: true })
-        .click();
-      await mobile.getByRole("link", { name: "← Back", exact: true }).click();
-      await expect(mobile.locator("[data-inbox-list-scroll]")).toBeVisible({
-        timeout: 20000,
-      });
-      await expect
-        .poll(() =>
-          mobile
-            .locator("[data-inbox-list-scroll]")
-            .evaluate((element) => element.clientHeight),
-        )
-        .toBeGreaterThan(viewport.height >= 568 ? 130 : 40);
-      await mobile.screenshot({
-        path: join(
-          artifact,
-          `${engine.name()}-${viewport.width}-${viewport.height}.png`,
-        ),
-      });
-      console.log("PASS real mobile Inbox", engine.name(), viewport);
-    }
-    if (engine !== chromium) await testBrowser.close();
-  }
-  await page.setViewportSize({ width: 390, height: 664 });
-  await page.goto(
-    `${siteBase}/mobile?screen=inbox&threadId=${threadId}&inbox_message_limit=20`,
-  );
-  await expect(page.locator("#inbox-thread-scroll")).toContainText(
-    "Casey SMS message 35",
-  );
-  failHistory = true;
-  await page.locator("#inbox-thread-scroll").evaluate((element) => {
-    element.scrollTop = 0;
-  });
-  await page.getByRole("link", { name: "Older messages", exact: true }).click();
-  await expect(
-    page.getByText("Messages could not be loaded", { exact: true }),
-  ).toBeVisible({ timeout: 20000 });
-  await expect(page.getByLabel("Previously loaded messages")).toContainText(
-    "Casey SMS message 35",
-  );
-  await expect(page.getByText("No messages yet.", { exact: true })).toHaveCount(
-    0,
-  );
-  failHistory = false;
-  await page.goto(`${siteBase}/mobile?screen=contacts`);
-  await expect(page.getByRole("link", { name: /Person 25/ })).toBeVisible({
-    timeout: 20000,
-  });
-  await page.getByRole("button", { name: "Load more customers" }).click();
-  await expect(page.getByRole("link", { name: /Person 30/ })).toBeVisible({
-    timeout: 20000,
-  });
-  assert(
-    apiCalls.some(
-      (call) =>
-        call.path === "/api/admin/contacts" && call.query.offset === "25",
-    ),
-  );
-  await page.goto(`${siteBase}/mobile?screen=settings`);
-  await expect(
-    page.locator("[data-mobile-navigation] a[aria-current=page]"),
-  ).toHaveText("More");
-  assert.deepEqual(
-    await page.locator("[data-mobile-navigation] a").allTextContents(),
-    ["Today", "Inbox", "Jobs", "Customers", "More"],
-  );
-  await page.goto(`${siteBase}/mobile?screen=calendar`);
-  await expect(
-    page.getByRole("navigation", { name: "Job schedule view" }),
-  ).toBeVisible({ timeout: 20000 });
-  await expect(
-    page.locator("[data-mobile-navigation] a[aria-current=page]"),
-  ).toHaveText("Jobs");
-  await page.goto(`${siteBase}/mobile?screen=owner&owner_view=system`);
-  await expect(page.getByText("1 warning", { exact: true })).toBeVisible();
-  await expect(page.getByText(/Reason unavailable/)).toBeVisible();
-  await expect(page.getByText("Payout Runs", { exact: true })).toHaveCount(0);
-  await expect(
-    page.locator("[data-mobile-navigation] a[aria-current=page]"),
-  ).toHaveText("More");
-  await page.goto(`${siteBase}/mobile?screen=access`);
-  await expect(
-    page.getByText("Fixture Office", { exact: true }).last(),
-  ).toBeVisible();
-  await expect(page.getByText("Launch Accounts", { exact: true })).toHaveCount(
-    0,
-  );
-  await page.goto(`${siteBase}/mobile?screen=quotes`);
-  await page.locator("summary").filter({ hasText: "Create quote" }).click();
-  await page
-    .getByRole("button", { name: /Person 2 / })
-    .first()
-    .click();
-  await page
-    .getByRole("combobox", { name: /Property for/ })
-    .selectOption({ index: 1 });
-  await expect(
-    page.getByRole("combobox", { name: /Property for/ }),
-  ).not.toHaveValue("");
-  for (const width of [320, 390, 1440]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto(`${siteBase}/mobile?screen=partners&companyId=${id(888)}`);
+  if (versionedQuotes) {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto(`${siteBase}/mobile?screen=quotes`);
     await expect(
-      page.getByRole("heading", { name: "Fixture Company With A Long Name" }),
-    ).toBeVisible({ timeout: 20000 });
+      page.getByText("No quotes match these filters.", { exact: true }),
+    ).toBeVisible({ timeout: 30000 });
+    assert(
+      apiCalls.some(
+        (call) => call.path === "/api/quotes" && call.query.engine === "v2",
+      ),
+    );
+    await page
+      .getByRole("navigation", { name: "Quote workspace" })
+      .getByRole("link", { name: "Create quote" })
+      .click();
+    await expect(
+      page.getByText("Build your quote below.", { exact: false }),
+    ).toBeVisible({ timeout: 30000 });
+    assert(new URL(page.url()).pathname === "/mobile");
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
-      "Company stays within viewport",
+    );
+    await page
+      .getByRole("navigation", { name: "Quote workspace" })
+      .getByRole("link", { name: "Manage quotes" })
+      .click();
+    await expect(
+      page.getByText("No quotes match these filters.", { exact: true }),
+    ).toBeVisible();
+    console.log("PASS enabled V2 manage/create/back inside mobile; no sends");
+  } else {
+    for (const engine of [chromium, webkit]) {
+      const testBrowser = engine === chromium ? browser : await engine.launch();
+      const testContext =
+        engine === chromium
+          ? context
+          : await testBrowser.newContext({ serviceWorkers: "block" });
+      if (engine !== chromium) {
+        await testContext.addCookies([
+          {
+            name: "myst-team-session",
+            value: "fixture-session-token",
+            url: siteBase,
+          },
+        ]);
+        await testContext.route("**/*", (route) =>
+          ["127.0.0.1", "localhost"].includes(
+            new URL(route.request().url()).hostname,
+          )
+            ? route.continue()
+            : route.abort(),
+        );
+      }
+      const mobile = engine === chromium ? page : await testContext.newPage();
+      mobile.setDefaultTimeout(20000);
+      for (const viewport of [
+        { width: 320, height: 568 },
+        { width: 375, height: 667 },
+        { width: 390, height: 664 },
+        { width: 430, height: 800 },
+        { width: 844, height: 390 },
+        { width: 768, height: 1024 },
+        { width: 1440, height: 900 },
+      ]) {
+        await mobile.setViewportSize(viewport);
+        await mobile.goto(
+          `${siteBase}/mobile?screen=inbox&threadId=${threadId}&inbox_message_limit=20`,
+          { waitUntil: "domcontentloaded", timeout: 120000 },
+        );
+        const history = mobile.locator("#inbox-thread-scroll");
+        await expect(history).toContainText("Casey SMS message 35");
+        const minimum = viewport.height >= 568 ? 160 : 80;
+        await expect
+          .poll(() => history.evaluate((element) => element.clientHeight))
+          .toBeGreaterThanOrEqual(minimum);
+        await expect(
+          mobile.getByRole("link", { name: "← Back", exact: true }),
+        ).toBeVisible({ timeout: 20000 });
+        assert(
+          await mobile.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          "No horizontal overflow",
+        );
+        await expect(
+          mobile.getByRole("button", { name: "Send", exact: true }),
+        ).toBeEnabled({ timeout: 20000 });
+        await mobile.waitForTimeout(250);
+        await history.evaluate((element) => {
+          element.scrollTop = 0;
+        });
+        // Select the stable attachment slot, not the first asynchronously inserted image.
+        const firstPreview = history
+          .locator('button[title="View photo"]')
+          .first();
+        await firstPreview.scrollIntoViewIfNeeded();
+        const firstImage = firstPreview.locator("img");
+        await expect(firstImage).toBeVisible({ timeout: 20000 });
+        await expect
+          .poll(
+            () =>
+              firstImage.evaluate(
+                (element: HTMLImageElement) =>
+                  element.complete &&
+                  element.naturalWidth > 0 &&
+                  element.clientHeight > 0,
+              ),
+            { timeout: 20000 },
+          )
+          .toBe(true);
+        await history.evaluate((element) => {
+          element.scrollTop = 0;
+        });
+        const before = await history.evaluate((element) => element.scrollTop);
+        await mobile.waitForTimeout(200);
+        assert(
+          Math.abs(
+            (await history.evaluate((element) => element.scrollTop)) - before,
+          ) < 3,
+        );
+        await mobile
+          .getByRole("link", { name: "Older messages", exact: true })
+          .click();
+        await expect(
+          mobile.getByRole("link", { name: "Latest messages", exact: true }),
+        ).toBeVisible({ timeout: 20000 });
+        await expect(
+          mobile.getByText("No messages yet.", { exact: true }),
+        ).toHaveCount(0);
+        await mobile
+          .getByRole("link", { name: "Latest messages", exact: true })
+          .click();
+        await mobile.getByRole("link", { name: "← Back", exact: true }).click();
+        await expect(mobile.locator("[data-inbox-list-scroll]")).toBeVisible({
+          timeout: 20000,
+        });
+        await expect
+          .poll(() =>
+            mobile
+              .locator("[data-inbox-list-scroll]")
+              .evaluate((element) => element.clientHeight),
+          )
+          .toBeGreaterThan(viewport.height >= 568 ? 130 : 40);
+        await mobile.screenshot({
+          path: join(
+            artifact,
+            `${engine.name()}-${viewport.width}-${viewport.height}.png`,
+          ),
+        });
+        console.log("PASS real mobile Inbox", engine.name(), viewport);
+      }
+      if (engine !== chromium) await testBrowser.close();
+    }
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto(
+      `${siteBase}/mobile?screen=inbox&threadId=${threadId}&inbox_message_limit=20`,
+    );
+    await expect(page.locator("#inbox-thread-scroll")).toContainText(
+      "Casey SMS message 35",
+    );
+    failHistory = true;
+    await page.locator("#inbox-thread-scroll").evaluate((element) => {
+      element.scrollTop = 0;
+    });
+    await page
+      .getByRole("link", { name: "Older messages", exact: true })
+      .click();
+    await expect(
+      page.getByText("Messages could not be loaded", { exact: true }),
+    ).toBeVisible({ timeout: 20000 });
+    await expect(page.getByLabel("Previously loaded messages")).toContainText(
+      "Casey SMS message 35",
     );
     await expect(
-      page
-        .getByRole("navigation", { name: "Company tools" })
-        .getByRole("link", { name: "Jobs", exact: true }),
-    ).toHaveAttribute("href", /\/mobile\?screen=partners&companyId=/);
+      page.getByText("No messages yet.", { exact: true }),
+    ).toHaveCount(0);
+    failHistory = false;
+    await page.goto(`${siteBase}/mobile?screen=contacts`);
+    await expect(page.getByRole("link", { name: /Person 25/ })).toBeVisible({
+      timeout: 20000,
+    });
+    await page.getByRole("button", { name: "Load more customers" }).click();
+    await expect(page.getByRole("link", { name: /Person 30/ })).toBeVisible({
+      timeout: 20000,
+    });
+    assert(
+      apiCalls.some(
+        (call) =>
+          call.path === "/api/admin/contacts" && call.query.offset === "25",
+      ),
+    );
+    await page.goto(`${siteBase}/mobile?screen=settings`);
     await expect(
-      page.getByText("Original import details", { exact: true }),
+      page.locator("[data-mobile-navigation] a[aria-current=page]"),
+    ).toHaveText("More");
+    assert.deepEqual(
+      await page.locator("[data-mobile-navigation] a").allTextContents(),
+      ["Today", "Inbox", "Jobs", "Customers", "More"],
+    );
+    await page.goto(`${siteBase}/mobile?screen=calendar`);
+    await expect(
+      page.getByRole("navigation", { name: "Job schedule view" }),
+    ).toBeVisible({ timeout: 20000 });
+    await expect(
+      page.locator("[data-mobile-navigation] a[aria-current=page]"),
+    ).toHaveText("Jobs");
+    await page.goto(`${siteBase}/mobile?screen=owner&owner_view=system`);
+    await expect(page.getByText("1 warning", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Reason unavailable/)).toBeVisible();
+    await expect(page.getByText("Payout Runs", { exact: true })).toHaveCount(0);
+    await expect(
+      page.locator("[data-mobile-navigation] a[aria-current=page]"),
+    ).toHaveText("More");
+    await page.goto(`${siteBase}/mobile?screen=access`);
+    await expect(
+      page.getByText("Fixture Office", { exact: true }).last(),
     ).toBeVisible();
+    await expect(
+      page.getByText("Launch Accounts", { exact: true }),
+    ).toHaveCount(0);
+    await page.goto(`${siteBase}/mobile?screen=quotes`);
+    await page.locator("summary").filter({ hasText: "Create quote" }).click();
+    await page
+      .getByRole("button", { name: /Person 2 / })
+      .first()
+      .click();
+    await page
+      .getByRole("combobox", { name: /Property for/ })
+      .selectOption({ index: 1 });
+    await expect(
+      page.getByRole("combobox", { name: /Property for/ }),
+    ).not.toHaveValue("");
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(
+        `${siteBase}/mobile?screen=partners&companyId=${id(888)}`,
+      );
+      await expect(
+        page.getByRole("heading", { name: "Fixture Company With A Long Name" }),
+      ).toBeVisible({ timeout: 20000 });
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        "Company stays within viewport",
+      );
+      await expect(
+        page
+          .getByRole("navigation", { name: "Company tools" })
+          .getByRole("link", { name: "Jobs", exact: true }),
+      ).toHaveAttribute("href", /\/mobile\?screen=partners&companyId=/);
+      await expect(
+        page.getByText("Original import details", { exact: true }),
+      ).toBeVisible();
+    }
   }
   assert.deepEqual(unexpected, []);
   assert.deepEqual(pageErrors, []);
@@ -764,8 +815,8 @@ try {
     JSON.stringify({
       ok: true,
       realMobilePages: true,
-      engines: 2,
-      viewportChecks: 14,
+      engines: versionedQuotes ? 1 : 2,
+      viewportChecks: versionedQuotes ? 1 : 14,
       externalWrites: 0,
     }),
   );

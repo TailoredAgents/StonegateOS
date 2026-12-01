@@ -1,5 +1,7 @@
 import { PartnerAdministrationSection } from "../team/components/PartnerAdministrationSection";
 import { MobileCustomers } from "./MobileCustomers";
+import { MobileVersionedQuotes } from "./MobileVersionedQuotes";
+import { isQuoteV2StaffFeatureEnabled } from "../team/lib/quote-v2-staff-feature";
 import { customerLabel } from "./lib/customer-display";
 import { CallsWorkspace } from "@/components/calls/CallsWorkspace";
 import { MobileInboxFrame } from "./MobileInboxFrame";
@@ -1787,6 +1789,7 @@ export default async function MobileHomePage({
     upload?: string;
     quote?: string;
     quoteStatus?: string;
+    quote_mode?: string;
     expense?: string;
     payout?: string;
     payment?: string;
@@ -1947,8 +1950,11 @@ export default async function MobileHomePage({
     (activeScreen === "expenses" && session.isOwner)
       ? await loadMobileTeamMembers()
       : [];
+  const versionedQuotes = isQuoteV2StaffFeatureEnabled();
   const quotesResult =
-    activeScreen === "quotes" ? await loadMobileQuotes("all") : [];
+    activeScreen === "quotes" && !versionedQuotes
+      ? await loadMobileQuotes("all")
+      : [];
   const allQuotes = quotesResult ?? [];
   const quotes =
     quoteStatus === "all"
@@ -3001,6 +3007,8 @@ export default async function MobileHomePage({
                 </div>
               )}
             </div>
+          ) : activeScreen === "quotes" && versionedQuotes ? (
+            <MobileVersionedQuotes mode={params.quote_mode} />
           ) : activeScreen === "quotes" ? (
             <div className="space-y-4">
               <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">

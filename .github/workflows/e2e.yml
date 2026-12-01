@@ -61,6 +61,7 @@ jobs:
           pnpm test:team-ui-recovery
           pnpm test:mobile-inbox-layout
           pnpm test:mobile-audit-page
+          pnpm exec tsx scripts/test-mobile-audit-page.mts --versioned-quotes
           pnpm test:lead-intelligence:ui
           node --test scripts/test-team-api-release.mjs
       - name: Retain Team UI evidence
@@ -71,6 +72,7 @@ jobs:
           path: |
             artifacts/team-ui
             artifacts/mobile-audit-page
+            artifacts/mobile-audit-quotes-v2
             artifacts/lead-intelligence
 
   quote-v2-postgres:
