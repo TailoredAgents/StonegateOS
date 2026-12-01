@@ -2229,14 +2229,14 @@ export default async function MobileHomePage({
   );
 
   return (
-    <main className="min-h-dvh bg-slate-950 text-white">
+    <main className={`${activeScreen === "inbox" ? "h-dvh overflow-hidden" : "min-h-dvh"} bg-slate-950 text-white`}>
       <MobileBookingReturnRestore
         employeeId={session.teamMember.id}
         appointmentId={selectedJobId}
         paymentReturn={Boolean(params.payment)}
       />
-      <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
-        <header className="sticky top-0 z-10 border-b border-white/10 bg-slate-950/95 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur">
+      <div className={`mx-auto flex ${activeScreen === "inbox" ? "h-full min-h-0" : "min-h-dvh"} w-full max-w-md flex-col`}>
+        <header className="sticky top-0 z-10 shrink-0 border-b border-white/10 bg-slate-950/95 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
@@ -2255,7 +2255,7 @@ export default async function MobileHomePage({
           </div>
         </header>
 
-        <section className="flex-1 space-y-4 px-4 py-4">
+        <section className={`${activeScreen === "inbox" ? "flex min-h-0 flex-col gap-4 overflow-hidden" : "space-y-4"} flex-1 px-4 py-4`}>
           <OfflineBanner />
           <MobileOfflineRuntime
             showStorageGuidance={
@@ -4611,7 +4611,7 @@ export default async function MobileHomePage({
 
         <nav
           data-mobile-navigation
-          className="sticky bottom-0 border-t border-white/10 bg-slate-950/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur"
+          className="sticky bottom-0 shrink-0 border-t border-white/10 bg-slate-950/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur"
         >
           <div className="grid grid-flow-col auto-cols-[minmax(3.75rem,1fr)] gap-1 overflow-x-auto">
             {visibleNav.map((item) => {

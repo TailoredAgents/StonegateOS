@@ -165,7 +165,7 @@ export function InboxMediaGallery({
               key={`${messageId}-${index}`}
               type="button"
               onClick={() => setOpenIndex(index)}
-              className="group relative block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+              className="group relative block h-28 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
               title={
                 probeStatus === "failed"
                   ? "Open attachment"

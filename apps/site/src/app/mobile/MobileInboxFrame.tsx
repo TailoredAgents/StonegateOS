@@ -15,8 +15,9 @@ export function MobileInboxFrame({ children }: { children: React.ReactNode }) {
           document.activeElement instanceof HTMLInputElement);
       const keyboard = Boolean(
         viewport &&
+          focused &&
           viewport.scale === 1 &&
-          (innerHeight - height > 140 || (focused && height < 500)),
+          (innerHeight - height > 140 || height < 500),
       );
       element.dataset["keyboard"] = keyboard ? "open" : "closed";
       if (keyboard) {
@@ -38,13 +39,8 @@ export function MobileInboxFrame({ children }: { children: React.ReactNode }) {
         right: "",
         zIndex: "",
         background: "",
+        height: "",
       });
-      const footer = keyboard
-        ? 0
-        : (document
-            .querySelector("[data-mobile-navigation]")
-            ?.getBoundingClientRect().height ?? 72);
-      element.style.height = `${Math.max(160, height - Math.max(0, element.getBoundingClientRect().top) - footer - 12)}px`;
     };
     const focusSync = () => requestAnimationFrame(sync);
     sync();
@@ -65,7 +61,7 @@ export function MobileInboxFrame({ children }: { children: React.ReactNode }) {
     <div
       ref={ref}
       data-mobile-inbox-frame
-      className="flex h-[calc(100dvh-11rem)] min-h-0 min-w-0 flex-col"
+      className="flex min-h-0 min-w-0 flex-1 flex-col"
       style={
         {
           "--team-text": "#f1f5f9",
@@ -84,7 +80,12 @@ export function MobileInboxFrame({ children }: { children: React.ReactNode }) {
         } as React.CSSProperties
       }
     >
-      <style>{`[data-mobile-inbox-frame][data-keyboard="open"] [data-inbox-context-actions]{display:none}[data-mobile-inbox-frame][data-keyboard="open"] [data-inbox-composer] textarea{min-height:44px;height:64px;max-height:80px}`}</style>
+      <style>{`
+        [data-mobile-inbox-frame] [data-inbox-conversation-header]{max-height:35%;overflow-y:auto;overscroll-behavior:contain}
+        [data-mobile-inbox-frame] [data-inbox-reply]{max-height:40%;overflow-y:auto;overscroll-behavior:contain}
+        [data-mobile-inbox-frame] input,[data-mobile-inbox-frame] select,[data-mobile-inbox-frame] textarea{font-size:16px}
+        [data-mobile-inbox-frame] [data-inbox-composer] textarea{min-height:44px;height:64px;max-height:96px}
+        [data-mobile-inbox-frame][data-keyboard="open"] [data-inbox-context-actions]{display:none}[data-mobile-inbox-frame][data-keyboard="open"] [data-inbox-composer] textarea{min-height:44px;height:64px;max-height:80px}`}</style>
       {children}
     </div>
   );

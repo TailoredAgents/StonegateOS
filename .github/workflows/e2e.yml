@@ -59,6 +59,7 @@ jobs:
           pnpm test:team-ui-repairs
           pnpm test:team-ui-interactions
           pnpm test:team-ui-recovery
+          pnpm test:mobile-inbox-layout
           pnpm test:lead-intelligence:ui
           node --test scripts/test-team-api-release.mjs
       - name: Retain Team UI evidence
