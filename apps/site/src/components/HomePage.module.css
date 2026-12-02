@@ -655,31 +655,6 @@
 .choiceFace {
   min-height: 64px;
 }
-.priceExamples {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.priceExamples > div {
-  border: 1px solid var(--home-rule);
-  border-radius: 8px;
-  padding: 16px;
-  background: var(--home-soft);
-}
-.priceExamples dt {
-  font-weight: 600;
-}
-.priceExamples dd {
-  font-size: 1.3rem;
-  margin-top: 8px;
-}
-.simplePromises {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 20px;
-  font-size: 0.9rem;
-}
 .faq {
   padding-block: 8px;
 }
@@ -699,11 +674,5 @@
   }
   .hero {
     gap: 24px;
-  }
-  .priceExamples {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .simplePromises {
-    grid-template-columns: 1fr;
   }
 }

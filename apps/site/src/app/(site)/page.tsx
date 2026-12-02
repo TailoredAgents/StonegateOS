@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { LOAD_TIERS } from "@/lib/pricing-estimator";
 import Link from "next/link";
 import { allAreas, allServices } from "contentlayer/generated";
 import {
@@ -146,47 +145,6 @@ export default function HomePage() {
               </p>
             </li>
           </ol>
-        </section>
-
-        <section
-          className={styles["section"]}
-          aria-labelledby="home-pricing-heading"
-        >
-          <div className={styles["sectionHeader"]}>
-            <div>
-              <p className={styles["eyebrow"]}>Example pricing</p>
-              <h2 id="home-pricing-heading">What might your pickup cost?</h2>
-              <p>
-                Example ranges based on trailer space. Add-ons, access, and
-                material can affect the total. You approve the final price
-                before loading.
-              </p>
-            </div>
-            <Link href="/pricing" className={styles["textLink"]}>
-              Try the price calculator{" "}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-          <dl className={styles["priceExamples"]}>
-            {LOAD_TIERS.map((tier) => (
-              <div key={tier.id}>
-                <dt>{tier.label}</dt>
-                <dd>
-                  ${tier.min}–${tier.max}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <div className={styles["simplePromises"]}>
-            <p>
-              <strong>Adding extra items:</strong> We update your estimate and
-              ask for approval before removing them.
-            </p>
-            <p>
-              <strong>Careful handling:</strong> Our licensed and insured crew
-              protects your floors, walls, and walkways.
-            </p>
-          </div>
         </section>
 
         <section
