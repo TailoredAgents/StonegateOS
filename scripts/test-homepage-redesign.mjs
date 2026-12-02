@@ -13,7 +13,13 @@ const output = `artifacts/customer-homepage/${process.env.CUSTOMER_BROWSER || "c
 await mkdir(output, { recursive: true });
 const engine = process.env.CUSTOMER_BROWSER || "chromium";
 const browser = await { chromium, webkit }[engine].launch();
-const report = { checks: [], accessibility: [], screenshots: [], errors: [] };
+const report = {
+  checks: [],
+  accessibility: [],
+  screenshots: [],
+  errors: [],
+  devDiagnostics: [],
+};
 const context = await browser.newContext({
   viewport: { width: 1440, height: 1000 },
 });
@@ -85,12 +91,22 @@ await context.route("**/*", mockRequests);
 const page = await context.newPage();
 page.setDefaultTimeout(15000);
 page.setDefaultNavigationTimeout(90000);
-page.on("pageerror", (error) =>
-  report.errors.push({
+page.on("pageerror", (error) => {
+  const entry = {
     path: new URL(page.url()).pathname,
     error: error.message,
-  }),
-);
+  };
+  // WebKit sometimes cancels Next's development-only source-map request when
+  // navigating. Record it separately; application and chunk errors still fail.
+  if (
+    error.message.includes("/__nextjs_original-stack-frames") &&
+    error.message.includes("access control checks")
+  ) {
+    report.devDiagnostics.push(entry);
+  } else {
+    report.errors.push(entry);
+  }
+});
 async function visit(path) {
   const response = await page.goto(origin + path, { waitUntil: "load" });
   assert.equal(response.status(), 200, path);

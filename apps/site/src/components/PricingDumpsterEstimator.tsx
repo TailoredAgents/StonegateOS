@@ -493,15 +493,19 @@ function PricingDumpsterEstimatorInner({ className }: { className?: string }) {
   }, []);
 
   const [tier, setTier] = React.useState<LoadTier>(() =>
-    getTierById("quarter"),
+    getTierById(
+      normalizeTierId(searchParams.get(PRICING_ESTIMATOR_QUERY_KEYS.load)) ??
+        "quarter",
+    ),
   );
-  const [addons, setAddons] = React.useState<Record<AddonId, number>>({
-    mattress: 0,
-    paint: 0,
-    tire: 0,
-  });
-  const hydratedRef = React.useRef(false);
-  const urlSyncEnabledRef = React.useRef(false);
+  const [addons, setAddons] = React.useState<Record<AddonId, number>>(() => ({
+    mattress:
+      parseCount(searchParams.get(PRICING_ESTIMATOR_QUERY_KEYS.mattress)) ?? 0,
+    paint:
+      parseCount(searchParams.get(PRICING_ESTIMATOR_QUERY_KEYS.paint)) ?? 0,
+    tire: parseCount(searchParams.get(PRICING_ESTIMATOR_QUERY_KEYS.tire)) ?? 0,
+  }));
+  const pendingUrlSyncRef = React.useRef(false);
 
   const addonTotal = React.useMemo(() => computeAddonTotal(addons), [addons]);
   const selectedAddonSummary = React.useMemo(() => {
@@ -546,7 +550,7 @@ function PricingDumpsterEstimatorInner({ className }: { className?: string }) {
   const ariaSummary = `Estimated price range ${formatUsd(totalMin)} to ${formatUsd(totalMax)} for ${tier.label}.`;
 
   const reset = () => {
-    urlSyncEnabledRef.current = true;
+    pendingUrlSyncRef.current = true;
     setTier(getTierById("quarter"));
     setAddons({ mattress: 0, paint: 0, tire: 0 });
     trackPricingEstimatorEvent("reset", {});
@@ -554,11 +558,6 @@ function PricingDumpsterEstimatorInner({ className }: { className?: string }) {
 
   React.useEffect(() => {
     const params = searchParams;
-    const hasEstimatorParams =
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.load) ||
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.mattress) ||
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.paint) ||
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.tire);
     const tierId = normalizeTierId(
       params.get(PRICING_ESTIMATOR_QUERY_KEYS.load),
     );
@@ -575,10 +574,6 @@ function PricingDumpsterEstimatorInner({ className }: { className?: string }) {
       tire: tire ?? 0,
     } satisfies Record<AddonId, number>;
 
-    if (hasEstimatorParams) {
-      urlSyncEnabledRef.current = true;
-    }
-    hydratedRef.current = true;
     setTier((prev) => (prev.id === nextTier.id ? prev : nextTier));
     setAddons((prev) => {
       const same =
@@ -590,16 +585,16 @@ function PricingDumpsterEstimatorInner({ className }: { className?: string }) {
   }, [searchParams]);
 
   React.useEffect(() => {
-    if (!hydratedRef.current) {
-      return;
-    }
     if (pathname !== "/pricing") {
       return;
     }
-    if (!urlSyncEnabledRef.current) {
+    if (!pendingUrlSyncRef.current) {
       return;
     }
 
+    // Only a customer edit writes the URL. Reading an incoming selection must
+    // not write the previous render's state back over those query parameters.
+    pendingUrlSyncRef.current = false;
     const current = new URLSearchParams(searchParams.toString());
     const next = buildEstimatorSearchParams(tier, addons, current);
     if (next.toString() === current.toString()) {
@@ -659,7 +654,7 @@ function PricingDumpsterEstimatorInner({ className }: { className?: string }) {
   };
 
   const handleTierChange = (nextTier: LoadTier) => {
-    urlSyncEnabledRef.current = true;
+    pendingUrlSyncRef.current = true;
     setTier(nextTier);
     trackPricingEstimatorEvent("tier_change", {
       tier: nextTier.id,
@@ -668,7 +663,7 @@ function PricingDumpsterEstimatorInner({ className }: { className?: string }) {
   };
 
   const handleAddonsChange = (next: Record<AddonId, number>) => {
-    urlSyncEnabledRef.current = true;
+    pendingUrlSyncRef.current = true;
     setAddons(next);
     trackPricingEstimatorEvent("addons_change", {
       mattress: next.mattress,

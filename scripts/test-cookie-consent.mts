@@ -183,6 +183,7 @@ type HarnessApi = {
     preferences(): { analytics: boolean; advertising: boolean } | null;
   };
   __vendorCalls: VendorCall[];
+  __urlReplacements: string[];
 };
 
 async function browserHarness(
@@ -227,6 +228,19 @@ async function browserHarness(
   const browser = await engine.launch();
   const context = await browser.newContext({
     viewport: { width, height: width === 320 ? 640 : 900 },
+  });
+  await context.addInitScript(() => {
+    const harness = window as unknown as HarnessApi;
+    harness.__urlReplacements = [];
+    const replace = history.replaceState;
+    history.replaceState = function (
+      data: unknown,
+      unused: string,
+      url?: string | URL | null,
+    ) {
+      harness.__urlReplacements.push(String(url));
+      replace.call(this, data, unused, url);
+    };
   });
   context.on("page", (page) => {
     page.setDefaultTimeout(10_000);
@@ -750,6 +764,63 @@ for (const engine of [chromium, webkit]) {
             ([, args]) => args[0] === "measure" || args[0] === "event",
           ).length,
           before,
+        );
+        assert.deepEqual(h.errors, []);
+      } finally {
+        await h.close();
+      }
+    },
+  );
+
+  void test(
+    `${engine.name()}: calculator preserves incoming choices and only writes the URL after an edit`,
+    { timeout: 60_000 },
+    async () => {
+      const h = await browserHarness(
+        engine,
+        1280,
+        undefined,
+        false,
+        "/pricing?fixture=marketing&pe_load=half&pe_mattress=1&pe_paint=2&pe_tire=1",
+      );
+      try {
+        const price = h.page
+          .getByRole("status")
+          .filter({ hasText: /^Pricing:/ });
+        await price.getByText(/\$390/).waitFor();
+        assert.match(await price.innerText(), /\$540/);
+        assert.deepEqual(
+          await h.page.evaluate(
+            () => (window as unknown as HarnessApi).__urlReplacements,
+          ),
+          [],
+          "Incoming selections do not get replaced by defaults",
+        );
+        await h.page
+          .getByRole("button", { name: "Close cookie notice" })
+          .click();
+        await h.page.locator("#dumpster-load-slider").focus();
+        await h.page.keyboard.press("ArrowRight");
+        await h.page.waitForURL(/pe_load=threeQuarter/);
+        await h.page.evaluate(() =>
+          (window as unknown as HarnessApi).__test.navigate(
+            "/pricing?fixture=marketing&pe_load=full&pe_mattress=2",
+          ),
+        );
+        await price.getByText(/\$710/).waitFor();
+        assert.match(await price.innerText(), /\$930/);
+        assert.equal(new URL(h.page.url()).searchParams.get("pe_load"), "full");
+        assert.equal(
+          new URL(h.page.url()).searchParams.get("pe_mattress"),
+          "2",
+        );
+        const replacements = await h.page.evaluate(
+          () => (window as unknown as HarnessApi).__urlReplacements,
+        );
+        assert.equal(
+          replacements.length,
+          1,
+          "Only the slider edit writes the URL",
         );
         assert.deepEqual(h.errors, []);
       } finally {
