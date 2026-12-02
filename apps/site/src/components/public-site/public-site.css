@@ -1183,3 +1183,40 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Public acquisition repairs: complete branding, unobstructed consent and dialogs. */
+.public-site .public-brand img.public-brand-logo {
+  position: static;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.public-cookie-notice {
+  width: 100%;
+  max-width: 1224px;
+  margin-inline: auto;
+}
+.public-cookie-notice > div:last-child {
+  max-width: 420px;
+}
+.public-site .public-booking-footer {
+  padding-block: 24px;
+}
+.public-booking-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 12px;
+}
+.public-booking-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+}
+.public-site .public-booking input:not([type="radio"]):not([type="checkbox"]),
+.public-site .public-booking textarea,
+.public-site .public-booking select {
+  font-size: 16px;
+}

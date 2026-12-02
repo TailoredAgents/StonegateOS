@@ -1,4 +1,7 @@
 "use client";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { parseHomePickup } from "@/lib/homepage-quote";
 
 import {
   ArrowRight,
@@ -75,6 +78,22 @@ export function HomeContactLinks({
 }
 
 export function HomeQuoteStarter() {
+  return (
+    <Suspense fallback={<QuoteStarter />}>
+      <SelectedQuoteStarter />
+    </Suspense>
+  );
+}
+function SelectedQuoteStarter() {
+  const search = useSearchParams();
+  const values = search.getAll("pickup");
+  return (
+    <QuoteStarter
+      selection={parseHomePickup(values.length === 1 ? values[0] : undefined)}
+    />
+  );
+}
+function QuoteStarter({ selection }: { selection?: string }) {
   // Preserve the same consent-gated attribution capture as the former inline form.
   useUTM();
   return (
@@ -103,7 +122,21 @@ export function HomeQuoteStarter() {
         <div className={styles["choices"]}>
           {choices.map(({ value, label, icon: Icon }) => (
             <label key={value} className={styles["choice"]}>
-              <input type="radio" name="pickup" value={value} />
+              <input
+                type="radio"
+                name="pickup"
+                value={value}
+                checked={selection === value}
+                onChange={() => {
+                  const url = new URL(window.location.href);
+                  url.searchParams.set("pickup", value);
+                  window.history.replaceState(
+                    null,
+                    "",
+                    url.pathname + url.search + url.hash,
+                  );
+                }}
+              />
               <span className={styles["choiceFace"]}>
                 <Icon size={25} strokeWidth={1.5} aria-hidden="true" />
                 <span>{label}</span>
@@ -118,10 +151,11 @@ export function HomeQuoteStarter() {
         </div>
       </fieldset>
       <button type="submit" className={styles["primaryAction"]}>
-        Continue to estimate <ArrowRight size={18} aria-hidden="true" />
+        Continue <ArrowRight size={18} aria-hidden="true" />
       </button>
       <p className={styles["starterNote"]}>
-        A few details next. Final price confirmed before loading.
+        A few job details, then your name and mobile number to see your
+        estimate. Final price confirmed before loading.
       </p>
     </form>
   );

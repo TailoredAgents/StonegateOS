@@ -19,11 +19,13 @@ import { MetaPixel } from "./MetaPixel";
 import { OpenAiAdsPixel } from "./OpenAiAdsPixel";
 
 export function CookieConsentManager({
+  noticePresentation = "floating",
   ga4Id,
   googleAdsTagId,
   metaPixelId,
   openAiPixelId,
 }: {
+  noticePresentation?: "inline" | "floating";
   ga4Id: string | null;
   googleAdsTagId: string | null;
   metaPixelId: string | null;
@@ -118,7 +120,7 @@ export function CookieConsentManager({
 
   return (
     <>
-      <CookieConsentBanner />
+      <CookieConsentBanner presentation={noticePresentation} />
       {(allowed.analytics || allowed.advertising) && (
         <GoogleTag
           ga4Id={allowed.analytics ? ga4Id : null}

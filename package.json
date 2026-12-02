@@ -95,6 +95,7 @@
     "test:calls:postgres": "NODE_OPTIONS=--experimental-vm-modules corepack pnpm --filter api exec jest --config jest.calls.config.cjs --runInBand",
     "test:calls:browser": "tsx scripts/test-calls-workspace.mts",
     "test:team-ui-interactions": "tsx scripts/test-team-ui-interactions.mts",
+    "test:customer-homepage": "tsx scripts/test-customer-home-page.mts",
     "test:mobile-audit-page": "tsx scripts/test-mobile-audit-page.mts",
     "test:mobile-inbox-layout": "tsx scripts/test-mobile-inbox-layout.mts",
     "test:team-ui-recovery": "tsx scripts/test-team-ui-recovery.mts",

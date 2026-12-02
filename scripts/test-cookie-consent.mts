@@ -122,7 +122,7 @@ const assets = (async () => {
     tailwindcss({
       ...config,
       content: [
-        `${repo}/apps/site/src/components/Cookie{ConsentBanner,SettingsButton}.tsx`,
+        `${repo}/apps/site/src/components/{CookieConsentBanner,CookieSettingsButton,PublicDialog}.tsx`,
         `${repo}/apps/site/src/components/{HeroV2,PricingDumpsterEstimator}.tsx`,
         `${repo}/packages/ui/src/**/*.{ts,tsx}`,
       ],
@@ -325,9 +325,15 @@ async function assertOptionalStorageAbsent(page: Page) {
 }
 
 async function assertUsablePanel(page: Page) {
-  const panel = page.getByRole("region", {
-    name: /Your cookie choices|Cookie settings/u,
+  const dialog = page.getByRole("dialog", {
+    name: "Cookie settings",
+    exact: true,
   });
+  const panel = (await dialog.count())
+    ? dialog
+    : page.getByRole("region", {
+        name: /Your cookie choices|Cookie settings/u,
+      });
   const box = await panel.boundingBox();
   assert.ok(box);
   const viewport = page.viewportSize();
@@ -618,7 +624,7 @@ for (const engine of [chromium, webkit]) {
       const h = await browserHarness(engine, 320);
       try {
         await h.page
-          .getByRole("button", { name: "Customize", exact: true })
+          .getByRole("button", { name: "Settings", exact: true })
           .click();
         await h.page.getByRole("checkbox", { name: /^Analytics/u }).check();
         await h.page
@@ -687,7 +693,7 @@ for (const engine of [chromium, webkit]) {
             .click();
           await h.page
             .getByText(
-              /Your browser sends a Global Privacy Control or Do Not Track signal/u,
+              /Your browser privacy signal keeps optional cookies off/u,
             )
             .waitFor();
           for (const checkbox of await h.page.getByRole("checkbox").all()) {
@@ -784,7 +790,7 @@ for (const engine of [chromium, webkit]) {
           .getByRole("button", { name: "Close cookie notice", exact: true })
           .click();
         await hero
-          .getByRole("link", { name: "Get Instant Quote", exact: true })
+          .getByRole("link", { name: "Get my instant quote", exact: true })
           .click();
         await pricing
           .getByRole("button", { name: "Reset", exact: true })
@@ -803,7 +809,7 @@ for (const engine of [chromium, webkit]) {
           ),
         );
         await hero
-          .getByRole("link", { name: "Get Instant Quote", exact: true })
+          .getByRole("link", { name: "Get my instant quote", exact: true })
           .click();
         await pricing
           .getByRole("button", { name: "Reset", exact: true })
@@ -847,7 +853,7 @@ for (const engine of [chromium, webkit]) {
           ([, args]) => args[0] === "event",
         ).length;
         await hero
-          .getByRole("link", { name: "Get Instant Quote", exact: true })
+          .getByRole("link", { name: "Get my instant quote", exact: true })
           .click();
         await pricing
           .getByRole("button", { name: "Reset", exact: true })

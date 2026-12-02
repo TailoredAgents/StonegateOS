@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import * as React from "react";
+import { PublicDialog } from "./PublicDialog";
 import { MessageCircle, X } from "lucide-react";
 import { Button, cn } from "@myst-os/ui";
 import { usePathname } from "next/navigation";
@@ -231,13 +232,21 @@ export function ChatBot() {
   return (
     <div className="public-chat fixed right-4 bottom-24 md:right-6 md:bottom-6 z-50 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-3">
       {isOpen ? (
-        <div
+        <PublicDialog
           id="stonegate-chat-panel"
-          className="w-[min(384px,calc(100vw-2rem))] max-h-[calc(100dvh-12rem)] overflow-y-auto rounded-xl border border-neutral-300/70 bg-white shadow-xl shadow-primary-900/10"
+          labelledBy="stonegate-chat-heading"
+          initialFocus="#stonegate-chat-input"
+          onClose={() => setIsOpen(false)}
+          className="max-w-sm"
         >
           <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
             <div>
-              <p className="font-semibold text-primary-800">Stonegate Assist</p>
+              <h2
+                id="stonegate-chat-heading"
+                className="font-semibold text-primary-800"
+              >
+                Stonegate Assist
+              </h2>
               <p className="text-xs text-neutral-500">
                 Ask anything about our services
               </p>
@@ -253,6 +262,8 @@ export function ChatBot() {
           </div>
           <div
             className="flex max-h-72 flex-col gap-3 overflow-y-auto px-4 py-3 text-sm"
+            role="log"
+            aria-label="Conversation with Stonegate Assist"
             aria-live="polite"
           >
             {messages.map((m) => (
@@ -328,8 +339,18 @@ export function ChatBot() {
                 </button>
               ))}
             </div>
-            <form onSubmit={handleSubmit} className="flex items-center gap-2">
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-wrap items-center gap-2"
+            >
+              <label
+                htmlFor="stonegate-chat-input"
+                className="w-full text-sm font-semibold"
+              >
+                Your question
+              </label>
               <input
+                id="stonegate-chat-input"
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -341,13 +362,17 @@ export function ChatBot() {
               </Button>
             </form>
           </div>
-        </div>
+        </PublicDialog>
       ) : null}
 
       <Button
         type="button"
         variant={isOpen ? "secondary" : "primary"}
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={(event) => {
+          // Safari does not focus clicked buttons; retain the actual opener.
+          event.currentTarget.focus();
+          setIsOpen((prev) => !prev);
+        }}
         aria-expanded={isOpen}
         aria-controls="stonegate-chat-panel"
         className="h-12 w-12 rounded-full px-0 shadow-lg shadow-primary-900/20 md:h-11 md:w-auto md:rounded-md md:px-5"

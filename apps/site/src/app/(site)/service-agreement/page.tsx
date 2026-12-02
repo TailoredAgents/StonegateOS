@@ -1,7 +1,7 @@
 import { getPublicCompanyProfile } from "@/lib/company";
 
 export const metadata = {
-  title: "Service Agreement and Cancellation Policy | Stonegate Junk Removal",
+  title: "Service Agreement and Cancellation Policy",
   description:
     "Service agreement, cancellation policy, and refund terms for Stonegate Junk Removal bookings.",
 };

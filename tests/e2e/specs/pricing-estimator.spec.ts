@@ -58,8 +58,8 @@ test.describe("Pricing estimator", () => {
     await addMattress.click();
 
     const price = page.getByRole("status").filter({ hasText: /^Pricing:/ });
-    await expect(price).toContainText("$225");
-    await expect(price).toContainText("$340");
+    await expect(price).toContainText("$235");
+    await expect(price).toContainText("$350");
 
     await expect(page).toHaveURL(/pe_load=quarter/);
     await expect(page).toHaveURL(/pe_mattress=1/);

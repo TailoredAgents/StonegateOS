@@ -306,46 +306,58 @@ export default function LeadFormQuoteResult({
             </button>
           </div>
           <div className="grid gap-2 md:grid-cols-2">
-            <input
-              name="addressLine1"
-              type="text"
-              autoComplete="address-line1"
-              placeholder="Street address"
-              value={addressLine1}
-              onChange={(e) => setAddressLine1(e.target.value)}
-              className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
-            />
+            <label className="block text-sm font-semibold">
+              Street address
+              <input
+                name="addressLine1"
+                type="text"
+                autoComplete="address-line1"
+                placeholder="Street address"
+                value={addressLine1}
+                onChange={(e) => setAddressLine1(e.target.value)}
+                className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
+              />
+            </label>
             <div className="grid grid-cols-3 gap-2">
-              <input
-                name="city"
-                type="text"
-                autoComplete="address-level2"
-                placeholder="City"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                className="col-span-2 rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
-              />
-              <input
-                name="state"
-                type="text"
-                autoComplete="address-level1"
-                placeholder="GA"
-                maxLength={2}
-                value={stateField}
-                onChange={(e) => setStateField(e.target.value.toUpperCase())}
-                className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700 uppercase"
-              />
+              <label className="block text-sm font-semibold col-span-2">
+                City
+                <input
+                  name="city"
+                  type="text"
+                  autoComplete="address-level2"
+                  placeholder="City"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
+                />
+              </label>
+              <label className="block text-sm font-semibold">
+                State
+                <input
+                  name="state"
+                  type="text"
+                  autoComplete="address-level1"
+                  placeholder="GA"
+                  maxLength={2}
+                  value={stateField}
+                  onChange={(e) => setStateField(e.target.value.toUpperCase())}
+                  className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700 uppercase"
+                />
+              </label>
             </div>
-            <input
-              name="postalCode"
-              type="text"
-              autoComplete="postal-code"
-              inputMode="numeric"
-              placeholder="ZIP"
-              value={postalCode}
-              onChange={(e) => setPostalCode(e.target.value)}
-              className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
-            />
+            <label className="block text-sm font-semibold">
+              ZIP code
+              <input
+                name="postalCode"
+                type="text"
+                autoComplete="postal-code"
+                inputMode="numeric"
+                placeholder="ZIP"
+                value={postalCode}
+                onChange={(e) => setPostalCode(e.target.value)}
+                className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
+              />
+            </label>
             <div className="space-y-2 rounded-md border border-neutral-200 bg-white p-3 md:col-span-2">
               <div className="flex items-center justify-between gap-3">
                 <div className="text-xs font-semibold text-neutral-700">

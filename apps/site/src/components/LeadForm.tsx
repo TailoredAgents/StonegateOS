@@ -16,7 +16,11 @@ import {
 } from "../lib/google-ads";
 import { trackWebEvent } from "../lib/web-analytics";
 import { isAdvertisingAllowed } from "../lib/cookie-consent";
-import { getOpenAiAdsAttribution, trackOpenAiAdsBooking, withOpenAiAdsUtm } from "../lib/openai-ads";
+import {
+  getOpenAiAdsAttribution,
+  trackOpenAiAdsBooking,
+  withOpenAiAdsUtm,
+} from "../lib/openai-ads";
 
 // The contact-first result is not needed until an estimate has returned.
 const QuoteResult = React.lazy(() => import("./LeadFormQuoteResult"));
@@ -353,6 +357,7 @@ export function LeadForm({
   contactFirst = false,
   requireName = false,
   initialPickup,
+  initialNotes = "",
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & {
@@ -360,15 +365,23 @@ export function LeadForm({
   contactFirst?: boolean;
   requireName?: boolean;
   initialPickup?: HomePickup;
+  initialNotes?: string;
 }) {
   const utm = useUTM();
   const isDemo = variant === "demo";
+  const fieldId = React.useId();
   const [step, setStep] = React.useState<1 | 2>(1);
   const [types, setTypes] = React.useState<JunkType[]>(() =>
-    !isDemo && initialPickup && initialPickup !== "other" ? [initialPickup] : [],
+    !isDemo && initialPickup && initialPickup !== "other"
+      ? [initialPickup]
+      : [],
   );
-  const [showMoreJunkTypes, setShowMoreJunkTypes] = React.useState(!isDemo && initialPickup === "other");
-  const [otherSelected, setOtherSelected] = React.useState(!isDemo && initialPickup === "other");
+  const [showMoreJunkTypes, setShowMoreJunkTypes] = React.useState(
+    !isDemo && initialPickup === "other",
+  );
+  const [otherSelected, setOtherSelected] = React.useState(
+    !isDemo && initialPickup === "other",
+  );
   const [otherDetails, setOtherDetails] = React.useState("");
   const [perceivedSize, setPerceivedSize] =
     React.useState<PerceivedSize | null>(null);
@@ -376,9 +389,9 @@ export function LeadForm({
   const [demoSize, setDemoSize] = React.useState<DemoSize | null>(null);
   const [demoHaulAway, setDemoHaulAway] = React.useState(true);
   const [demoOtherDetails, setDemoOtherDetails] = React.useState("");
-  const [notes, setNotes] = React.useState("");
+  const [notes, setNotes] = React.useState(initialNotes);
   const [showPhotoUploader, setShowPhotoUploader] = React.useState(false);
-  const [showNotes, setShowNotes] = React.useState(false);
+  const [showNotes, setShowNotes] = React.useState(Boolean(initialNotes));
   const [zip, setZip] = React.useState("");
   const [photos, setPhotos] = React.useState<string[]>([]);
   const [photoUploadStatus, setPhotoUploadStatus] = React.useState<
@@ -838,14 +851,13 @@ export function LeadForm({
       trackWebEvent({ event: "lead_form_quote_start", path: analyticsPath });
     }
     try {
-      const resolvedTypes: JunkType[] =
-        !isDemo
-          ? types.length
-            ? types
-            : otherSelected
-              ? ["general_junk"]
-              : []
-          : [];
+      const resolvedTypes: JunkType[] = !isDemo
+        ? types.length
+          ? types
+          : otherSelected
+            ? ["general_junk"]
+            : []
+        : [];
       if (!isDemo && !resolvedTypes.length) {
         setStep(1);
         setQuoteState({ status: "idle" });
@@ -867,11 +879,7 @@ export function LeadForm({
         isDemo && demoType === "other" && demoOtherDetails.trim().length > 0
           ? `Other: ${demoOtherDetails.trim()}`
           : "";
-      const combinedNotes = [
-        notes.trim(),
-        otherLine,
-        demoOtherLine,
-      ]
+      const combinedNotes = [notes.trim(), otherLine, demoOtherLine]
         .filter((v) => v.length > 0)
         .join("\n");
       const quoteEndpoint = isDemo
@@ -882,37 +890,37 @@ export function LeadForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
           isDemo
-              ? {
-                  source: "public_site",
-                  contact: { name: safeName, phone: phone.trim(), timeframe },
-                  job: {
-                    type: demoType,
-                    size: demoSize ?? "other_not_sure",
-                    haulAway: demoHaulAway,
-                    notes: combinedNotes || undefined,
-                    zip: zip.trim(),
-                    photoUrls: photos,
-                    otherDetails:
-                      demoType === "other"
-                        ? demoOtherDetails.trim() || undefined
-                        : undefined,
-                  },
-                  utm: withOpenAiAdsUtm(utm),
-                  openaiAds: getOpenAiAdsAttribution(),
-                }
-              : {
-                  source: "public_site",
-                  contact: { name: safeName, phone: phone.trim(), timeframe },
-                  job: {
-                    types: resolvedTypes,
-                    perceivedSize: perceivedSize ?? "not_sure",
-                    notes: combinedNotes || undefined,
-                    zip: zip.trim(),
-                    photoUrls: photos,
-                  },
-                  utm: withOpenAiAdsUtm(utm),
-                  openaiAds: getOpenAiAdsAttribution(),
+            ? {
+                source: "public_site",
+                contact: { name: safeName, phone: phone.trim(), timeframe },
+                job: {
+                  type: demoType,
+                  size: demoSize ?? "other_not_sure",
+                  haulAway: demoHaulAway,
+                  notes: combinedNotes || undefined,
+                  zip: zip.trim(),
+                  photoUrls: photos,
+                  otherDetails:
+                    demoType === "other"
+                      ? demoOtherDetails.trim() || undefined
+                      : undefined,
                 },
+                utm: withOpenAiAdsUtm(utm),
+                openaiAds: getOpenAiAdsAttribution(),
+              }
+            : {
+                source: "public_site",
+                contact: { name: safeName, phone: phone.trim(), timeframe },
+                job: {
+                  types: resolvedTypes,
+                  perceivedSize: perceivedSize ?? "not_sure",
+                  notes: combinedNotes || undefined,
+                  zip: zip.trim(),
+                  photoUrls: photos,
+                },
+                utm: withOpenAiAdsUtm(utm),
+                openaiAds: getOpenAiAdsAttribution(),
+              },
         ),
       });
       const data = (await res.json().catch(() => null)) as {
@@ -1534,7 +1542,10 @@ export function LeadForm({
         appointmentId?: string;
         openaiAdsBookingEligible?: boolean;
       } | null;
-      if (data?.openaiAdsBookingEligible === true && typeof data.appointmentId === "string") {
+      if (
+        data?.openaiAdsBookingEligible === true &&
+        typeof data.appointmentId === "string"
+      ) {
         trackOpenAiAdsBooking(data.appointmentId);
       }
       const bookedAt =
@@ -1754,13 +1765,13 @@ export function LeadForm({
             : "What needs to go?"
           : step === 1
             ? isDemo
-                ? "Show us what you want demolished"
-                : "Show us what you need gone"
+              ? "Show us what you want demolished"
+              : "Show us what you need gone"
             : isDemo
-                ? "Where should we text your demo estimate?"
-                : requireName
-                  ? "Save your estimate"
-                  : "Where should we text your estimate?"}
+              ? "Where should we text your demo estimate?"
+              : requireName
+                ? "Get your estimate"
+                : "Where should we text your estimate?"}
       </h2>
       <p className="mt-1 text-sm text-neutral-600">
         {contactFirst
@@ -1768,9 +1779,7 @@ export function LeadForm({
             ? "Enter your name, mobile number, and ZIP so we can save your estimate and follow up if you have questions."
             : "Answer a few quick job questions. You can add photos if you want a tighter estimate."
           : step === 1
-            ? isDemo
-                ? "Answer a few quick questions to see a ballpark range before booking."
-                : "Answer a few quick questions to see a ballpark range before booking."
+            ? "Tell us about the job, then enter your contact details to see an estimate before booking."
             : isDemo
               ? "Enter a mobile number to see your estimate range. Name is optional."
               : requireName
@@ -1820,6 +1829,7 @@ export function LeadForm({
         <div
           className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800"
           role="alert"
+          id={`${fieldId}-error`}
         >
           {error}
         </div>
@@ -1871,25 +1881,25 @@ export function LeadForm({
               return;
             }
             const baseMeta = isDemo
-                ? {
-                    demoType,
-                    demoSize,
-                    haulAway: demoHaulAway,
-                    otherSelected: demoType === "other",
-                    otherHasDetails: demoOtherDetails.trim().length > 0,
-                    hasPhotos: photos.length > 0,
-                    photoCount: photos.length,
-                    photoSkipped,
-                  }
-                : {
-                    typeCount: types.length + (otherSelected ? 1 : 0),
-                    otherSelected,
-                    otherHasDetails: otherDetails.trim().length > 0,
-                    perceivedSize,
-                    hasPhotos: photos.length > 0,
-                    photoCount: photos.length,
-                    photoSkipped,
-                  };
+              ? {
+                  demoType,
+                  demoSize,
+                  haulAway: demoHaulAway,
+                  otherSelected: demoType === "other",
+                  otherHasDetails: demoOtherDetails.trim().length > 0,
+                  hasPhotos: photos.length > 0,
+                  photoCount: photos.length,
+                  photoSkipped,
+                }
+              : {
+                  typeCount: types.length + (otherSelected ? 1 : 0),
+                  otherSelected,
+                  otherHasDetails: otherDetails.trim().length > 0,
+                  perceivedSize,
+                  hasPhotos: photos.length > 0,
+                  photoCount: photos.length,
+                  photoSkipped,
+                };
             if (isBookAnalyticsPath(path)) {
               trackWebEvent({
                 event: "book_step1_submit",
@@ -1918,10 +1928,15 @@ export function LeadForm({
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="text-sm font-semibold text-neutral-800">
+                <label
+                  htmlFor={`${fieldId}-name`}
+                  className="text-sm font-semibold text-neutral-800"
+                >
                   First name
                 </label>
                 <input
+                  id={`${fieldId}-name`}
+                  aria-describedby={error ? `${fieldId}-error` : undefined}
                   name="name"
                   type="text"
                   autoComplete="given-name"
@@ -1933,10 +1948,15 @@ export function LeadForm({
                 />
               </div>
               <div>
-                <label className="text-sm font-semibold text-neutral-800">
+                <label
+                  htmlFor={`${fieldId}-phone`}
+                  className="text-sm font-semibold text-neutral-800"
+                >
                   Mobile number
                 </label>
                 <input
+                  id={`${fieldId}-phone`}
+                  aria-describedby={`${fieldId}-phone-help${error ? ` ${fieldId}-error` : ""}`}
                   ref={phoneInputRef}
                   name="phone"
                   type="tel"
@@ -1948,15 +1968,26 @@ export function LeadForm({
                   className="mt-1 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
                   placeholder="(404) 777-2631"
                 />
-                <p className="mt-1 text-[11px] text-neutral-500">
+                <p
+                  id={`${fieldId}-phone-help`}
+                  className="mt-1 text-[11px] text-neutral-500"
+                >
                   We will text your estimate link here. No spam, no obligation.
                 </p>
               </div>
               <div className="sm:col-span-2">
-                <label className="text-sm font-semibold text-neutral-800">
+                <label
+                  htmlFor={`${fieldId}-zip`}
+                  className="text-sm font-semibold text-neutral-800"
+                >
                   Job ZIP code
                 </label>
                 <input
+                  id={`${fieldId}-zip`}
+                  aria-describedby={
+                    `${!contactFirst ? `${fieldId}-zip-help` : ""}${error ? ` ${fieldId}-error` : ""}`.trim() ||
+                    undefined
+                  }
                   name="zip"
                   type="text"
                   autoComplete="postal-code"
@@ -1979,9 +2010,9 @@ export function LeadForm({
             {isDemo ? (
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm font-semibold text-neutral-800">
+                  <p className="text-sm font-semibold text-neutral-800">
                     What are we demolishing?
-                  </label>
+                  </p>
                   <p className="text-xs text-neutral-500">
                     Pick the best match
                   </p>
@@ -1993,19 +2024,24 @@ export function LeadForm({
                     {DEMO_TYPE_OPTIONS.map((opt) => {
                       const selected = demoType === opt.id;
                       return (
-                        <button
+                        <label
                           key={opt.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
-                          onClick={() => setDemoType(opt.id)}
                           className={cn(
+                            "cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary-700",
                             "group relative flex items-start gap-3 rounded-lg border p-3 text-left text-sm transition",
                             selected
                               ? "border-primary-600 bg-primary-50 shadow-sm ring-1 ring-primary-100"
                               : "border-neutral-200 bg-white hover:border-primary-300 hover:bg-primary-50/40",
                           )}
                         >
+                          <input
+                            className="sr-only"
+                            type="radio"
+                            name={`${fieldId}-setDemoType`}
+                            value={String(opt.id)}
+                            checked={selected}
+                            onChange={() => setDemoType(opt.id)}
+                          />
                           <span
                             className={cn(
                               "mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-semibold transition",
@@ -2025,26 +2061,35 @@ export function LeadForm({
                               {opt.hint}
                             </div>
                           </div>
-                        </button>
+                        </label>
                       );
                     })}
                   </div>
                   {demoType === "other" ? (
-                    <textarea
-                      rows={2}
-                      value={demoOtherDetails}
-                      onChange={(e) => setDemoOtherDetails(e.target.value)}
-                      className="mt-2 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
-                      placeholder="Briefly describe what you want demolished"
-                      autoComplete="off"
-                    />
+                    <div>
+                      <label
+                        htmlFor={`${fieldId}-demoOtherDetails`}
+                        className="block text-sm font-semibold"
+                      >
+                        Describe the demolition work
+                      </label>
+                      <textarea
+                        id={`${fieldId}-demoOtherDetails`}
+                        rows={2}
+                        value={demoOtherDetails}
+                        onChange={(e) => setDemoOtherDetails(e.target.value)}
+                        className="mt-2 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
+                        placeholder="Briefly describe what you want demolished"
+                        autoComplete="off"
+                      />
+                    </div>
                   ) : null}
                 </div>
 
                 <div>
-                  <label className="text-sm font-semibold text-neutral-800">
+                  <p className="text-sm font-semibold text-neutral-800">
                     About how big is it?
-                  </label>
+                  </p>
                   <p className="text-xs text-neutral-500">
                     Pick the closest option
                   </p>
@@ -2056,19 +2101,24 @@ export function LeadForm({
                     {(DEMO_SIZE_OPTIONS[demoType] ?? []).map((opt) => {
                       const selected = demoSize === opt.id;
                       return (
-                        <button
+                        <label
                           key={opt.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
-                          onClick={() => setDemoSize(opt.id)}
                           className={cn(
+                            "cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary-700",
                             "group relative flex items-start gap-3 rounded-lg border p-3 text-left text-sm transition",
                             selected
                               ? "border-primary-600 bg-primary-50 shadow-sm ring-1 ring-primary-100"
                               : "border-neutral-200 bg-white hover:border-primary-300 hover:bg-primary-50/40",
                           )}
                         >
+                          <input
+                            className="sr-only"
+                            type="radio"
+                            name={`${fieldId}-setDemoSize`}
+                            value={String(opt.id)}
+                            checked={selected}
+                            onChange={() => setDemoSize(opt.id)}
+                          />
                           <span
                             className={cn(
                               "mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-semibold transition",
@@ -2088,16 +2138,16 @@ export function LeadForm({
                               {opt.hint}
                             </div>
                           </div>
-                        </button>
+                        </label>
                       );
                     })}
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-sm font-semibold text-neutral-800">
+                  <p className="text-sm font-semibold text-neutral-800">
                     Do we haul it away?
-                  </label>
+                  </p>
                   <p className="text-xs text-neutral-500">
                     Choose haul-away if you want it removed and disposed.
                   </p>
@@ -2122,19 +2172,24 @@ export function LeadForm({
                     ].map((opt) => {
                       const selected = demoHaulAway === opt.value;
                       return (
-                        <button
+                        <label
                           key={opt.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
-                          onClick={() => setDemoHaulAway(opt.value)}
                           className={cn(
+                            "cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary-700",
                             "group relative flex items-start gap-3 rounded-lg border p-3 text-left text-sm transition",
                             selected
                               ? "border-primary-600 bg-primary-50 shadow-sm ring-1 ring-primary-100"
                               : "border-neutral-200 bg-white hover:border-primary-300 hover:bg-primary-50/40",
                           )}
                         >
+                          <input
+                            className="sr-only"
+                            type="radio"
+                            name={`${fieldId}-setDemoHaulAway`}
+                            value={String(opt.id)}
+                            checked={selected}
+                            onChange={() => setDemoHaulAway(opt.value)}
+                          />
                           <span
                             className={cn(
                               "mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-semibold transition",
@@ -2154,7 +2209,7 @@ export function LeadForm({
                               {opt.hint}
                             </div>
                           </div>
-                        </button>
+                        </label>
                       );
                     })}
                   </div>
@@ -2162,9 +2217,9 @@ export function LeadForm({
               </div>
             ) : (
               <div>
-                <label className="text-sm font-semibold text-neutral-800">
+                <p className="text-sm font-semibold text-neutral-800">
                   What are we picking up?
-                </label>
+                </p>
                 <p className="text-xs text-neutral-500">
                   Choose all that apply (helps us quote accurately).
                 </p>
@@ -2289,14 +2344,23 @@ export function LeadForm({
                   })()}
                 </div>
                 {otherSelected ? (
-                  <textarea
-                    rows={2}
-                    value={otherDetails}
-                    onChange={(e) => setOtherDetails(e.target.value)}
-                    className="mt-2 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
-                    placeholder="Example: pallets, exercise equipment, glass table, etc."
-                    autoComplete="off"
-                  />
+                  <div>
+                    <label
+                      htmlFor={`${fieldId}-otherDetails`}
+                      className="block text-sm font-semibold"
+                    >
+                      Describe the other items
+                    </label>
+                    <textarea
+                      id={`${fieldId}-otherDetails`}
+                      rows={2}
+                      value={otherDetails}
+                      onChange={(e) => setOtherDetails(e.target.value)}
+                      className="mt-2 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
+                      placeholder="Example: pallets, exercise equipment, glass table, etc."
+                      autoComplete="off"
+                    />
+                  </div>
                 ) : null}
               </div>
             )}
@@ -2311,7 +2375,8 @@ export function LeadForm({
                     Add photos or a short video for the most accurate quote
                   </label>
                   <p className="text-xs text-neutral-500">
-                    Optional — photos help us price it faster and more accurately.
+                    Optional — photos help us price it faster and more
+                    accurately.
                   </p>
                 </div>
                 <button
@@ -2382,12 +2447,12 @@ export function LeadForm({
 
             {!isDemo ? (
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-neutral-800">
+                <p className="text-sm font-semibold text-neutral-800">
                   How much junk are we hauling away?
-                </label>
+                </p>
                 <p className="text-xs text-neutral-500">
-                  Final price is confirmed on site before we start loading —
-                  no surprises.
+                  Final price is confirmed on site before we start loading — no
+                  surprises.
                 </p>
                 <div
                   className="grid gap-2 sm:grid-cols-2"
@@ -2397,19 +2462,24 @@ export function LeadForm({
                   {displayedJunkSizeOptions.map((opt) => {
                     const selected = perceivedSize === opt.id;
                     return (
-                      <button
+                      <label
                         key={opt.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        onClick={() => setPerceivedSize(opt.id)}
                         className={cn(
+                          "cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary-700",
                           "group relative flex items-start gap-3 rounded-lg border p-3 text-left text-sm transition",
                           selected
                             ? "border-primary-600 bg-primary-50 shadow-sm ring-1 ring-primary-100"
                             : "border-neutral-200 bg-white hover:border-primary-300 hover:bg-primary-50/40",
                         )}
                       >
+                        <input
+                          className="sr-only"
+                          type="radio"
+                          name={`${fieldId}-setPerceivedSize`}
+                          value={String(opt.id)}
+                          checked={selected}
+                          onChange={() => setPerceivedSize(opt.id)}
+                        />
                         <span
                           className={cn(
                             "mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-semibold transition",
@@ -2431,7 +2501,7 @@ export function LeadForm({
                             </div>
                           ) : null}
                         </div>
-                      </button>
+                      </label>
                     );
                   })}
                 </div>
@@ -2441,7 +2511,10 @@ export function LeadForm({
             <div className="space-y-2">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-0.5">
-                  <label className="text-sm font-semibold text-neutral-800">
+                  <label
+                    htmlFor={`${fieldId}-notes`}
+                    className="text-sm font-semibold text-neutral-800"
+                  >
                     Anything else we should know?
                   </label>
                   <p className="text-xs text-neutral-500">
@@ -2458,6 +2531,7 @@ export function LeadForm({
               </div>
               {showNotes ? (
                 <textarea
+                  id={`${fieldId}-notes`}
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
@@ -2469,10 +2543,18 @@ export function LeadForm({
 
             {!contactFirst ? (
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-neutral-800">
+                <label
+                  htmlFor={`${fieldId}-zip`}
+                  className="text-sm font-semibold text-neutral-800"
+                >
                   Job ZIP code
                 </label>
                 <input
+                  id={`${fieldId}-zip`}
+                  aria-describedby={
+                    `${!contactFirst ? `${fieldId}-zip-help` : ""}${error ? ` ${fieldId}-error` : ""}`.trim() ||
+                    undefined
+                  }
                   name="zip"
                   type="text"
                   autoComplete="postal-code"
@@ -2483,7 +2565,10 @@ export function LeadForm({
                   placeholder="30189"
                   className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
                 />
-                <p className="text-xs text-neutral-500">
+                <p
+                  id={`${fieldId}-zip-help`}
+                  className="text-xs text-neutral-500"
+                >
                   No travel fees in our core area. Half-load and larger jobs are
                   covered up to 25 miles from Woodstock, and small pickups up to
                   15 miles.
@@ -2503,7 +2588,7 @@ export function LeadForm({
                     ? "Get my estimate"
                     : isDemo
                       ? "Continue to my estimate"
-                      : "Continue to estimate"}
+                      : "Continue to contact details"}
               </Button>
               {!contactFirst ? (
                 <p className="text-xs text-neutral-500">
@@ -2580,10 +2665,15 @@ export function LeadForm({
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="text-sm font-semibold text-neutral-800">
+                <label
+                  htmlFor={`${fieldId}-name`}
+                  className="text-sm font-semibold text-neutral-800"
+                >
                   {requireName ? "First name" : "First name (optional)"}
                 </label>
                 <input
+                  id={`${fieldId}-name`}
+                  aria-describedby={error ? `${fieldId}-error` : undefined}
                   name="name"
                   type="text"
                   autoComplete="name"
@@ -2595,10 +2685,15 @@ export function LeadForm({
                 />
               </div>
               <div>
-                <label className="text-sm font-semibold text-neutral-800">
+                <label
+                  htmlFor={`${fieldId}-phone`}
+                  className="text-sm font-semibold text-neutral-800"
+                >
                   Mobile number
                 </label>
                 <input
+                  id={`${fieldId}-phone`}
+                  aria-describedby={`${fieldId}-phone-help${error ? ` ${fieldId}-error` : ""}`}
                   ref={phoneInputRef}
                   name="phone"
                   type="tel"
@@ -2610,15 +2705,23 @@ export function LeadForm({
                   className="mt-1 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
                   placeholder="(404) 777-2631"
                 />
-                <p className="mt-1 text-[11px] text-neutral-500">
+                <p
+                  id={`${fieldId}-phone-help`}
+                  className="mt-1 text-[11px] text-neutral-500"
+                >
                   We’ll text your estimate link here. No spam, no obligation.
                 </p>
               </div>
               <div className="sm:col-span-2">
-                <label className="text-sm font-semibold text-neutral-800">
+                <label
+                  htmlFor={`${fieldId}-email`}
+                  className="text-sm font-semibold text-neutral-800"
+                >
                   Email (optional)
                 </label>
                 <input
+                  id={`${fieldId}-email`}
+                  aria-describedby={error ? `${fieldId}-error` : undefined}
                   name="email"
                   type="email"
                   autoComplete="email"
@@ -2632,9 +2735,9 @@ export function LeadForm({
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-neutral-800">
+              <p className="text-sm font-semibold text-neutral-800">
                 How soon do you need this done?
-              </label>
+              </p>
               <div
                 className="grid gap-2 sm:grid-cols-4"
                 role="radiogroup"
@@ -2643,19 +2746,24 @@ export function LeadForm({
                 {TIMEFRAME_OPTIONS.map((opt) => {
                   const selected = timeframe === opt.id;
                   return (
-                    <button
+                    <label
                       key={opt.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      onClick={() => setTimeframe(opt.id)}
                       className={cn(
+                        "cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary-700",
                         "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition",
                         selected
                           ? "border-primary-600 bg-primary-50 shadow-sm ring-1 ring-primary-100"
                           : "border-neutral-200 bg-white hover:border-primary-300 hover:bg-primary-50/40",
                       )}
                     >
+                      <input
+                        className="sr-only"
+                        type="radio"
+                        name={`${fieldId}-setTimeframe`}
+                        value={String(opt.id)}
+                        checked={selected}
+                        onChange={() => setTimeframe(opt.id)}
+                      />
                       <span
                         className={cn(
                           "flex h-4 w-4 items-center justify-center rounded-full border text-[10px] font-semibold transition",
@@ -2670,7 +2778,7 @@ export function LeadForm({
                       <span className="font-semibold text-neutral-900">
                         {opt.label}
                       </span>
-                    </button>
+                    </label>
                   );
                 })}
               </div>
@@ -2683,9 +2791,7 @@ export function LeadForm({
             >
               {quoteState.status === "loading"
                 ? "Calculating your estimate..."
-                : isDemo
-                      ? "Get my estimate"
-                  : "Get my instant estimate"}
+                : "Get my estimate"}
             </Button>
 
             {quoteState.status === "ready" ? (
@@ -2799,55 +2905,69 @@ export function LeadForm({
                   </div>
                 ) : null}
                 <div className="text-sm font-medium text-neutral-700">
-                  {isDemo ? "This is a range. We’ll confirm details on-site before we start." : "You can still book now. The crew will review the job in person and confirm the set price before loading begins."}
+                  {isDemo
+                    ? "This is a range. We’ll confirm details on-site before we start."
+                    : "You can still book now. The crew will review the job in person and confirm the set price before loading begins."}
                 </div>
                 <div className="space-y-3 rounded-lg border border-neutral-200 bg-white p-3 text-sm">
                   <div className="text-sm font-semibold text-primary-900">
                     {isDemo ? "Book a demo estimate" : "Book this pickup"}
                   </div>
                   <div className="grid gap-2 md:grid-cols-2">
-                    <input
-                      name="addressLine1"
-                      type="text"
-                      autoComplete="address-line1"
-                      placeholder="Street address"
-                      value={addressLine1}
-                      onChange={(e) => setAddressLine1(e.target.value)}
-                      className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
-                    />
+                    <label className="block text-sm font-semibold">
+                      Street address
+                      <input
+                        name="addressLine1"
+                        type="text"
+                        autoComplete="address-line1"
+                        placeholder="Street address"
+                        value={addressLine1}
+                        onChange={(e) => setAddressLine1(e.target.value)}
+                        className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
+                      />
+                    </label>
                     <div className="grid grid-cols-3 gap-2">
-                      <input
-                        name="city"
-                        type="text"
-                        autoComplete="address-level2"
-                        placeholder="City"
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        className="col-span-2 rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
-                      />
-                      <input
-                        name="state"
-                        type="text"
-                        autoComplete="address-level1"
-                        placeholder="GA"
-                        maxLength={2}
-                        value={stateField}
-                        onChange={(e) =>
-                          setStateField(e.target.value.toUpperCase())
-                        }
-                        className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700 uppercase"
-                      />
+                      <label className="block text-sm font-semibold col-span-2">
+                        City
+                        <input
+                          name="city"
+                          type="text"
+                          autoComplete="address-level2"
+                          placeholder="City"
+                          value={city}
+                          onChange={(e) => setCity(e.target.value)}
+                          className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
+                        />
+                      </label>
+                      <label className="block text-sm font-semibold ">
+                        State
+                        <input
+                          name="state"
+                          type="text"
+                          autoComplete="address-level1"
+                          placeholder="GA"
+                          maxLength={2}
+                          value={stateField}
+                          onChange={(e) =>
+                            setStateField(e.target.value.toUpperCase())
+                          }
+                          className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700 uppercase"
+                        />
+                      </label>
                     </div>
-                    <input
-                      name="postalCode"
-                      type="text"
-                      autoComplete="postal-code"
-                      inputMode="numeric"
-                      placeholder="ZIP"
-                      value={postalCode}
-                      onChange={(e) => setPostalCode(e.target.value)}
-                      className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
-                    />
+                    <label className="block text-sm font-semibold">
+                      ZIP code
+                      <input
+                        name="postalCode"
+                        type="text"
+                        autoComplete="postal-code"
+                        inputMode="numeric"
+                        placeholder="ZIP"
+                        value={postalCode}
+                        onChange={(e) => setPostalCode(e.target.value)}
+                        className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700"
+                      />
+                    </label>
                     <div className="md:col-span-2 space-y-2 rounded-md border border-neutral-200 bg-white p-3">
                       <div className="flex items-center justify-between gap-3">
                         <div className="text-xs font-semibold text-neutral-700">
@@ -3108,7 +3228,11 @@ export function LeadForm({
                         availabilityStatus === "loading"
                       }
                     >
-                      {bookingStatus === "loading" ? "Booking..." : isDemo ? "Book a demo estimate" : "Book this pickup"}
+                      {bookingStatus === "loading"
+                        ? "Booking..."
+                        : isDemo
+                          ? "Book a demo estimate"
+                          : "Book this pickup"}
                     </Button>
                     <Button
                       asChild

@@ -12,13 +12,13 @@ import "../customer-theme.css";
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="public-site customer-theme flex min-h-screen flex-col">
-      <PublicMarketingTags includeMetaPixel />
       <WebAnalyticsClient />
       <SiteStructuredData />
       <a href="#main-content" className="public-skip-link">
         Skip to content
       </a>
       <Header />
+      <PublicMarketingTags includeMetaPixel noticePresentation="inline" />
       <main
         id="main-content"
         tabIndex={-1}

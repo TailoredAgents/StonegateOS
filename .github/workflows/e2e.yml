@@ -30,6 +30,40 @@ on:
         default: ""
 
 jobs:
+  customer-homepage:
+    if: github.event_name != 'workflow_dispatch' || inputs.suite == '' || inputs.suite == 'all' || inputs.suite == 'browser' || inputs.suite == 'browser-core'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version || '24.21.0' }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install customer journey browsers
+        run: |
+          sudo sed -E -i 's|https?://[a-z0-9.-]+\.ec2\.archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          pnpm exec playwright install --with-deps chromium webkit
+      - name: Check customer homepage and estimate journey with isolated APIs
+        run: |
+          pnpm --filter site exec tsx --test test/cookie-consent.test.ts test/cookie-tracking.test.ts test/homepage-quote.test.ts
+          pnpm exec tsx --test scripts/test-cookie-consent.mts
+          pnpm test:customer-homepage
+      - name: Retain customer journey evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: customer-homepage-artifacts
+          path: artifacts/customer-homepage
+
   team-ui:
     if: github.event_name != 'workflow_dispatch' || inputs.suite == '' || inputs.suite == 'all' || inputs.suite == 'browser' || inputs.suite == 'browser-core'
     runs-on: ubuntu-24.04

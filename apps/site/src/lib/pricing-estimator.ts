@@ -24,7 +24,7 @@ export type Addon = Readonly<{
 }>;
 
 export const ADDONS: readonly Addon[] = [
-  { id: "mattress", label: "Mattresses", unitPrice: 30 },
+  { id: "mattress", label: "Mattresses", unitPrice: 40 },
   { id: "paint", label: "Paint cans", unitPrice: 10 },
   { id: "tire", label: "Tires", unitPrice: 10 },
 ];

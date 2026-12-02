@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Terms of Service | Stonegate Junk Removal",
+  title: "Terms of Service",
   description:
     "Terms and conditions for using Stonegate Junk Removal's website and services.",
 };

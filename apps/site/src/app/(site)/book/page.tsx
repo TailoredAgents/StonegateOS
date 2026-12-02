@@ -1,6 +1,7 @@
 import { Section } from "@myst-os/ui";
 import { LeadForm } from "@/components/LeadForm";
 import { absoluteUrl } from "@/lib/metadata";
+import { pricingEstimatorNotes } from "@/lib/pricing-estimator-notes";
 import { parseHomePickup } from "@/lib/homepage-quote";
 
 export const metadata = {
@@ -20,9 +21,11 @@ export const metadata = {
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ pickup?: string | string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const initialPickup = parseHomePickup((await searchParams).pickup);
+  const params = await searchParams;
+  const initialPickup = parseHomePickup(params["pickup"]);
+  const initialNotes = pricingEstimatorNotes(params);
   return (
     <Section className="public-page">
       <div className="public-booking mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
@@ -32,8 +35,8 @@ export default async function BookPage({
             See your junk removal estimate
           </h1>
           <p className="text-body text-neutral-600">
-            No call required. If the estimate looks good, we&apos;ll text it to
-            you so you can book or come back later.
+            Tell us about the job and enter your name and mobile number to see
+            your estimate. You can then choose whether to book.
           </p>
           <ul className="space-y-2 text-sm text-neutral-600">
             <li>Full-service pickup (we do the lifting)</li>
@@ -47,6 +50,7 @@ export default async function BookPage({
           key={initialPickup ?? "default"}
           requireName
           initialPickup={initialPickup}
+          initialNotes={initialNotes}
         />
       </div>
     </Section>

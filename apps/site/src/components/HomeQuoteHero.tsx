@@ -2,30 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, ShieldCheck, Star } from "lucide-react";
 import { getPublicCompanyProfile } from "@/lib/company";
-import { HOME_REVIEWS } from "@/lib/home-reviews";
 import { HomeContactLinks, HomeQuoteStarter } from "./HomeQuoteStarter";
 import styles from "./HomePage.module.css";
 
-function HomeReview({
-  quote,
-  name,
-  isExcerpt = false,
+export function HomeQuoteHero({
+  googleReviewsUrl,
 }: {
-  quote: string;
-  name: string;
-  isExcerpt?: boolean;
+  googleReviewsUrl: string;
 }) {
-  return (
-    <figure className={styles["heroReview"]}>
-      <blockquote>“{quote}”</blockquote>
-      <figcaption>
-        <strong>{name}</strong> · Google review{isExcerpt ? " (excerpt)" : ""}
-      </figcaption>
-    </figure>
-  );
-}
-
-export function HomeQuoteHero({ googleReviewsUrl }: { googleReviewsUrl: string }) {
   const company = getPublicCompanyProfile();
   const rating =
     process.env["NEXT_PUBLIC_GOOGLE_REVIEW_RATING"]?.trim() || "5.0";
@@ -58,10 +42,6 @@ export function HomeQuoteHero({ googleReviewsUrl }: { googleReviewsUrl: string }
           <span>· {reviewCount} Google reviews</span>
           <ArrowRight size={16} aria-hidden="true" />
         </a>
-        <HomeReview
-          quote={HOME_REVIEWS.sharon.quote}
-          name={HOME_REVIEWS.sharon.name}
-        />
         <HomeQuoteStarter />
         <HomeContactLinks
           phoneE164={company.phoneE164}
@@ -69,11 +49,6 @@ export function HomeQuoteHero({ googleReviewsUrl }: { googleReviewsUrl: string }
         />
       </div>
       <div className={styles["heroProof"]}>
-        <HomeReview
-          quote={HOME_REVIEWS.ashlyn.excerpt}
-          name={HOME_REVIEWS.ashlyn.name}
-          isExcerpt
-        />
         <figure>
           <div className={styles["heroComparison"]}>
             {[

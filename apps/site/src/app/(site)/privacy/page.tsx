@@ -1,7 +1,7 @@
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 
 export const metadata = {
-  title: "Privacy Policy | Stonegate Junk Removal",
+  title: "Privacy Policy",
   description:
     "How Stonegate Junk Removal collects, uses, and shares personal information.",
 };

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LOAD_TIERS } from "@/lib/pricing-estimator";
 import Link from "next/link";
 import { allAreas, allServices } from "contentlayer/generated";
 import {
@@ -16,24 +17,6 @@ import { createPageMetadata } from "@/lib/metadata";
 import { DEFAULT_LEAD_SERVICE_OPTIONS } from "@/lib/lead-services";
 import { HOME_TESTIMONIALS } from "@/lib/home-reviews";
 import styles from "@/components/HomePage.module.css";
-
-const commitments = [
-  {
-    title: "No-Surprise Pricing Policy",
-    description:
-      "Before work begins, we confirm included items and your total price so you know exactly what you are approving.",
-  },
-  {
-    title: "Scope-Approved Additions",
-    description:
-      "If you add items outside the agreed scope, we provide an updated quote and only continue with your approval.",
-  },
-  {
-    title: "Residential-First Care",
-    description:
-      "Background-checked, licensed, and insured crews protect floors, walls, and walkways during every pickup.",
-  },
-];
 
 const homeFaqs = [
   {
@@ -62,7 +45,7 @@ const homeFaqs = [
   {
     question: "Can I book online?",
     answer:
-      "Yes. You can get an instant quote and book online directly from our site.",
+      "Yes. Enter your job details, name, and mobile number to see your estimate, then choose whether to book online.",
   },
 ];
 
@@ -150,8 +133,8 @@ export default function HomePage() {
               <span>02</span>
               <h3>Review your estimate</h3>
               <p>
-                See your estimate. We confirm scope and final price before
-                loading.
+                Enter your name and mobile number to see your estimate. We
+                confirm the final price before loading.
               </p>
             </li>
             <li>
@@ -167,13 +150,52 @@ export default function HomePage() {
 
         <section
           className={styles["section"]}
+          aria-labelledby="home-pricing-heading"
+        >
+          <div className={styles["sectionHeader"]}>
+            <div>
+              <p className={styles["eyebrow"]}>Example pricing</p>
+              <h2 id="home-pricing-heading">What might your pickup cost?</h2>
+              <p>
+                Example ranges based on trailer space. Add-ons, access, and
+                material can affect the total. You approve the final price
+                before loading.
+              </p>
+            </div>
+            <Link href="/pricing" className={styles["textLink"]}>
+              Try the price calculator{" "}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <dl className={styles["priceExamples"]}>
+            {LOAD_TIERS.map((tier) => (
+              <div key={tier.id}>
+                <dt>{tier.label}</dt>
+                <dd>
+                  ${tier.min}–${tier.max}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className={styles["simplePromises"]}>
+            <p>
+              <strong>Adding extra items:</strong> We update your estimate and
+              ask for approval before removing them.
+            </p>
+            <p>
+              <strong>Careful handling:</strong> Our licensed and insured crew
+              protects your floors, walls, and walkways.
+            </p>
+          </div>
+        </section>
+
+        <section
+          className={styles["section"]}
           aria-labelledby="services-heading"
         >
           <div className={styles["sectionHeader"]}>
             <div>
-              <p className={styles["eyebrow"]}>
-                What we remove
-              </p>
+              <p className={styles["eyebrow"]}>What we remove</p>
               <h2 id="services-heading">Furniture, appliances &amp; more</h2>
               <p>
                 From rubbish removal to full cleanouts, Stonegate builds each
@@ -210,23 +232,6 @@ export default function HomePage() {
                 </article>
               );
             })}
-          </div>
-          <div className={styles["pricing"]}>
-            <div>
-              <p className={styles["eyebrow"]}>No-Surprise Pricing Policy</p>
-              <h2>You approve the price before we start.</h2>
-              <Link href="/pricing" className={styles["textLink"]}>
-                How pricing works <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-            <div className={styles["commitments"]}>
-              {commitments.map((commitment) => (
-                <div key={commitment.title}>
-                  <h3>{commitment.title}</h3>
-                  <p>{commitment.description}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -287,9 +292,7 @@ export default function HomePage() {
           <div className={styles["sectionHeader"]}>
             <div>
               <p className={styles["eyebrow"]}>From our customers</p>
-              <h2 id="reviews-heading">
-                What our customers say
-              </h2>
+              <h2 id="reviews-heading">What our customers say</h2>
             </div>
             <a
               className={styles["textLink"]}
@@ -301,7 +304,7 @@ export default function HomePage() {
             </a>
           </div>
           <div className={styles["reviews"]}>
-              {HOME_TESTIMONIALS.map((review) => (
+            {HOME_TESTIMONIALS.map((review) => (
               <figure key={review.name}>
                 <blockquote>“{review.quote}”</blockquote>
                 <figcaption>
@@ -316,17 +319,19 @@ export default function HomePage() {
         <section className={styles["section"]} aria-labelledby="faq-heading">
           <div className={styles["sectionHeader"]}>
             <div>
-              <p className={styles["eyebrow"]}>Pricing, pickup &amp; coverage</p>
+              <p className={styles["eyebrow"]}>
+                Pricing, pickup &amp; coverage
+              </p>
               <h2 id="faq-heading">Frequently asked junk removal questions</h2>
               <p>Straight answers about pricing, service area, and booking.</p>
             </div>
           </div>
           <div className={styles["faqGrid"]}>
             {homeFaqs.map((faq) => (
-              <article className={styles["faq"]} key={faq.question}>
-                <h3>{faq.question}</h3>
+              <details className={styles["faq"]} key={faq.question}>
+                <summary>{faq.question}</summary>
                 <p>{faq.answer}</p>
-              </article>
+              </details>
             ))}
           </div>
         </section>
@@ -354,12 +359,6 @@ export default function HomePage() {
                 {area.city || area.title}
               </Link>
             ))}
-          </div>
-          <div className={styles["closing"]}>
-            <p>Fast replies for quote requests and scheduling: &lt; 24 hrs.</p>
-            <Link href="/book" className={styles["primaryAction"]}>
-              Get instant quote <ArrowRight size={18} aria-hidden="true" />
-            </Link>
           </div>
         </section>
       </div>

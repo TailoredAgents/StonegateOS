@@ -11,7 +11,7 @@ test.describe("Stonegate smoke", () => {
       await expect(
         page.getByRole("heading", { name: heroHeading }),
       ).toBeVisible();
-      const primaryCta = page.getByRole("button", { name: "Continue to estimate", exact: true });
+      const primaryCta = page.getByRole("button", { name: "Continue", exact: true });
       await expect(primaryCta).toBeVisible();
       const furniture = page.getByRole("radio", { name: "Furniture", exact: true });
       await page.locator("label").filter({ has: furniture }).click();

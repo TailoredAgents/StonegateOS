@@ -1,11 +1,10 @@
 ﻿"use client";
 
 import Link from "next/link";
-import type { Route } from "next";
-import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useMemo } from "react";
+import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { Button, cn } from "@myst-os/ui";
-import { PRICING_ESTIMATOR_QUERY_KEYS } from "@/lib/pricing-estimator";
+import { PublicEstimateLink } from "./PublicEstimateLink";
 
 interface StickyCtaBarProps {
   className?: string;
@@ -41,6 +40,8 @@ export function StickyCtaBar({ className }: StickyCtaBarProps) {
   return (
     <>
       <div
+        aria-label="Contact and estimate"
+        role="navigation"
         className={cn(
           "public-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-neutral-300/50 bg-white/95 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] shadow-[0_-10px_24px_rgba(15,23,42,0.10)] md:hidden",
           className,
@@ -60,7 +61,7 @@ export function StickyCtaBar({ className }: StickyCtaBarProps) {
                 asChild
                 className="flex-1 min-h-[48px] rounded-md text-base font-semibold"
               >
-                <Link href="/book">Get Quote</Link>
+                <Link href="/book">Get an estimate</Link>
               </Button>
             }
           >
@@ -74,33 +75,11 @@ export function StickyCtaBar({ className }: StickyCtaBarProps) {
 
 function StickyGetQuoteButton({
   className,
-  label = "Get Quote",
+  label = "Get an estimate",
 }: {
   className?: string;
   label?: string;
 }) {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const quoteHref = useMemo(() => {
-    if (pathname !== "/pricing") {
-      return "/book";
-    }
-
-    const params = new URLSearchParams(searchParams.toString());
-    const hasEstimatorParams =
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.load) ||
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.mattress) ||
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.paint) ||
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.tire);
-    if (!hasEstimatorParams) {
-      return "/book";
-    }
-
-    params.set("intent", "pricing-estimator");
-    return `/book?${params.toString()}`;
-  }, [pathname, searchParams]);
-
   return (
     <Button
       asChild
@@ -109,7 +88,7 @@ function StickyGetQuoteButton({
         className,
       )}
     >
-      <Link href={quoteHref as Route}>{label}</Link>
+      <PublicEstimateLink>{label}</PublicEstimateLink>
     </Button>
   );
 }

@@ -3,17 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
-import {
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Button } from "@myst-os/ui";
-import { PRICING_ESTIMATOR_QUERY_KEYS } from "@/lib/pricing-estimator";
+import { PublicEstimateLink } from "./PublicEstimateLink";
 
 const FALLBACK_COMPANY_NAME = "Stonegate Junk Removal";
 const FALLBACK_PHONE_DISPLAY = "(404) 777-2631";
@@ -69,10 +62,8 @@ export function Header() {
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
   const openMenu = useCallback(() => {
-    restoreFocusRef.current =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : menuButtonRef.current;
+    menuButtonRef.current?.focus();
+    restoreFocusRef.current = menuButtonRef.current;
     setIsMenuOpen(true);
   }, []);
 
@@ -177,26 +168,16 @@ export function Header() {
           prefetch={isBookingLanding ? false : null}
           className="public-brand flex items-center gap-2 text-primary-800"
         >
-          {isHome && logoPath === FALLBACK_LOGO_PATH ? (
-            <span className="flex items-center gap-2" aria-hidden="true">
-              <span className="relative block h-12 w-12 shrink-0 overflow-hidden">
-                <Image src={logoPath} alt="" width={108} height={108} priority className="absolute -left-[29px] -top-[17px] h-[108px] w-[108px] max-w-none" />
-              </span>
-              <span className="flex flex-col">
-                <span className="font-display text-xl leading-tight tracking-tight sm:text-2xl">STONEGATE</span>
-                <span className="text-[9px] font-semibold leading-relaxed tracking-[.18em] text-accent-700">JUNK REMOVAL</span>
-              </span>
-            </span>
-          ) : <Image
+          <Image
             src={logoPath}
             alt=""
             aria-hidden="true"
-            width={48}
-            height={48}
-            className="h-12 w-12 object-contain"
+            width={60}
+            height={60}
+            className="public-brand-logo"
             priority
-          />}
-          <span className={isHome && logoPath === FALLBACK_LOGO_PATH ? "sr-only" : "public-brand-name"}>{companyName}</span>
+          />
+          <span className="public-brand-name">{companyName}</span>
         </Link>
         {!isBookingLanding ? (
           <nav
@@ -222,7 +203,7 @@ export function Header() {
             <Suspense
               fallback={
                 <Button asChild>
-                  <Link href="/book">Get instant quote</Link>
+                  <Link href="/book">Get an estimate</Link>
                 </Button>
               }
             >
@@ -324,7 +305,7 @@ export function Header() {
               <Suspense
                 fallback={
                   <Button asChild size="lg" className="w-full">
-                    <Link href="/book">Get instant quote</Link>
+                    <Link href="/book">Get an estimate</Link>
                   </Button>
                 }
               >
@@ -353,32 +334,9 @@ function GetQuoteButton({
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const quoteHref = useMemo(() => {
-    if (pathname !== "/pricing") {
-      return "/book";
-    }
-
-    const params = new URLSearchParams(searchParams.toString());
-    const hasEstimatorParams =
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.load) ||
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.mattress) ||
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.paint) ||
-      params.has(PRICING_ESTIMATOR_QUERY_KEYS.tire);
-
-    if (!hasEstimatorParams) {
-      return "/book";
-    }
-
-    params.set("intent", "pricing-estimator");
-    return `/book?${params.toString()}`;
-  }, [pathname, searchParams]);
-
   return (
     <Button asChild size={size} className={className}>
-      <Link href={quoteHref as Route}>Get instant quote</Link>
+      <PublicEstimateLink>Get an estimate</PublicEstimateLink>
     </Button>
   );
 }

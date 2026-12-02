@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PublicDialog } from "./PublicDialog";
 import { useEffect, useRef, useState } from "react";
 import {
   COOKIE_CONSENT_EVENT,
@@ -13,7 +14,11 @@ import {
 const choiceButtonClass =
   "min-h-11 rounded-lg border border-primary-800 bg-white px-3 py-2 text-sm font-semibold text-primary-900 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:cursor-not-allowed disabled:opacity-50";
 
-export function CookieConsentBanner() {
+export function CookieConsentBanner({
+  presentation = "floating",
+}: {
+  presentation?: "inline" | "floating";
+}) {
   const [visible, setVisible] = useState(false);
   const [customizing, setCustomizing] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -75,13 +80,19 @@ export function CookieConsentBanner() {
 
   if (!visible) return null;
 
-  return (
+  const content = (
     <section
       aria-labelledby="cookie-preferences-heading"
       onKeyDown={(event) => {
         if (event.key === "Escape") close();
       }}
-      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+5.25rem)] z-[70] max-h-[65dvh] overflow-y-auto overscroll-contain rounded-2xl border border-neutral-300 bg-white p-3 text-neutral-900 shadow-xl sm:p-4 md:inset-x-auto md:bottom-6 md:left-6 md:w-[min(32rem,calc(100vw-3rem))] md:max-h-[80dvh]"
+      className={
+        customizing
+          ? "p-4 text-neutral-900"
+          : presentation === "inline"
+            ? "public-cookie-notice border-y border-neutral-300 bg-white px-4 py-3 text-neutral-900"
+            : "fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+5.25rem)] z-[70] max-h-[65dvh] overflow-y-auto overscroll-contain rounded-2xl border border-neutral-300 bg-white p-3 text-neutral-900 shadow-xl sm:p-4 md:inset-x-auto md:bottom-6 md:left-6 md:w-[min(32rem,calc(100vw-3rem))] md:max-h-[80dvh]"
+      }
     >
       <div className="flex items-start justify-between gap-4">
         <h2
@@ -252,5 +263,17 @@ export function CookieConsentBanner() {
         </div>
       )}
     </section>
+  );
+  return customizing ? (
+    <PublicDialog
+      labelledBy="cookie-preferences-heading"
+      initialFocus="#cookie-preferences-heading"
+      onClose={close}
+      className="max-w-lg"
+    >
+      {content}
+    </PublicDialog>
+  ) : (
+    content
   );
 }

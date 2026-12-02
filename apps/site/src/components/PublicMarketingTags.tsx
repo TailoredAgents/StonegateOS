@@ -7,12 +7,17 @@ import { CookieConsentManager } from "@/components/CookieConsentManager";
  */
 export function PublicMarketingTags({
   includeMetaPixel = false,
-}: { includeMetaPixel?: boolean } = {}) {
+  noticePresentation = "floating",
+}: {
+  includeMetaPixel?: boolean;
+  noticePresentation?: "inline" | "floating";
+} = {}) {
   const ga4Id = process.env["NEXT_PUBLIC_GA4_ID"] ?? null;
   const googleAdsTagId = process.env["NEXT_PUBLIC_GOOGLE_ADS_TAG_ID"] ?? null;
 
   return (
     <CookieConsentManager
+      noticePresentation={noticePresentation}
       ga4Id={ga4Id}
       googleAdsTagId={googleAdsTagId}
       metaPixelId={
