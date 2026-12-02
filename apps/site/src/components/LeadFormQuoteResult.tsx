@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import type * as React from "react";
 import { Button, cn } from "@myst-os/ui";
 import { ShieldCheck } from "lucide-react";
@@ -116,6 +116,7 @@ export default function LeadFormQuoteResult({
   formatHoldExpiry: (iso: string) => string;
   formatDayLabel: (dayIso: string) => string;
 }) {
+  const bookingDayId = useId();
   // Wait for the lazy result to mount before scrolling its card into view.
   useEffect(() => {
     if (quoteState.status === "ready") onReady();
@@ -499,10 +500,14 @@ export default function LeadFormQuoteResult({
 
                         {availabilityShowMore ? (
                           <div className="space-y-2">
-                            <label className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                            <label
+                              htmlFor={bookingDayId}
+                              className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500"
+                            >
                               Pick a day
                             </label>
                             <select
+                              id={bookingDayId}
                               value={selectedDay ?? ""}
                               onChange={(e) => {
                                 const next = e.target.value;

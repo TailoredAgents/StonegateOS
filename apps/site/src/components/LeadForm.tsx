@@ -2369,12 +2369,15 @@ export function LeadForm({
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-0.5">
                   <label
-                    htmlFor="lead-photos"
+                    htmlFor={`${fieldId}-photos`}
                     className="text-sm font-semibold text-neutral-800"
                   >
                     Add photos or a short video for the most accurate quote
                   </label>
-                  <p className="text-xs text-neutral-500">
+                  <p
+                    id={`${fieldId}-photos-help`}
+                    className="text-xs text-neutral-500"
+                  >
                     Optional — photos help us price it faster and more
                     accurately.
                   </p>
@@ -2390,7 +2393,8 @@ export function LeadForm({
               {showPhotoUploader || photos.length ? (
                 <>
                   <input
-                    id="lead-photos"
+                    id={`${fieldId}-photos`}
+                    aria-describedby={`${fieldId}-photos-help`}
                     type="file"
                     accept="image/*,video/*"
                     multiple
@@ -2517,7 +2521,10 @@ export function LeadForm({
                   >
                     Anything else we should know?
                   </label>
-                  <p className="text-xs text-neutral-500">
+                  <p
+                    id={`${fieldId}-notes-help`}
+                    className="text-xs text-neutral-500"
+                  >
                     Optional: gate codes, stairs, heavy items, etc.
                   </p>
                 </div>
@@ -2532,6 +2539,7 @@ export function LeadForm({
               {showNotes ? (
                 <textarea
                   id={`${fieldId}-notes`}
+                  aria-describedby={`${fieldId}-notes-help`}
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
@@ -3116,10 +3124,14 @@ export function LeadForm({
 
                                 {availabilityShowMore ? (
                                   <div className="space-y-2">
-                                    <label className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                                    <label
+                                      htmlFor={`${fieldId}-booking-day`}
+                                      className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500"
+                                    >
                                       Pick a day
                                     </label>
                                     <select
+                                      id={`${fieldId}-booking-day`}
                                       value={selectedDay ?? ""}
                                       onChange={(e) => {
                                         const next = e.target.value;
