@@ -27,11 +27,11 @@ describe("authenticated Site privacy boundary", () => {
   });
 
   it("loads marketing tags only on public brochure surfaces", () => {
-    expect(read("(site)/layout.tsx")).toContain(
-      "<PublicMarketingTags includeMetaPixel />",
+    expect(read("(site)/layout.tsx")).toMatch(
+      /<PublicMarketingTags\b[^>]*\bincludeMetaPixel(?:\s|\/>)/u,
     );
     expect(read("schedule/layout.tsx")).not.toContain("PublicMarketingTags");
-    expect(read("quote/layout.tsx")).not.toContain("<PublicMarketingTags />");
+    expect(read("quote/layout.tsx")).not.toContain("PublicMarketingTags");
     expect(read("quote/layout.tsx")).toContain('referrer: "no-referrer"');
   });
 
