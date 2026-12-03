@@ -26,6 +26,21 @@ test("customer notes hide generated follow-up metadata while preserving original
   ]);
   assert.equal(notes[0]!.body, metadata);
   assert.equal(notes[1]!.body, metadata + "\nKeep the blue cabinet.");
+  for (const days of [7, 14, 30]) {
+    const reactivation = metadata.replace(
+      "step=fixed_same_day",
+      `step=reactivation_day_${days}`,
+    );
+    assert.equal(customerNoteText(reactivation), "");
+    assert.equal(
+      customerNoteText(reactivation + "\nKeep the blue cabinet."),
+      "Keep the blue cabinet.",
+    );
+    assert.equal(
+      customerNoteText(`step=reactivation_day_${days}`),
+      `step=reactivation_day_${days}`,
+    );
+  }
   assert.equal(
     customerNoteText("kind=follow_up\nstepMinutes=30"),
     "kind=follow_up\nstepMinutes=30",

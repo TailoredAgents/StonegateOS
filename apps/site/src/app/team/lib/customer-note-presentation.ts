@@ -22,7 +22,9 @@ export function customerNoteText(body: string): string {
           automatic &&
           (automaticTag.test(line) ||
             /^\s*kind=(?:speed_to_lead|follow_up)\s*$/u.test(line) ||
-            /^\s*step=(?:relative_\d+|fixed_[a-z0-9_]+)\s*$/u.test(line) ||
+            /^\s*step=(?:relative_\d+|reactivation_day_\d+|fixed_[a-z0-9_]+)\s*$/u.test(
+              line,
+            ) ||
             /^\s*stepMinutes=\d+\s*$/u.test(line))
         ) &&
         !/^\s*(?:\[(?:import|automation|outbound-import)(?=[\]:\s_-])[^\]]*\]|(?:Automation|Workflow|Outbox|Thread|Contact|Partner account|Import batch) (?:ID|id):\s*[0-9a-f-]{20,})\s*$/iu.test(

@@ -339,7 +339,7 @@ const api = createServer(async (req, res) => {
           {
             id: id(99001),
             contactId: url.searchParams.get("contactId"),
-            notes: `[auto] contactId=${url.searchParams.get("contactId")}\nkind=follow_up\nstep=relative_30\nstepMinutes=30`,
+            notes: `[auto] contactId=${url.searchParams.get("contactId")}\nkind=follow_up\nstep=reactivation_day_7\nstepMinutes=10080`,
             createdAt: at(1),
             updatedAt: at(1),
           },
@@ -883,6 +883,7 @@ try {
   await expect(recentNotes).toContainText("Keep the blue cabinet.");
   await expect(recentNotes).not.toContainText("[auto]");
   await expect(recentNotes).not.toContainText("stepMinutes");
+  await expect(recentNotes).not.toContainText("step=");
   await expect(
     page.getByRole("button", { name: "Customer details", exact: true }),
   ).toBeVisible();
