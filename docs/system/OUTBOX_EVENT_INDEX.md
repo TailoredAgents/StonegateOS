@@ -1,6 +1,6 @@
 # Outbox Event Index
 
-Generated from production TypeScript sources. Fingerprint: `28d68bd1ca3889f2`.
+Generated from production TypeScript sources. Fingerprint: `d1349c4b312a3a32`.
 
 Literal event types discovered: 81
 
@@ -14,7 +14,7 @@ Outbox events are durable asynchronous jobs stored in `outbox_events`. This inde
 | `appointment_media.import_message` | `apps/api/src/lib/inbox.ts:1264` | `apps/api/src/lib/outbox-processor.ts:4728` |
 | `appointment.calendar_sync_requested` | `apps/api/app/api/appointments/[id]/convert/route.ts:1095`<br>`apps/api/app/api/appointments/[id]/status/route.ts:1710`<br>`apps/api/app/api/portal/v2/jobs/[jobId]/cancel/route.ts:769` | `apps/api/src/lib/outbox-processor.ts:4725` |
 | `call.recording.delete` | `apps/api/src/lib/call-recording-persistence.ts:374` | `apps/api/src/lib/outbox-processor.ts:7456` |
-| `call.recording.process` | `apps/api/app/api/webhooks/twilio/call-status/route.ts:774`<br>`apps/api/src/lib/manual-call-callbacks.ts:125`<br>`apps/api/src/lib/sales-escalation-call-operations.ts:1316` | `apps/api/src/lib/outbox-processor.ts:7142` |
+| `call.recording.process` | `apps/api/app/api/webhooks/twilio/call-status/route.ts:777`<br>`apps/api/src/lib/manual-call-callbacks.ts:125`<br>`apps/api/src/lib/sales-escalation-call-operations.ts:1316` | `apps/api/src/lib/outbox-processor.ts:7142` |
 | `contact.alert` | `apps/api/src/lib/inbox.ts:474` | `apps/api/src/lib/outbox-processor.ts:5835` |
 | `crm.reminder.sms` | `apps/api/app/api/admin/crm/reminders/[taskId]/route.ts:371`<br>`apps/api/app/api/admin/crm/reminders/route.ts:335`<br>`apps/api/app/api/admin/outbound/bulk/route.ts:118` | `apps/api/src/lib/outbox-processor.ts:6364` |
 | `estimate.reminder` | `apps/api/src/lib/notifications.ts:645`<br>`apps/api/src/lib/outbox-processor.ts:3423` | `apps/api/src/lib/outbox-processor.ts:6883` |

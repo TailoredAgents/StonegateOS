@@ -385,9 +385,12 @@ export async function POST(request: NextRequest): Promise<Response> {
         console.warn("[twilio] inbound_call_record_failed", {
           errorName: error instanceof Error ? error.name : "UnknownError",
         });
-        return new NextResponse("inbound_call_persistence_failed", {
-          status: 500,
-        });
+        // Withheld caller IDs still belong in the call log, but cannot identify a customer.
+        if (!(error instanceof Error && error.message === "invalid_phone")) {
+          return new NextResponse("inbound_call_persistence_failed", {
+            status: 500,
+          });
+        }
       }
     }
   }

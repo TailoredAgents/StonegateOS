@@ -255,10 +255,11 @@ test("an answered inbound call appears in customer search and the inbox without 
     CallStatus: "completed",
     CallDuration: "120",
   };
-  const form = new FormData();
-  for (const [key, value] of Object.entries(fields)) form.set(key, value);
-  const signedRequest = () =>
-    new NextRequest(`https://api.example.test${path}`, {
+  const signedRequest = (overrides: Partial<typeof fields> = {}) => {
+    const values = { ...fields, ...overrides };
+    const form = new FormData();
+    for (const [key, value] of Object.entries(values)) form.set(key, value);
+    return new NextRequest(`https://api.example.test${path}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -268,8 +269,9 @@ test("an answered inbound call appears in customer search and the inbox without 
           formData: form,
         }),
       },
-      body: new URLSearchParams(fields),
+      body: new URLSearchParams(values),
     });
+  };
   try {
     expect((await callStatusRoute.POST(signedRequest())).status).toBe(200);
     expect((await callStatusRoute.POST(signedRequest())).status).toBe(200);
@@ -313,6 +315,20 @@ test("an answered inbound call appears in customer search and the inbox without 
       .where(eq(callRecords.callSid, callSid));
     expect(records).toHaveLength(1);
     expect(records[0]?.contactId).toBe(found[0]!.id);
+    const anonymousSid = `CA${randomUUID().replaceAll("-", "")}`;
+    expect(
+      (
+        await callStatusRoute.POST(
+          signedRequest({ From: "anonymous", CallSid: anonymousSid }),
+        )
+      ).status,
+    ).toBe(200);
+    const anonymous = await getDb()
+      .select()
+      .from(callRecords)
+      .where(eq(callRecords.callSid, anonymousSid));
+    expect(anonymous).toHaveLength(1);
+    expect(anonymous[0]?.contactId).toBeNull();
   } finally {
     if (oldToken === undefined) delete process.env["TWILIO_AUTH_TOKEN"];
     else process.env["TWILIO_AUTH_TOKEN"] = oldToken;
@@ -336,20 +352,16 @@ test("recent hidden callers are recovered once while commercial identities and e
         source: "inbound_call",
       })),
     );
-  await getDb()
-    .insert(contactContexts)
-    .values({
-      contactId: commercial,
-      kind: "partners",
-      partnerAccountId: companyId,
-    });
-  await getDb()
-    .insert(conversationThreads)
-    .values({
-      contactId: visible,
-      channel: "sms",
-      inboxSegment: "residential",
-    });
+  await getDb().insert(contactContexts).values({
+    contactId: commercial,
+    kind: "partners",
+    partnerAccountId: companyId,
+  });
+  await getDb().insert(conversationThreads).values({
+    contactId: visible,
+    channel: "sms",
+    inboxSegment: "residential",
+  });
   const hiddenCallSid = `CA${randomUUID().replaceAll("-", "")}`;
   await getDb()
     .insert(callRecords)
