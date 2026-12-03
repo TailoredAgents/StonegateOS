@@ -92,6 +92,8 @@ export function InboxSearchFiltersClient({
   const [newMessage, setNewMessage] = React.useState(false);
   const [pending, startTransition] = React.useTransition();
   const [search, setSearch] = React.useState(input.q ?? "");
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => setReady(true), []);
   const [queue, setQueue] = React.useState(input.queue ?? "all");
   const [source, setSource] = React.useState(input.view ?? "all");
   const [dates, setDates] = React.useState([
@@ -218,7 +220,7 @@ export function InboxSearchFiltersClient({
             type="submit"
             aria-label="Search"
             title="Search"
-            disabled={pending}
+            disabled={!ready || pending}
             className={teamButtonClass("secondary", "sm")}
           >
             <Search size={16} />
@@ -229,6 +231,7 @@ export function InboxSearchFiltersClient({
             type="button"
             aria-expanded={open}
             aria-controls="inbox-filters"
+            disabled={!ready}
             onClick={() => setOpen(!open)}
             className={teamButtonClass("secondary", "sm")}
           >
@@ -241,6 +244,7 @@ export function InboxSearchFiltersClient({
             <button
               type="button"
               onClick={() => setNewMessage(true)}
+              disabled={!ready}
               className={teamButtonClass("secondary", "sm")}
             >
               <Plus size={14} />

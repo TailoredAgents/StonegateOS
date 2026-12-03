@@ -45,6 +45,8 @@ export type InboundMessageInput = {
   replyToProviderMessageId?: string | null;
   contactPhone?: string | null;
   contactEmail?: string | null;
+  // Answered-call receipts make callers visible without triggering an SMS reply.
+  notifyAutomation?: boolean;
 };
 
 type ContactMatch = {
@@ -1243,7 +1245,7 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
       occurredAt: now
     });
 
-    await tx.insert(outboxEvents).values({
+    if (input.notifyAutomation !== false) await tx.insert(outboxEvents).values({
       type: "message.received",
       payload: {
         messageId: message.id,

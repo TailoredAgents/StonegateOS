@@ -96,7 +96,7 @@ describe("modern Team shell accessibility contract", () => {
     expect(tabNav).toContain('aria-live="polite"');
   });
 
-  it("keeps the five daily anchors ordered and makes reduced role sets fill the phone bar", () => {
+  it("keeps customer workflow anchors ordered and makes reduced role sets fill the phone bar", () => {
     const shell = component("TeamAppShell.tsx");
     const page = readFileSync(join(TEAM_ROOT, "page.tsx"), "utf8");
     const registry = readFileSync(
@@ -107,7 +107,9 @@ describe("modern Team shell accessibility contract", () => {
     expect(registry).toMatch(
       /TEAM_PRIMARY_NAVIGATION_IDS[\s\S]*"calendar",[\s\S]*"inbox",[\s\S]*"contacts",[\s\S]*"quotes",[\s\S]*"expenses"/u,
     );
-    expect(page).toContain("const quickIds = TEAM_PRIMARY_NAVIGATION_IDS");
+    expect(page).toMatch(
+      /const quickIds = isStaffDailyWorkflowEnabled\(\)\s*\? \["inbox", "calendar", "contacts"\]\s*:\s*TEAM_PRIMARY_NAVIGATION_IDS/u,
+    );
     expect(shell).toContain("const MAX_MOBILE_DAILY_ANCHORS = 5");
     expect(shell).toContain(
       "props.quickItems.slice(0, MAX_MOBILE_DAILY_ANCHORS)",

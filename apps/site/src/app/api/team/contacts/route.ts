@@ -1,4 +1,4 @@
-import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
+import { isStaffDailyWorkflowEnabled } from "../../../../lib/staff-daily-workflow";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { callAdminApiAs } from "@/app/team/lib/api";

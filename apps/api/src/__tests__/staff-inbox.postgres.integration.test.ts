@@ -98,6 +98,12 @@ const callsRoute = await import(
   "../../app/api/admin/inbox/threads/[threadId]/calls/route"
 );
 const bookingRoute = await import("../../app/api/admin/booking/book/route");
+const callStatusRoute = await import(
+  "../../app/api/webhooks/twilio/call-status/route"
+);
+const { createTwilioWebhookSignature } = await import(
+  "@/lib/twilio-webhook-auth"
+);
 const request = (path: string, body?: unknown, key = randomUUID()) =>
   new NextRequest(`http://localhost${path}`, {
     method: body ? "POST" : "GET",
@@ -231,6 +237,174 @@ beforeEach(() => {
   denied = null;
   authorized = true;
   failAudit = false;
+});
+
+test("an answered inbound call appears in customer search and the inbox without an automatic text", async () => {
+  const oldToken = process.env["TWILIO_AUTH_TOKEN"];
+  const oldBase = process.env["TWILIO_WEBHOOK_PUBLIC_BASE_URL"];
+  process.env["TWILIO_AUTH_TOKEN"] = "local-inbound-fixture-token";
+  process.env["TWILIO_WEBHOOK_PUBLIC_BASE_URL"] = "https://api.example.test";
+  const callSid = `CA${randomUUID().replaceAll("-", "")}`;
+  const phone = `+1202${String(Math.floor(Math.random() * 10_000_000)).padStart(7, "0")}`;
+  const path = "/api/webhooks/twilio/call-status?mode=inbound&leg=inbound";
+  const fields = {
+    CallSid: callSid,
+    From: phone,
+    To: "+12025550100",
+    Direction: "inbound",
+    CallStatus: "completed",
+    CallDuration: "120",
+  };
+  const form = new FormData();
+  for (const [key, value] of Object.entries(fields)) form.set(key, value);
+  const signedRequest = () =>
+    new NextRequest(`https://api.example.test${path}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "X-Twilio-Signature": createTwilioWebhookSignature({
+          authToken: "local-inbound-fixture-token",
+          externalUrl: `https://api.example.test${path}`,
+          formData: form,
+        }),
+      },
+      body: new URLSearchParams(fields),
+    });
+  try {
+    expect((await callStatusRoute.POST(signedRequest())).status).toBe(200);
+    expect((await callStatusRoute.POST(signedRequest())).status).toBe(200);
+    const found = await getDb()
+      .select()
+      .from(contacts)
+      .where(eq(contacts.phoneE164, phone));
+    expect(found).toHaveLength(1);
+    const contexts = await getDb()
+      .select()
+      .from(contactContexts)
+      .where(eq(contactContexts.contactId, found[0]!.id));
+    expect(contexts.map((c) => c.kind)).toEqual(["residential"]);
+    const messages = await getDb()
+      .select()
+      .from(conversationMessages)
+      .where(eq(conversationMessages.providerMessageId, callSid));
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toMatchObject({
+      channel: "call",
+      direction: "inbound",
+      body: "Incoming call",
+    });
+    const threads = await getDb()
+      .select()
+      .from(conversationThreads)
+      .where(eq(conversationThreads.id, messages[0]!.threadId));
+    expect(threads[0]).toMatchObject({
+      contactId: found[0]!.id,
+      inboxSegment: "residential",
+      status: "open",
+    });
+    const queued = await getDb()
+      .select()
+      .from(outboxEvents)
+      .where(sql`${outboxEvents.payload}->>'messageId'=${messages[0]!.id}`);
+    expect(queued).toHaveLength(0);
+    const records = await getDb()
+      .select()
+      .from(callRecords)
+      .where(eq(callRecords.callSid, callSid));
+    expect(records).toHaveLength(1);
+    expect(records[0]?.contactId).toBe(found[0]!.id);
+  } finally {
+    if (oldToken === undefined) delete process.env["TWILIO_AUTH_TOKEN"];
+    else process.env["TWILIO_AUTH_TOKEN"] = oldToken;
+    if (oldBase === undefined)
+      delete process.env["TWILIO_WEBHOOK_PUBLIC_BASE_URL"];
+    else process.env["TWILIO_WEBHOOK_PUBLIC_BASE_URL"] = oldBase;
+  }
+});
+
+test("recent hidden callers are recovered once while commercial identities and existing threads stay intact", async () => {
+  const hidden = randomUUID(),
+    commercial = randomUUID(),
+    visible = randomUUID();
+  await getDb()
+    .insert(contacts)
+    .values(
+      [hidden, commercial, visible].map((id) => ({
+        id,
+        firstName: "Unknown",
+        lastName: "Caller",
+        source: "inbound_call",
+      })),
+    );
+  await getDb()
+    .insert(contactContexts)
+    .values({
+      contactId: commercial,
+      kind: "partners",
+      partnerAccountId: companyId,
+    });
+  await getDb()
+    .insert(conversationThreads)
+    .values({
+      contactId: visible,
+      channel: "sms",
+      inboxSegment: "residential",
+    });
+  const hiddenCallSid = `CA${randomUUID().replaceAll("-", "")}`;
+  await getDb()
+    .insert(callRecords)
+    .values(
+      [hidden, commercial, visible].map((id) => ({
+        callSid:
+          id === hidden
+            ? hiddenCallSid
+            : `CA${randomUUID().replaceAll("-", "")}`,
+        contactId: id,
+        direction: "inbound",
+        mode: "inbound",
+        callStatus: "completed",
+        callDurationSec: 90,
+      })),
+    );
+  const migration = readFileSync(
+    resolve(
+      process.cwd(),
+      "src/db/migrations/0193_hidden_inbound_call_recovery.sql",
+    ),
+    "utf8",
+  );
+  for (let i = 0; i < 2; i++)
+    await getDb().transaction(async (tx) => {
+      await tx.execute(sql.raw(migration));
+    });
+  const messages = await getDb()
+    .select()
+    .from(conversationMessages)
+    .where(eq(conversationMessages.providerMessageId, hiddenCallSid));
+  expect(messages).toHaveLength(1);
+  const threads = await getDb()
+    .select()
+    .from(conversationThreads)
+    .where(
+      sql`${conversationThreads.contactId} in (${hidden},${commercial},${visible})`,
+    );
+  expect(threads.filter((t) => t.contactId === hidden)).toHaveLength(1);
+  expect(threads.find((t) => t.contactId === hidden)?.inboxSegment).toBe(
+    "residential",
+  );
+  expect(threads.filter((t) => t.contactId === commercial)).toHaveLength(0);
+  expect(
+    threads.filter((t) => t.contactId === visible).map((t) => t.channel),
+  ).toEqual(["sms"]);
+  const queued = await getDb()
+    .select()
+    .from(outboxEvents)
+    .where(sql`${outboxEvents.payload}->>'messageId'=${messages[0]!.id}`);
+  expect(queued).toHaveLength(0);
+  const log = await getDb().execute(
+    sql`select record_id from staff_daily_cleanup_log where change_kind='answered_call_message' and record_id=${messages[0]!.id}::uuid`,
+  );
+  expect(log).toHaveLength(1);
 });
 
 test("call pages retain transcripts after recording expiry and paginate equal timestamps without duplicates", async () => {

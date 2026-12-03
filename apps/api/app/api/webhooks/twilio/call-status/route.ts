@@ -344,25 +344,31 @@ export async function POST(request: NextRequest): Promise<Response> {
     }
   }
 
-  if (inboundMode && payload.from) {
+  if (
+    (inboundMode || resolveCallDirection(payload.direction) === "inbound") &&
+    payload.from
+  ) {
     const missed = isMissedCall(payload.callStatus, payload.callDuration);
-    if (missed) {
+    const answered =
+      payload.callStatus === "completed" && (payload.callDuration ?? 0) > 0;
+    if (missed || answered) {
       try {
         const result = await recordInboundMessage({
           channel: "call",
-          body: "Missed call",
-          subject: "Missed call",
+          body: missed ? "Missed call" : "Incoming call",
+          subject: missed ? "Missed call" : "Incoming call",
           fromAddress: payload.from,
           toAddress: payload.to,
           provider: "twilio",
           providerMessageId: payload.callSid ?? null,
+          notifyAutomation: missed,
           metadata: {
             callStatus: payload.callStatus ?? null,
             callDuration: payload.callDuration,
           },
         });
 
-        if (!result.leadId && result.threadId) {
+        if (missed && !result.leadId && result.threadId) {
           try {
             await ensureLeadForThread({
               threadId: result.threadId,
@@ -378,6 +384,9 @@ export async function POST(request: NextRequest): Promise<Response> {
       } catch (error) {
         console.warn("[twilio] inbound_call_record_failed", {
           errorName: error instanceof Error ? error.name : "UnknownError",
+        });
+        return new NextResponse("inbound_call_persistence_failed", {
+          status: 500,
         });
       }
     }

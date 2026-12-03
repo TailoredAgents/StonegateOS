@@ -260,12 +260,12 @@ test.describe("Inbox CRM workflows", () => {
       ).toBeVisible();
       await expect(booking.getByLabel("Assigned associate")).toHaveCount(0);
       await expect(booking.getByLabel("Who sold the job?")).toHaveCount(0);
-      await booking.getByLabel(/Date and time/).fill(`${futureDate(7)}T10:00`);
+      await booking.getByLabel(/Arrival starts/).fill(`${futureDate(7)}T10:00`);
       await booking.getByRole("button", { name: "Exact", exact: true }).click();
       await booking.getByLabel("Exact quote $").fill("375");
       await booking.getByLabel("Load size").selectOption("quarter_to_half");
       await booking
-        .getByLabel("Notes", { exact: true })
+        .getByLabel("Work details / crew notes", { exact: true })
         .fill("E2E conversation booking scenario.");
       await booking.getByLabel("Customer confirmation").selectOption("none");
       await booking

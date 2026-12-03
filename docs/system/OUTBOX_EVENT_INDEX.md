@@ -1,6 +1,6 @@
 # Outbox Event Index
 
-Generated from production TypeScript sources. Fingerprint: `c54f41d27fd8125f`.
+Generated from production TypeScript sources. Fingerprint: `28d68bd1ca3889f2`.
 
 Literal event types discovered: 81
 
@@ -11,11 +11,11 @@ Outbox events are durable asynchronous jobs stored in `outbox_events`. This inde
 | `ads.openai.consent_revoked` | `apps/api/src/lib/openai-ads-consent.ts:48` | Not found by literal scan |
 | `ads.openai.conversion` | `apps/api/src/lib/openai-ads-capture.ts:142` | `apps/api/src/lib/outbox-processor.ts:3844` |
 | `appointment_media.attach_appointment` | `apps/api/src/lib/outbox-processor.ts:4978` | `apps/api/src/lib/outbox-processor.ts:4755` |
-| `appointment_media.import_message` | `apps/api/src/lib/inbox.ts:1262` | `apps/api/src/lib/outbox-processor.ts:4728` |
+| `appointment_media.import_message` | `apps/api/src/lib/inbox.ts:1264` | `apps/api/src/lib/outbox-processor.ts:4728` |
 | `appointment.calendar_sync_requested` | `apps/api/app/api/appointments/[id]/convert/route.ts:1095`<br>`apps/api/app/api/appointments/[id]/status/route.ts:1710`<br>`apps/api/app/api/portal/v2/jobs/[jobId]/cancel/route.ts:769` | `apps/api/src/lib/outbox-processor.ts:4725` |
 | `call.recording.delete` | `apps/api/src/lib/call-recording-persistence.ts:374` | `apps/api/src/lib/outbox-processor.ts:7456` |
-| `call.recording.process` | `apps/api/app/api/webhooks/twilio/call-status/route.ts:765`<br>`apps/api/src/lib/manual-call-callbacks.ts:125`<br>`apps/api/src/lib/sales-escalation-call-operations.ts:1316` | `apps/api/src/lib/outbox-processor.ts:7142` |
-| `contact.alert` | `apps/api/src/lib/inbox.ts:472` | `apps/api/src/lib/outbox-processor.ts:5835` |
+| `call.recording.process` | `apps/api/app/api/webhooks/twilio/call-status/route.ts:774`<br>`apps/api/src/lib/manual-call-callbacks.ts:125`<br>`apps/api/src/lib/sales-escalation-call-operations.ts:1316` | `apps/api/src/lib/outbox-processor.ts:7142` |
+| `contact.alert` | `apps/api/src/lib/inbox.ts:474` | `apps/api/src/lib/outbox-processor.ts:5835` |
 | `crm.reminder.sms` | `apps/api/app/api/admin/crm/reminders/[taskId]/route.ts:371`<br>`apps/api/app/api/admin/crm/reminders/route.ts:335`<br>`apps/api/app/api/admin/outbound/bulk/route.ts:118` | `apps/api/src/lib/outbox-processor.ts:6364` |
 | `estimate.reminder` | `apps/api/src/lib/notifications.ts:645`<br>`apps/api/src/lib/outbox-processor.ts:3423` | `apps/api/src/lib/outbox-processor.ts:6883` |
 | `estimate.requested` | `apps/api/app/api/admin/booking/book/route.ts:1045`<br>`apps/api/src/lib/quote-scheduling.ts:1151` | `apps/api/src/lib/outbox-processor.ts:4952` |
@@ -37,7 +37,7 @@ Outbox events are durable asynchronous jobs stored in `outbox_events`. This inde
 | `google.ads_insights.sync` | `apps/api/app/api/admin/google/ads/sync/route.ts:60`<br>`apps/api/src/lib/google-ads-scheduler.ts:43` | `apps/api/src/lib/outbox-processor.ts:6756` |
 | `lead.alert` | `apps/api/app/api/brush-quote/route.ts:793`<br>`apps/api/app/api/demo-quote/route.ts:649`<br>`apps/api/app/api/junk-quote/book/route.ts:582` | `apps/api/src/lib/outbox-processor.ts:5706` |
 | `lead.created` | `apps/api/src/lib/facebook-webhooks.ts:809` | `apps/api/src/lib/outbox-processor.ts:5304` |
-| `message.received` | `apps/api/src/lib/inbox.ts:1247` | `apps/api/src/lib/outbox-processor.ts:7531` |
+| `message.received` | `apps/api/src/lib/inbox.ts:1249` | `apps/api/src/lib/outbox-processor.ts:7531` |
 | `message.send` | `apps/api/app/api/admin/inbox/messages/[messageId]/retry/route.ts:297`<br>`apps/api/app/api/admin/inbox/messages/[messageId]/retry/route.ts:336`<br>`apps/api/app/api/admin/inbox/threads/[threadId]/messages/route.ts:603` | `apps/api/src/lib/outbox-processor.ts:7654` |
 | `meta.ads_insights.sync` | `apps/api/app/api/admin/meta/ads/sync/route.ts:60` | `apps/api/src/lib/outbox-processor.ts:6690` |
 | `meta.lead_event` | `apps/api/src/lib/facebook-webhooks.ts:820` | `apps/api/src/lib/outbox-processor.ts:6533` |
