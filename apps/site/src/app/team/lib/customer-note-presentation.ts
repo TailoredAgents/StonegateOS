@@ -1,7 +1,7 @@
 /** Presentation only. Original notes remain in the record and audit history. */
 export function isImportedNote(body: string): boolean {
   return (
-    /^\s*\[(?:import|outbound-import)[^\]]*\]/imu.test(body) ||
+    /^\s*\[(?:import|outbound-import)(?=[\]:\s_-])[^\]]*\]/imu.test(body) ||
     /(?:^|\n|\|)\s*(?:Import batch|Migration ID|Outreach[_ -]ID|Contact[_ -]ID):/iu.test(
       body,
     ) ||
@@ -25,7 +25,7 @@ export function customerNoteText(body: string): string {
             /^\s*step=(?:relative_\d+|fixed_[a-z0-9_]+)\s*$/u.test(line) ||
             /^\s*stepMinutes=\d+\s*$/u.test(line))
         ) &&
-        !/^\s*(?:\[(?:import|automation|outbound-import)[^\]]*\]|(?:Automation|Workflow|Outbox|Thread|Contact|Partner account|Import batch) (?:ID|id):\s*[0-9a-f-]{20,})\s*$/iu.test(
+        !/^\s*(?:\[(?:import|automation|outbound-import)(?=[\]:\s_-])[^\]]*\]|(?:Automation|Workflow|Outbox|Thread|Contact|Partner account|Import batch) (?:ID|id):\s*[0-9a-f-]{20,})\s*$/iu.test(
           line,
         ),
     )

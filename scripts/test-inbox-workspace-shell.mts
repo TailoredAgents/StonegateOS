@@ -43,6 +43,14 @@ test("customer notes hide generated follow-up metadata while preserving original
 
 test("import details require explicit markers instead of matching words in customer notes", () => {
   assert.equal(
+    isImportedNote("[important]\nKeep the family photographs."),
+    false,
+  );
+  assert.equal(
+    customerNoteText("[important]\nKeep the family photographs."),
+    "[important]\nKeep the family photographs.",
+  );
+  assert.equal(
     isImportedNote("An important note about the customer's legacy furniture."),
     false,
   );
