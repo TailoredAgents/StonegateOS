@@ -180,7 +180,7 @@ export type InboxInput = {
   offset?: string;
   messageCursor?: string | readonly string[];
   messageLimit?: string | readonly string[];
-  scope?: "outbound";
+  scope?: "outbound" | "customers";
   outboundCampaign?: string;
   outboundSegment?: string;
   outboundMemberId?: string;
@@ -188,6 +188,7 @@ export type InboxInput = {
 
 export function inboxFilters(input: InboxInput) {
   const queue =
+    input.queue === "archived" ||
     input.queue === "failed" ||
     input.queue === "needs_reply" ||
     input.queue === "waiting"
@@ -254,8 +255,8 @@ function isListThread(value: unknown): value is ThreadSummary {
 }
 const supported = (
   value: string | undefined,
-): value is "sms" | "email" | "dm" =>
-  value === "sms" || value === "email" || value === "dm";
+): value is "sms" | "email" | "dm" | "call" =>
+  value === "sms" || value === "email" || value === "dm" || value === "call";
 
 function loadError(status: number | undefined): InboxLoadError {
   return {
@@ -284,7 +285,9 @@ export async function loadInboxConversation(
   let contactId = selectedThreadId
     ? null
     : input.contactId?.trim().toLowerCase() || null;
-  let channel: "sms" | "email" | "dm" | "web" = supported(input.channel)
+  let channel: "sms" | "email" | "dm" | "web" | "call" = supported(
+    input.channel,
+  )
     ? input.channel
     : "sms";
   let contact: ThreadDetail["contact"] = null;

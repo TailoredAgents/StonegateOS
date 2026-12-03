@@ -587,6 +587,7 @@ export function MobileAppointmentCard({
             titleId={titleId}
             customerName={customerName}
             timeLabel={timeLabel}
+            amountLabel={amountLabel}
             categoryLabel={categoryLabel}
             statusLabel={statusLabel}
             statusClassName={appointmentCardStatusClassName(statusTone)}

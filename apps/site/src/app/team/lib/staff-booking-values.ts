@@ -13,11 +13,11 @@ export function staffBookingValues(
     sourceTeamMemberId: details?.source.teamMemberId ?? "",
     sourceReferralName: details?.source.referralName ?? "",
     priceInputMode:
-      details?.pricing.mode ?? (total != null ? "exact" : "range"),
+      details?.pricing.mode ?? (total != null ? "exact" : "pending"),
     quotedTotal: dollars(total),
     priceRangeMin: dollars(details?.pricing.rangeMinCents),
     priceRangeMax: dollars(details?.pricing.rangeMaxCents),
-    loadSize: details?.loadSize?.kind ?? "quarter_to_half",
+    loadSize: details?.loadSize?.kind ?? "",
     customLoads: String(details?.loadSize?.customLoads ?? ""),
     movingDestinationAddress: details?.moving?.destinationAddress ?? "",
     landClearingAreaScope: details?.landClearing?.areaScope ?? "",

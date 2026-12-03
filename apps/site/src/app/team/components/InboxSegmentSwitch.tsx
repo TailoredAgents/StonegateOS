@@ -44,8 +44,11 @@ export function InboxSegmentSwitch({
       const remembered = sessionStorage.getItem(
         `stonegate:inbox-view:${employeeId}:${mobile}:${next}`,
       );
-      if (remembered?.startsWith(mobile ? "/mobile?" : "/team/inbox?"))
-        destination = remembered;
+      if (remembered?.startsWith(mobile ? "/mobile?" : "/team/inbox?")) {
+        const url = new URL(remembered, window.location.origin);
+        url.searchParams.set("segment", next);
+        destination = `${url.pathname}${url.search}`;
+      }
     } catch {
       /* Storage may be unavailable in private browsing. */
     }

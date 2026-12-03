@@ -1,4 +1,5 @@
 "use client";
+import { customerNotes } from "../team/lib/customer-note-presentation";
 
 import * as React from "react";
 import type { PartnerRequestDetails } from "@myst-os/sdk";
@@ -60,7 +61,9 @@ export function MobileAppointmentDetail({
   modern?: boolean;
   squarePaymentsEnabled?: boolean;
 }) {
-  const visibleNotes = visiblePartnerAppointmentNotes(notes, partnerRequest);
+  const visibleNotes = customerNotes(
+    visiblePartnerAppointmentNotes(notes, partnerRequest),
+  );
   const [needsScope, setNeedsScope] = React.useState(mediaSummary.needsScope);
 
   React.useEffect(() => {
@@ -86,32 +89,11 @@ export function MobileAppointmentDetail({
           ) : null}
         </div>
       ) : null}
-      <MobileQuotedWorkPanel
-        modern={modern}
-        appointmentId={appointmentId}
-        employeeId={employeeId}
-        initialScope={quotedScopeText}
-        partnerRequestDescription={partnerRequest?.description}
-        initialSummary={{ ...mediaSummary, needsScope }}
-        canCapture={canCaptureMedia}
-        canManage={canManageMedia}
-        onScopeRequirementChange={setNeedsScope}
-      />
-      {canReadPayments && paymentSummary ? (
-        <MobilePaymentPanel
-          modern={modern}
-          squarePaymentsEnabled={squarePaymentsEnabled}
-          appointmentId={appointmentId}
-          initialVersion={appointmentVersion}
-          initialSummary={paymentSummary}
-          initialLedgerAvailable={paymentLedgerAvailable}
-          canCollect={canCollectPayments}
-          canManagePayments={canManagePayments}
-          needsScope={needsScope}
-        />
-      ) : null}
       {visibleNotes.length ? (
-        <details className="rounded-md border border-white/10 bg-slate-950 px-3">
+        <details
+          open
+          className="rounded-md border border-white/10 bg-slate-950 px-3"
+        >
           <summary className="flex min-h-11 cursor-pointer list-none items-center text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
             Notes ({visibleNotes.length})
           </summary>
@@ -137,6 +119,30 @@ export function MobileAppointmentDetail({
             ))}
           </div>
         </details>
+      ) : null}
+      <MobileQuotedWorkPanel
+        modern={modern}
+        appointmentId={appointmentId}
+        employeeId={employeeId}
+        initialScope={quotedScopeText}
+        partnerRequestDescription={partnerRequest?.description}
+        initialSummary={{ ...mediaSummary, needsScope }}
+        canCapture={canCaptureMedia}
+        canManage={canManageMedia}
+        onScopeRequirementChange={setNeedsScope}
+      />
+      {canReadPayments && paymentSummary ? (
+        <MobilePaymentPanel
+          modern={modern}
+          squarePaymentsEnabled={squarePaymentsEnabled}
+          appointmentId={appointmentId}
+          initialVersion={appointmentVersion}
+          initialSummary={paymentSummary}
+          initialLedgerAvailable={paymentLedgerAvailable}
+          canCollect={canCollectPayments}
+          canManagePayments={canManagePayments}
+          needsScope={needsScope}
+        />
       ) : null}
     </>
   );

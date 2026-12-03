@@ -10,7 +10,13 @@ import { parseAppointmentBookingFormData } from "./lib/booking-details";
 import { readScheduleWarning } from "./lib/schedule-warning";
 
 export type StaffBookingResult =
-  | { ok: true; appointmentId: string; startAt: string; warning?: string }
+  | {
+      ok: true;
+      appointmentId: string;
+      startAt: string;
+      warning?: string;
+      confirmationStatus?: "queued" | "not_requested" | "needs_attention";
+    }
   | { ok: false; error: string; uncertain?: boolean };
 
 /** Attribution comes from the verified session, never from form fields. */
@@ -61,6 +67,17 @@ export async function bookStaffAppointment(
     const payload = {
       contactId,
       startAt,
+      ...(get("confirmationMode")
+        ? {
+            confirmation: {
+              mode: get("confirmationMode"),
+              channel: get("confirmationChannel") || undefined,
+              recipient: get("confirmationRecipient") || undefined,
+              preview: get("confirmationPreview") || undefined,
+            },
+            threadId: get("threadId") || undefined,
+          }
+        : {}),
       ...(propertyId
         ? { propertyId }
         : {
@@ -110,6 +127,7 @@ export async function bookStaffAppointment(
       retryable?: boolean;
       code?: string;
       scheduleWarning?: unknown;
+      confirmationStatus?: "queued" | "not_requested" | "needs_attention";
     } | null;
     if (!response.ok)
       return {
@@ -134,6 +152,7 @@ export async function bookStaffAppointment(
       ok: true,
       appointmentId: data.appointmentId,
       startAt: data.startAt,
+      confirmationStatus: data.confirmationStatus,
       warning: readScheduleWarning(data.scheduleWarning) ?? undefined,
     };
   } catch {

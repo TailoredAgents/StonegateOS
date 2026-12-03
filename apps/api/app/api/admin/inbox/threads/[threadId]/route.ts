@@ -41,7 +41,7 @@ import {
 } from "@/lib/inbox-outbound-scope";
 
 const THREAD_STATUS = ["open", "pending", "closed"] as const;
-const CLOSE_REASONS = ["lost", "do_not_contact", "closed"] as const;
+const CLOSE_REASONS = ["lost", "do_not_contact", "closed", "spam"] as const;
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
 
@@ -669,6 +669,7 @@ export async function PATCH(
 
   const payload = (await request.json().catch(() => null)) as {
     action?: string;
+    followUpAt?: string | null;
     status?: string;
     assignedTo?: string | null;
     subject?: string | null;
@@ -707,11 +708,35 @@ export async function PATCH(
 
   const updates: Record<string, unknown> = {};
   if (payload.action === "mark_handled") {
+    updates["staffFollowUpAt"] = null;
     updates["attentionHandledAt"] = now;
     updates["attentionHandledBy"] = actor.id ?? null;
   }
+  if (payload.action === "set_follow_up") {
+    const date =
+      typeof payload.followUpAt === "string"
+        ? new Date(payload.followUpAt)
+        : null;
+    if (!date || !Number.isFinite(date.getTime()) || date <= now)
+      return NextResponse.json(
+        {
+          error: "invalid_follow_up",
+          message: "Choose a future follow-up time.",
+        },
+        { status: 422 },
+      );
+    updates["staffFollowUpAt"] = date;
+    updates["attentionHandledAt"] = now;
+    updates["attentionHandledBy"] = actor.id ?? null;
+    updates["status"] = "open";
+  }
   if (typeof payload.status === "string" && isStatus(payload.status)) {
     updates["status"] = payload.status;
+    if (payload.status === "open") {
+      updates["closedReason"] = null;
+      updates["closedAt"] = null;
+      updates["closedBy"] = null;
+    }
   }
   if (typeof payload.assignedTo === "string") {
     updates["assignedTo"] =
@@ -761,6 +786,7 @@ export async function PATCH(
         ? "closed"
         : null;
   if (requestedCloseReason) {
+    updates["staffFollowUpAt"] = null;
     updates["status"] = "closed";
     updates["closedReason"] = requestedCloseReason;
     updates["closedAt"] = now;

@@ -1,6 +1,6 @@
 # API Route Index (apps/site)
 
-Generated from source. Fingerprint: `568441ab48a1e559`.
+Generated from source. Fingerprint: `c03d59d14ab16baa`.
 
 Routes discovered: 136
 
@@ -110,7 +110,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/team/inbox/export` | `apps/site/src/app/api/team/inbox/export/route.ts` |
 | GET, HEAD | `/api/team/inbox/media/[messageId]/[index]` | `apps/site/src/app/api/team/inbox/media/[messageId]/[index]/route.ts` |
 | GET | `/api/team/inbox/threads/[threadId]/calls` | `apps/site/src/app/api/team/inbox/threads/[threadId]/calls/route.ts` |
-| GET | `/api/team/inbox/threads/[threadId]` | `apps/site/src/app/api/team/inbox/threads/[threadId]/route.ts` |
+| GET, PATCH | `/api/team/inbox/threads/[threadId]` | `apps/site/src/app/api/team/inbox/threads/[threadId]/route.ts` |
 | POST | `/api/team/inbox/threads/[threadId]/suggest` | `apps/site/src/app/api/team/inbox/threads/[threadId]/suggest/route.ts` |
 | GET | `/api/team/inbox/threads` | `apps/site/src/app/api/team/inbox/threads/route.ts` |
 | GET | `/api/team/inbox/timeline` | `apps/site/src/app/api/team/inbox/timeline/route.ts` |

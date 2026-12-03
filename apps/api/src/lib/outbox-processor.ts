@@ -1,3 +1,4 @@
+import { recordFacebookMessageEcho } from "@/lib/facebook-message-echo";
 import {
   residentialMessageAllowed,
   residentialLeadAllowed,
@@ -4778,6 +4779,41 @@ async function handleOutboxEvent(
       }
     }
 
+    case "facebook.dm.echo": {
+      const payload = isRecord(event.payload) ? event.payload : null;
+      const pageId = readStringValue(payload?.["pageId"]),
+        recipientId = readStringValue(payload?.["recipientId"]),
+        providerMessageId = readStringValue(payload?.["providerMessageId"]);
+      const sentAt = new Date(readStringValue(payload?.["timestamp"]) ?? "");
+      if (
+        !pageId ||
+        !recipientId ||
+        !providerMessageId ||
+        !Number.isFinite(sentAt.getTime())
+      )
+        return { status: "skipped" };
+      const result = await recordFacebookMessageEcho({
+        pageId,
+        recipientId,
+        providerMessageId,
+        sentAt,
+        body: readStringValue(payload?.["body"]) ?? "",
+        appId: readStringValue(payload?.["appId"]),
+        mediaUrls: Array.isArray(payload?.["mediaUrls"])
+          ? payload["mediaUrls"].filter(
+              (value): value is string => typeof value === "string",
+            )
+          : [],
+      });
+      return result === "unresolved"
+        ? {
+            status: "retry",
+            error: "facebook_echo_context_unresolved",
+            maxAttempts: 8,
+            quarantineReason: "facebook_echo_needs_context_review",
+          }
+        : { status: "processed" };
+    }
     case "facebook.dm.inbound": {
       const payload = isRecord(event.payload) ? event.payload : null;
       const senderId = readStringValue(payload?.["senderId"]);
@@ -5007,7 +5043,8 @@ async function handleOutboxEvent(
       }
 
       await ensureCalendarEventCreated(notification);
-      await sendEstimateConfirmation(notification, "requested", event.id);
+      if (payload?.["staffConfirmation"] !== true)
+        await sendEstimateConfirmation(notification, "requested", event.id);
       await scheduleAppointmentReminders(
         appointmentId,
         notification.appointment.startAt,

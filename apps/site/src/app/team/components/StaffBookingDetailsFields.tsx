@@ -8,7 +8,7 @@ import {
 
 type AppointmentType = "job" | "in_person_quote";
 type ServiceType = AppointmentServiceType;
-type PriceMode = "range" | "exact" | "both";
+type PriceMode = "range" | "exact" | "both" | "pending";
 
 const inputClass =
   "mt-1 w-full rounded-md border border-[color:var(--team-border,#334155)] bg-[color:var(--team-input,#0f172a)] px-3 py-2 text-base text-[color:var(--team-text,#f1f5f9)] outline-none focus:border-cyan-300";
@@ -34,11 +34,9 @@ export function StaffBookingDetailsFields({
     (values["serviceType"] as ServiceType) ?? "junk_removal",
   );
   const [priceMode, setPriceMode] = React.useState<PriceMode>(
-    (values["priceInputMode"] as PriceMode) ?? "range",
+    (values["priceInputMode"] as PriceMode) ?? "pending",
   );
-  const [loadSize, setLoadSize] = React.useState(
-    values["loadSize"] ?? "quarter_to_half",
-  );
+  const [loadSize, setLoadSize] = React.useState(values["loadSize"] ?? "");
 
   React.useEffect(() => {
     if (fixedAppointmentType) {
@@ -47,17 +45,17 @@ export function StaffBookingDetailsFields({
   }, [fixedAppointmentType]);
 
   React.useEffect(() => {
-    if (serviceType === "rental_dumpster") {
-      setPriceMode("exact");
-    }
-  }, [serviceType]);
-
-  React.useEffect(() => {
     onFieldsChange?.();
   }, [appointmentType, serviceType, priceMode, loadSize, onFieldsChange]);
+  React.useEffect(() => {
+    if (
+      serviceType === "rental_dumpster" &&
+      (priceMode === "range" || priceMode === "both")
+    )
+      setPriceMode("pending");
+  }, [serviceType, priceMode]);
   const isJob = appointmentType === "job";
-  const effectivePriceMode =
-    serviceType === "rental_dumpster" ? "exact" : priceMode;
+  const effectivePriceMode = priceMode;
   const showExact =
     isJob && (effectivePriceMode === "exact" || effectivePriceMode === "both");
   const showRange =
@@ -135,34 +133,35 @@ export function StaffBookingDetailsFields({
             </select>
           </label>
 
-          {serviceType !== "rental_dumpster" ? (
-            <div>
-              <p className="text-xs font-semibold text-[color:var(--team-text,#f1f5f9)]">
-                Price
-              </p>
-              <div className="mt-1 grid grid-cols-3 gap-1.5">
-                {[
-                  ["range", "Range"],
-                  ["exact", "Exact"],
-                  ["both", "Both"],
-                ].map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={effectivePriceMode === value}
-                    onClick={() => setPriceMode(value as PriceMode)}
-                    className={`rounded-md border px-2 py-2 text-xs font-semibold ${
-                      effectivePriceMode === value
-                        ? "border-cyan-300 bg-cyan-300 text-slate-950"
-                        : "border-[color:var(--team-border,#334155)] bg-[color:var(--team-input,#0f172a)] text-[color:var(--team-text,#f1f5f9)]"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+          <div>
+            <p className="text-xs font-semibold text-[color:var(--team-text,#f1f5f9)]">
+              Price
+            </p>
+            <div className="mt-1 grid grid-cols-3 gap-1.5">
+              {[
+                ...(serviceType !== "rental_dumpster"
+                  ? [["range", "Range"]]
+                  : []),
+                ["exact", "Exact"],
+                ["pending", "Confirm on site"],
+                ...(priceMode === "both" ? [["both", "Range + exact"]] : []),
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={effectivePriceMode === value}
+                  onClick={() => setPriceMode(value as PriceMode)}
+                  className={`rounded-md border px-2 py-2 text-xs font-semibold ${
+                    effectivePriceMode === value
+                      ? "border-cyan-300 bg-cyan-300 text-slate-950"
+                      : "border-[color:var(--team-border,#334155)] bg-[color:var(--team-input,#0f172a)] text-[color:var(--team-text,#f1f5f9)]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
-          ) : null}
+          </div>
           <input
             type="hidden"
             name="priceInputMode"
@@ -227,15 +226,15 @@ export function StaffBookingDetailsFields({
             <div className="grid grid-cols-2 gap-2">
               <label className={labelClass}>
                 <span className="text-xs font-semibold text-[color:var(--team-text,#f1f5f9)]">
-                  Load size
+                  Load size (optional)
                 </span>
                 <select
                   name="loadSize"
                   value={loadSize}
                   onChange={(event) => setLoadSize(event.target.value)}
                   className={inputClass}
-                  required
                 >
+                  <option value="">Not estimated yet</option>
                   <option value="quarter_to_half">1/4 - 1/2</option>
                   <option value="half_to_three_quarters">1/2 - 3/4</option>
                   <option value="three_quarters_to_full">3/4 - Full</option>

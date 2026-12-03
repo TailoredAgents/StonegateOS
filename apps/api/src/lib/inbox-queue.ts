@@ -3,6 +3,7 @@ export const INBOX_QUEUE_IDS = [
   "waiting",
   "failed",
   "all",
+  "archived",
 ] as const;
 
 export type InboxQueue = (typeof INBOX_QUEUE_IDS)[number];

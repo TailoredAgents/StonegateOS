@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { StaffBookingLauncher } from "./StaffBookingLauncher";
 import { callingApi } from "@/components/calls/calls-client";
 import Link from "next/link";
 import type { Route } from "next";
@@ -34,6 +35,8 @@ import {
 } from "../lib/response-detail";
 
 type Access = {
+  book?: boolean;
+  quote?: boolean;
   jobs?: boolean;
   billing?: boolean;
   people?: boolean;
@@ -643,6 +646,26 @@ export function CompanyWorkspace({
             ) : null}
           </div>
           <div className="my-5 flex flex-wrap gap-2">
+            {contact && access.book ? (
+              <StaffBookingLauncher
+                key={contact.id}
+                employeeId={memberId}
+                contactId={contact.id}
+                mobile={mobile}
+              />
+            ) : null}
+            {contact && access.quote ? (
+              <Link
+                className={button}
+                href={
+                  (mobile
+                    ? `/mobile?screen=quotes&contactId=${contact.id}`
+                    : `/team/quotes?contactId=${contact.id}`) as Route
+                }
+              >
+                Create quote
+              </Link>
+            ) : null}
             {contact?.phone ? (
               access.calls ? (
                 <button

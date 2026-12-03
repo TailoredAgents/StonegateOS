@@ -11,7 +11,7 @@ const sourceTypeSchema = z.enum([
   "team_member",
   "referral",
 ]);
-const priceModeSchema = z.enum(["range", "exact", "both"]);
+const priceModeSchema = z.enum(["range", "exact", "both", "pending"]);
 const serviceTypeSchema = z.enum([
   "junk_removal",
   "moving",
@@ -121,7 +121,7 @@ const pricingSchema = z
       });
     }
     if (
-      value.mode === "exact" &&
+      (value.mode === "exact" || value.mode === "pending") &&
       (value.rangeMinCents != null || value.rangeMaxCents != null)
     ) {
       ctx.addIssue({
@@ -265,9 +265,9 @@ export const appointmentBookingDetailsSchema = z
             }
           : { type: value.source.type };
     const pricing =
-      value.pricing.mode === "exact"
+      value.pricing.mode === "exact" || value.pricing.mode === "pending"
         ? {
-            mode: "exact" as const,
+            mode: value.pricing.mode,
             rangeMinCents: null,
             rangeMaxCents: null,
           }
@@ -289,22 +289,16 @@ export const appointmentBookingDetailsSchema = z
     }
 
     if (serviceType === "junk_removal") {
-      if (!value.loadSize) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "load_size_required",
-        });
-        return z.NEVER;
-      }
-
       return {
         serviceType,
         source,
         pricing,
-        loadSize: {
-          kind: value.loadSize.kind,
-          customLoads: value.loadSize.customLoads ?? null,
-        },
+        loadSize: value.loadSize
+          ? {
+              kind: value.loadSize.kind,
+              customLoads: value.loadSize.customLoads ?? null,
+            }
+          : null,
       };
     }
 
@@ -342,7 +336,7 @@ export const appointmentBookingDetailsSchema = z
       };
     }
 
-    if (value.pricing.mode !== "exact") {
+    if (value.pricing.mode !== "exact" && value.pricing.mode !== "pending") {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "dumpster_price_must_be_exact",
@@ -361,11 +355,7 @@ export const appointmentBookingDetailsSchema = z
     return {
       serviceType,
       source,
-      pricing: {
-        mode: "exact",
-        rangeMinCents: null,
-        rangeMaxCents: null,
-      },
+      pricing,
       rentalDumpster: value.rentalDumpster,
     };
   });
@@ -383,6 +373,8 @@ export function validateQuotedTotalForBookingDetails(
   quotedTotalCents: number | null,
 ): string | null {
   if (!details) return null;
+  if (details.pricing.mode === "pending" && quotedTotalCents != null)
+    return "pending_price_must_be_empty";
   if (
     (details.pricing.mode === "exact" || details.pricing.mode === "both") &&
     quotedTotalCents == null

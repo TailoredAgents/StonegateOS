@@ -9,7 +9,7 @@ export const ACTIVE_OUTBOUND_ACCOUNT_STATUSES = [
   "qualified_partner",
 ] as const;
 
-export type InboxThreadScope = "outbound" | null;
+export type InboxThreadScope = "outbound" | "customers" | null;
 
 export type OutboundProspectScopeFilters = {
   campaign?: string | null;
@@ -21,7 +21,9 @@ export function parseInboxThreadScope(
   value: string | null,
 ): { ok: true; scope: InboxThreadScope } | { ok: false } {
   if (value === null || value === "") return { ok: true, scope: null };
-  return value === "outbound" ? { ok: true, scope: "outbound" } : { ok: false };
+  return value === "outbound" || value === "customers"
+    ? { ok: true, scope: value }
+    : { ok: false };
 }
 
 /** Active imported prospects only. History remains available in the normal Inbox. */

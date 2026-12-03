@@ -1940,7 +1940,17 @@ export async function PartnerAdministrationSection({
       approvalRuleLoadError =
         "The approval-rule service could not be reached. No mutation is available.";
     }
-    if (canCreateQuotes) {
+    if (
+      canCreateQuotes &&
+      items.some(
+        (item) =>
+          item["id"] === selectedCommercialAccountId &&
+          item["portalAccessEnabled"] === true &&
+          ["active_partner", "portal_partner", "managed_partner"].includes(
+            String(item["accountStatus"]),
+          ),
+      )
+    ) {
       try {
         const response = await callAdminApiAs(
           principal,

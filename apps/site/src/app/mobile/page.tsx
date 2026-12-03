@@ -1,4 +1,8 @@
-import { StaffBookingForm } from "../team/components/StaffBookingForm";
+import { StaffQuoteLauncher } from "../team/components/StaffQuoteLauncher";
+import { zones as staffQuoteZones } from "@myst-os/pricing/src/config/defaults";
+import { CustomerJobHistory } from "../team/components/CustomerJobHistory";
+import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
+import { StaffBookingLauncher } from "../team/components/StaffBookingLauncher";
 import { PartnerAdministrationSection } from "../team/components/PartnerAdministrationSection";
 import { MobileCustomers } from "./MobileCustomers";
 import { MobileVersionedQuotes } from "./MobileVersionedQuotes";
@@ -640,6 +644,7 @@ function formatEventPricing(event: CalendarEvent): string | null {
       : null;
   const exactLabel = exact !== null ? formatUsdCents(exact) : null;
 
+  if (pricing?.mode === "pending") return "Confirm price on site";
   if (pricing?.mode === "range")
     return rangeLabel ? `Range ${rangeLabel}` : null;
   if (pricing?.mode === "both") {
@@ -677,7 +682,7 @@ function formatEventAmountBadge(event: CalendarEvent): string | null {
   const finalTotal = normalizeCents(event.finalTotalCents);
   if (finalTotal !== null) return formatUsdCents(finalTotal);
   const range = getProjectedEventRange(event);
-  if (!range) return null;
+  if (!range) return "Confirm price on site";
   if (range.minCents === range.maxCents) return formatUsdCents(range.maxCents);
   return `${formatCompactUsdCents(range.minCents)} - ${formatCompactUsdCents(range.maxCents)}`;
 }
@@ -1280,7 +1285,11 @@ function MobileBooking({
       scheduledStart={event.start}
       serviceCategoryLabel={mobileServiceCategory(event)}
       partnerAffiliation={event.partnerAffiliation ?? null}
-      timeLabel={`${formatTime(event.start)} – ${formatTime(event.end)}`}
+      timeLabel={
+        event.source === "db"
+          ? `Arrival ${formatTime(event.start)} – ${formatTime(new Date(Date.parse(event.start) + 30 * 60000).toISOString())}`
+          : `${formatTime(event.start)} – ${formatTime(event.end)}`
+      }
       customerName={event.contactName ?? event.title}
       statusLabel={eventKindLabel(event)}
       statusTone={eventCardTone(event)}
@@ -1825,12 +1834,20 @@ export default async function MobileHomePage({
 
   const params = (await searchParams) ?? {};
   const modernBookings = isMobileBookingCardsV2Enabled();
-  const defaultScreen = session.allowedScreens.includes("myday")
-    ? "myday"
-    : (session.allowedScreens[0] ?? "settings");
+  const dailyWorkflow = isStaffDailyWorkflowEnabled();
+  const defaultScreen =
+    dailyWorkflow &&
+    session.teamMember.roleSlug !== "crew" &&
+    session.allowedScreens.includes("inbox")
+      ? "inbox"
+      : session.allowedScreens.includes("myday")
+        ? "myday"
+        : (session.allowedScreens[0] ?? "settings");
   const selectedJobId = params.jobId?.trim() ?? "";
   const aliases: Record<string, string> = {
-    today: "myday",
+    today: dailyWorkflow ? "calendar" : "myday",
+    schedule: "calendar",
+    ...(dailyWorkflow ? { myday: "calendar" } : {}),
     jobs: "calendar",
     customers: "contacts",
     more: "settings",
@@ -1850,11 +1867,23 @@ export default async function MobileHomePage({
   const customerScreen = session.allowedScreens.includes("contacts")
     ? "contacts"
     : "partners";
-  const primaryIds = ["myday", "inbox", "calendar", customerScreen, "settings"];
+  const primaryIds = dailyWorkflow
+    ? ["inbox", "calendar", "contacts", "settings"]
+    : ["myday", "inbox", "calendar", customerScreen, "settings"];
   const visibleNav = primaryIds.flatMap((id) => {
     const item = allowedNav.find((entry) => entry.id === id);
     return item
-      ? [{ ...item, label: id === customerScreen ? "Customers" : item.label }]
+      ? [
+          {
+            ...item,
+            label:
+              id === customerScreen
+                ? "Customers"
+                : dailyWorkflow && id === "calendar"
+                  ? "Schedule"
+                  : item.label,
+          },
+        ]
       : [];
   });
   const activeGroup = ["contacts", "partners"].includes(activeScreen)
@@ -1864,7 +1893,9 @@ export default async function MobileHomePage({
       : "settings";
   const activeLabel = ["contacts", "partners"].includes(activeScreen)
     ? "Customers"
-    : (navItems.find((item) => item.id === activeScreen)?.label ?? "Today");
+    : dailyWorkflow && activeScreen === "calendar"
+      ? "Schedule"
+      : (navItems.find((item) => item.id === activeScreen)?.label ?? "Today");
   const needsPasswordSetup =
     params.setup === "1" && !session.teamMember.passwordSet;
   const threadId =
@@ -2243,7 +2274,7 @@ export default async function MobileHomePage({
             authoritative={offlineTodayResult.authoritative}
             snapshots={offlineSnapshots}
           />
-          {["contacts", "partners"].includes(activeScreen) ? (
+          {!dailyWorkflow && ["contacts", "partners"].includes(activeScreen) ? (
             <nav aria-label="Customer views" className="flex gap-2">
               {allowedNav
                 .filter((item) => ["contacts", "partners"].includes(item.id))
@@ -2801,17 +2832,18 @@ export default async function MobileHomePage({
                     </div>
                   </div>
 
-                  <details className="mt-4 rounded-md border border-cyan-300/30 bg-cyan-300/10 p-3">
-                    <summary className="cursor-pointer text-sm font-semibold text-cyan-100">
-                      Book appointment
-                    </summary>
-                    <StaffBookingForm
+                  <CustomerJobHistory contactId={contactDetail.id} />
+                  {hasMobilePermission(
+                    session.teamMember.permissions,
+                    "bookings.manage",
+                  ) ? (
+                    <StaffBookingLauncher
                       employeeId={session.teamMember.id}
                       contactId={contactDetail.id}
                       properties={contactDetail.properties ?? []}
                       mobile
                     />
-                  </details>
+                  ) : null}
 
                   {contactDetail.properties?.length ? (
                     <div className="mt-4 space-y-2">
@@ -3009,121 +3041,135 @@ export default async function MobileHomePage({
               </div>
 
               {canWriteQuotes ? (
-                <details className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <summary className="cursor-pointer list-none text-sm font-semibold text-cyan-100">
-                    Create quote
-                  </summary>
-                  <form
-                    action={createMobileQuoteAction}
-                    className="mt-4 space-y-3"
-                  >
-                    <input
-                      type="hidden"
-                      name="idempotencyKey"
-                      value={`quote-mobile-create:${randomUUID()}`}
-                    />
-                    <MobileCustomers picker />
-                    <div className="space-y-2">
-                      {mobileQuoteServices.map((service) => (
-                        <div
-                          key={service.id}
-                          className="grid grid-cols-[1fr_7rem] gap-2 rounded-md border border-white/10 bg-slate-950 p-2"
-                        >
-                          <label className="flex items-center gap-2 text-sm text-slate-200">
-                            <input
-                              name="services"
-                              type="checkbox"
-                              value={service.id}
-                              className="rounded border-slate-600 bg-slate-900"
-                            />
-                            {service.label}
-                          </label>
-                          <input
-                            name={`servicePrice:${service.id}`}
-                            inputMode="decimal"
-                            className="w-full rounded-md border border-white/10 bg-slate-900 px-2 py-1 text-sm text-white outline-none focus:border-cyan-300"
-                            placeholder="$"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Duration
-                        </span>
-                        <select
-                          name="jobDurationMinutes"
-                          defaultValue="120"
-                          className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white"
-                        >
-                          <option value="60">1h</option>
-                          <option value="120">2h</option>
-                          <option value="180">3h</option>
-                          <option value="240">Half day</option>
-                          <option value="480">Full day</option>
-                        </select>
-                      </label>
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Deposit
-                        </span>
-                        <select
-                          name="depositRate"
-                          defaultValue="0"
-                          className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white"
-                        >
-                          <option value="0">None</option>
-                          <option value="0.1">10%</option>
-                          <option value="0.25">25%</option>
-                          <option value="0.5">50%</option>
-                        </select>
-                      </label>
-                    </div>
-                    <label className="block">
-                      <span className="text-xs font-semibold text-slate-300">
-                        Client scope
-                      </span>
-                      <textarea
-                        name="clientScope"
-                        rows={3}
-                        className="mt-1 w-full resize-none rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
-                        placeholder="What the customer will see on the quote..."
-                      />
-                    </label>
-                    <label className="block">
-                      <span className="text-xs font-semibold text-slate-300">
-                        Internal notes
-                      </span>
-                      <textarea
-                        name="notes"
-                        rows={2}
-                        className="mt-1 w-full resize-none rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
-                      />
-                    </label>
-                    {canSendQuotes ? (
-                      <label className="flex items-center gap-2 text-sm text-slate-200">
-                        <input
-                          name="sendQuote"
-                          type="checkbox"
-                          className="rounded border-slate-600 bg-slate-900"
-                        />
-                        Send SMS/email after creating
-                      </label>
-                    ) : (
-                      <p className="rounded-md border border-white/10 bg-slate-900 p-3 text-xs leading-5 text-slate-300">
-                        This will create a private draft. You do not have quote
-                        delivery permission.
-                      </p>
-                    )}
-                    <button
-                      type="submit"
-                      className="w-full rounded-md border border-cyan-300 bg-cyan-300 px-3 py-2 text-sm font-semibold text-slate-950"
-                    >
+                dailyWorkflow ? (
+                  <StaffQuoteLauncher
+                    initialContactId={contactId || undefined}
+                    services={mobileQuoteServices.map((service) => ({
+                      ...service,
+                      allowCustomPrice: true,
+                    }))}
+                    zones={staffQuoteZones.map((zone) => ({
+                      id: zone.id,
+                      name: zone.name,
+                    }))}
+                  />
+                ) : (
+                  <details className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                    <summary className="cursor-pointer list-none text-sm font-semibold text-cyan-100">
                       Create quote
-                    </button>
-                  </form>
-                </details>
+                    </summary>
+                    <form
+                      action={createMobileQuoteAction}
+                      className="mt-4 space-y-3"
+                    >
+                      <input
+                        type="hidden"
+                        name="idempotencyKey"
+                        value={`quote-mobile-create:${randomUUID()}`}
+                      />
+                      <MobileCustomers picker />
+                      <div className="space-y-2">
+                        {mobileQuoteServices.map((service) => (
+                          <div
+                            key={service.id}
+                            className="grid grid-cols-[1fr_7rem] gap-2 rounded-md border border-white/10 bg-slate-950 p-2"
+                          >
+                            <label className="flex items-center gap-2 text-sm text-slate-200">
+                              <input
+                                name="services"
+                                type="checkbox"
+                                value={service.id}
+                                className="rounded border-slate-600 bg-slate-900"
+                              />
+                              {service.label}
+                            </label>
+                            <input
+                              name={`servicePrice:${service.id}`}
+                              inputMode="decimal"
+                              className="w-full rounded-md border border-white/10 bg-slate-900 px-2 py-1 text-sm text-white outline-none focus:border-cyan-300"
+                              placeholder="$"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <label className="block">
+                          <span className="text-xs font-semibold text-slate-300">
+                            Duration
+                          </span>
+                          <select
+                            name="jobDurationMinutes"
+                            defaultValue="120"
+                            className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white"
+                          >
+                            <option value="60">1h</option>
+                            <option value="120">2h</option>
+                            <option value="180">3h</option>
+                            <option value="240">Half day</option>
+                            <option value="480">Full day</option>
+                          </select>
+                        </label>
+                        <label className="block">
+                          <span className="text-xs font-semibold text-slate-300">
+                            Deposit
+                          </span>
+                          <select
+                            name="depositRate"
+                            defaultValue="0"
+                            className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white"
+                          >
+                            <option value="0">None</option>
+                            <option value="0.1">10%</option>
+                            <option value="0.25">25%</option>
+                            <option value="0.5">50%</option>
+                          </select>
+                        </label>
+                      </div>
+                      <label className="block">
+                        <span className="text-xs font-semibold text-slate-300">
+                          Client scope
+                        </span>
+                        <textarea
+                          name="clientScope"
+                          rows={3}
+                          className="mt-1 w-full resize-none rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
+                          placeholder="What the customer will see on the quote..."
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="text-xs font-semibold text-slate-300">
+                          Internal notes
+                        </span>
+                        <textarea
+                          name="notes"
+                          rows={2}
+                          className="mt-1 w-full resize-none rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
+                        />
+                      </label>
+                      {canSendQuotes ? (
+                        <label className="flex items-center gap-2 text-sm text-slate-200">
+                          <input
+                            name="sendQuote"
+                            type="checkbox"
+                            className="rounded border-slate-600 bg-slate-900"
+                          />
+                          Send SMS/email after creating
+                        </label>
+                      ) : (
+                        <p className="rounded-md border border-white/10 bg-slate-900 p-3 text-xs leading-5 text-slate-300">
+                          This will create a private draft. You do not have
+                          quote delivery permission.
+                        </p>
+                      )}
+                      <button
+                        type="submit"
+                        className="w-full rounded-md border border-cyan-300 bg-cyan-300 px-3 py-2 text-sm font-semibold text-slate-950"
+                      >
+                        Create quote
+                      </button>
+                    </form>
+                  </details>
+                )
               ) : (
                 <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4 text-sm leading-6 text-slate-300">
                   Quote creation is read-only for your current permissions.
@@ -3486,92 +3532,170 @@ export default async function MobileHomePage({
             </div>
           ) : activeScreen === "calendar" ? (
             <div className="space-y-4">
-              <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">
-                      Jobs
-                    </p>
-                    <h2 className="mt-1 text-lg font-semibold">
-                      {formatDateLabel(calendarWeekDays[0] ?? calendarDay)} -{" "}
-                      {formatDateLabel(calendarWeekDays[6] ?? calendarDay)}
+              {dailyWorkflow ? (
+                <div className="space-y-2 rounded-lg border border-white/10 p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-semibold">
+                      {formatDateLabel(calendarDay)}
                     </h2>
+                    <Link
+                      href="/mobile?screen=calendar"
+                      className="min-h-11 rounded-lg px-3 py-2 text-cyan-100"
+                    >
+                      Today
+                    </Link>
                   </div>
-                  <div className="text-right">
-                    <p className="text-xs text-slate-400">Week projected</p>
-                    <p className="text-xl font-semibold text-cyan-200">
-                      {calendarWeekProjectedLabel}
+                  <form action="/mobile" className="flex min-w-0 gap-2">
+                    <input type="hidden" name="screen" value="calendar" />
+                    <input
+                      type="date"
+                      name="date"
+                      aria-label="Schedule date"
+                      defaultValue={calendarDay}
+                      className="min-w-0 flex-1 rounded-lg bg-slate-900 p-2"
+                    />
+                    <button
+                      type="submit"
+                      className="min-h-11 rounded-lg bg-slate-800 px-3"
+                    >
+                      Go
+                    </button>
+                  </form>
+                  <nav aria-label="Job schedule view" className="flex gap-2">
+                    {["day", "week"].map((view) => (
+                      <Link
+                        key={view}
+                        href={
+                          `/mobile?screen=calendar&date=${calendarDay}&schedule=${view}` as Route
+                        }
+                        aria-current={
+                          (params.schedule ?? "day") === view
+                            ? "page"
+                            : undefined
+                        }
+                        className={`flex min-h-11 flex-1 items-center justify-center rounded-lg capitalize ${(params.schedule ?? "day") === view ? "bg-cyan-300 text-slate-950" : "bg-slate-900"}`}
+                      >
+                        {view}
+                      </Link>
+                    ))}
+                  </nav>
+                  {calendarWeekEvents.some(
+                    (event) =>
+                      event.source === "db" &&
+                      !isCanceledEvent(event) &&
+                      !isQuoteOnlyAppointmentType(event.appointmentType) &&
+                      !getProjectedEventRange(event),
+                  ) ? (
+                    <p className="text-xs text-slate-300">
+                      {
+                        calendarWeekEvents.filter(
+                          (event) =>
+                            event.source === "db" &&
+                            !isCanceledEvent(event) &&
+                            !isQuoteOnlyAppointmentType(
+                              event.appointmentType,
+                            ) &&
+                            !getProjectedEventRange(event),
+                        ).length
+                      }{" "}
+                      jobs this week need a price. They are excluded from
+                      projected totals.
                     </p>
+                  ) : null}
+                </div>
+              ) : (
+                <>
+                  {" "}
+                  <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">
+                          Jobs
+                        </p>
+                        <h2 className="mt-1 text-lg font-semibold">
+                          {formatDateLabel(calendarWeekDays[0] ?? calendarDay)}{" "}
+                          -{" "}
+                          {formatDateLabel(calendarWeekDays[6] ?? calendarDay)}
+                        </h2>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-slate-400">Week projected</p>
+                        <p className="text-xl font-semibold text-cyan-200">
+                          {calendarWeekProjectedLabel}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-4 grid grid-cols-3 gap-2">
+                      <Link
+                        href={
+                          `/mobile?screen=calendar&date=${encodeURIComponent(addDaysToKey(calendarDay, -7))}` as Route
+                        }
+                        className="rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-center text-sm font-semibold text-slate-200"
+                      >
+                        Prev wk
+                      </Link>
+                      <Link
+                        href="/mobile?screen=calendar"
+                        className="rounded-md border border-cyan-300 bg-cyan-300 px-3 py-2 text-center text-sm font-semibold text-slate-950"
+                      >
+                        Today
+                      </Link>
+                      <Link
+                        href={
+                          `/mobile?screen=calendar&date=${encodeURIComponent(addDaysToKey(calendarDay, 7))}` as Route
+                        }
+                        className="rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-center text-sm font-semibold text-slate-200"
+                      >
+                        Next wk
+                      </Link>
+                    </div>
+                    <form
+                      action="/mobile"
+                      className="mt-3 grid grid-cols-[1fr_auto] gap-2"
+                    >
+                      <input type="hidden" name="screen" value="calendar" />
+                      <input
+                        type="date"
+                        name="date"
+                        defaultValue={calendarDay}
+                        className="min-w-0 rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-sm font-semibold text-white outline-none focus:border-cyan-300"
+                      />
+                      <button
+                        type="submit"
+                        className="rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-200"
+                      >
+                        Go
+                      </button>
+                    </form>
                   </div>
-                </div>
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  <Link
-                    href={
-                      `/mobile?screen=calendar&date=${encodeURIComponent(addDaysToKey(calendarDay, -7))}` as Route
-                    }
-                    className="rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-center text-sm font-semibold text-slate-200"
-                  >
-                    Prev wk
-                  </Link>
-                  <Link
-                    href="/mobile?screen=calendar"
-                    className="rounded-md border border-cyan-300 bg-cyan-300 px-3 py-2 text-center text-sm font-semibold text-slate-950"
-                  >
-                    Today
-                  </Link>
-                  <Link
-                    href={
-                      `/mobile?screen=calendar&date=${encodeURIComponent(addDaysToKey(calendarDay, 7))}` as Route
-                    }
-                    className="rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-center text-sm font-semibold text-slate-200"
-                  >
-                    Next wk
-                  </Link>
-                </div>
-                <form
-                  action="/mobile"
-                  className="mt-3 grid grid-cols-[1fr_auto] gap-2"
-                >
-                  <input type="hidden" name="screen" value="calendar" />
-                  <input
-                    type="date"
-                    name="date"
-                    defaultValue={calendarDay}
-                    className="min-w-0 rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-sm font-semibold text-white outline-none focus:border-cyan-300"
+                  <MobileWeekStrip
+                    compact
+                    activeDay={calendarDay}
+                    days={calendarWeekDays}
+                    events={calendarWeekEvents}
+                    screen="calendar"
                   />
-                  <button
-                    type="submit"
-                    className="rounded-md border border-white/10 bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-200"
-                  >
-                    Go
-                  </button>
-                </form>
-              </div>
+                  <nav aria-label="Job schedule view" className="flex gap-2">
+                    {["day", "week"].map((view) => (
+                      <Link
+                        key={view}
+                        href={
+                          `/mobile?screen=calendar&date=${calendarDay}&schedule=${view}` as Route
+                        }
+                        aria-current={
+                          (params.schedule ?? "day") === view
+                            ? "page"
+                            : undefined
+                        }
+                        className={`flex min-h-11 flex-1 items-center justify-center rounded-lg capitalize ${(params.schedule ?? "day") === view ? "bg-cyan-300 text-slate-950" : "bg-slate-900"}`}
+                      >
+                        {view}
+                      </Link>
+                    ))}
+                  </nav>
+                </>
+              )}
 
-              <MobileWeekStrip
-                compact
-                activeDay={calendarDay}
-                days={calendarWeekDays}
-                events={calendarWeekEvents}
-                screen="calendar"
-              />
-
-              <nav aria-label="Job schedule view" className="flex gap-2">
-                {["day", "week"].map((view) => (
-                  <Link
-                    key={view}
-                    href={
-                      `/mobile?screen=calendar&date=${calendarDay}&schedule=${view}` as Route
-                    }
-                    aria-current={
-                      (params.schedule ?? "day") === view ? "page" : undefined
-                    }
-                    className={`flex min-h-11 flex-1 items-center justify-center rounded-lg capitalize ${(params.schedule ?? "day") === view ? "bg-cyan-300 text-slate-950" : "bg-slate-900"}`}
-                  >
-                    {view}
-                  </Link>
-                ))}
-              </nav>
               <MobileWeekAgenda
                 days={
                   params.schedule === "week" ? calendarWeekDays : [calendarDay]
@@ -3597,6 +3721,22 @@ export default async function MobileHomePage({
             </div>
           ) : activeScreen === "owner" && ownerSummary ? (
             <div className="space-y-4">
+              {dailyWorkflow && session.allowedScreens.includes("partners") ? (
+                <Link
+                  href="/mobile?screen=partners"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-white/10 px-3 text-sm"
+                >
+                  Company and partner administration
+                </Link>
+              ) : null}
+              {dailyWorkflow ? (
+                <Link
+                  href="/mobile?screen=inbox&segment=unassigned"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-white/10 px-3 text-sm"
+                >
+                  Review unassigned conversations
+                </Link>
+              ) : null}
               <nav aria-label="Owner views" className="grid grid-cols-4 gap-1">
                 {["summary", "payments", "payroll", "system"].map((view) => (
                   <Link
@@ -3678,7 +3818,7 @@ export default async function MobileHomePage({
                       className="rounded-lg border border-white/10 bg-white/[0.08] p-4"
                     >
                       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
-                        Open Leads
+                        Needs attention
                       </p>
                       <p className="mt-2 text-2xl font-semibold">
                         {ownerSummary.openInboxLeads}
@@ -4044,7 +4184,9 @@ export default async function MobileHomePage({
                             : ownerSummary.health.providers.length === 0
                               ? "Unavailable"
                               : ownerSummary.health.providers.some(
-                                    (provider) => provider.status !== "healthy",
+                                    (provider) =>
+                                      provider.enabled !== false &&
+                                      provider.status !== "healthy",
                                   )
                                 ? "Check providers"
                                 : "Healthy"}
@@ -4064,12 +4206,43 @@ export default async function MobileHomePage({
                           >
                             <p>{formatProviderLabel(provider.provider)}</p>
                             <p className="mt-1 capitalize opacity-80">
-                              {provider.status}
+                              {provider.enabled === false
+                                ? "Not enabled"
+                                : provider.status}
                             </p>
-                            {provider.status !== "healthy" ? (
+                            {provider.lastSuccessAt ? (
+                              <p className="mt-1 font-normal">
+                                Last success:{" "}
+                                {formatMobileDateTime(provider.lastSuccessAt)}
+                              </p>
+                            ) : null}
+                            {provider.enabled !== false &&
+                            provider.lastFailureAt ? (
+                              <p className="mt-1 font-normal">
+                                Last error:{" "}
+                                {formatMobileDateTime(provider.lastFailureAt)}
+                              </p>
+                            ) : null}
+                            {provider.enabled !== false &&
+                            provider.status !== "healthy" ? (
                               <p className="mt-2 font-normal">
-                                {provider.detail ||
-                                  "Reason unavailable. Ask the owner to review this provider’s connection and recent failures."}
+                                {provider.detail?.includes(
+                                  "google_ads_invalid_response",
+                                )
+                                  ? "The last Google Ads report could not be read. Review the connection in Team → Tools → Integrations."
+                                  : provider.detail?.includes(
+                                        "calendar_create_failed",
+                                      )
+                                    ? "The last calendar sync failed. The job remains in the Stonegate schedule."
+                                    : "No recent error detail is available. Review this connection in Team → Tools → Integrations."}
+                                {provider.detail ? (
+                                  <details className="mt-2 font-normal">
+                                    <summary>Technical details</summary>
+                                    <p className="break-words">
+                                      {provider.detail}
+                                    </p>
+                                  </details>
+                                ) : null}
                               </p>
                             ) : null}
                           </div>
@@ -4145,7 +4318,9 @@ export default async function MobileHomePage({
 
                   <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
                     <div className="flex items-center justify-between gap-3">
-                      <h2 className="text-base font-semibold">Open Leads</h2>
+                      <h2 className="text-base font-semibold">
+                        Needs attention
+                      </h2>
                       <Link
                         href="/mobile?screen=inbox"
                         className="text-sm font-semibold text-cyan-200"
@@ -4471,7 +4646,8 @@ export default async function MobileHomePage({
                       (item) =>
                         !primaryIds.includes(item.id) &&
                         item.id !== "partners" &&
-                        item.id !== "contacts",
+                        item.id !== "contacts" &&
+                        (!dailyWorkflow || item.id !== "myday"),
                     )
                     .map((item) => (
                       <Link

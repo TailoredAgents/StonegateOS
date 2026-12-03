@@ -76,12 +76,14 @@ export function InboxSearchFiltersClient({
   canSend,
   canStartNewMessage = true,
   showSourceFilter = true,
+  dailyWorkflow = false,
 }: {
   input: InboxInput;
   href: string;
   canSend: boolean;
   canStartNewMessage?: boolean;
   showSourceFilter?: boolean;
+  dailyWorkflow?: boolean;
 }) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
@@ -144,7 +146,11 @@ export function InboxSearchFiltersClient({
     }
   }, [input.queue]);
   const count =
-    Number(input.queue !== "all") +
+    Number(
+      dailyWorkflow
+        ? input.queue === "failed" || input.queue === "archived"
+        : input.queue !== "all",
+    ) +
     Number(input.view !== "all") +
     dateKeys.filter((key) => Boolean(input[key])).length;
   function navigate(clear = false) {
@@ -176,6 +182,7 @@ export function InboxSearchFiltersClient({
           dates[index],
         );
     });
+    setOpen(false);
     startTransition(() =>
       router.push(`${url.pathname}${url.search}` as Route, { scroll: false }),
     );
@@ -183,7 +190,7 @@ export function InboxSearchFiltersClient({
   return (
     <div
       data-inbox-search
-      className="max-h-[60dvh] shrink-0 space-y-2 overflow-y-auto overscroll-contain border-b border-[color:var(--team-border)] p-3"
+      className="shrink-0 space-y-2 border-b border-[color:var(--team-border)] p-3"
     >
       <form
         onSubmit={(event) => {
@@ -248,60 +255,81 @@ export function InboxSearchFiltersClient({
             </button>
           ) : null}
         </div>
-        <div id="inbox-filters" hidden={!open} className="mt-3 space-y-3">
-          <label className="block text-xs">
-            Show
-            <select
-              aria-label="Conversation filter"
-              value={queue}
-              onChange={(e) => setQueue(e.target.value)}
-              className={TEAM_SELECT + " mt-1 w-full"}
-            >
-              <option value="all">All conversations</option>
-              <option value="needs_reply">Needs a reply</option>
-              <option value="failed">Delivery problems</option>
-            </select>
-          </label>
-          {showSourceFilter && input.segment !== "partners" ? (
-            <label className="block text-xs">
-              Source
-              <select
-                aria-label="Source"
-                value={source}
-                onChange={(e) => setSource(e.target.value)}
-                className={TEAM_SELECT + " mt-1 w-full"}
-              >
-                <option value="all">All sources</option>
-                <option value="google">Google</option>
-              </select>
-            </label>
-          ) : null}
-          <div className="grid grid-cols-2 gap-2">
-            {dateKeys.map((key, i) => (
-              <label key={key} className="min-w-0 text-xs">
-                {dateLabels[i]}
+        {open ? (
+          <TeamWorkflowDrawer
+            title="Filter conversations"
+            onClose={() => setOpen(false)}
+          >
+            <div id="inbox-filters" className="space-y-4">
+              <label className="block text-xs">
+                Search customers or messages
                 <input
-                  type="date"
-                  aria-label={dateLabels[i]}
-                  value={dates[i]}
-                  onChange={(e) =>
-                    setDates((old) =>
-                      old.map((v, j) => (i === j ? e.target.value : v)),
-                    )
-                  }
-                  className={TEAM_INPUT_COMPACT + " mt-1 w-full min-w-0"}
+                  aria-label="Filter search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  className={TEAM_INPUT_COMPACT + " mt-1 w-full"}
                 />
               </label>
-            ))}
-          </div>
-          <button
-            type="submit"
-            disabled={pending}
-            className={teamButtonClass("primary", "sm")}
-          >
-            {pending ? "Applying…" : "Apply filters"}
-          </button>
-        </div>
+              <label className="block text-xs">
+                Show
+                <select
+                  aria-label="Conversation filter"
+                  value={queue}
+                  onChange={(e) => setQueue(e.target.value)}
+                  className={TEAM_SELECT + " mt-1 w-full"}
+                >
+                  <option value="all">All conversations</option>
+                  <option value="needs_reply">
+                    {dailyWorkflow ? "Needs attention" : "Needs a reply"}
+                  </option>
+                  <option value="waiting">Follow-ups</option>
+                  <option value="archived">Archived / spam</option>
+                  <option value="failed">Delivery problems</option>
+                </select>
+              </label>
+              {showSourceFilter && input.segment !== "partners" ? (
+                <label className="block text-xs">
+                  Source
+                  <select
+                    aria-label="Source"
+                    value={source}
+                    onChange={(e) => setSource(e.target.value)}
+                    className={TEAM_SELECT + " mt-1 w-full"}
+                  >
+                    <option value="all">All sources</option>
+                    <option value="google">Google</option>
+                  </select>
+                </label>
+              ) : null}
+              <div className="grid grid-cols-2 gap-2">
+                {dateKeys.map((key, i) => (
+                  <label key={key} className="min-w-0 text-xs">
+                    {dateLabels[i]}
+                    <input
+                      type="date"
+                      aria-label={dateLabels[i]}
+                      value={dates[i]}
+                      onChange={(e) =>
+                        setDates((old) =>
+                          old.map((v, j) => (i === j ? e.target.value : v)),
+                        )
+                      }
+                      className={TEAM_INPUT_COMPACT + " mt-1 w-full min-w-0"}
+                    />
+                  </label>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate()}
+                disabled={pending}
+                className={teamButtonClass("primary", "sm")}
+              >
+                {pending ? "Applying…" : "Apply filters"}
+              </button>
+            </div>
+          </TeamWorkflowDrawer>
+        ) : null}
       </form>
       {newMessage && input.segment === "partners" ? (
         <CompanyMessageRecipients

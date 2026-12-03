@@ -243,21 +243,26 @@ export async function GET(request: NextRequest): Promise<Response> {
   const [appointmentsRes, quotesRes] = await Promise.all([
     callAdminApiAs(
       auth.principal,
-      `/api/appointments?status=${encodeURIComponent("confirmed,requested")}&contactId=${encodeURIComponent(contactId)}&limit=25`,
+      `/api/appointments?contactId=${encodeURIComponent(contactId)}&limit=50`,
     ).catch(() => null),
     callAdminApiAs(auth.principal, "/api/quotes").catch(() => null),
   ]);
 
   let upcomingAppointments: CustomerWorkspaceAppointment[] = [];
+  let appointments: CustomerWorkspaceAppointment[] = [];
   if (appointmentsRes?.ok) {
     const payload = (await appointmentsRes.json().catch(() => null)) as unknown;
     const itemsRaw =
       record(payload)?.["data"] ?? record(payload)?.["appointments"];
     const now = Date.now();
-    upcomingAppointments = (Array.isArray(itemsRaw) ? itemsRaw : [])
+    appointments = (Array.isArray(itemsRaw) ? itemsRaw : [])
       .map(mapAppointment)
       .filter((appointment): appointment is CustomerWorkspaceAppointment =>
         Boolean(appointment),
+      );
+    upcomingAppointments = appointments
+      .filter((appointment) =>
+        ["confirmed", "requested"].includes(appointment.status ?? ""),
       )
       .filter((appointment) => {
         if (!appointment.startAt) return true;
@@ -299,6 +304,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     contact: mappedContact.contact,
     properties: mappedContact.properties,
     upcomingAppointments,
+    appointments,
     quotes,
     missingFields,
     recommendedIntent,

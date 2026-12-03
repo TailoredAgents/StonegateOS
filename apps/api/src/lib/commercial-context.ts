@@ -74,6 +74,32 @@ export async function resolveContactContext(
   }
   return chooseContactContext(contexts);
 }
+/** Inbound creation may establish an ordinary customer context only when no commercial ownership exists. */
+export async function resolveInboundContactContext(
+  db: ReturnType<typeof getDb> | TeamMutationTransaction,
+  contactId: string,
+): Promise<CommercialContext> {
+  const known = await db
+    .select({
+      kind: contactContexts.kind,
+      partnerAccountId: contactContexts.partnerAccountId,
+    })
+    .from(contactContexts)
+    .where(eq(contactContexts.contactId, contactId));
+  if (known.length) return chooseContactContext(known);
+  const commercial = await db.execute(
+    sql`select 1 from contacts where id=${contactId}::uuid and partner_account_id is not null union all select 1 from crm_tasks where contact_id=${contactId}::uuid and partner_account_id is not null union all select 1 from partner_accounts where portal_contact_id=${contactId}::uuid union all select 1 from conversation_threads where contact_id=${contactId}::uuid and partner_account_id is not null limit 1`,
+  );
+  if (commercial.length)
+    return { inboxSegment: "unassigned", partnerAccountId: null };
+  await db
+    .insert(contactContexts)
+    .values({ contactId, kind: "residential", partnerAccountId: null })
+    .onConflictDoNothing();
+  // Re-read so a concurrent company binding is never silently selected away.
+  return resolveContactContext(db, contactId);
+}
+
 export async function residentialMessageAllowed(
   messageId: string,
 ): Promise<boolean> {

@@ -6,12 +6,13 @@ import {
 } from "../../../site/src/app/team/inbox-state";
 
 describe("Inbox queue identifiers", () => {
-  it("accepts only the four canonical queues", () => {
+  it("accepts the supported queues including archived history", () => {
     expect(INBOX_QUEUE_IDS).toEqual([
       "needs_reply",
       "waiting",
       "failed",
       "all",
+      "archived",
     ]);
 
     for (const queue of INBOX_QUEUE_IDS) {

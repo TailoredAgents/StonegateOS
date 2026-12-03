@@ -304,12 +304,8 @@ export async function GET(request: NextRequest): Promise<Response> {
     or ${conversationThreads.channel} = 'dm'
   )`;
   const activeThreadFilter = sql`${conversationThreads.status} <> 'closed' and coalesce(${contacts.doNotContact}, false) = false`;
-  const dueFollowupFilter = sql`(
-    ${conversationThreads.inboxSegment} = 'residential' and ${leadAutomationStates.nextFollowupAt} is not null
-    and ${leadAutomationStates.nextFollowupAt} <= ${nowIso}::timestamptz
-    and coalesce(${leadAutomationStates.paused}, false) = false
-    and coalesce(${leadAutomationStates.dnc}, false) = false
-  )`;
+  const dueFollowupFilter = sql`(${conversationThreads.staffFollowUpAt} is not null and ${conversationThreads.staffFollowUpAt} <= ${nowIso}::timestamptz)`;
+  const actionableInboundFilter = sql`coalesce((select lower(trim(cm.body)) from conversation_messages cm where cm.thread_id=${conversationThreads.id} and cm.direction='inbound' order by cm.created_at desc, cm.id desc limit 1), '') not in ('stop','unsubscribe','cancel','end','quit','stopall')`;
   const inboundNeedsReplyFilter = sql`(
     ${lastInboundForThread} is not null
     and ${lastInboundForThread} > coalesce(
@@ -322,8 +318,8 @@ export async function GET(request: NextRequest): Promise<Response> {
     and ${lastOutboundForThread} is null
     and ${conversationThreads.attentionHandledAt} is null
   )`;
-  const needsReplyQueueFilter = sql`(${activeThreadFilter} and (${inboundNeedsReplyFilter} or ${newUnrepliedLeadFilter}))`;
-  const waitingQueueFilter = sql`${conversationThreads.status} = 'pending'`;
+  const needsReplyQueueFilter = sql`(${activeThreadFilter} and ${actionableInboundFilter} and (${inboundNeedsReplyFilter} or ${newUnrepliedLeadFilter} or ${dueFollowupFilter}))`;
+  const waitingQueueFilter = sql`(${activeThreadFilter} and ${conversationThreads.staffFollowUpAt} is not null)`;
   const failedQueueFilter = sql`exists (
     select 1
     from conversation_messages failed_cm
@@ -331,6 +327,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       and failed_cm.direction = 'outbound'
       and failed_cm.delivery_status = 'failed'
       and coalesce(failed_cm.metadata ->> 'draft', 'false') <> 'true'
+      and failed_cm.created_at > coalesce(${conversationThreads.attentionHandledAt}, '-infinity'::timestamptz)
   )`;
   const attentionFilter = sql`(${activeThreadFilter} and (${inboundNeedsReplyFilter} or ${newUnrepliedLeadFilter} or ${dueFollowupFilter}))`;
   const priorityScoreSql = sql<number>`case
@@ -373,8 +370,16 @@ export async function GET(request: NextRequest): Promise<Response> {
     outboundProspectFilter,
     scope === "outbound"
       ? undefined
-      : eq(conversationThreads.inboxSegment, segment),
-    scope !== "outbound" && segment === "unassigned"
+      : scope === "customers"
+        ? and(
+            eq(conversationThreads.conversationKind, "contact"),
+            inArray(conversationThreads.inboxSegment, [
+              "residential",
+              "partners",
+            ]),
+          )
+        : eq(conversationThreads.inboxSegment, segment),
+    scope === null && segment === "unassigned"
       ? sql`exists(select 1 from conversation_messages m where m.thread_id=${conversationThreads.id} and coalesce(m.metadata->>'draft','false')<>'true')`
       : undefined,
     accountId ? eq(conversationThreads.partnerAccountId, accountId) : undefined,
@@ -456,9 +461,16 @@ export async function GET(request: NextRequest): Promise<Response> {
     filters.push(eq(conversationThreads.status, status));
   }
   if (queue) {
-    if (queue === "needs_reply") filters.push(needsReplyQueueFilter);
+    if (queue === "needs_reply")
+      filters.push(
+        scope === "customers"
+          ? sql`(${needsReplyQueueFilter} or (${activeThreadFilter} and ${failedQueueFilter}))`
+          : needsReplyQueueFilter,
+      );
     if (queue === "waiting") filters.push(waitingQueueFilter);
     if (queue === "failed") filters.push(failedQueueFilter);
+    if (queue === "archived")
+      filters.push(eq(conversationThreads.status, "closed"));
   } else {
     // Keep old links working during the canonical queue-URL migration.
     if (view === "attention" && !searchTerm) {
@@ -531,7 +543,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     : totalQuery;
   const queueCountsQuery = db
     .select({
-      needsReply: sql<number>`(count(*) filter (where ${needsReplyQueueFilter}))::int`,
+      needsReply: sql<number>`(count(*) filter (where ${scope === "customers" ? sql`(${needsReplyQueueFilter} or (${activeThreadFilter} and ${failedQueueFilter}))` : needsReplyQueueFilter}))::int`,
       waiting: sql<number>`(count(*) filter (where ${waitingQueueFilter}))::int`,
       failed: sql<number>`(count(*) filter (where ${failedQueueFilter}))::int`,
       all: sql<number>`count(*)::int`,
@@ -583,6 +595,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       updatedAt: conversationThreads.updatedAt,
       stateUpdatedAt: conversationThreads.stateUpdatedAt,
       attentionHandledAt: conversationThreads.attentionHandledAt,
+      staffFollowUpAt: conversationThreads.staffFollowUpAt,
       closedReason: conversationThreads.closedReason,
       closedAt: conversationThreads.closedAt,
       contactId: conversationThreads.contactId,
@@ -702,7 +715,7 @@ export async function GET(request: NextRequest): Promise<Response> {
             queuedCount: sql<number>`(count(*) filter (where ${conversationMessages.deliveryStatus} = 'queued'))::int`,
             sentCount: sql<number>`(count(*) filter (where ${conversationMessages.deliveryStatus} = 'sent'))::int`,
             deliveredCount: sql<number>`(count(*) filter (where ${conversationMessages.deliveryStatus} = 'delivered'))::int`,
-            failedCount: sql<number>`(count(*) filter (where ${conversationMessages.deliveryStatus} = 'failed' and ${conversationMessages.direction} = 'outbound' and coalesce(${conversationMessages.metadata} ->> 'draft', 'false') <> 'true'))::int`,
+            failedCount: sql<number>`(count(*) filter (where ${conversationMessages.deliveryStatus} = 'failed' and ${conversationMessages.direction} = 'outbound' and coalesce(${conversationMessages.metadata} ->> 'draft', 'false') <> 'true' and ${conversationMessages.createdAt} > coalesce((select t.attention_handled_at from conversation_threads t where t.id=${conversationMessages.threadId}), '-infinity'::timestamptz)))::int`,
           })
           .from(conversationMessages)
           .where(inArray(conversationMessages.threadId, threadIds))
@@ -731,7 +744,16 @@ export async function GET(request: NextRequest): Promise<Response> {
           outboundProspectFilter,
           scope === "outbound"
             ? undefined
-            : eq(conversationThreads.inboxSegment, segment),
+            : scope === "customers"
+              ? and(
+                  eq(conversationThreads.conversationKind, "contact"),
+                  inArray(conversationThreads.inboxSegment, [
+                    "residential",
+                    "partners",
+                  ]),
+                )
+              : eq(conversationThreads.inboxSegment, segment),
+          sql`${conversationMessages.createdAt} > coalesce(${conversationThreads.attentionHandledAt}, '-infinity'::timestamptz)`,
           sql`coalesce(${conversationMessages.metadata} ->> 'draft', 'false') <> 'true'`,
         ),
       ),
@@ -913,7 +935,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     );
     const closedAtIso = normalizeIsoTimestamp(row.closedAt as unknown);
     const nextFollowupIso = normalizeIsoTimestamp(
-      row.nextFollowupAt as unknown,
+      row.staffFollowUpAt as unknown,
     );
     const sourceFamily = classifySourceFamily({
       leadSource: row.leadSource,
@@ -933,10 +955,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     const doNotContact = row.doNotContact === true;
     const isClosed = row.status === "closed";
     const followupDue =
-      Number.isFinite(nextFollowupMs) &&
-      nextFollowupMs <= now.getTime() &&
-      row.followupPaused !== true &&
-      row.followupDnc !== true;
+      Number.isFinite(nextFollowupMs) && nextFollowupMs <= now.getTime();
     const needsReply =
       Number.isFinite(lastInboundMs) &&
       lastInboundMs >
@@ -990,6 +1009,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       lastInboundAt: lastInboundIso,
       lastOutboundAt: lastOutboundIso,
       attentionHandledAt: attentionHandledIso,
+      staffFollowUpAt: row.staffFollowUpAt?.toISOString() ?? null,
       waitingSince,
       attentionReason,
       needsAttention,

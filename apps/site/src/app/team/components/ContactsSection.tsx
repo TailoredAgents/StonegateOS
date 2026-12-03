@@ -1,3 +1,4 @@
+import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
 import { randomUUID } from "node:crypto";
 import React, { type ReactElement } from "react";
 import {
@@ -348,6 +349,8 @@ export async function ContactsSection({
 
   const params = new URLSearchParams();
   params.set("limit", String(PAGE_SIZE));
+  if (isStaffDailyWorkflowEnabled() && !shouldOnlyOutbound)
+    params.set("scope", "customers");
   if (safeOffset > 0) params.set("offset", String(safeOffset));
   if (search && search.trim().length > 0) params.set("q", search.trim());
   if (deletedOnly) {

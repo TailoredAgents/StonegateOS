@@ -1,6 +1,12 @@
 "use client";
+import type { CustomerWorkspace } from "../lib/customer-workspace";
 
 import React from "react";
+import {
+  staffBookingConfirmationText,
+  staffBookingAddress,
+  staffBookingPrice,
+} from "@myst-os/sdk";
 import Link from "next/link";
 import type { Route } from "next";
 import { formatCalendarDayKey } from "../lib/calendar-time";
@@ -65,9 +71,10 @@ function initialValues(
   const q = handoff?.bookingPrefill;
   return {
     appointmentType: "job",
+    confirmationMode: "send",
     serviceType: "junk_removal",
-    priceInputMode: "range",
-    loadSize: q?.loadSize.kind ?? "quarter_to_half",
+    priceInputMode: q ? "range" : "pending",
+    loadSize: q?.loadSize.kind ?? "",
     customLoads: q?.loadSize.customLoads?.toString() ?? "",
     propertyId:
       q?.propertyId ??
@@ -104,6 +111,7 @@ export function StaffBookingForm(props: {
 function ScopedBookingForm({
   employeeId,
   contactId,
+  threadId,
   properties,
   handoff,
   mobile = false,
@@ -112,6 +120,32 @@ function ScopedBookingForm({
   scope,
 }: React.ComponentProps<typeof StaffBookingForm> & { scope: string }) {
   const formRef = React.useRef<HTMLFormElement>(null);
+  const [recipient, setRecipient] = React.useState<{
+    phone: string | null;
+    email: string | null;
+  } | null>(null);
+  const [recipientError, setRecipientError] = React.useState(false);
+  React.useEffect(() => {
+    const controller = new AbortController();
+    fetch(
+      `/api/team/contacts/workspace?contactId=${encodeURIComponent(contactId)}`,
+      { cache: "no-store", signal: controller.signal },
+    )
+      .then(async (response) => {
+        const data = (await response.json()) as CustomerWorkspace | null;
+        if (!response.ok || !data?.ok || data.contact?.id !== contactId)
+          throw new Error();
+        setRecipient({
+          phone: data.contact.phoneE164 || data.contact.phone || null,
+          email: data.contact.email || null,
+        });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setRecipientError(true);
+      });
+    return () => controller.abort();
+  }, [contactId]);
+
   const draftRef = React.useRef<Draft>({
     values: initialValues(properties, handoff),
   });
@@ -230,6 +264,15 @@ function ScopedBookingForm({
           }).format(new Date(receipt.startAt))}
           .
         </p>
+        {receipt.confirmationStatus ? (
+          <p role="status">
+            {receipt.confirmationStatus === "queued"
+              ? "Booking saved. Confirmation queued for delivery; check the conversation for delivery status."
+              : receipt.confirmationStatus === "not_requested"
+                ? "Booking saved without sending a confirmation."
+                : "Booking saved. Confirmation needs attention; open the conversation before retrying."}
+          </p>
+        ) : null}
         {receipt.warning ? (
           <p className="rounded-lg bg-amber-50 p-3 text-amber-900">
             {receipt.warning}
@@ -268,6 +311,34 @@ function ScopedBookingForm({
         </div>
       </div>
     );
+  const sendConfirmation = draft.values["confirmationMode"] !== "none";
+  const confirmationChannel =
+    draft.values["confirmationChannel"] || (recipient?.phone ? "sms" : "email");
+  const confirmationRecipient =
+    confirmationChannel === "sms" ? recipient?.phone : recipient?.email;
+  const previewProperty = properties.find((p) => p.id === propertyId) ?? {
+    addressLine1: draft.values["addressLine1"] ?? "",
+    addressLine2: draft.values["addressLine2"],
+    city: draft.values["city"] ?? "",
+    state: draft.values["state"] ?? "",
+    postalCode: draft.values["postalCode"] ?? "",
+  };
+  const cents = (key: string) =>
+    draft.values[key]?.trim() && Number.isFinite(Number(draft.values[key]))
+      ? Math.round(Number(draft.values[key]) * 100)
+      : null;
+  const confirmationPreview =
+    staffBookingConfirmationText({
+      localStartAt: draft.values["startAt"] ?? "",
+      address: staffBookingAddress(previewProperty),
+      estimateVisit: draft.values["appointmentType"] === "in_person_quote",
+      price: staffBookingPrice(
+        draft.values["priceInputMode"] ?? "pending",
+        cents("quotedTotal"),
+        cents("priceRangeMin"),
+        cents("priceRangeMax"),
+      ),
+    }) ?? "";
   const locked = pending || Boolean(draft.attempt);
   const quotePropertyMissing = Boolean(
     handoff && !properties.some((p) => p.id === handoff.propertyId),
@@ -289,6 +360,9 @@ function ScopedBookingForm({
         className="min-w-0 space-y-3"
       >
         <input type="hidden" name="contactId" value={contactId} />
+        {threadId ? (
+          <input type="hidden" name="threadId" value={threadId} />
+        ) : null}
         {handoff && !draft.receipt ? (
           <input
             type="hidden"
@@ -358,7 +432,7 @@ function ScopedBookingForm({
           ))}
         </fieldset>
         <label className="block font-medium">
-          Date and time{" "}
+          Arrival starts{" "}
           <span className="font-normal text-[color:var(--team-text-muted,#a8b6c9)]">
             (Eastern)
           </span>
@@ -371,13 +445,17 @@ function ScopedBookingForm({
             className={field}
           />
         </label>
+        <p className="text-xs text-[color:var(--team-text-muted)]">
+          Customer arrival window: 30 minutes. Job length and travel buffer are
+          under Scheduling options.
+        </p>
         <StaffBookingDetailsFields
           sourceTeamMemberId={employeeId}
           values={draft.values}
           onFieldsChange={capture}
         />
         <label className="block">
-          Notes{" "}
+          Work details / crew notes{" "}
           <textarea
             name="notes"
             rows={3}
@@ -417,6 +495,80 @@ function ScopedBookingForm({
             </label>
           </div>
         </details>
+        <section
+          className="space-y-2 rounded-lg border border-[color:var(--team-border)] p-3"
+          aria-label="Booking confirmation"
+        >
+          <label className="block">
+            Customer confirmation
+            <select
+              name="confirmationMode"
+              defaultValue={draft.values["confirmationMode"] ?? "send"}
+              className={field}
+            >
+              <option value="send">Send booking confirmation</option>
+              <option value="none">Book without sending</option>
+            </select>
+          </label>
+          {sendConfirmation ? (
+            <>
+              <label className="block">
+                Send by
+                <select
+                  name="confirmationChannel"
+                  value={confirmationChannel}
+                  onChange={(event) =>
+                    update({
+                      values: {
+                        ...draftRef.current.values,
+                        confirmationChannel: event.target.value,
+                      },
+                    })
+                  }
+                  className={field}
+                >
+                  {recipient?.phone ? (
+                    <option value="sms">SMS · {recipient.phone}</option>
+                  ) : null}
+                  {recipient?.email ? (
+                    <option value="email">Email · {recipient.email}</option>
+                  ) : null}
+                </select>
+              </label>
+              <input
+                type="hidden"
+                name="confirmationRecipient"
+                value={confirmationRecipient ?? ""}
+              />
+              <input
+                type="hidden"
+                name="confirmationPreview"
+                value={confirmationPreview}
+              />
+              {!confirmationRecipient ? (
+                <p role="status">
+                  {recipientError
+                    ? "Recipient could not load. Reopen this form, or choose Book without sending."
+                    : recipient
+                      ? "Add a phone number or email to send a confirmation, or choose Book without sending."
+                      : "Loading confirmation recipient…"}
+                </p>
+              ) : (
+                <p
+                  className="whitespace-pre-wrap text-sm"
+                  data-confirmation-preview
+                >
+                  {confirmationPreview ||
+                    "Choose a date and time to preview the confirmation."}
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="text-sm">
+              The job will be saved without an initial customer confirmation.
+            </p>
+          )}
+        </section>
       </fieldset>
       {error ? (
         <p role="alert" className="rounded-lg bg-amber-50 p-3 text-amber-900">
@@ -430,14 +582,22 @@ function ScopedBookingForm({
       ) : null}
       <button
         type="submit"
-        disabled={pending || quotePropertyMissing}
+        disabled={
+          pending ||
+          quotePropertyMissing ||
+          (!draft.attempt &&
+            sendConfirmation &&
+            (!confirmationRecipient || !confirmationPreview))
+        }
         className={teamButtonClass("primary", "md") + " w-full"}
       >
         {pending
           ? "Saving…"
           : draft.attempt
             ? "Check this booking again"
-            : "Book appointment"}
+            : sendConfirmation
+              ? "Book and send confirmation"
+              : "Book without sending"}
       </button>
     </form>
   );

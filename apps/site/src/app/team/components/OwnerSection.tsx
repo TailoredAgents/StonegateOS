@@ -1,3 +1,4 @@
+import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
 import React from "react";
 import Link from "next/link";
 import { PartnerRequestShortcut } from "./PartnerRequestSummary";
@@ -731,7 +732,16 @@ export async function OwnerSection({
   return (
     <section className="space-y-4">
       {hasTeamPermission(principal, "partners.accounts.read") ? (
-        <PartnerRequestShortcut />
+        isStaffDailyWorkflowEnabled() ? (
+          <Link
+            href="/team/partners"
+            className={teamButtonClass("secondary", "sm")}
+          >
+            Company and partner administration
+          </Link>
+        ) : (
+          <PartnerRequestShortcut />
+        )
       ) : null}
       <header className={`${TEAM_CARD_PADDED} space-y-5`}>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">

@@ -10,6 +10,7 @@ type MobileJobViewProps = {
   titleId: string;
   customerName: string;
   timeLabel: string;
+  amountLabel?: string | null;
   categoryLabel: string;
   statusLabel: string;
   statusClassName: string;
@@ -62,6 +63,7 @@ export function MobileJobView({
   titleId,
   customerName,
   timeLabel,
+  amountLabel,
   categoryLabel,
   statusLabel,
   statusClassName,
@@ -204,7 +206,18 @@ export function MobileJobView({
             </p>
           ) : null}
           <p className="text-sm text-slate-300">
-            {timeLabel} · {categoryLabel}
+            {scheduledStart
+              ? new Intl.DateTimeFormat("en-US", {
+                  timeZone: "America/New_York",
+                  weekday: "short",
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                }).format(new Date(scheduledStart))
+              : null}
+            <span className="block">
+              {timeLabel} · {categoryLabel}
+            </span>
           </p>
           <h2
             id={titleId}
@@ -218,6 +231,11 @@ export function MobileJobView({
           data-mobile-job-scroll
           className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4"
         >
+          {amountLabel ? (
+            <p className="text-base font-semibold text-cyan-100">
+              {amountLabel}
+            </p>
+          ) : null}
           {scope ? (
             <section aria-label="Work details" className="space-y-1">
               <h3 className="text-sm font-semibold text-white">Work details</h3>

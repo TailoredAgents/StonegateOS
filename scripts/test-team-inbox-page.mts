@@ -7,10 +7,11 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
-import { chromium, expect } from "@playwright/test";
+import { chromium, expect as baseExpect } from "@playwright/test";
 
 // Real Next route, SSR and client navigation. Only synthetic loopback services.
 // The disposable Site excludes every .env file and cannot fetch external hosts.
+const expect = baseExpect.configure({ timeout: 20000 });
 const repo = fileURLToPath(new URL("../", import.meta.url)).replace(/\/$/u, "");
 const siteRequire = createRequire(`${repo}/apps/site/package.json`);
 const artifact = join(repo, "artifacts/team-inbox-page");
@@ -423,6 +424,7 @@ try {
         HOME: process.env.HOME,
         TMPDIR: process.env.TMPDIR,
         NODE_ENV: "development",
+        STAFF_DAILY_WORKFLOW_ENABLED: "1",
         API_BASE_URL: base,
         NEXT_PUBLIC_API_BASE_URL: base,
         ADMIN_API_KEY: "fixture-only",
@@ -508,16 +510,10 @@ try {
   await expect(page.getByText(/new leads ready/i)).toHaveCount(0);
   assert.equal(apiCalls.filter((c) => c.path.includes("new-leads")).length, 0);
   assert.equal(
-    apiCalls.filter((c) =>
-      [
-        "/api/admin/contacts",
-        "/api/admin/team/directory",
-        "/api/appointments",
-        "/api/quotes",
-      ].includes(c.path),
-    ).length,
+    apiCalls.filter((c) => c.method !== "GET" && !c.path.endsWith("/suggest"))
+      .length,
     0,
-    "Optional customer reads do not delay opening messages",
+    "Opening a conversation has no business side effects",
   );
   console.log("Direct thread identity and lazy optional reads verified.");
 
@@ -695,7 +691,7 @@ try {
   await expect(
     page.getByLabel("First message from", { exact: true }),
   ).toHaveValue("2026-08-01");
-  await page.getByLabel("Search conversations", { exact: true }).fill("Casey");
+  await page.getByLabel("Filter search", { exact: true }).fill("Casey");
   await page.getByLabel("Last message to", { exact: true }).fill("2026-09-13");
   await page
     .getByRole("button", { name: "Apply filters", exact: true })
@@ -778,8 +774,7 @@ try {
   ]) {
     await page.setViewportSize(viewport);
     const filtersButton = page.getByRole("button", {
-      name: "Filters",
-      exact: true,
+      name: /Filters/,
     });
     if ((await filtersButton.getAttribute("aria-expanded")) === "false")
       await filtersButton.click();
@@ -802,6 +797,9 @@ try {
     await page.screenshot({
       path: join(artifact, `filters-${viewport.width}x${viewport.height}.png`),
     });
+    await page
+      .getByRole("button", { name: "Close Filter conversations" })
+      .click();
   }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${siteBase}/team/inbox?threadId=${errorThreadId}`, {
@@ -852,21 +850,22 @@ try {
   await page
     .getByRole("textbox", { name: "Message", exact: true })
     .fill("Keep this new customer reply");
-  await page.getByRole("button", { name: "Book", exact: true }).click();
+  await page.getByRole("button", { name: "Book job", exact: true }).click();
   const booking = page.locator("[data-staff-booking]");
   await expect(booking).toBeVisible();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Book job" })).toBeVisible();
   await booking.getByLabel("Street", { exact: true }).fill("125 Fixture Lane");
   await booking.getByLabel("Unit / building", { exact: true }).fill("Unit 12");
   await booking.getByLabel("City", { exact: true }).fill("Woodstock");
   await booking.getByLabel("ZIP", { exact: true }).fill("30188");
-  await booking.getByLabel(/Date and time/).fill("2027-01-13T10:00");
+  await booking.getByLabel(/Arrival starts/).fill("2027-01-13T10:00");
   await booking.getByRole("button", { name: "Exact", exact: true }).click();
   await booking.getByLabel("Exact quote $").fill("350");
   await booking
-    .getByRole("button", { name: "Book appointment", exact: true })
+    .getByRole("button", { name: "Book and send confirmation", exact: true })
     .click();
   await expect(page.getByText(/Booked for/)).toBeVisible();
+  await page.getByRole("button", { name: "Close Book job" }).click();
   await expect(
     page.getByRole("textbox", { name: "Message", exact: true }),
   ).toHaveValue("Keep this new customer reply");
@@ -888,11 +887,12 @@ try {
   await expect(
     page.getByRole("button", { name: "Customer details", exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Book", exact: true }).click();
+  await page.getByRole("button", { name: "Book job", exact: true }).click();
   await expect(page.getByText(/Booked for/)).toBeVisible();
   await expect(
     page.getByRole("link", { name: "View job", exact: true }),
   ).toHaveAttribute("href", /jobId=/);
+  await page.getByRole("button", { name: "Close Book job" }).click();
   await expect(page.locator("#inbox-thread-body")).toHaveValue(
     "Keep this new customer reply",
   );

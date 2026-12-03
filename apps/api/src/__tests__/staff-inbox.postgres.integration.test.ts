@@ -1,6 +1,13 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { randomUUID, createHash } from "node:crypto";
 import { z } from "zod";
-import { InboxCallHistorySchema } from "@myst-os/sdk";
+import {
+  staffBookingPrice,
+  staffBookingAddress,
+  staffBookingConfirmationText,
+  InboxCallHistorySchema,
+} from "@myst-os/sdk";
 import { NextRequest } from "next/server";
 import { and, eq, sql } from "drizzle-orm";
 import {
@@ -297,6 +304,7 @@ test("call history validates permissions, IDs and cursor queries", async () => {
   ])
     expect((await callPage(residentialThread, query)).status).toBe(422);
 });
+const confirmationPhone = `+1202${String(Math.floor(Math.random() * 10000000)).padStart(7, "0")}`;
 const BookingResult = z
   .object({
     ok: z.literal(true),
@@ -447,4 +455,318 @@ test("quote visits accept a new address without job pricing; invalid or contradi
       (await bookingRoute.POST(request("/api/admin/booking/book", invalid)))
         .status,
     ).toBe(422);
+});
+
+test("pending-price bookings atomically queue one reviewed confirmation and replay without duplicating it", async () => {
+  await getDb()
+    .update(contacts)
+    .set({ phone: confirmationPhone, phoneE164: confirmationPhone })
+    .where(eq(contacts.id, residentialId));
+  const base = payload(`Confirmation ${randomUUID()}`);
+  const preview = staffBookingConfirmationText({
+    localStartAt: base.startAt,
+    address: staffBookingAddress(base.newAddress),
+    price: staffBookingPrice("pending"),
+  });
+  const input = {
+    ...base,
+    bookingDetails: {
+      ...base.bookingDetails,
+      pricing: { mode: "pending" },
+      loadSize: null,
+    },
+    confirmation: {
+      mode: "send",
+      channel: "sms",
+      recipient: confirmationPhone,
+      preview,
+    },
+  };
+  const key = randomUUID();
+  const first = await bookingRoute.POST(
+    request("/api/admin/booking/book", input, key),
+  );
+  const result = z
+    .object({
+      appointmentId: z.string().uuid(),
+      confirmationStatus: z.string(),
+    })
+    .passthrough()
+    .parse(await first.json());
+  if (first.status !== 200) throw new Error(JSON.stringify(result));
+  expect({ status: first.status, result }).toMatchObject({
+    status: 200,
+    result: { ok: true },
+  });
+  expect(result.confirmationStatus).toBe("queued");
+  expect(
+    await (
+      await bookingRoute.POST(request("/api/admin/booking/book", input, key))
+    ).json(),
+  ).toEqual(result);
+  const [appointment] = await getDb()
+    .select()
+    .from(appointments)
+    .where(eq(appointments.id, result.appointmentId));
+  expect(appointment?.quotedTotalCents).toBeNull();
+  expect(appointment?.bookingDetails?.pricing.mode).toBe("pending");
+  const messages = await getDb()
+    .select()
+    .from(conversationMessages)
+    .where(
+      sql`${conversationMessages.metadata}->>'appointmentId'=${result.appointmentId}`,
+    );
+  expect(messages).toHaveLength(1);
+  expect(messages[0]?.body).toBe(preview);
+  expect(messages[0]?.body).not.toContain("Gate code");
+  const [event] = await getDb()
+    .select()
+    .from(outboxEvents)
+    .where(
+      and(
+        eq(outboxEvents.type, "estimate.requested"),
+        sql`${outboxEvents.payload}->>'appointmentId'=${result.appointmentId}`,
+      ),
+    );
+  expect(event?.payload).toMatchObject({ staffConfirmation: true });
+});
+test("silent bookings have no initial confirmation, and stale previews or delivery permissions cannot send", async () => {
+  const base = payload(`Silent ${randomUUID()}`);
+  const silent = await bookingRoute.POST(
+    request("/api/admin/booking/book", {
+      ...base,
+      confirmation: { mode: "none" },
+    }),
+  );
+  const result = z
+    .object({
+      appointmentId: z.string().uuid(),
+      confirmationStatus: z.string(),
+    })
+    .passthrough()
+    .parse(await silent.json());
+  expect(silent.status).toBe(200);
+  expect(result.confirmationStatus).toBe("not_requested");
+  expect(
+    await getDb()
+      .select()
+      .from(conversationMessages)
+      .where(
+        sql`${conversationMessages.metadata}->>'appointmentId'=${result.appointmentId}`,
+      ),
+  ).toHaveLength(0);
+  const send = {
+    ...base,
+    confirmation: {
+      mode: "send",
+      channel: "sms",
+      recipient: confirmationPhone,
+      preview: "stale",
+    },
+  };
+  expect(
+    (await bookingRoute.POST(request("/api/admin/booking/book", send))).status,
+  ).toBe(422);
+  denied = "messages.send";
+  expect(
+    (await bookingRoute.POST(request("/api/admin/booking/book", send))).status,
+  ).toBe(403);
+  denied = null;
+});
+
+test("daily customer scope includes ordinary company conversations while excluding billing, and staff follow-up is independent of marketing", async () => {
+  const threadsRoute = await import("../../app/api/admin/inbox/threads/route");
+  const threadRoute = await import(
+    "../../app/api/admin/inbox/threads/[threadId]/route"
+  );
+  const path = `/api/admin/inbox/threads?scope=customers&contactId=${mixedId}&queue=all`;
+  const response = await threadsRoute.GET(request(path));
+  const all = z
+    .object({ threads: z.array(z.object({ id: z.string() })) })
+    .parse(await response.json());
+  expect(response.status).toBe(200);
+  expect(all.threads.map((thread: { id: string }) => thread.id).sort()).toEqual(
+    [mixedThread, partnerThread].sort(),
+  );
+  const patched = await threadRoute.PATCH(
+    new NextRequest(`http://localhost/api/admin/inbox/threads/${mixedThread}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "set_follow_up",
+        followUpAt: "2028-01-01T12:00:00Z",
+      }),
+    }),
+    { params: Promise.resolve({ threadId: mixedThread }) },
+  );
+  expect(patched.status).toBe(200);
+  const waiting = z
+    .object({
+      threads: z.array(z.object({ id: z.string() })),
+      queueCounts: z.object({ waiting: z.number() }),
+    })
+    .parse(
+      await (
+        await threadsRoute.GET(
+          request(
+            `/api/admin/inbox/threads?scope=customers&contactId=${mixedId}&queue=waiting`,
+          ),
+        )
+      ).json(),
+    );
+  expect(waiting.threads.map((thread: { id: string }) => thread.id)).toEqual([
+    mixedThread,
+  ]);
+  expect(waiting.queueCounts.waiting).toBe(1);
+});
+test("Messenger echoes persist outgoing history once without inbound automation or cross-account guessing", async () => {
+  const { recordFacebookMessageEcho } = await import(
+    "@/lib/facebook-message-echo"
+  );
+  const threadId = randomUUID(),
+    providerMessageId = randomUUID();
+  await getDb().insert(conversationThreads).values({
+    id: threadId,
+    contactId: residentialId,
+    channel: "dm",
+    inboxSegment: "residential",
+  });
+  await getDb()
+    .insert(conversationMessages)
+    .values({
+      threadId,
+      direction: "inbound",
+      channel: "dm",
+      body: "Fixture enquiry",
+      fromAddress: `fixture-psid-${threadId}`,
+      toAddress: `fixture-page-${threadId}`,
+      provider: "facebook",
+      providerMessageId: randomUUID(),
+      deliveryStatus: "delivered",
+    });
+  const input = {
+    pageId: `fixture-page-${threadId}`,
+    recipientId: `fixture-psid-${threadId}`,
+    providerMessageId,
+    body: "Fixture staff reply",
+    sentAt: new Date(),
+    mediaUrls: [],
+  };
+  expect(await recordFacebookMessageEcho(input)).toBe("recorded");
+  expect(await recordFacebookMessageEcho(input)).toBe("duplicate");
+  const messages = await getDb()
+    .select()
+    .from(conversationMessages)
+    .where(eq(conversationMessages.providerMessageId, providerMessageId));
+  expect(messages).toHaveLength(1);
+  expect(messages[0]?.direction).toBe("outbound");
+  expect(
+    await getDb()
+      .select()
+      .from(outboxEvents)
+      .where(sql`${outboxEvents.payload}->>'messageId'=${messages[0]!.id}`),
+  ).toHaveLength(0);
+  expect(
+    await recordFacebookMessageEcho({
+      ...input,
+      providerMessageId: randomUUID(),
+      recipientId: "unknown-psid",
+    }),
+  ).toBe("unresolved");
+});
+
+test("customer recovery preserves mixed contexts and records reversible opt-out changes", async () => {
+  const ordinary = randomUUID(),
+    optedOut = randomUUID();
+  const ordinaryThread = randomUUID(),
+    optedThread = randomUUID(),
+    ambiguousThread = randomUUID();
+  await getDb()
+    .insert(contacts)
+    .values([
+      {
+        id: ordinary,
+        firstName: "Recovery",
+        lastName: "Fixture",
+        source: "sms",
+      },
+      {
+        id: optedOut,
+        firstName: "Optout",
+        lastName: "Fixture",
+        source: "sms",
+        doNotContact: true,
+      },
+    ]);
+  await getDb()
+    .insert(conversationThreads)
+    .values([
+      {
+        id: ordinaryThread,
+        contactId: ordinary,
+        inboxSegment: "unassigned",
+        channel: "sms",
+      },
+      {
+        id: optedThread,
+        contactId: optedOut,
+        inboxSegment: "unassigned",
+        channel: "sms",
+      },
+      {
+        id: ambiguousThread,
+        contactId: mixedId,
+        inboxSegment: "unassigned",
+        channel: "sms",
+      },
+    ]);
+  await getDb().insert(conversationMessages).values({
+    threadId: optedThread,
+    channel: "sms",
+    direction: "inbound",
+    body: "STOP",
+  });
+  const migration = readFileSync(
+    resolve(
+      process.cwd(),
+      "src/db/migrations/0192_staff_customer_context_recovery.sql",
+    ),
+    "utf8",
+  );
+  await getDb().transaction(async (tx) => {
+    for (const statement of migration.split("--> statement-breakpoint"))
+      await tx.execute(sql.raw(statement));
+  });
+  const rows = await getDb()
+    .select()
+    .from(conversationThreads)
+    .where(
+      sql`${conversationThreads.id} in (${ordinaryThread},${optedThread},${ambiguousThread})`,
+    );
+  expect(rows.find((row) => row.id === ordinaryThread)?.inboxSegment).toBe(
+    "residential",
+  );
+  expect(rows.find((row) => row.id === ambiguousThread)?.inboxSegment).toBe(
+    "unassigned",
+  );
+  expect(rows.find((row) => row.id === optedThread)).toMatchObject({
+    status: "closed",
+    closedReason: "do_not_contact",
+  });
+  const log = await getDb().execute(
+    sql`select before_value from staff_daily_cleanup_log where record_id=${optedThread}::uuid and change_kind='confirmed_opt_out'`,
+  );
+  expect(log[0]?.["before_value"]).toMatchObject({
+    status: "open",
+    closedReason: null,
+  });
+  const messages = await getDb()
+    .select()
+    .from(conversationMessages)
+    .where(eq(conversationMessages.threadId, optedThread));
+  expect(messages.map((row) => row.body)).toEqual(["STOP"]);
+  const contexts = await import("@/lib/commercial-context");
+  expect(await contexts.resolveInboundContactContext(getDb(), mixedId)).toEqual(
+    { inboxSegment: "unassigned", partnerAccountId: null },
+  );
 });

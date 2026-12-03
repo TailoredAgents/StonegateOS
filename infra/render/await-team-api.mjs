@@ -16,7 +16,7 @@ export async function awaitTeamApi({
       });
       if (
         response.ok &&
-        Number(response.headers.get("x-stonegate-team-ui-contract")) >= 1
+        Number(response.headers.get("x-stonegate-team-ui-contract")) >= 2
       )
         return;
     } catch {
@@ -35,8 +35,7 @@ if (
   process.env.RENDER_GIT_COMMIT
 ) {
   const url = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.API_BASE_URL;
-  if (!url)
-    throw new Error("An API base URL is required before deployment.");
+  if (!url) throw new Error("An API base URL is required before deployment.");
   console.log(
     "[team-release] Waiting for the API's compatible Team UI release.",
   );

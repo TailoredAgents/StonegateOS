@@ -1,3 +1,4 @@
+import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
 import React from "react";
 import type { Route } from "next";
 import { safeTeamReturnPath, teamLoginHref } from "@myst-os/sdk";
@@ -559,7 +560,12 @@ export default async function TeamPage({
   };
   const tabs: TabNavItem[] = TEAM_SURFACES.map((surface) => ({
     id: surface.id,
-    label: surface.label,
+    label:
+      isStaffDailyWorkflowEnabled() && surface.id === "calendar"
+        ? "Schedule"
+        : isStaffDailyWorkflowEnabled() && surface.id === "contacts"
+          ? "Customers"
+          : surface.label,
     href: surface.canonicalPath,
     ...(surface.requiredPermissions.length > 0
       ? { requires: [...surface.requiredPermissions] }
@@ -572,13 +578,22 @@ export default async function TeamPage({
     TEAM_NAVIGATION_SURFACES.map((surface) => surface.id),
   );
   const navigationTabs = resolvedTabs.filter(
-    (item) => navigationIds.has(item.id) && isAllowed(item.requires),
+    (item) =>
+      navigationIds.has(item.id) &&
+      isAllowed(item.requires) &&
+      (!isStaffDailyWorkflowEnabled() ||
+        !["partners", "outbound"].includes(item.id)),
   );
   const dailyGroups: TabNavGroup[] = TEAM_NAVIGATION_SURFACES.filter(
     (surface) => surface.group === "daily",
   ).map((surface) => ({
     id: surface.id,
-    label: surface.label,
+    label:
+      isStaffDailyWorkflowEnabled() && surface.id === "calendar"
+        ? "Schedule"
+        : isStaffDailyWorkflowEnabled() && surface.id === "contacts"
+          ? "Customers"
+          : surface.label,
     itemIds: [surface.id],
     variant: "single",
   }));
@@ -946,7 +961,9 @@ export default async function TeamPage({
 
   const allowedTabs = navigationTabs.filter((item) => isAllowed(item.requires));
   const tabMap = new Map(allowedTabs.map((item) => [item.id, item]));
-  const quickIds = TEAM_PRIMARY_NAVIGATION_IDS;
+  const quickIds = isStaffDailyWorkflowEnabled()
+    ? ["inbox", "calendar", "contacts"]
+    : TEAM_PRIMARY_NAVIGATION_IDS;
   const utilityIds = ["settings"];
   const quickIdSet = new Set<string>(quickIds);
   const utilityIdSet = new Set(utilityIds);

@@ -1,4 +1,5 @@
 "use client";
+import { customerNotes } from "../lib/customer-note-presentation";
 import React from "react";
 import { InboxCallHistorySchema, type InboxCall } from "@myst-os/sdk";
 import { teamButtonClass } from "./team-ui";
@@ -138,7 +139,9 @@ function ConversationContext({
   const linkedNotes = new Set(
     calls.map((call) => call.noteTaskId).filter(Boolean),
   );
-  const recentNotes = notes?.filter((note) => !linkedNotes.has(note.id)) ?? [];
+  const recentNotes = customerNotes(
+    notes?.filter((note) => !linkedNotes.has(note.id)) ?? [],
+  );
   return (
     <div
       className="space-y-4 border-t border-[color:var(--team-border)] pt-4"

@@ -1,3 +1,5 @@
+import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
+import { StaffQuoteLauncher } from "./StaffQuoteLauncher";
 import { randomUUID } from "node:crypto";
 import React, { type ReactElement } from "react";
 import { serviceRates, zones } from "@myst-os/pricing/src/config/defaults";
@@ -308,6 +310,15 @@ export async function QuoteBuilderSection({
     id: zone.id,
     name: zone.name,
   }));
+
+  if (isStaffDailyWorkflowEnabled() && !instantQuoteId)
+    return (
+      <StaffQuoteLauncher
+        initialContactId={initialContactId}
+        services={serviceOptions}
+        zones={zoneOptions}
+      />
+    );
 
   return (
     <QuoteBuilderClient

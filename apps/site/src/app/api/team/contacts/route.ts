@@ -1,3 +1,4 @@
+import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { callAdminApiAs } from "@/app/team/lib/api";
@@ -32,6 +33,9 @@ export async function GET(request: NextRequest): Promise<Response> {
   if (!auth.ok) return auth.response;
 
   const params = new URLSearchParams();
+  if (isStaffDailyWorkflowEnabled()) params.set("scope", "customers");
+  if (request.nextUrl.searchParams.get("purpose") === "quote")
+    params.set("purpose", "quote");
   if (quoteSearch) params.set("purpose", "quote");
   const q = request.nextUrl.searchParams.get("q")?.trim() ?? "";
   const contactId = request.nextUrl.searchParams.get("contactId")?.trim() ?? "";

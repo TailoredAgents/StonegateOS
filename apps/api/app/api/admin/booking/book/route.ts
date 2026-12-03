@@ -1,3 +1,14 @@
+import {
+  staffBookingConfirmationText,
+  staffBookingAddress,
+  staffBookingPrice,
+  type StaffBookingConfirmation,
+} from "@myst-os/sdk";
+import { queueSystemOutboundMessage } from "@/lib/system-outbound";
+import {
+  resolveContactContext,
+  resolveInboundContactContext,
+} from "@/lib/commercial-context";
 import { z } from "zod";
 import type { NextRequest } from "next/server";
 import { WinterSaleSnapshotSchema } from "@myst-os/sdk";
@@ -11,6 +22,7 @@ import {
   appointmentNotes,
   appointments,
   contactProperties,
+  conversationThreads,
   contacts,
   crmPipeline,
   crmTasks,
@@ -111,6 +123,8 @@ function parseStartAt(value: string, timezone: string): Date | null {
 }
 
 type BookRequest = {
+  confirmation?: StaffBookingConfirmation;
+  threadId?: string;
   openaiAds?: unknown;
   contactId?: string;
   propertyId?: string;
@@ -326,6 +340,31 @@ export async function POST(request: NextRequest): Promise<Response> {
     payload.bookingDetails === undefined
       ? null
       : parseAppointmentBookingDetails(payload.bookingDetails);
+  const confirmation = payload.confirmation;
+  if (
+    confirmation !== undefined &&
+    (!confirmation ||
+      !["send", "none"].includes(confirmation.mode) ||
+      (confirmation.mode === "send" &&
+        (!["sms", "email"].includes(confirmation.channel ?? "") ||
+          typeof confirmation.recipient !== "string" ||
+          typeof confirmation.preview !== "string")))
+  ) {
+    return NextResponse.json(
+      {
+        error: "invalid_confirmation",
+        message: "Review the customer confirmation before booking.",
+      },
+      { status: 422 },
+    );
+  }
+  if (confirmation?.mode === "send") {
+    const deliveryPermissionError = await requirePermission(
+      request,
+      "messages.send",
+    );
+    if (deliveryPermissionError) return deliveryPermissionError;
+  }
   const notes =
     typeof payload.notes === "string" && payload.notes.trim().length > 0
       ? payload.notes.trim()
@@ -553,7 +592,13 @@ export async function POST(request: NextRequest): Promise<Response> {
         resolvedLeadId = lockedLead.id;
       }
       const [contact] = await tx
-        .select({ salespersonMemberId: contacts.salespersonMemberId })
+        .select({
+          salespersonMemberId: contacts.salespersonMemberId,
+          phone: contacts.phone,
+          phoneE164: contacts.phoneE164,
+          email: contacts.email,
+          doNotContact: contacts.doNotContact,
+        })
         .from(contacts)
         .where(eq(contacts.id, contactId))
         .limit(1);
@@ -653,7 +698,14 @@ export async function POST(request: NextRequest): Promise<Response> {
       }
 
       const [accessibleProperty] = await tx
-        .select({ id: properties.id })
+        .select({
+          id: properties.id,
+          addressLine1: properties.addressLine1,
+          addressLine2: properties.addressLine2,
+          city: properties.city,
+          state: properties.state,
+          postalCode: properties.postalCode,
+        })
         .from(properties)
         .leftJoin(
           contactProperties,
@@ -675,6 +727,42 @@ export async function POST(request: NextRequest): Promise<Response> {
 
       if (!accessibleProperty) {
         throw new Error("property_contact_mismatch");
+      }
+
+      let confirmationBody: string | null = null;
+      let confirmationRecipient: string | null = null;
+      if (confirmation?.mode === "send") {
+        confirmationRecipient =
+          confirmation.channel === "sms"
+            ? contact?.phoneE164 || contact?.phone || null
+            : contact?.email || null;
+        confirmationBody = staffBookingConfirmationText({
+          localStartAt: DateTime.fromJSDate(startAt)
+            .setZone(timezone)
+            .toFormat("yyyy-MM-dd'T'HH:mm"),
+          address: staffBookingAddress(accessibleProperty),
+          estimateVisit: appointmentType === "in_person_quote",
+          price: staffBookingPrice(
+            bookingDetails?.pricing.mode ?? "pending",
+            quotedTotalCents,
+            bookingDetails?.pricing.rangeMinCents,
+            bookingDetails?.pricing.rangeMaxCents,
+          ),
+        });
+        if (
+          !confirmationRecipient ||
+          confirmation.recipient !== confirmationRecipient ||
+          confirmation.preview !== confirmationBody
+        )
+          throw new TeamMutationFailure(
+            "invalid",
+            "Customer or booking details changed. Review the confirmation preview again.",
+          );
+        if (contact?.doNotContact)
+          throw new TeamMutationFailure(
+            "invalid",
+            "This customer has opted out. Choose Book without sending.",
+          );
       }
 
       if (requiresAutonomousBookingRules) {
@@ -868,10 +956,98 @@ export async function POST(request: NextRequest): Promise<Response> {
         });
       }
 
+      let confirmationStatus:
+        | "queued"
+        | "not_requested"
+        | "needs_attention"
+        | undefined = confirmation ? "not_requested" : undefined;
+      if (
+        confirmation?.mode === "send" &&
+        confirmationBody &&
+        confirmationRecipient
+      ) {
+        let context = await resolveInboundContactContext(tx, contactId);
+        if (payload.threadId) {
+          if (!UUID_PATTERN.test(payload.threadId))
+            throw new TeamMutationFailure("invalid", "Invalid conversation.");
+          const [thread] = await tx
+            .select({
+              inboxSegment: conversationThreads.inboxSegment,
+              partnerAccountId: conversationThreads.partnerAccountId,
+            })
+            .from(conversationThreads)
+            .where(
+              and(
+                eq(conversationThreads.id, payload.threadId),
+                eq(conversationThreads.contactId, contactId),
+                eq(conversationThreads.staffScope, "general"),
+                eq(conversationThreads.conversationKind, "contact"),
+              ),
+            )
+            .limit(1);
+          if (!thread)
+            throw new TeamMutationFailure(
+              "invalid",
+              "Conversation does not belong to this customer.",
+            );
+          context = await resolveContactContext(tx, contactId, thread);
+        }
+        if (context.inboxSegment === "unassigned")
+          throw new TeamMutationFailure(
+            "invalid",
+            "This customer's account needs review before sending. You can book without sending.",
+          );
+        const messageId = await queueSystemOutboundMessage({
+          db: tx,
+          contactId,
+          context,
+          channel: confirmation.channel!,
+          toAddress: confirmationRecipient,
+          subject: "Your Stonegate booking",
+          body: confirmationBody,
+          metadata: {
+            kind: "estimate.confirmation",
+            appointmentId,
+            confirmationLoop: true,
+            commercialTransactional: true,
+            system: true,
+            staffBooking: true,
+          },
+          dedupeKey: `staff-booking.confirmation:${appointmentId}`,
+          generalThreadOnly: true,
+        });
+        confirmationStatus = messageId ? "queued" : "needs_attention";
+      }
+      if (payload.threadId) {
+        const handled = await tx
+          .update(conversationThreads)
+          .set({
+            attentionHandledAt: new Date(),
+            attentionHandledBy: mutation?.actor.id ?? null,
+            staffFollowUpAt: null,
+          })
+          .where(
+            and(
+              eq(conversationThreads.id, payload.threadId),
+              eq(conversationThreads.contactId, contactId),
+              eq(conversationThreads.staffScope, "general"),
+              eq(conversationThreads.conversationKind, "contact"),
+            ),
+          )
+          .returning({ id: conversationThreads.id });
+        if (!handled.length)
+          throw new TeamMutationFailure(
+            "invalid",
+            "Conversation does not belong to this customer.",
+          );
+      }
       await tx.insert(outboxEvents).values({
         type: "estimate.requested",
         payload: {
           appointmentId,
+          ...(confirmation
+            ? { staffConfirmation: true, confirmationStatus }
+            : {}),
           services,
           ...(resolvedLeadId ? { leadId: resolvedLeadId } : {}),
           ...(instantQuoteId ? { instantQuoteId } : {}),
@@ -971,6 +1147,9 @@ export async function POST(request: NextRequest): Promise<Response> {
 
       const responseData = {
         appointmentId,
+        ...(confirmationStatus
+          ? { confirmationStatus, calendarStatus: "queued" }
+          : {}),
         openaiAdsBookingEligible,
         version: appointment.updatedAt.toISOString(),
         propertyId: resolvedPropertyId,

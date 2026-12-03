@@ -1,3 +1,4 @@
+import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
 import { cookies } from "next/headers";
 import React from "react";
 import {
@@ -23,8 +24,16 @@ export async function InboxSection(
   )?.value;
   input = {
     ...input,
+    ...(isStaffDailyWorkflowEnabled() &&
+    input.segment !== "unassigned" &&
+    input.scope !== "outbound"
+      ? { scope: "customers" as const, queue: input.queue ?? "needs_reply" }
+      : {}),
     segment:
-      input.segment ?? (saved === "partners" ? "partners" : "residential"),
+      input.segment ??
+      (!isStaffDailyWorkflowEnabled() && saved === "partners"
+        ? "partners"
+        : "residential"),
   };
   const conversation = await loadInboxConversation(input, read);
   if (conversation.detail?.thread.inboxSegment)

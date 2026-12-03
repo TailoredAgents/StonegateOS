@@ -59,10 +59,10 @@ export function InboxLiveUpdatesClient(props: {
   accountId?: string | null;
   threadId: string | null;
   contactId: string | null;
-  channel: "sms" | "email" | "dm" | "web";
+  channel: "sms" | "email" | "dm" | "web" | "call";
   initialTimelineSignature: string | null;
   initialThreadsSignature: string | null;
-  queue: "needs_reply" | "waiting" | "failed" | "all";
+  queue: "needs_reply" | "waiting" | "failed" | "all" | "archived";
   status: string | null;
   view: string | null;
   q: string | null;
@@ -72,7 +72,7 @@ export function InboxLiveUpdatesClient(props: {
   lastMessageTo: string | null;
   offset: string | null;
   isViewingNewest: boolean;
-  scope?: "outbound";
+  scope?: "outbound" | "customers";
   outboundCampaign?: string | null;
   outboundSegment?: string | null;
   outboundMemberId?: string | null;

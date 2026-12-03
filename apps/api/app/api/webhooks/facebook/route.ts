@@ -179,6 +179,27 @@ export async function POST(request: NextRequest): Promise<Response> {
           ? new Date(event.timestamp)
           : undefined;
 
+      if (
+        message?.is_echo &&
+        recipientId &&
+        entry.id === senderId &&
+        typeof message.mid === "string"
+      ) {
+        queuedEvents.push({
+          type: "facebook.dm.echo",
+          payload: {
+            pageId: entry.id,
+            recipientId,
+            providerMessageId: message.mid,
+            body: typeof message.text === "string" ? message.text : "",
+            timestamp: receivedAt?.toISOString() ?? new Date().toISOString(),
+            mediaUrls: getMediaUrls(message),
+            appId: "app_id" in message ? message.app_id : null,
+          },
+        });
+        queued += 1;
+        continue;
+      }
       if (message && !message.is_echo) {
         queuedEvents.push({
           type: "facebook.dm.inbound",

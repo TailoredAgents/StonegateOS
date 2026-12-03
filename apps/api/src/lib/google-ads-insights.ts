@@ -283,15 +283,26 @@ export async function googleAdsSearchStream(input: {
     json = null;
   }
 
-  if (!Array.isArray(json)) {
-    throw new Error("google_ads_invalid_response");
-  }
-
+  // Google returns report metadata even when a query has no matching rows.
+  // https://developers.google.com/ads/blog/posts/2025/07/upcoming-changes-to-search-and
+  const metadataOnly = (value: unknown): boolean =>
+    isRecord(value) &&
+    !("results" in value) &&
+    !("error" in value) &&
+    typeof value["fieldMask"] === "string" &&
+    value["fieldMask"].length > 0;
+  const chunks = Array.isArray(json)
+    ? json
+    : metadataOnly(json)
+      ? [json]
+      : null;
+  if (!chunks) throw new Error("google_ads_invalid_response");
   const rows: Array<Record<string, unknown>> = [];
-  for (const chunk of json) {
+  for (const chunk of chunks) {
     if (!isRecord(chunk)) {
       throw new Error("google_ads_invalid_response");
     }
+    if (metadataOnly(chunk)) continue;
     const results = chunk["results"];
     if (!Array.isArray(results)) {
       throw new Error("google_ads_invalid_response");

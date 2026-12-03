@@ -32,7 +32,9 @@ describe("Inbox first-class queue contract", () => {
     expect(route).toContain('{ error: "invalid_queue" }, { status: 422 }');
     expect(route).toContain('{ error: "invalid_contact_id" }, { status: 422 }');
     expect(route).toContain("const queueCountsQuery = db");
-    expect(route).toContain("count(*) filter (where ${needsReplyQueueFilter})");
+    expect(route).toContain(
+      'scope === "customers" ? sql`(${needsReplyQueueFilter} or (${activeThreadFilter} and ${failedQueueFilter}))` : needsReplyQueueFilter',
+    );
     expect(route).toContain("count(*) filter (where ${waitingQueueFilter})");
     expect(route).toContain("count(*) filter (where ${failedQueueFilter})");
     expect(route).toContain("queueCountsResultPromise");
@@ -107,8 +109,8 @@ describe("Inbox first-class queue contract", () => {
       "Delivery problems",
     ])
       expect(controls).toContain(label);
-    expect(controls).toContain("hidden={!open}");
-    expect(controls).not.toContain('<option value="waiting">');
+    expect(controls).toContain("<TeamWorkflowDrawer");
+    expect(controls).toContain('<option value="waiting">Follow-ups</option>');
     expect(section).not.toContain("ownerQuickActions");
     expect(section).not.toContain("threadStatusControls");
     expect(section).not.toContain("updateThreadAction");

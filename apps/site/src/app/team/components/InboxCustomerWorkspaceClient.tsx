@@ -1,8 +1,13 @@
 "use client";
 
-import React, { useEffect, useMemo, useState, useTransition } from "react";
+import React, { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
+import { formatCalendarDayKey } from "../lib/calendar-time";
+import { mobileBookingHref } from "../../mobile/lib/booking-presentation";
+import type { Route } from "next";
+import { InboxTriageActions } from "./InboxTriageActions";
+import { Checklist, StaffQuoteForm } from "./StaffQuoteForm";
 import { StaffBookingForm } from "./StaffBookingForm";
 import { CalendarClock, FileText, MapPin, NotebookPen } from "lucide-react";
 import {
@@ -55,6 +60,7 @@ type Props = {
   canCreateQuote?: boolean;
   canBook?: boolean;
   canEditContact?: boolean;
+  canManageConversation?: boolean;
   canEditAddress?: boolean;
   canReschedule?: boolean;
   latestInboundBody?: string | null;
@@ -116,6 +122,7 @@ export function InboxCustomerWorkspaceClient({
   canCreateQuote = false,
   canBook = false,
   canEditContact = false,
+  canManageConversation = false,
   canEditAddress = false,
   canReschedule = false,
   services,
@@ -131,8 +138,6 @@ export function InboxCustomerWorkspaceClient({
   const [isPending, startTransition] = useTransition();
   const requestRef = React.useRef<AbortController | null>(null);
   const [actionsTarget, setActionsTarget] = useState<HTMLElement | null>(null);
-  const [bookingOpen, setBookingOpen] = useState(false);
-  const bookingRef = React.useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     setActionsTarget(
       actionsTargetId ? document.getElementById(actionsTargetId) : null,
@@ -177,27 +182,19 @@ export function InboxCustomerWorkspaceClient({
 
   useEffect(() => {
     setWorkspace(null);
-    setBookingOpen(false);
     setDrawer(null);
     setLoading(false);
     setError(null);
     setNotice(null);
     setScheduleWarning(null);
     setSelectedAppointmentId("");
+    void loadWorkspace();
     return () => requestRef.current?.abort();
-  }, [contactId]);
+  }, [contactId, loadWorkspace]);
 
   function openDrawer(next: Exclude<Drawer, null>): void {
-    if (next === "booking") {
-      setBookingOpen(true);
-      requestAnimationFrame(() =>
-        bookingRef.current?.scrollIntoView({
-          block: "start",
-          behavior: "smooth",
-        }),
-      );
-    } else setDrawer(next);
-    if (!workspace && !loading) void loadWorkspace();
+    setDrawer(next);
+    if (!workspace && !loading && !error) void loadWorkspace();
   }
 
   const selectedAppointment =
@@ -272,36 +269,21 @@ export function InboxCustomerWorkspaceClient({
       className="flex flex-wrap items-center gap-1 sm:gap-2"
       aria-label="Customer actions"
     >
-      {primaryActions}
-      {canCreateQuote ? (
-        <button
-          type="button"
-          className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
-          onClick={() => openDrawer("quote")}
-          aria-label="Create quote"
-        >
-          <FileText
-            className="mr-1 hidden h-4 w-4 sm:block"
-            aria-hidden="true"
-          />
-          <span className="text-xs sm:hidden">Quote</span>
-          <span className="hidden text-xs sm:inline">Create quote</span>
-        </button>
-      ) : null}
       {canBook ? (
         <button
           type="button"
-          className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
+          className={teamButtonClass("primary", "sm") + " max-sm:px-2"}
           onClick={() => openDrawer("booking")}
-          aria-expanded={bookingOpen}
+          aria-haspopup="dialog"
         >
           <CalendarClock
             className="mr-1 hidden h-4 w-4 sm:block"
             aria-hidden="true"
           />
-          Book
+          Book job
         </button>
       ) : null}
+      {primaryActions}
       <button
         type="button"
         className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
@@ -321,47 +303,34 @@ export function InboxCustomerWorkspaceClient({
         : !actionsTargetId
           ? actions
           : null}
-      {canBook ? (
-        <details
-          ref={bookingRef}
-          open={bookingOpen}
-          onToggle={(event) => {
-            setBookingOpen(event.currentTarget.open);
-            if (event.currentTarget.open && !workspace && !loading)
-              void loadWorkspace();
-          }}
-          className="rounded-xl border border-[color:var(--team-border)] p-3"
-          data-inbox-booking
+      {workspace?.upcomingAppointments[0] ? (
+        <div
+          className="my-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[color:var(--team-border)] p-3 text-sm"
+          data-upcoming-job
         >
-          <summary className="cursor-pointer py-1 text-sm font-semibold">
-            Book appointment
-          </summary>
-          {bookingOpen || workspace ? (
-            <div className="mt-3">
-              {detailsLoading}
-              {workspace && employeeId ? (
-                <StaffBookingForm
-                  employeeId={employeeId}
-                  contactId={contactId}
-                  threadId={threadId}
-                  properties={workspace.properties}
-                  mobile={mobile}
-                  onBooked={() => {
-                    void loadWorkspace();
-                  }}
-                  onReschedule={
-                    canReschedule
-                      ? (id) => {
-                          setSelectedAppointmentId(id);
-                          openDrawer("reschedule");
-                        }
-                      : undefined
-                  }
-                />
-              ) : null}
-            </div>
+          <div>
+            <p className="font-semibold">Upcoming appointment</p>
+            <p>{formatDateTime(workspace.upcomingAppointments[0].startAt)}</p>
+          </div>
+          <Link
+            className={teamButtonClass("secondary", "sm")}
+            href={appointmentHref(workspace.upcomingAppointments[0], mobile)}
+          >
+            View job
+          </Link>
+          {canReschedule ? (
+            <button
+              type="button"
+              className={teamButtonClass("secondary", "sm")}
+              onClick={() => {
+                setSelectedAppointmentId(workspace.upcomingAppointments[0]!.id);
+                openDrawer("reschedule");
+              }}
+            >
+              Reschedule
+            </button>
           ) : null}
-        </details>
+        </div>
       ) : null}
       {notice && !drawer ? (
         <p
@@ -393,8 +362,47 @@ export function InboxCustomerWorkspaceClient({
             </p>
           ) : null}
           {detailsLoading}
+          {drawer === "booking" && canBook && workspace && employeeId ? (
+            <StaffBookingForm
+              employeeId={employeeId}
+              contactId={contactId}
+              threadId={threadId}
+              properties={workspace.properties}
+              mobile={mobile}
+              onBooked={() => void loadWorkspace()}
+              onReschedule={
+                canReschedule
+                  ? (id) => {
+                      setSelectedAppointmentId(id);
+                      openDrawer("reschedule");
+                    }
+                  : undefined
+              }
+            />
+          ) : null}
           {drawer === "details" ? (
             <div className="space-y-3">
+              {threadId && canManageConversation ? (
+                <InboxTriageActions threadId={threadId} />
+              ) : null}
+              {canCreateQuote ? (
+                <button
+                  type="button"
+                  className={
+                    teamButtonClass("secondary", "sm") + " max-sm:px-2"
+                  }
+                  onClick={() => openDrawer("quote")}
+                  aria-label="Create quote"
+                >
+                  <FileText
+                    className="mr-1 hidden h-4 w-4 sm:block"
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs sm:hidden">Quote</span>
+                  <span className="hidden text-xs sm:inline">Create quote</span>
+                </button>
+              ) : null}
+
               {workspace ? (
                 <>
                   <details className={disclosureClass}>
@@ -475,6 +483,12 @@ export function InboxCustomerWorkspaceClient({
                                 </p>
                               ) : null}
                             </div>
+                            <Link
+                              className={teamButtonClass("secondary", "sm")}
+                              href={appointmentHref(appointment, mobile)}
+                            >
+                              View job
+                            </Link>
                             {canReschedule ? (
                               <button
                                 type="button"
@@ -562,7 +576,7 @@ export function InboxCustomerWorkspaceClient({
           {workspace && !loading && !error ? (
             <>
               {drawer === "quote" ? (
-                <QuoteDrawer
+                <StaffQuoteForm
                   workspace={workspace}
                   services={services}
                   zones={zones}
@@ -641,345 +655,11 @@ export function InboxCustomerWorkspaceClient({
 function drawerTitle(drawer: Exclude<Drawer, null>): string {
   if (drawer === "details") return "Customer details";
   if (drawer === "quote") return "Create quote";
-  if (drawer === "booking") return "Book appointment";
+  if (drawer === "booking") return "Book job";
   if (drawer === "reschedule") return "Reschedule appointment";
   if (drawer === "address") return "Add address";
   if (drawer === "note") return "Add note";
   return "Edit contact";
-}
-
-function Checklist({
-  items,
-}: {
-  items: Array<{ label: string; done: boolean }>;
-}): React.ReactElement {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-      <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-        Required info
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2 text-xs">
-        {items.map((item) => (
-          <span
-            key={item.label}
-            className={`rounded-full border px-2 py-1 font-medium ${
-              item.done
-                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                : "border-amber-200 bg-amber-50 text-amber-700"
-            }`}
-          >
-            {item.done ? "OK" : "Needs"} {item.label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function QuoteDrawer({
-  workspace,
-  services,
-  zones,
-  isPending,
-  onSubmit,
-}: {
-  workspace: CustomerWorkspace;
-  services: QuoteServiceOption[];
-  zones: QuoteZoneOption[];
-  isPending: boolean;
-  onSubmit: (formData: FormData) => void;
-}): React.ReactElement {
-  const [propertyId, setPropertyId] = useState(
-    workspace.properties[0]?.id ?? "__new",
-  );
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
-  const [servicePrices, setServicePrices] = useState<Record<string, string>>(
-    {},
-  );
-  const [clientScope, setClientScope] = useState("");
-  const [notes, setNotes] = useState("");
-  const [mutationKey] = useState(
-    () =>
-      `quote-inbox-create:${workspace.contact.id}:${globalThis.crypto.randomUUID()}`,
-  );
-  const [newAddress, setNewAddress] = useState({
-    addressLine1: "",
-    addressLine2: "",
-    city: "",
-    state: "",
-    postalCode: "",
-  });
-  const zoneId = zones[0]?.id ?? "";
-
-  const usingNewAddress = propertyId === "__new";
-  const selectedProperty =
-    workspace.properties.find((property) => property.id === propertyId) ?? null;
-  const hasAddress = usingNewAddress
-    ? Boolean(
-        newAddress.addressLine1.trim() &&
-          newAddress.city.trim() &&
-          newAddress.state.trim() &&
-          newAddress.postalCode.trim(),
-      )
-    : Boolean(propertyId);
-  const serviceOverrides = useMemo(() => {
-    const overrides: Record<string, number> = {};
-    for (const serviceId of selectedServices) {
-      const raw = servicePrices[serviceId] ?? "";
-      const value = Number(raw);
-      if (Number.isFinite(value) && value > 0) overrides[serviceId] = value;
-    }
-    return overrides;
-  }, [selectedServices, servicePrices]);
-  const canSubmit =
-    Boolean(hasAddress && zoneId && selectedServices.length) &&
-    selectedServices.every((serviceId) => {
-      const value = Number(servicePrices[serviceId] ?? "");
-      return Number.isFinite(value) && value > 0;
-    });
-
-  return (
-    <form
-      className="space-y-4"
-      onSubmit={(event) => {
-        event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        formData.set("services", JSON.stringify(selectedServices));
-        formData.set("serviceOverrides", JSON.stringify(serviceOverrides));
-        formData.set("contactId", workspace.contact.id);
-        formData.set("contactName", workspace.contact.name);
-        formData.set("zoneId", zoneId);
-        onSubmit(formData);
-      }}
-    >
-      <input type="hidden" name="idempotencyKey" value={mutationKey} />
-      <input type="hidden" name="confirmation" value="create_quote" />
-      <Checklist
-        items={[
-          { label: "customer", done: true },
-          { label: "address", done: hasAddress },
-          { label: "service", done: selectedServices.length > 0 },
-          { label: "price", done: canSubmit },
-          {
-            label: "send method",
-            done: Boolean(workspace.contact.phone || workspace.contact.email),
-          },
-        ]}
-      />
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
-        <span>Property</span>
-        <select
-          name="propertyId"
-          value={propertyId}
-          onChange={(event) => setPropertyId(event.target.value)}
-          className={TEAM_SELECT}
-        >
-          {workspace.properties.length
-            ? workspace.properties.map((property) => (
-                <option key={property.id} value={property.id}>
-                  {propertyLabel(property)}
-                </option>
-              ))
-            : null}
-          <option value="__new">Use a new address...</option>
-        </select>
-      </label>
-      {usingNewAddress ? (
-        <div className="rounded-xl border border-primary-200 bg-primary-50/60 p-3">
-          <div className="text-xs font-semibold uppercase tracking-wide text-primary-800">
-            New quote address
-          </div>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <label className="flex flex-col gap-1 text-sm text-slate-700 sm:col-span-2">
-              <span>Street address</span>
-              <input
-                name="newAddressLine1"
-                required
-                value={newAddress.addressLine1}
-                onChange={(event) =>
-                  setNewAddress((current) => ({
-                    ...current,
-                    addressLine1: event.target.value,
-                  }))
-                }
-                className={TEAM_INPUT_COMPACT}
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm text-slate-700 sm:col-span-2">
-              <span>Address line 2</span>
-              <input
-                name="newAddressLine2"
-                value={newAddress.addressLine2}
-                onChange={(event) =>
-                  setNewAddress((current) => ({
-                    ...current,
-                    addressLine2: event.target.value,
-                  }))
-                }
-                className={TEAM_INPUT_COMPACT}
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm text-slate-700">
-              <span>City</span>
-              <input
-                name="newCity"
-                required
-                value={newAddress.city}
-                onChange={(event) =>
-                  setNewAddress((current) => ({
-                    ...current,
-                    city: event.target.value,
-                  }))
-                }
-                className={TEAM_INPUT_COMPACT}
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm text-slate-700">
-              <span>State</span>
-              <input
-                name="newState"
-                required
-                maxLength={2}
-                value={newAddress.state}
-                onChange={(event) =>
-                  setNewAddress((current) => ({
-                    ...current,
-                    state: event.target.value.toUpperCase(),
-                  }))
-                }
-                className={TEAM_INPUT_COMPACT}
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm text-slate-700">
-              <span>ZIP</span>
-              <input
-                name="newPostalCode"
-                required
-                value={newAddress.postalCode}
-                onChange={(event) =>
-                  setNewAddress((current) => ({
-                    ...current,
-                    postalCode: event.target.value,
-                  }))
-                }
-                className={TEAM_INPUT_COMPACT}
-              />
-            </label>
-          </div>
-        </div>
-      ) : null}
-      <input
-        type="hidden"
-        name="propertyLabel"
-        value={propertyLabel(selectedProperty)}
-      />
-      <div className="grid gap-2 sm:grid-cols-2">
-        {services.map((service) => {
-          const checked = selectedServices.includes(service.id);
-          return (
-            <div
-              key={service.id}
-              className={`rounded-xl border p-3 ${checked ? "border-primary-300 bg-primary-50" : "border-slate-200 bg-white"}`}
-            >
-              <label className="flex items-start gap-2 text-sm font-semibold text-slate-800">
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() =>
-                    setSelectedServices((current) =>
-                      current.includes(service.id)
-                        ? current.filter((item) => item !== service.id)
-                        : [...current, service.id],
-                    )
-                  }
-                />
-                <span>{service.label}</span>
-              </label>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                inputMode="decimal"
-                placeholder="Total price"
-                disabled={!checked}
-                value={servicePrices[service.id] ?? ""}
-                onChange={(event) =>
-                  setServicePrices((current) => ({
-                    ...current,
-                    [service.id]: event.target.value,
-                  }))
-                }
-                className={`${TEAM_INPUT_COMPACT} mt-2 w-full disabled:bg-slate-100`}
-              />
-            </div>
-          );
-        })}
-      </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
-          <span>Duration</span>
-          <select
-            name="jobDurationMinutes"
-            defaultValue="120"
-            className={TEAM_SELECT}
-          >
-            <option value="60">1 hour</option>
-            <option value="120">2 hours</option>
-            <option value="180">3 hours</option>
-            <option value="240">Half day</option>
-            <option value="480">Full day</option>
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
-          <span>Deposit</span>
-          <select name="depositRate" defaultValue="0" className={TEAM_SELECT}>
-            <option value="0">No deposit</option>
-            <option value="0.1">10%</option>
-            <option value="0.25">25%</option>
-            <option value="0.5">50%</option>
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
-          <span>Expires in days</span>
-          <input
-            name="expiresInDays"
-            type="number"
-            min="1"
-            max="90"
-            defaultValue="7"
-            className={TEAM_INPUT_COMPACT}
-          />
-        </label>
-      </div>
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
-        <span>Scope shown to customer</span>
-        <textarea
-          name="clientScope"
-          value={clientScope}
-          onChange={(event) => setClientScope(event.target.value)}
-          rows={4}
-          className={TEAM_INPUT_COMPACT}
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
-        <span>Internal notes</span>
-        <textarea
-          name="notes"
-          value={notes}
-          onChange={(event) => setNotes(event.target.value)}
-          rows={3}
-          className={TEAM_INPUT_COMPACT}
-        />
-      </label>
-      <button
-        type="submit"
-        disabled={!canSubmit || isPending}
-        className={teamButtonClass("primary", "md")}
-      >
-        {isPending ? "Creating..." : "Create quote and draft reply"}
-      </button>
-    </form>
-  );
 }
 
 function RescheduleDrawer({
@@ -1013,7 +693,7 @@ function RescheduleDrawer({
         onSubmit(new FormData(event.currentTarget));
       }}
     >
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
+      <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
         <span>Appointment</span>
         <select
           name="appointmentId"
@@ -1040,7 +720,7 @@ function RescheduleDrawer({
         </div>
       ) : null}
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
+        <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
           <span>New date</span>
           <input
             name="preferredDate"
@@ -1049,7 +729,7 @@ function RescheduleDrawer({
             className={TEAM_INPUT_COMPACT}
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
+        <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
           <span>New time</span>
           <input
             name="startTime"
@@ -1121,7 +801,7 @@ function ContactDrawer({
           { label: "address", done: workspace.properties.length > 0 },
         ]}
       />
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
+      <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
         <span>Phone</span>
         <input
           name="phone"
@@ -1131,7 +811,7 @@ function ContactDrawer({
           className={TEAM_INPUT_COMPACT}
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
+      <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
         <span>Email</span>
         <input
           name="email"
@@ -1172,20 +852,20 @@ function AddressDrawer({
       }}
     >
       <input type="hidden" name="contactId" value={contactId} />
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
+      <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
         <span>Address line 1</span>
         <input name="addressLine1" required className={TEAM_INPUT_COMPACT} />
       </label>
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
+      <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
         <span>Address line 2</span>
         <input name="addressLine2" className={TEAM_INPUT_COMPACT} />
       </label>
       <div className="grid gap-3 sm:grid-cols-3">
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
+        <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
           <span>City</span>
           <input name="city" required className={TEAM_INPUT_COMPACT} />
         </label>
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
+        <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
           <span>State</span>
           <input
             name="state"
@@ -1194,7 +874,7 @@ function AddressDrawer({
             className={TEAM_INPUT_COMPACT}
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
+        <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
           <span>ZIP</span>
           <input name="postalCode" required className={TEAM_INPUT_COMPACT} />
         </label>
@@ -1251,7 +931,7 @@ function NoteDrawer({
 
   return (
     <form className="space-y-4" onSubmit={handleSubmit}>
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
+      <label className="flex flex-col gap-1 text-sm text-[color:var(--team-text)]">
         <span>Note</span>
         <textarea
           name="body"
@@ -1270,4 +950,18 @@ function NoteDrawer({
       </button>
     </form>
   );
+}
+
+function appointmentHref(
+  appointment: CustomerWorkspaceAppointment,
+  mobile: boolean,
+): Route {
+  const day = appointment.startAt
+    ? formatCalendarDayKey(new Date(appointment.startAt))
+    : formatCalendarDayKey(new Date());
+  return (
+    mobile
+      ? mobileBookingHref("calendar", day, appointment.id)
+      : `/team/calendar?calView=day&cal=${day}&eventId=db%3A${appointment.id}`
+  ) as Route;
 }

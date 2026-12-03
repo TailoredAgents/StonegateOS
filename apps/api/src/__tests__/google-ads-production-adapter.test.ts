@@ -239,6 +239,31 @@ describe("production Google Ads adapter against deterministic provider", () => {
   });
 
   it.each([
+    { fieldMask: "campaign.id", queryResourceConsumption: 206 },
+    [{ fieldMask: "campaign.id", queryResourceConsumption: 206 }],
+  ])(
+    "accepts the documented metadata-only empty report %j",
+    async (payload) => {
+      const providerFetch = jest
+        .spyOn(global, "fetch")
+        .mockResolvedValue(
+          new Response(JSON.stringify(payload), { status: 200 }),
+        );
+      try {
+        await expect(
+          googleAdsSearchStream({
+            customerId: "0000000001",
+            accessToken: "fixture",
+            query: "SELECT campaign.id FROM campaign",
+          }),
+        ).resolves.toEqual([]);
+      } finally {
+        providerFetch.mockRestore();
+      }
+    },
+  );
+
+  it.each([
     ["a chunk without results", [{}]],
     ["a non-object row", [{ results: [null] }]],
   ])("rejects SearchStream success containing %s", async (_label, payload) => {

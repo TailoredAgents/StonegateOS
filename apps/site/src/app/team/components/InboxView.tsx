@@ -76,9 +76,11 @@ const channelLabel = (channel: string) =>
     ? "Messenger"
     : channel === "email"
       ? "Email"
-      : channel === "web"
-        ? "Partner"
-        : "SMS";
+      : channel === "call"
+        ? "Call"
+        : channel === "web"
+          ? "Partner"
+          : "SMS";
 function timestamp(value: string | null) {
   if (!value || !Number.isFinite(Date.parse(value))) return "";
   return new Intl.DateTimeFormat("en-US", {
@@ -121,6 +123,7 @@ export function InboxView({
   };
 }): React.ReactElement {
   const outboundMode = mode === "outbound";
+  const dailyWorkflow = input.scope === "customers";
   const { employeeId, canSend, canDraft, canEditContact } = access;
   const filters = inboxFilters(
     outboundMode ? { ...input, segment: "partners" } : input,
@@ -250,8 +253,17 @@ export function InboxView({
           selectedSummary?.subject ??
           (channel === "web" ? "Partner conversation" : "Conversation"),
       );
+  const ordinaryCustomer =
+    dailyWorkflow &&
+    detail?.thread.conversationKind === "contact" &&
+    detail.thread.inboxSegment !== "unassigned";
+  const customerTools = filters.segment === "residential" || ordinaryCustomer;
   const activeChannels = new Set<string>([channel]);
-  if (!isPartnerConversation && channel !== "web" && contactId) {
+  if (
+    (!isPartnerConversation || ordinaryCustomer) &&
+    channel !== "web" &&
+    contactId
+  ) {
     if (contact?.phone) activeChannels.add("sms");
     if (contact?.email) activeChannels.add("email");
     for (const thread of [
@@ -304,12 +316,18 @@ export function InboxView({
   const mobile = input.surface === "mobile";
   const ConversationTools = "div";
   const storageKey = `stonegate:inbox-list:${employeeId}:${JSON.stringify(filterQuery)}`;
-  const queueLinks = [
-    ["all", "All", list.queueCounts.all],
-    ["needs_reply", "Needs reply", list.queueCounts.needsReply],
-    ["waiting", "Waiting", list.queueCounts.waiting],
-    ["failed", "Failed", list.queueCounts.failed],
-  ] as const;
+  const queueLinks = dailyWorkflow
+    ? ([
+        ["needs_reply", "Needs attention", list.queueCounts.needsReply],
+        ["all", "All", list.queueCounts.all],
+        ["waiting", "Follow-ups", list.queueCounts.waiting],
+      ] as const)
+    : ([
+        ["all", "All", list.queueCounts.all],
+        ["needs_reply", "Needs reply", list.queueCounts.needsReply],
+        ["waiting", "Waiting", list.queueCounts.waiting],
+        ["failed", "Failed", list.queueCounts.failed],
+      ] as const);
 
   return (
     <section
@@ -348,7 +366,7 @@ export function InboxView({
       />
       <nav
         aria-label={outboundMode ? "Prospect Inbox queues" : "Inbox queues"}
-        className={`${mobile ? (hasSelection ? "hidden" : "grid grid-cols-4") : "flex overflow-x-auto"} shrink-0 gap-1 border-b border-[color:var(--team-border)] pb-2`}
+        className={`${mobile ? (hasSelection ? "hidden" : dailyWorkflow ? "grid grid-cols-3" : "grid grid-cols-4") : "flex overflow-x-auto"} shrink-0 gap-1 border-b border-[color:var(--team-border)] pb-2`}
       >
         {queueLinks.map(([queue, label, count]) => (
           <Link
@@ -387,7 +405,7 @@ export function InboxView({
           aria-label={outboundMode ? "Prospect conversations" : "Conversations"}
           className={`${hasSelection ? (mobile ? "hidden" : "hidden lg:flex") : "flex"} min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-[color:var(--team-border)] bg-[color:var(--team-card)]`}
         >
-          {!outboundMode ? (
+          {!outboundMode && !dailyWorkflow ? (
             <InboxSegmentSwitch
               employeeId={employeeId}
               segment={filters.segment}
@@ -401,6 +419,7 @@ export function InboxView({
             canSend={canSend && filters.segment !== "unassigned"}
             canStartNewMessage={!outboundMode}
             showSourceFilter={!outboundMode}
+            dailyWorkflow={dailyWorkflow}
           />
           <InboxListScroll storageKey={storageKey}>
             {list.error ? (
@@ -464,7 +483,7 @@ export function InboxView({
                         href={url}
                         scroll={false}
                         aria-current={active ? "page" : undefined}
-                        className="block min-w-0 rounded-xl px-3 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
+                        className={`block min-w-0 rounded-xl px-3 ${dailyWorkflow ? "py-2" : "py-3"} focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600`}
                       >
                         <div className="truncate text-sm font-semibold">
                           {latest.companyName ||
@@ -496,10 +515,14 @@ export function InboxView({
                             Follow up
                           </span>
                         ) : null}
-                        <p className="mt-1 line-clamp-2 break-words text-xs text-[color:var(--team-text-muted)]">
+                        <p
+                          className={`mt-1 ${dailyWorkflow ? "line-clamp-1" : "line-clamp-2"} break-words text-xs text-[color:var(--team-text-muted)]`}
+                        >
                           {latest.lastMessagePreview || "No messages yet"}
                         </p>
-                        <div className="mt-2 flex flex-wrap justify-between gap-1 text-[11px] text-[color:var(--team-text-muted)]">
+                        <div
+                          className={`${dailyWorkflow ? "mt-1" : "mt-2"} flex flex-wrap justify-between gap-1 text-[11px] text-[color:var(--team-text-muted)]`}
+                        >
                           <time>{timestamp(latest.lastMessageAt)}</time>
                           {failed ? (
                             <span className="font-semibold text-rose-700">
@@ -508,7 +531,7 @@ export function InboxView({
                           ) : null}
                         </div>
                       </Link>
-                      {group.threads.length > 1 ? (
+                      {!dailyWorkflow && group.threads.length > 1 ? (
                         <div className="flex flex-wrap gap-1 px-3 pb-2">
                           {group.threads.map((thread) => (
                             <Link
@@ -608,7 +631,8 @@ export function InboxView({
                         className="truncate text-base font-semibold"
                         title={name}
                       >
-                        {detail?.thread.partnerAccountId ? (
+                        {detail?.thread.partnerAccountId &&
+                        !ordinaryCustomer ? (
                           <Link
                             className="underline decoration-current/30 underline-offset-4"
                             href={
@@ -696,7 +720,8 @@ export function InboxView({
                         </Link>
                       ),
                     )}
-                    {canSend &&
+                    {!dailyWorkflow &&
+                    canSend &&
                     detail?.thread.conversationKind === "contact" &&
                     detail.thread.inboxSegment !== "unassigned" ? (
                       <InboxAssignmentAction
@@ -713,7 +738,7 @@ export function InboxView({
                   data-inbox-context-actions
                   className="space-y-2"
                 >
-                  {detail?.thread.partnerAccountId ? (
+                  {detail?.thread.partnerAccountId && !ordinaryCustomer ? (
                     <div className="flex flex-wrap items-center gap-2">
                       {callAction}
                       {mobile &&
@@ -869,7 +894,8 @@ export function InboxView({
                 {contactId &&
                 channel !== "web" &&
                 access.canReadContacts &&
-                filters.segment === "residential" ? (
+                filters.segment === "residential" &&
+                channel !== "call" ? (
                   <InboxAutomationNoticeClient
                     key={`automation:${employeeId}:${contactId}:${channel}`}
                     contactId={contactId}
@@ -881,7 +907,8 @@ export function InboxView({
                 canDraft &&
                 contactId &&
                 selectedThreadId &&
-                channel !== "web" ? (
+                channel !== "web" &&
+                channel !== "call" ? (
                   <InboxAiReplyClient
                     key={`ai:${employeeId}:${selectedThreadId}:${channel}`}
                     employeeId={employeeId}
@@ -903,7 +930,7 @@ export function InboxView({
                   <InboxConversationContextClient
                     threadId={selectedThreadId}
                     contactId={contactId}
-                    showNotes={filters.segment === "residential"}
+                    showNotes={customerTools}
                     callQuery={new URLSearchParams(
                       input.scope === "outbound"
                         ? {
@@ -924,7 +951,7 @@ export function InboxView({
                     {contactId &&
                     channel !== "web" &&
                     access.canReadContacts &&
-                    filters.segment === "residential" ? (
+                    customerTools ? (
                       <InboxCustomerWorkspaceClient
                         key={`${employeeId}:${contactId}:${selectedThreadId}`}
                         employeeId={employeeId}
@@ -941,6 +968,7 @@ export function InboxView({
                         canCreateQuote={access.canWriteQuotes}
                         canBook={access.canBook}
                         canEditContact={access.canEditContact}
+                        canManageConversation={canDraft}
                         canEditAddress={access.canEditAddress}
                         canReschedule={access.canReschedule}
                         details={
@@ -951,6 +979,7 @@ export function InboxView({
                               readOnly={!canEditContact}
                             />
                             {mobile &&
+                            !dailyWorkflow &&
                             canSend &&
                             detail?.thread.conversationKind === "contact" &&
                             detail.thread.inboxSegment !== "unassigned" ? (
@@ -1004,7 +1033,8 @@ export function InboxView({
                 canDraft &&
                 contactId &&
                 selectedThreadId &&
-                channel !== "web" ? (
+                channel !== "web" &&
+                channel !== "call" ? (
                   <InboxAiReplyClient
                     key={`ai:${employeeId}:${selectedThreadId}:${channel}`}
                     employeeId={employeeId}
@@ -1026,7 +1056,8 @@ export function InboxView({
                 !messageError &&
                 selectedThreadId &&
                 channel !== "web" &&
-                page?.position !== "history" ? (
+                page?.position !== "history" &&
+                channel !== "call" ? (
                   <InboxAutoDraftClient
                     threadId={selectedThreadId}
                     channel={channel}
@@ -1047,6 +1078,10 @@ export function InboxView({
                 {!canSend && !canDraft ? (
                   <p className="text-sm text-[color:var(--team-text-muted)]">
                     You have read-only access to this conversation.
+                  </p>
+                ) : channel === "call" ? (
+                  <p className="py-2 text-sm text-[color:var(--team-text-muted)]">
+                    Call history. Choose SMS or email above to reply.
                   </p>
                 ) : detail?.thread.inboxSegment !== "unassigned" ? (
                   <InboxComposerClient

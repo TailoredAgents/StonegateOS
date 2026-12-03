@@ -1,6 +1,7 @@
 import {
   contextCondition,
   resolveContactContext,
+  resolveInboundContactContext,
   type CommercialContext,
 } from "./commercial-context";
 import { and, desc, eq, ilike, isNotNull, isNull, or, sql } from "drizzle-orm";
@@ -1067,11 +1068,9 @@ export async function recordInboundMessage(input: InboundMessageInput): Promise<
         }
       }
     }
-    const context = await resolveContactContext(
-      tx,
-      contact.id,
-      requestedContext,
-    );
+    const context = requestedContext
+      ? await resolveContactContext(tx, contact.id, requestedContext)
+      : await resolveInboundContactContext(tx, contact.id);
     await tx.execute(
       sql`select pg_advisory_xact_lock(hashtext(${contact.id + channel + context.inboxSegment + context.partnerAccountId}))`,
     );

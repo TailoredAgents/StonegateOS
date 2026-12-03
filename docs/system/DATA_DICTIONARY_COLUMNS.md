@@ -1,6 +1,6 @@
 # Data Dictionary (Generated Columns)
 
-Generated from `apps/api/src/db/schema.ts`. Fingerprint: `e5f464c6177f462c`.
+Generated from `apps/api/src/db/schema.ts`. Fingerprint: `7ca26865f7e22e0f`.
 
 Parsed tables: 242
 
@@ -700,7 +700,7 @@ Columns (9):
 
 Schema export: `conversationThreads`
 
-Columns (26):
+Columns (27):
 
 - `id`
 - `salesOpportunityId`
@@ -720,6 +720,7 @@ Columns (26):
 - `lastMessagePreview`
 - `lastMessageAt`
 - `assignedTo`
+- `staffFollowUpAt`
 - `attentionHandledAt`
 - `attentionHandledBy`
 - `closedReason`

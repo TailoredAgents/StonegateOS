@@ -216,8 +216,8 @@ test(
             ).toBeVisible();
             assert.equal(
               reads,
-              0,
-              "Optional workspace must not fetch when the inbox opens",
+              1,
+              "Upcoming appointment loads independently of messages",
             );
             assert.ok(
               await page.evaluate(
@@ -298,13 +298,16 @@ test(
           assert.equal(reads, 1);
           assert.equal(await page.locator("dialog details[open]").count(), 0);
           await expect(
-            page.getByRole("button", { name: "Reschedule", exact: true }),
+            page
+              .locator("dialog")
+              .getByRole("button", { name: "Reschedule", exact: true }),
           ).not.toBeVisible();
           await page
             .locator("dialog summary")
             .filter({ hasText: /^Appointments/ })
             .click();
           await page
+            .locator("dialog")
             .getByRole("button", { name: "Reschedule", exact: true })
             .click();
           await expect(
@@ -349,7 +352,9 @@ test(
             }),
           );
           await page.goto(app.url);
-          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await page
+            .getByRole("button", { name: "Book job", exact: true })
+            .click();
           const properties = page.locator('select[name="propertyId"]');
           await expect(
             properties.locator('option[value="property-1"]'),
@@ -369,20 +374,30 @@ test(
           await expect(
             page.locator('select[name="assignedAssociateMemberId"]'),
           ).toHaveCount(0);
-          await expect(page.locator("dialog")).toHaveCount(0);
+          await expect(
+            page.getByRole("dialog", { name: "Book job" }),
+          ).toBeVisible();
           await page.locator('input[name="startAt"]').fill("2026-12-12T10:00");
+          await page
+            .getByRole("button", { name: "Range", exact: true })
+            .click();
           await page.locator('input[name="priceRangeMin"]').fill("300");
           await page.locator('input[name="priceRangeMax"]').fill("500");
           await page
             .locator('textarea[name="notes"]')
             .fill("Keep gate code 1234");
-          await page.locator("[data-inbox-booking] > summary").click();
-          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await page.getByRole("button", { name: "Close Book job" }).click();
+          await page
+            .getByRole("button", { name: "Book job", exact: true })
+            .click();
           await expect(page.locator('textarea[name="notes"]')).toHaveValue(
             "Keep gate code 1234",
           );
           await page
-            .getByRole("button", { name: "Book appointment", exact: true })
+            .getByRole("button", {
+              name: "Book and send confirmation",
+              exact: true,
+            })
             .click();
           await expect(page.getByText(/Booked for/)).toBeVisible();
           assert.equal(
@@ -409,30 +424,44 @@ test(
             route.fulfill({ json: fixture }),
           );
           await page.goto(app.url);
-          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await page
+            .getByRole("button", { name: "Book job", exact: true })
+            .click();
           await page.locator('input[name="startAt"]').fill("2027-01-12T10:00");
+          await page
+            .getByRole("button", { name: "Range", exact: true })
+            .click();
           await page.locator('input[name="priceRangeMin"]').fill("300");
           await page.locator('input[name="priceRangeMax"]').fill("500");
           await page
             .locator('textarea[name="notes"]')
             .fill("Preserved booking notes");
           await page.reload();
-          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await page
+            .getByRole("button", { name: "Book job", exact: true })
+            .click();
           await expect(page.locator('textarea[name="notes"]')).toHaveValue(
             "Preserved booking notes",
           );
           await page.goto(app.url + "?otherEmployee");
-          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await page
+            .getByRole("button", { name: "Book job", exact: true })
+            .click();
           await expect(page.locator('textarea[name="notes"]')).toHaveValue("");
           await page.goto(app.url);
-          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await page
+            .getByRole("button", { name: "Book job", exact: true })
+            .click();
           await page.evaluate(() => {
             (window as any).__bookingResults = [
               { ok: false, uncertain: true, error: "Connection lost" },
             ];
           });
           await page
-            .getByRole("button", { name: "Book appointment", exact: true })
+            .getByRole("button", {
+              name: "Book and send confirmation",
+              exact: true,
+            })
             .click();
           await expect(
             page.getByRole("button", { name: "Check this booking again" }),
@@ -442,7 +471,9 @@ test(
             await page.evaluate(() => (window as any).__actions)
           )[0];
           await page.reload();
-          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await page
+            .getByRole("button", { name: "Book job", exact: true })
+            .click();
           await expect(page.locator('textarea[name="notes"]')).toBeDisabled();
           await page
             .getByRole("button", { name: "Check this booking again" })
@@ -524,6 +555,9 @@ test(
             route.fulfill({ json: fixture }),
           );
           await page.goto(app.url);
+          await page
+            .getByRole("button", { name: "Customer details", exact: true })
+            .click();
           await page
             .getByRole("button", { name: "Create quote", exact: true })
             .click();
@@ -625,7 +659,7 @@ test(
             page.getByRole("button", { name: "Create quote", exact: true }),
           ).toHaveCount(0);
           await expect(
-            page.getByRole("button", { name: "Book", exact: true }),
+            page.getByRole("button", { name: "Book job", exact: true }),
           ).toHaveCount(0);
           await page
             .getByRole("button", { name: "Customer details", exact: true })
@@ -660,13 +694,16 @@ test(
             page.getByRole("button", { name: "Call", exact: true }),
           ).toBeVisible();
           await expect(
-            page.getByRole("button", { name: "Book", exact: true }),
+            page.getByRole("button", { name: "Book job", exact: true }),
           ).toBeVisible();
           await expect(
             page.getByRole("button", { name: "More actions", exact: true }),
           ).toHaveCount(0);
           await page.getByRole("button", { name: "Call", exact: true }).click();
           assert.equal(await page.evaluate(() => (window as any).__calls), 1);
+          await page
+            .getByRole("button", { name: "Customer details", exact: true })
+            .click();
           const trigger = page.getByRole("button", {
             name: "Create quote",
             exact: true,
@@ -676,7 +713,9 @@ test(
             page.getByRole("dialog", { name: "Create quote", exact: true }),
           ).toBeVisible();
           await page.keyboard.press("Escape");
-          await expect(trigger).toBeFocused();
+          await expect(
+            page.getByRole("button", { name: "Customer details", exact: true }),
+          ).toBeFocused();
           await page.close();
         },
       );

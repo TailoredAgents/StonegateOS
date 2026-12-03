@@ -12,9 +12,12 @@ test("waits through old API and transient failure until the compatible API is he
       assert.equal(url.pathname, "/api/healthz");
       requests++;
       if (requests === 1) throw new Error("Deploy in progress");
-      if (requests === 2) return new Response("ok");
+      if (requests === 2)
+        return new Response("ok", {
+          headers: { "x-stonegate-team-ui-contract": "1" },
+        });
       return new Response("ok", {
-        headers: { "x-stonegate-team-ui-contract": "1" },
+        headers: { "x-stonegate-team-ui-contract": "2" },
       });
     },
   });
@@ -32,7 +35,7 @@ test("fails the Site release when the API never becomes compatible", async () =>
         requests++;
         return new Response("unhealthy", {
           status: 503,
-          headers: { "x-stonegate-team-ui-contract": "1" },
+          headers: { "x-stonegate-team-ui-contract": "2" },
         });
       },
     }),

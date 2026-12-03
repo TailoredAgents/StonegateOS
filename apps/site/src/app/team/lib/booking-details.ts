@@ -6,7 +6,7 @@ export type LeadSourceType =
   | "referral";
 const MAXIMUM_CENTS = 2_147_483_647;
 const MAXIMUM_CUSTOM_LOADS = 100;
-export type PriceInputMode = "range" | "exact" | "both";
+export type PriceInputMode = "range" | "exact" | "both" | "pending";
 export type LoadSizeKind =
   | "quarter_to_half"
   | "half_to_three_quarters"
@@ -255,9 +255,8 @@ export function parseAppointmentBookingFormData(
   }
 
   const modeRaw =
-    serviceTypeRaw === "rental_dumpster"
-      ? "exact"
-      : readText(formData.get("priceInputMode"));
+    readText(formData.get("priceInputMode")) ??
+    (serviceTypeRaw === "rental_dumpster" ? "exact" : null);
   if (!modeRaw || !isPriceInputMode(modeRaw)) {
     return { ok: false, error: "Price mode is required." };
   }
@@ -308,7 +307,8 @@ export function parseAppointmentBookingFormData(
     }
     return {
       ok: true,
-      quotedTotalCents: modeRaw === "range" ? null : quotedTotalCents,
+      quotedTotalCents:
+        modeRaw === "range" || modeRaw === "pending" ? null : quotedTotalCents,
       bookingDetails: {
         serviceType: serviceTypeRaw,
         source: sourceResult.value,
@@ -320,8 +320,8 @@ export function parseAppointmentBookingFormData(
 
   if (serviceTypeRaw === "junk_removal") {
     const loadSizeRaw = readText(formData.get("loadSize"));
-    if (!loadSizeRaw || !isLoadSizeKind(loadSizeRaw)) {
-      return { ok: false, error: "Load size is required." };
+    if (loadSizeRaw && !isLoadSizeKind(loadSizeRaw)) {
+      return { ok: false, error: "Choose a valid load size." };
     }
 
     let customLoads: number | null = null;
@@ -337,15 +337,18 @@ export function parseAppointmentBookingFormData(
 
     return {
       ok: true,
-      quotedTotalCents: modeRaw === "range" ? null : quotedTotalCents,
+      quotedTotalCents:
+        modeRaw === "range" || modeRaw === "pending" ? null : quotedTotalCents,
       bookingDetails: {
         serviceType: serviceTypeRaw,
         source: sourceResult.value,
         pricing,
-        loadSize: {
-          kind: loadSizeRaw,
-          customLoads,
-        },
+        loadSize: loadSizeRaw
+          ? {
+              kind: loadSizeRaw as LoadSizeKind,
+              customLoads,
+            }
+          : null,
       },
     };
   }
@@ -372,7 +375,8 @@ export function parseAppointmentBookingFormData(
 
     return {
       ok: true,
-      quotedTotalCents: modeRaw === "range" ? null : quotedTotalCents,
+      quotedTotalCents:
+        modeRaw === "range" || modeRaw === "pending" ? null : quotedTotalCents,
       bookingDetails: {
         serviceType: serviceTypeRaw,
         source: sourceResult.value,
@@ -403,7 +407,8 @@ export function parseAppointmentBookingFormData(
 
     return {
       ok: true,
-      quotedTotalCents: modeRaw === "range" ? null : quotedTotalCents,
+      quotedTotalCents:
+        modeRaw === "range" || modeRaw === "pending" ? null : quotedTotalCents,
       bookingDetails: {
         serviceType: serviceTypeRaw,
         source: sourceResult.value,
@@ -436,15 +441,11 @@ export function parseAppointmentBookingFormData(
 
   return {
     ok: true,
-    quotedTotalCents,
+    quotedTotalCents: modeRaw === "pending" ? null : quotedTotalCents,
     bookingDetails: {
       serviceType: serviceTypeRaw,
       source: sourceResult.value,
-      pricing: {
-        mode: "exact",
-        rangeMinCents: null,
-        rangeMaxCents: null,
-      },
+      pricing,
       rentalDumpster: {
         dumpsterSize: dumpsterSizeRaw,
         pickupDate,
@@ -521,6 +522,7 @@ export function formatAppointmentPricing(
 ): string | null {
   const pricing = details?.pricing;
   if (!pricing) return null;
+  if (pricing.mode === "pending") return "Confirm price on site";
 
   const exact = formatUsdCents(quotedTotalCents);
   const rangeMin = formatUsdCents(pricing.rangeMinCents);
@@ -731,7 +733,12 @@ function isLeadSourceType(value: string): value is LeadSourceType {
 }
 
 function isPriceInputMode(value: string): value is PriceInputMode {
-  return value === "range" || value === "exact" || value === "both";
+  return (
+    value === "range" ||
+    value === "exact" ||
+    value === "both" ||
+    value === "pending"
+  );
 }
 
 function isLoadSizeKind(value: string): value is LoadSizeKind {

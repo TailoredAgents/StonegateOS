@@ -118,7 +118,10 @@ export async function GET(request: NextRequest): Promise<Response> {
   const { searchParams } = request.nextUrl;
   const quoteSearch = searchParams.get("purpose") === "quote";
   if (quoteSearch) {
-    const quotePermissionError = await requirePermission(request, "quotes.write");
+    const quotePermissionError = await requirePermission(
+      request,
+      "quotes.write",
+    );
     if (quotePermissionError) return quotePermissionError;
   }
   const db = getDb();
@@ -212,7 +215,16 @@ export async function GET(request: NextRequest): Promise<Response> {
 
   // Quoting supports both household and business clients. The ordinary
   // Contacts workspace retains its residential filter and classification.
-  if (!quoteSearch && !onlyOutbound && !contactIdFilter)
+  if (searchParams.get("scope") === "customers" && !contactIdFilter)
+    filters.push(
+      sql`coalesce(${contacts.source}, '') not ilike ${"outbound:%"}`,
+    );
+  if (
+    searchParams.get("scope") !== "customers" &&
+    !quoteSearch &&
+    !onlyOutbound &&
+    !contactIdFilter
+  )
     filters.push(residentialContactCondition());
 
   const whereClause =

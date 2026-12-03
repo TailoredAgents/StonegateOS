@@ -604,6 +604,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     return {
       provider,
       status: resolveStatus(row),
+      enabled: provider !== "calendar" || calendarEnabled,
       lastSuccessAt: row?.lastSuccessAt
         ? row.lastSuccessAt.toISOString()
         : null,

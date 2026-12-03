@@ -59,7 +59,10 @@ export type CustomerWorkspaceQuote = {
     message: string | null;
     createdAt: string | null;
   } | null;
-  property: Pick<CustomerWorkspaceProperty, "addressLine1" | "addressLine2" | "city" | "state" | "postalCode"> | null;
+  property: Pick<
+    CustomerWorkspaceProperty,
+    "addressLine1" | "addressLine2" | "city" | "state" | "postalCode"
+  > | null;
 };
 
 export type CustomerWorkspaceMissingField =
@@ -72,6 +75,7 @@ export type CustomerWorkspace = {
   contact: CustomerWorkspaceContact;
   properties: CustomerWorkspaceProperty[];
   upcomingAppointments: CustomerWorkspaceAppointment[];
+  appointments?: CustomerWorkspaceAppointment[];
   quotes: CustomerWorkspaceQuote[];
   missingFields: CustomerWorkspaceMissingField[];
   recommendedIntent: CustomerWorkspaceIntent;
@@ -95,7 +99,9 @@ export function detectCustomerIntent(
   if (!text.trim()) return "none";
 
   if (
-    /\b(reschedule|re[-\s]?schedule|change|move|different time|different day|can't make|cannot make|need to change)\b/.test(text) &&
+    /\b(reschedule|re[-\s]?schedule|change|move|different time|different day|can't make|cannot make|need to change)\b/.test(
+      text,
+    ) &&
     /\b(appointment|appt|booking|schedule|visit|time|day)\b/.test(text)
   ) {
     return "reschedule";
@@ -106,7 +112,9 @@ export function detectCustomerIntent(
   }
 
   if (
-    /\b(schedule|scheduled|book|booking|appointment|appt|get on|come out|pickup|pick up|visit)\b/.test(text)
+    /\b(schedule|scheduled|book|booking|appointment|appt|get on|come out|pickup|pick up|visit)\b/.test(
+      text,
+    )
   ) {
     return "booking";
   }

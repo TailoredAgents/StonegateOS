@@ -90,3 +90,41 @@ export async function GET(
     },
   });
 }
+
+export async function PATCH(
+  request: NextRequest,
+  context: RouteContext,
+): Promise<Response> {
+  const auth = await requireTeamPrincipal(request, {
+    permissions: "messages.write",
+    returnJson: true,
+  });
+  if (!auth.ok) return auth.response;
+  const { threadId } = await context.params;
+  const parsed = parseInboxThreadRouteId(threadId);
+  if (!parsed.ok)
+    return NextResponse.json(
+      { error: parsed.error },
+      { status: parsed.status },
+    );
+  const body: unknown = await request.json().catch(() => null);
+  if (!body || typeof body !== "object")
+    return NextResponse.json({ error: "invalid_payload" }, { status: 422 });
+  const response = await callAdminApiAs(
+    auth.principal,
+    `/api/admin/inbox/threads/${encodeURIComponent(parsed.threadId)}`,
+    { method: "PATCH", body: JSON.stringify(body) },
+  ).catch(() => null);
+  if (!response)
+    return NextResponse.json(
+      { message: "Could not save. Please retry." },
+      { status: 502 },
+    );
+  return new NextResponse(await response.text(), {
+    status: response.status,
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    },
+  });
+}

@@ -47,6 +47,8 @@ type RevenueSummaryResponse = {
 };
 
 type ThreadsResponse = {
+  pagination?: { total: number };
+  queueCounts?: { needsReply: number };
   threads?: Array<{
     id: string;
     subject: string | null;
@@ -68,6 +70,9 @@ type SystemHealthResponse = {
     provider: string;
     status: "healthy" | "degraded" | "unknown";
     lastFailureDetail: string | null;
+    enabled?: boolean;
+    lastSuccessAt?: string | null;
+    lastFailureAt?: string | null;
   }>;
 };
 
@@ -105,6 +110,9 @@ export type MobileOwnerSummary = {
       provider: string;
       status: "healthy" | "degraded" | "unknown";
       detail: string | null;
+      enabled?: boolean;
+      lastSuccessAt?: string | null;
+      lastFailureAt?: string | null;
     }>;
   };
   nextAppointments: Array<{
@@ -229,7 +237,7 @@ export async function loadMobileOwnerSummary(): Promise<MobileOwnerSummary> {
         `/api/admin/calendar/feed?start=${encodeURIComponent(start.toISOString())}&end=${encodeURIComponent(end.toISOString())}`,
       ),
       readJson<ThreadsResponse>(
-        "/api/admin/inbox/threads?status=open&limit=10",
+        "/api/admin/inbox/threads?scope=customers&queue=needs_reply&limit=10",
       ),
       readJson<SystemHealthResponse>("/api/admin/system/health"),
       readJson<CommissionSummaryResponse>("/api/admin/commissions/summary"),
@@ -311,7 +319,8 @@ export async function loadMobileOwnerSummary(): Promise<MobileOwnerSummary> {
         : 0,
     projectedTodayCents,
     bookedJobsToday: bookedEvents.length,
-    openInboxLeads: inbox?.threads?.length ?? 0,
+    openInboxLeads:
+      inbox?.queueCounts?.needsReply ?? inbox?.pagination?.total ?? 0,
     paymentLedger: revenue?.paymentLedger
       ? {
           paymentsCollectedCents: normalizeCents(
@@ -338,11 +347,20 @@ export async function loadMobileOwnerSummary(): Promise<MobileOwnerSummary> {
       : null,
     health: {
       blockers: health?.blockers?.length ?? 0,
-      warnings: health?.warnings?.length ?? 0,
+      warnings: Math.max(
+        health?.warnings?.length ?? 0,
+        health?.providers?.filter(
+          (provider) =>
+            provider.status === "degraded" && provider.enabled !== false,
+        ).length ?? 0,
+      ),
       providers: (health?.providers ?? []).map((provider) => ({
         provider: provider.provider,
         status: provider.status,
         detail: provider.lastFailureDetail ?? null,
+        enabled: provider.enabled,
+        lastSuccessAt: provider.lastSuccessAt,
+        lastFailureAt: provider.lastFailureAt,
       })),
     },
     nextAppointments: bookedEvents.slice(0, 5).map((event) => ({

@@ -329,7 +329,25 @@ const api = createServer(async (req, res) => {
     if (path === "/api/admin/contacts") {
       const c =
         threads.find((t) => t.contact.id === url.searchParams.get("contactId"))
-          ?.contact ?? contact;
+          ?.contact ??
+        (url.searchParams
+          .get("contactId")
+          ?.startsWith("00000000-0000-4000-8000-0000000009")
+          ? {
+              ...contact,
+              id: url.searchParams.get("contactId"),
+              name: "Person 2",
+              properties: [
+                {
+                  id: id(910),
+                  addressLine1: "123 Test Road",
+                  city: "Atlanta",
+                  state: "GA",
+                  postalCode: "30318",
+                },
+              ],
+            }
+          : contact);
       if (url.searchParams.has("contactId")) return send({ contacts: [c] });
       const offset = Number(url.searchParams.get("offset") ?? 0);
       const customers = Array.from({ length: 30 }, (_, i) => ({
@@ -520,6 +538,7 @@ try {
         HOME: process.env.HOME,
         TMPDIR: process.env.TMPDIR,
         NODE_ENV: "development",
+        STAFF_DAILY_WORKFLOW_ENABLED: "1",
         QUOTE_V2_STAFF_ENABLED: versionedQuotes ? "1" : "0",
         API_BASE_URL: base,
         NEXT_PUBLIC_API_BASE_URL: base,
@@ -743,7 +762,9 @@ try {
         await expect(
           mobile.getByRole("region", { name: "Call history" }),
         ).toContainText("Please remove a sofa and chair.");
-        await mobile.getByRole("button", { name: "Book", exact: true }).click();
+        await mobile
+          .getByRole("button", { name: "Book job", exact: true })
+          .click();
         await expect(mobile.locator("[data-staff-booking]")).toBeVisible();
         await expect(
           mobile.locator('[data-staff-booking] select[name="soldByMemberId"]'),
@@ -751,8 +772,12 @@ try {
         await mobile
           .locator('[data-staff-booking] textarea[name="notes"]')
           .fill("Keep the customer context");
-        await mobile.locator("[data-inbox-booking] > summary").click();
-        await mobile.getByRole("button", { name: "Book", exact: true }).click();
+        await mobile
+          .getByRole("button", { name: "Close Book job", exact: true })
+          .click();
+        await mobile
+          .getByRole("button", { name: "Book job", exact: true })
+          .click();
         await expect(
           mobile.locator('[data-staff-booking] textarea[name="notes"]'),
         ).toHaveValue("Keep the customer context");
@@ -760,6 +785,9 @@ try {
           await mobile.screenshot({
             path: join(artifact, `${engine.name()}-inline-booking.png`),
           });
+        await mobile
+          .getByRole("button", { name: "Close Book job", exact: true })
+          .click();
         await mobile.getByRole("link", { name: "← Back", exact: true }).click();
         await expect(mobile.locator("[data-inbox-list-scroll]")).toBeVisible({
           timeout: 20000,
@@ -771,6 +799,26 @@ try {
               .evaluate((element) => element.clientHeight),
           )
           .toBeGreaterThan(viewport.height >= 568 ? 130 : 40);
+        if (
+          (viewport.width === 390 && viewport.height === 664) ||
+          (viewport.width === 320 && viewport.height === 568)
+        ) {
+          const visibleRows = await mobile
+            .locator("[data-inbox-list-scroll]")
+            .evaluate((element) => {
+              const bounds = element.getBoundingClientRect();
+              return [...element.querySelectorAll(":scope > ul > li")].filter(
+                (row) => {
+                  const r = row.getBoundingClientRect();
+                  return r.top >= bounds.top && r.bottom <= bounds.bottom;
+                },
+              ).length;
+            });
+          assert.ok(
+            visibleRows >= (viewport.width === 390 ? 3 : 2),
+            `${engine.name()} ${viewport.width}: ${visibleRows} complete inbox rows`,
+          );
+        }
         await mobile.screenshot({
           path: join(
             artifact,
@@ -828,7 +876,7 @@ try {
     ).toHaveText("More");
     assert.deepEqual(
       await page.locator("[data-mobile-navigation] a").allTextContents(),
-      ["Today", "Inbox", "Jobs", "Customers", "More"],
+      ["Inbox", "Schedule", "Customers", "More"],
     );
     await page.goto(`${siteBase}/mobile?screen=calendar`);
     await expect(
@@ -836,10 +884,10 @@ try {
     ).toBeVisible({ timeout: 20000 });
     await expect(
       page.locator("[data-mobile-navigation] a[aria-current=page]"),
-    ).toHaveText("Jobs");
+    ).toHaveText("Schedule");
     await page.goto(`${siteBase}/mobile?screen=owner&owner_view=system`);
     await expect(page.getByText("1 warning", { exact: true })).toBeVisible();
-    await expect(page.getByText(/Reason unavailable/)).toBeVisible();
+    await expect(page.getByText(/No recent error detail/)).toBeVisible();
     await expect(page.getByText("Payout Runs", { exact: true })).toHaveCount(0);
     await expect(
       page.locator("[data-mobile-navigation] a[aria-current=page]"),
@@ -852,16 +900,17 @@ try {
       page.getByText("Launch Accounts", { exact: true }),
     ).toHaveCount(0);
     await page.goto(`${siteBase}/mobile?screen=quotes`);
-    await page.locator("summary").filter({ hasText: "Create quote" }).click();
+    await page.getByLabel("Find a customer for this quote").fill("Person");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
     await page
-      .getByRole("button", { name: /Person 2 / })
+      .getByRole("button", { name: /Person 2/ })
       .first()
       .click();
     await page
-      .getByRole("combobox", { name: /Property for/ })
-      .selectOption({ index: 1 });
+      .getByRole("combobox", { name: "Property", exact: true })
+      .selectOption({ index: 0 });
     await expect(
-      page.getByRole("combobox", { name: /Property for/ }),
+      page.getByRole("combobox", { name: "Property", exact: true }),
     ).not.toHaveValue("");
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 800 });

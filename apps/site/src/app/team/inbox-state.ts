@@ -5,7 +5,12 @@ export type InboxPagination = {
   nextOffset: number | null;
 };
 
-export type InboxQueue = "needs_reply" | "waiting" | "failed" | "all";
+export type InboxQueue =
+  | "needs_reply"
+  | "waiting"
+  | "failed"
+  | "all"
+  | "archived";
 
 export type InboxQueueCounts = {
   needsReply: number;
@@ -20,6 +25,7 @@ export function parseInboxQueue(
   return value === "needs_reply" ||
     value === "waiting" ||
     value === "failed" ||
+    value === "archived" ||
     value === "all"
     ? value
     : null;

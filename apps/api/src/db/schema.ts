@@ -96,7 +96,7 @@ export type AppointmentLeadSourceType =
   | "facebook"
   | "team_member"
   | "referral";
-export type AppointmentPriceMode = "range" | "exact" | "both";
+export type AppointmentPriceMode = "range" | "exact" | "both" | "pending";
 export type AppointmentServiceType =
   | "junk_removal"
   | "moving"
@@ -1953,6 +1953,7 @@ export const conversationThreads = pgTable(
     assignedTo: uuid("assigned_to").references(() => teamMembers.id, {
       onDelete: "set null",
     }),
+    staffFollowUpAt: timestamp("staff_follow_up_at", { withTimezone: true }),
     attentionHandledAt: timestamp("attention_handled_at", {
       withTimezone: true,
     }),
