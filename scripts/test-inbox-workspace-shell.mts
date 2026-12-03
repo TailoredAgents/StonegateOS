@@ -6,6 +6,39 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { chromium, expect } from "@playwright/test";
 import tailwindConfig from "../apps/site/tailwind.config";
+import {
+  customerNotes,
+  customerNoteText,
+} from "../apps/site/src/app/team/lib/customer-note-presentation";
+
+test("customer notes hide generated follow-up metadata while preserving original and human content", () => {
+  const metadata =
+    "[auto] contactId=11111111-1111-4111-8111-111111111111\n[auto] leadId=22222222-2222-4222-8222-222222222222\nkind=follow_up\nstep=fixed_same_day\nstepMinutes=483";
+  const notes = [
+    { id: "automatic", body: metadata },
+    { id: "mixed", body: metadata + "\nKeep the blue cabinet." },
+    { id: "duplicate", body: "Keep the blue cabinet." },
+  ];
+  assert.deepEqual(customerNotes(notes), [
+    { id: "mixed", body: "Keep the blue cabinet." },
+  ]);
+  assert.equal(notes[0]!.body, metadata);
+  assert.equal(notes[1]!.body, metadata + "\nKeep the blue cabinet.");
+  assert.equal(
+    customerNoteText("kind=follow_up\nstepMinutes=30"),
+    "kind=follow_up\nstepMinutes=30",
+  );
+  assert.equal(
+    customerNoteText("[auto] Customer asked us to keep the cabinet."),
+    "[auto] Customer asked us to keep the cabinet.",
+  );
+  assert.equal(
+    customerNoteText(
+      "[auto] contactId=11111111-1111-4111-8111-111111111111\nkind=speed_to_lead",
+    ),
+    "",
+  );
+});
 
 // Actual shell, drawers and action forms; synthetic API/action boundaries only.
 // No account, database, message provider or booking mutation is contacted.

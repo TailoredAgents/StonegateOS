@@ -4,6 +4,7 @@ import React from "react";
 import type { ContactNoteSummary } from "./contacts.types";
 import { TEAM_TIME_ZONE } from "../lib/timezone";
 import { teamButtonClass } from "./team-ui";
+import { customerNotes } from "../lib/customer-note-presentation";
 
 type Props = {
   contactId: string;
@@ -40,6 +41,7 @@ export function InboxContactNotesClient({
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [editDraft, setEditDraft] = React.useState("");
   const [editSavingId, setEditSavingId] = React.useState<string | null>(null);
+  const visibleNotes = customerNotes(notes);
 
   async function createNote() {
     if (saving) return;
@@ -286,13 +288,13 @@ export function InboxContactNotesClient({
         <div className="text-xs font-semibold text-rose-600">{error}</div>
       ) : null}
 
-      {notes.length === 0 ? (
+      {visibleNotes.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-white/80 p-4 text-xs text-slate-500">
           No notes yet. Use notes to capture details from calls and follow-ups.
         </div>
       ) : (
         <div className="space-y-3">
-          {notes.slice(0, 10).map((note) => {
+          {visibleNotes.slice(0, 10).map((note) => {
             const isEditing = editingId === note.id;
             const timestamp = formatNoteTimestamp(
               note.updatedAt || note.createdAt,
@@ -313,7 +315,13 @@ export function InboxContactNotesClient({
                       {!isEditing ? (
                         <button
                           type="button"
-                          onClick={() => startEditNote(note)}
+                          onClick={() =>
+                            startEditNote(
+                              notes.find(
+                                (original) => original.id === note.id,
+                              ) ?? note,
+                            )
+                          }
                           className="text-xs font-semibold text-slate-600 hover:text-primary-700"
                         >
                           Edit

@@ -183,17 +183,18 @@ export function MobileCustomers({
         className={picker ? "max-h-60 space-y-2 overflow-y-auto" : "space-y-2"}
       >
         {rows.map((customer) => {
+          const label = customerLabel(customer);
+          const detail =
+            customer.phoneE164 ||
+            customer.phone ||
+            customer.email ||
+            "Contact details needed";
           const content = (
             <>
-              <span className="block font-semibold">
-                {customerLabel(customer)}
-              </span>
-              <span className="block text-sm text-slate-300">
-                {customer.phoneE164 ||
-                  customer.phone ||
-                  customer.email ||
-                  "Contact details needed"}
-              </span>
+              <span className="block font-semibold">{label}</span>
+              {detail !== label ? (
+                <span className="block text-sm text-slate-300">{detail}</span>
+              ) : null}
               {incompleteCustomerName(customer.name) ? (
                 <span className="text-xs text-amber-200">
                   Name needs review

@@ -128,6 +128,14 @@ export function InboxView({
   const filters = inboxFilters(
     outboundMode ? { ...input, segment: "partners" } : input,
   );
+  const hasSearchFilters = Boolean(
+    filters.q ||
+      filters.view !== "all" ||
+      filters.firstMessageFrom ||
+      filters.firstMessageTo ||
+      filters.lastMessageFrom ||
+      filters.lastMessageTo,
+  );
   const {
     detail,
     selectedThreadId,
@@ -440,6 +448,8 @@ export function InboxView({
                       First page
                     </Link>
                   </>
+                ) : !hasSearchFilters && filters.queue === "waiting" ? (
+                  "No follow-ups scheduled."
                 ) : (
                   "No conversations match your search."
                 )}

@@ -1,4 +1,5 @@
 import { StaffQuoteLauncher } from "../team/components/StaffQuoteLauncher";
+import { customerNotes } from "../team/lib/customer-note-presentation";
 import { zones as staffQuoteZones } from "@myst-os/pricing/src/config/defaults";
 import { CustomerJobHistory } from "../team/components/CustomerJobHistory";
 import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
@@ -1961,6 +1962,7 @@ export default async function MobileHomePage({
     activeScreen === "contacts" && contactId
       ? await loadMobileContact(contactId)
       : null;
+  const contactDisplayNotes = customerNotes(contactDetail?.notes ?? []);
   const calendarWeekDays = weekDayKeys(calendarDay);
   const calendarWeekResult =
     activeScreen === "calendar" || activeScreen === "myday"
@@ -2870,12 +2872,12 @@ export default async function MobileHomePage({
                     </div>
                   ) : null}
 
-                  {contactDetail.notes?.length ? (
+                  {contactDisplayNotes.length ? (
                     <div className="mt-4 space-y-2">
                       <p className="text-xs font-semibold text-slate-300">
                         Recent Notes
                       </p>
-                      {contactDetail.notes.slice(0, 3).map((note) => (
+                      {contactDisplayNotes.slice(0, 3).map((note) => (
                         <div
                           key={note.id}
                           className="rounded-md border border-white/10 bg-slate-900 p-3 text-sm leading-6 text-slate-200"
@@ -3042,17 +3044,20 @@ export default async function MobileHomePage({
 
               {canWriteQuotes ? (
                 dailyWorkflow ? (
-                  <StaffQuoteLauncher
-                    initialContactId={contactId || undefined}
-                    services={mobileQuoteServices.map((service) => ({
-                      ...service,
-                      allowCustomPrice: true,
-                    }))}
-                    zones={staffQuoteZones.map((zone) => ({
-                      id: zone.id,
-                      name: zone.name,
-                    }))}
-                  />
+                  <section aria-label="Create quote" className="space-y-3">
+                    <h2 className="text-base font-semibold">Create quote</h2>
+                    <StaffQuoteLauncher
+                      initialContactId={contactId || undefined}
+                      services={mobileQuoteServices.map((service) => ({
+                        ...service,
+                        allowCustomPrice: true,
+                      }))}
+                      zones={staffQuoteZones.map((zone) => ({
+                        id: zone.id,
+                        name: zone.name,
+                      }))}
+                    />
+                  </section>
                 ) : (
                   <details className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
                     <summary className="cursor-pointer list-none text-sm font-semibold text-cyan-100">

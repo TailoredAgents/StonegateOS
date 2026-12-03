@@ -333,7 +333,25 @@ const api = createServer(async (req, res) => {
     if (path === "/api/quotes") return send({ quotes: [] });
     if (path === "/api/admin/team/directory")
       return send({ members: [member] });
-    if (path === "/api/admin/crm/tasks") return send({ tasks: [] });
+    if (path === "/api/admin/crm/tasks")
+      return send({
+        tasks: [
+          {
+            id: id(99001),
+            contactId: url.searchParams.get("contactId"),
+            notes: `[auto] contactId=${url.searchParams.get("contactId")}\nkind=follow_up\nstep=relative_30\nstepMinutes=30`,
+            createdAt: at(1),
+            updatedAt: at(1),
+          },
+          {
+            id: id(99002),
+            contactId: url.searchParams.get("contactId"),
+            notes: "Keep the blue cabinet.",
+            createdAt: at(2),
+            updatedAt: at(2),
+          },
+        ],
+      });
     return send({ providers: [] });
   }
   if (method === "GET" && path === "/api/admin/calendar/feed")
@@ -861,6 +879,10 @@ try {
   await expect(
     page.getByRole("heading", { name: "New Customer", exact: true }),
   ).toBeVisible();
+  const recentNotes = page.locator('section[aria-label="Recent notes"]');
+  await expect(recentNotes).toContainText("Keep the blue cabinet.");
+  await expect(recentNotes).not.toContainText("[auto]");
+  await expect(recentNotes).not.toContainText("stepMinutes");
   await expect(
     page.getByRole("button", { name: "Customer details", exact: true }),
   ).toBeVisible();
