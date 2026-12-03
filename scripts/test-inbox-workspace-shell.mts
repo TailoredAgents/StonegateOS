@@ -6,11 +6,12 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { chromium, expect } from "@playwright/test";
 import tailwindConfig from "../apps/site/tailwind.config";
-import {
-  customerNotes,
-  customerNoteText,
-  isImportedNote,
-} from "../apps/site/src/app/team/lib/customer-note-presentation";
+
+const repo = fileURLToPath(new URL("../", import.meta.url)).replace(/\/$/u, "");
+const require = createRequire(`${repo}/package.json`);
+// The site package is CommonJS; use its exports consistently on Node 20 and 24.
+const { customerNotes, customerNoteText, isImportedNote } =
+  require("./apps/site/src/app/team/lib/customer-note-presentation.ts") as typeof import("../apps/site/src/app/team/lib/customer-note-presentation");
 
 test("customer notes hide generated follow-up metadata while preserving original and human content", () => {
   const metadata =
@@ -71,8 +72,6 @@ test("import details require explicit markers instead of matching words in custo
 
 // Actual shell, drawers and action forms; synthetic API/action boundaries only.
 // No account, database, message provider or booking mutation is contacted.
-const repo = fileURLToPath(new URL("../", import.meta.url)).replace(/\/$/u, "");
-const require = createRequire(`${repo}/package.json`);
 const { build } = createRequire(require.resolve("tsx"))("esbuild");
 const siteRequire = createRequire(`${repo}/apps/site/package.json`);
 const contactId = "11111111-1111-4111-8111-111111111111";
