@@ -50,6 +50,7 @@ jobs:
         run: |
           pnpm test:commercial:postgres
           pnpm test:calls:postgres
+          pnpm test:staff-inbox:postgres
 
   partner-portal-production:
     runs-on: ubuntu-24.04

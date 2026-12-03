@@ -30,7 +30,7 @@ import React from 'react';import {createRoot} from 'react-dom/client';
 import {MobileInboxFrame} from './src/app/mobile/MobileInboxFrame';
 import {InboxMediaGallery} from './src/app/team/components/InboxMediaGallery';
 import {InboxAutoScroll} from './src/app/team/components/InboxAutoScroll';
-function App(){const [count,setCount]=React.useState(40);window.addMessage=()=>setCount(n=>n+1);return <main className="h-dvh overflow-hidden"><div className="flex h-full min-h-0 flex-col"><header className="h-20 shrink-0">Inbox</header><section className="flex min-h-0 flex-1 flex-col p-4"><MobileInboxFrame><div className="flex min-h-0 flex-1 flex-col overflow-hidden"><header data-inbox-conversation-header className="shrink-0"><div style={{height:200}}>Customer, channel, actions and automation notice</div></header><div id="messages" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{Array.from({length:count},(_,i)=><div key={i} className="p-3"><p>Message {i+1}</p><InboxMediaGallery messageId={'fixture-'+i} count={2}/></div>)}<InboxAutoScroll containerId="messages" bottomId="bottom" scopeKey="fixture" depsKey={'fixture:'+count}/><div id="bottom"/></div><div data-inbox-reply className="shrink-0"><div data-inbox-composer><p>View draft</p><textarea aria-label="Reply"/><div style={{height:90}}>Send and attachment controls</div></div></div></div></MobileInboxFrame></section><nav data-mobile-navigation className="h-20 shrink-0">Inbox Calls Today More</nav></div></main>};createRoot(document.getElementById('root')).render(<App/>);`,
+function App(){const [count,setCount]=React.useState(40);window.addMessage=()=>setCount(n=>n+1);return <main className="h-dvh overflow-hidden"><div className="flex h-full min-h-0 flex-col"><header className="h-20 shrink-0">Inbox</header><section className="flex min-h-0 flex-1 flex-col p-4"><MobileInboxFrame><div className="flex min-h-0 flex-1 flex-col overflow-hidden"><header data-inbox-conversation-header className="shrink-0"><div style={{height:44}}>Customer and channel</div><div data-inbox-context-actions style={{height:44}}>Primary actions</div></header><div id="messages" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{Array.from({length:count},(_,i)=><div key={i} className="p-3"><p>Message {i+1}</p><InboxMediaGallery messageId={'fixture-'+i} count={2}/></div>)}<InboxAutoScroll containerId="messages" bottomId="bottom" scopeKey="fixture" depsKey={'fixture:'+count}/><div id="bottom"/><form data-staff-booking><input aria-label="Booking notes"/></form></div><div data-inbox-reply className="shrink-0"><div data-inbox-composer><p>View draft</p><textarea aria-label="Reply"/><div style={{height:44}}>Send and attachment controls</div></div></div></div></MobileInboxFrame></section><nav data-mobile-navigation className="h-20 shrink-0">Inbox Calls Today More</nav></div></main>};createRoot(document.getElementById('root')).render(<App/>);`,
     resolveDir: `${repo}apps/site`,
     loader: "tsx",
   },
@@ -150,6 +150,18 @@ try {
         await expect
           .poll(() => history.evaluate((e) => e.clientHeight))
           .toBeGreaterThan(40);
+        await page.getByRole("textbox", { name: "Booking notes" }).focus();
+        await expect(page.locator("[data-mobile-inbox-frame]")).toHaveAttribute(
+          "data-booking-focus",
+          "true",
+        );
+        await expect(page.locator("[data-inbox-reply]")).toBeHidden();
+        await expect(
+          page.locator("[data-inbox-conversation-header]"),
+        ).toBeHidden();
+        await expect
+          .poll(() => history.evaluate((e) => e.clientHeight))
+          .toBeGreaterThan(250);
         await page.evaluate(() => {
           (document.activeElement as HTMLElement).blur();
           delete (window.visualViewport as any).height;

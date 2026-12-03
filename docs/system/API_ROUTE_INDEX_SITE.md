@@ -1,8 +1,8 @@
 # API Route Index (apps/site)
 
-Generated from source. Fingerprint: `53be55187077b5cc`.
+Generated from source. Fingerprint: `568441ab48a1e559`.
 
-Routes discovered: 135
+Routes discovered: 136
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -87,7 +87,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET, POST | `/api/team/contacts/media-analysis` | `apps/site/src/app/api/team/contacts/media-analysis/route.ts` |
 | POST | `/api/team/contacts/name` | `apps/site/src/app/api/team/contacts/name/route.ts` |
 | POST, PATCH | `/api/team/contacts/notes/[noteId]` | `apps/site/src/app/api/team/contacts/notes/[noteId]/route.ts` |
-| POST | `/api/team/contacts/notes` | `apps/site/src/app/api/team/contacts/notes/route.ts` |
+| GET, POST | `/api/team/contacts/notes` | `apps/site/src/app/api/team/contacts/notes/route.ts` |
 | POST | `/api/team/contacts/pipeline` | `apps/site/src/app/api/team/contacts/pipeline/route.ts` |
 | GET | `/api/team/contacts/quote-photos` | `apps/site/src/app/api/team/contacts/quote-photos/route.ts` |
 | POST, PATCH | `/api/team/contacts/reminders/[taskId]` | `apps/site/src/app/api/team/contacts/reminders/[taskId]/route.ts` |
@@ -109,6 +109,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | POST | `/api/team/inbox/context` | `apps/site/src/app/api/team/inbox/context/route.ts` |
 | POST | `/api/team/inbox/export` | `apps/site/src/app/api/team/inbox/export/route.ts` |
 | GET, HEAD | `/api/team/inbox/media/[messageId]/[index]` | `apps/site/src/app/api/team/inbox/media/[messageId]/[index]/route.ts` |
+| GET | `/api/team/inbox/threads/[threadId]/calls` | `apps/site/src/app/api/team/inbox/threads/[threadId]/calls/route.ts` |
 | GET | `/api/team/inbox/threads/[threadId]` | `apps/site/src/app/api/team/inbox/threads/[threadId]/route.ts` |
 | POST | `/api/team/inbox/threads/[threadId]/suggest` | `apps/site/src/app/api/team/inbox/threads/[threadId]/suggest/route.ts` |
 | GET | `/api/team/inbox/threads` | `apps/site/src/app/api/team/inbox/threads/route.ts` |

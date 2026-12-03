@@ -28,7 +28,8 @@ import {
 } from "../lib/booking-details";
 import { formatDayKey, TEAM_TIME_ZONE } from "../lib/timezone";
 import { teamSurfaceHref } from "../surface-registry";
-import { AppointmentBookingDetailsFields } from "./AppointmentBookingDetailsFields";
+import { StaffBookingDetailsFields } from "./StaffBookingDetailsFields";
+import { staffBookingValues } from "../lib/staff-booking-values";
 import {
   AppointmentBookingDetailsEditorForm,
   AppointmentSellerEditorForm,
@@ -449,7 +450,7 @@ type AppointmentCardProps = {
   canOverrideAppointmentConflicts: boolean;
 };
 
-function QuoteConversionPanel({
+async function QuoteConversionPanel({
   appointment,
   teamMembers,
   canManageCommissions,
@@ -457,7 +458,8 @@ function QuoteConversionPanel({
   appointment: AppointmentDto;
   teamMembers: TeamMemberDto[];
   canManageCommissions: boolean;
-}): ReactElement {
+}): Promise<ReactElement> {
+  const principal = await requireCurrentTeamPrincipal();
   const sellerBaseline =
     appointment.soldByMemberId ??
     appointment.contact.assignedAssociateMemberId ??
@@ -534,45 +536,43 @@ function QuoteConversionPanel({
           <span className="text-[11px] text-slate-500">Eastern time</span>
         </label>
 
-        <label className="flex flex-col gap-1">
-          <span>Who sold the job?</span>
-          <select
-            name="soldByMemberId"
-            defaultValue={defaultSellerId}
-            required
-            className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
-          >
-            <option value="">(Select seller)</option>
-            {activeBaselineSeller ? (
-              <option value={activeBaselineSeller.id}>
-                {activeBaselineSeller.name}
-              </option>
-            ) : null}
-            {sellerOptions.map((member) => (
-              <option key={member.id} value={member.id}>
-                {member.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        {sellerBaseline && !activeBaselineSeller ? (
+          <label className="flex flex-col gap-1">
+            <span>Sales credit correction</span>
+            <select
+              name="soldByMemberId"
+              defaultValue={defaultSellerId}
+              required
+              className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            >
+              <option value="">(Select seller)</option>
+              {sellerOptions.map((member) => (
+                <option key={member.id} value={member.id}>
+                  {member.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <input type="hidden" name="soldByMemberId" value={defaultSellerId} />
+        )}
 
-        <AppointmentBookingDetailsFields
-          teamMembers={teamMembers}
-          bookingDetails={appointment.bookingDetails}
-          quotedTotalCents={appointment.quotedTotalCents}
-          allowServiceTypeSelection
-          labelClassName="flex flex-col gap-1"
-          fieldClassName="rounded-xl border border-slate-200 px-3 py-2 text-sm"
-        />
+        <div className="sm:col-span-2">
+          <StaffBookingDetailsFields
+            sourceTeamMemberId={principal.memberId}
+            fixedAppointmentType="job"
+            values={staffBookingValues(
+              appointment.bookingDetails,
+              appointment.quotedTotalCents,
+            )}
+          />
+        </div>
 
         <div className="sm:col-span-2 rounded-2xl border border-cyan-200 bg-white px-3 py-2 text-[11px] leading-5 text-slate-600">
           {sellerBaseline && !activeBaselineSeller
             ? "The previous seller is inactive. Choose an active seller; this correction requires commission-management permission. "
             : null}
-          Conversion saves the job schedule, quoted pricing, seller attribution,
-          Pipeline stage, audit receipt, and any queued Google Calendar sync as
-          one confirmed operation. It does not message the customer or request a
-          review.
+          Review the job details and price, then convert this quote to a job.
         </div>
         <div className="sm:col-span-2 flex items-center justify-end">
           <SubmitButton
@@ -601,7 +601,10 @@ function AppointmentCard({
   canOverrideAppointmentConflicts,
 }: AppointmentCardProps): ReactElement {
   const a = item.appointment;
-  const visibleNotes = visiblePartnerAppointmentNotes(a.notes, a.partnerRequest);
+  const visibleNotes = visiblePartnerAppointmentNotes(
+    a.notes,
+    a.partnerRequest,
+  );
   const sellerName = a.soldByMemberId
     ? (teamMemberNameById.get(a.soldByMemberId) ?? "Unknown")
     : item.isQuoteOnly
@@ -613,7 +616,7 @@ function AppointmentCard({
     : (item.serviceLabel ?? summarizeServiceLabels(a.services ?? []));
   const duplicatePartnerWork = Boolean(
     a.partnerRequest?.description?.trim() &&
-    item.jobDetailsSummary?.trim() === a.partnerRequest.description.trim(),
+      item.jobDetailsSummary?.trim() === a.partnerRequest.description.trim(),
   );
   const addressText = formatPropertyAddress(a.property);
   const hasAddress = addressText.length > 0;
@@ -836,7 +839,9 @@ function AppointmentCard({
         ) : null}
       </div>
 
-      {a.partnerRequest ? <PartnerRequestDetailsPanel compact details={a.partnerRequest} /> : null}
+      {a.partnerRequest ? (
+        <PartnerRequestDetailsPanel compact details={a.partnerRequest} />
+      ) : null}
 
       {!isCompleted && (canPlaceCalls || canShowPrimaryMobileAction) ? (
         <div
@@ -1399,7 +1404,9 @@ function AppointmentCard({
                           key={note.id}
                           className="rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700"
                         >
-                          <div className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{note.body}</div>
+                          <div className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+                            {note.body}
+                          </div>
                           <div className="mt-1 text-[11px] text-slate-500">
                             {new Date(note.createdAt).toLocaleString(
                               undefined,
@@ -1460,7 +1467,9 @@ function AppointmentCard({
                 key={note.id}
                 className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700"
               >
-                <div className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{note.body}</div>
+                <div className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+                  {note.body}
+                </div>
                 <div className="mt-1 text-[11px] text-slate-500">
                   {new Date(note.createdAt).toLocaleString(undefined, {
                     timeZone: TEAM_TIME_ZONE,

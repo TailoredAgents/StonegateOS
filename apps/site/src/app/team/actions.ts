@@ -2540,7 +2540,11 @@ export async function convertAppointmentToJobAction(formData: FormData) {
   }
   const appointmentId = formData.get("appointmentId");
   const startAt = formData.get("startAt");
-  const soldByMemberId = formData.get("soldByMemberId");
+  const soldByMemberId =
+    formData.get("soldByMemberId") ||
+    formData.get("expectedSoldByMemberId") ||
+    formData.get("expectedAssignedSalespersonMemberId") ||
+    principal.memberId;
   const expectedSoldByMemberId = parseNullableUuid(
     formData.get("expectedSoldByMemberId"),
   );

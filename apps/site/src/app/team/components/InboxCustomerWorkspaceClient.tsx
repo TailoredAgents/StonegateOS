@@ -2,6 +2,8 @@
 
 import React, { useEffect, useMemo, useState, useTransition } from "react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
+import { StaffBookingForm } from "./StaffBookingForm";
 import { CalendarClock, FileText, MapPin, NotebookPen } from "lucide-react";
 import {
   formatPropertyAddress,
@@ -9,15 +11,9 @@ import {
 } from "@/lib/property-address";
 import {
   addPropertyAction,
-  bookInboxAppointmentAction,
   createInboxQuoteAction,
   rescheduleInboxAppointmentAction,
 } from "../actions";
-import {
-  APPOINTMENT_BOOKING_SELECTION_OPTIONS,
-  resolveBookingSelection,
-  type AppointmentBookingSelection,
-} from "../lib/booking-details";
 import { quoteWorkspaceHref } from "../quotes-workspace";
 import {
   type CustomerWorkspace,
@@ -25,7 +21,6 @@ import {
   type CustomerWorkspaceProperty,
 } from "../lib/customer-workspace";
 import { insertInboxComposerDraft } from "../inbox-composer-drafts";
-import { AppointmentBookingDetailsFields } from "./AppointmentBookingDetailsFields";
 import { TeamWorkflowDrawer } from "./TeamWorkflowDrawer";
 import { ContactNameEditorClient } from "./ContactNameEditorClient";
 import { TEAM_INPUT_COMPACT, TEAM_SELECT, teamButtonClass } from "./team-ui";
@@ -55,6 +50,8 @@ type Props = {
   details?: React.ReactNode;
   primaryActions?: React.ReactNode;
   compactActions?: boolean;
+  actionsTargetId?: string;
+  mobile?: boolean;
   canCreateQuote?: boolean;
   canBook?: boolean;
   canEditContact?: boolean;
@@ -114,7 +111,8 @@ export function InboxCustomerWorkspaceClient({
   activeChannel,
   details,
   primaryActions,
-  compactActions = false,
+  actionsTargetId,
+  mobile = false,
   canCreateQuote = false,
   canBook = false,
   canEditContact = false,
@@ -122,7 +120,6 @@ export function InboxCustomerWorkspaceClient({
   canReschedule = false,
   services,
   zones,
-  teamMembers,
 }: Props): React.ReactElement {
   const [workspace, setWorkspace] = useState<CustomerWorkspace | null>(null);
   const [loading, setLoading] = useState(false);
@@ -133,40 +130,14 @@ export function InboxCustomerWorkspaceClient({
   const [scheduleWarning, setScheduleWarning] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const requestRef = React.useRef<AbortController | null>(null);
-  const [directory, setDirectory] = useState<TeamMemberOption[] | null>(null);
-  const [directoryError, setDirectoryError] = useState(false);
-  const [directoryAttempt, setDirectoryAttempt] = useState(0);
-
+  const [actionsTarget, setActionsTarget] = useState<HTMLElement | null>(null);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const bookingRef = React.useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    if (drawer !== "booking" || teamMembers.length > 0) return;
-    const controller = new AbortController();
-    setDirectory(null);
-    setDirectoryError(false);
-    void (async () => {
-      try {
-        const response = await fetch("/api/team/directory", {
-          cache: "no-store",
-          signal: controller.signal,
-        });
-        const data = (await response.json()) as {
-          ok?: boolean;
-          members?: TeamMemberOption[];
-        };
-        if (
-          !response.ok ||
-          !data.ok ||
-          !Array.isArray(data.members) ||
-          !data.members.length
-        ) {
-          throw new Error("Directory unavailable");
-        }
-        if (!controller.signal.aborted) setDirectory(data.members);
-      } catch {
-        if (!controller.signal.aborted) setDirectoryError(true);
-      }
-    })();
-    return () => controller.abort();
-  }, [drawer, teamMembers.length, directoryAttempt]);
+    setActionsTarget(
+      actionsTargetId ? document.getElementById(actionsTargetId) : null,
+    );
+  }, [actionsTargetId]);
 
   const loadWorkspace = React.useCallback(async () => {
     requestRef.current?.abort();
@@ -193,12 +164,8 @@ export function InboxCustomerWorkspaceClient({
         return;
       }
       setWorkspace(data);
-      setSelectedAppointmentId((current) =>
-        data.upcomingAppointments.some(
-          (appointment) => appointment.id === current,
-        )
-          ? current
-          : data.upcomingAppointments[0]?.id || "",
+      setSelectedAppointmentId(
+        (current) => current || data.upcomingAppointments[0]?.id || "",
       );
     } catch {
       if (!controller.signal.aborted)
@@ -210,6 +177,7 @@ export function InboxCustomerWorkspaceClient({
 
   useEffect(() => {
     setWorkspace(null);
+    setBookingOpen(false);
     setDrawer(null);
     setLoading(false);
     setError(null);
@@ -220,7 +188,15 @@ export function InboxCustomerWorkspaceClient({
   }, [contactId]);
 
   function openDrawer(next: Exclude<Drawer, null>): void {
-    setDrawer(next);
+    if (next === "booking") {
+      setBookingOpen(true);
+      requestAnimationFrame(() =>
+        bookingRef.current?.scrollIntoView({
+          block: "start",
+          behavior: "smooth",
+        }),
+      );
+    } else setDrawer(next);
     if (!workspace && !loading) void loadWorkspace();
   }
 
@@ -228,7 +204,7 @@ export function InboxCustomerWorkspaceClient({
     workspace?.upcomingAppointments.find(
       (appointment) => appointment.id === selectedAppointmentId,
     ) ??
-    workspace?.upcomingAppointments[0] ??
+    (selectedAppointmentId ? null : workspace?.upcomingAppointments[0]) ??
     null;
 
   function handleActionResult(result: {
@@ -291,54 +267,102 @@ export function InboxCustomerWorkspaceClient({
     </div>
   ) : null;
 
+  const actions = (
+    <div
+      className="flex flex-wrap items-center gap-1 sm:gap-2"
+      aria-label="Customer actions"
+    >
+      {primaryActions}
+      {canCreateQuote ? (
+        <button
+          type="button"
+          className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
+          onClick={() => openDrawer("quote")}
+          aria-label="Create quote"
+        >
+          <FileText
+            className="mr-1 hidden h-4 w-4 sm:block"
+            aria-hidden="true"
+          />
+          <span className="text-xs sm:hidden">Quote</span>
+          <span className="hidden text-xs sm:inline">Create quote</span>
+        </button>
+      ) : null}
+      {canBook ? (
+        <button
+          type="button"
+          className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
+          onClick={() => openDrawer("booking")}
+          aria-expanded={bookingOpen}
+        >
+          <CalendarClock
+            className="mr-1 hidden h-4 w-4 sm:block"
+            aria-hidden="true"
+          />
+          Book
+        </button>
+      ) : null}
+      <button
+        type="button"
+        className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
+        onClick={() => openDrawer("details")}
+        aria-haspopup="dialog"
+        aria-label="Customer details"
+      >
+        <span className="text-xs sm:hidden">More</span>
+        <span className="hidden text-xs sm:inline">More</span>
+      </button>
+    </div>
+  );
   return (
     <div data-inbox-customer-workspace className="min-w-0">
-      <CompactCustomerActions enabled={compactActions}>
-        <div
-          className="flex flex-wrap items-center gap-1 sm:gap-2"
-          aria-label="Customer actions"
+      {actionsTarget
+        ? createPortal(actions, actionsTarget)
+        : !actionsTargetId
+          ? actions
+          : null}
+      {canBook ? (
+        <details
+          ref={bookingRef}
+          open={bookingOpen}
+          onToggle={(event) => {
+            setBookingOpen(event.currentTarget.open);
+            if (event.currentTarget.open && !workspace && !loading)
+              void loadWorkspace();
+          }}
+          className="rounded-xl border border-[color:var(--team-border)] p-3"
+          data-inbox-booking
         >
-          {primaryActions}
-          {canCreateQuote ? (
-            <button
-              type="button"
-              className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
-              onClick={() => openDrawer("quote")}
-              aria-label="Create quote"
-            >
-              <FileText
-                className="mr-1 hidden h-4 w-4 sm:block"
-                aria-hidden="true"
-              />
-              <span className="text-xs sm:hidden">Quote</span>
-              <span className="hidden text-xs sm:inline">Create quote</span>
-            </button>
+          <summary className="cursor-pointer py-1 text-sm font-semibold">
+            Book appointment
+          </summary>
+          {bookingOpen || workspace ? (
+            <div className="mt-3">
+              {detailsLoading}
+              {workspace && employeeId ? (
+                <StaffBookingForm
+                  employeeId={employeeId}
+                  contactId={contactId}
+                  threadId={threadId}
+                  properties={workspace.properties}
+                  mobile={mobile}
+                  onBooked={() => {
+                    void loadWorkspace();
+                  }}
+                  onReschedule={
+                    canReschedule
+                      ? (id) => {
+                          setSelectedAppointmentId(id);
+                          openDrawer("reschedule");
+                        }
+                      : undefined
+                  }
+                />
+              ) : null}
+            </div>
           ) : null}
-          {canBook ? (
-            <button
-              type="button"
-              className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
-              onClick={() => openDrawer("booking")}
-            >
-              <CalendarClock
-                className="mr-1 hidden h-4 w-4 sm:block"
-                aria-hidden="true"
-              />
-              Book
-            </button>
-          ) : null}
-          <button
-            type="button"
-            className={teamButtonClass("secondary", "sm") + " max-sm:px-2"}
-            onClick={() => openDrawer("details")}
-            aria-haspopup="dialog"
-            aria-label="Customer details"
-          >
-            <span className="text-xs sm:hidden">Details</span>
-            <span className="hidden text-xs sm:inline">Customer details</span>
-          </button>
-        </div>
-      </CompactCustomerActions>
+        </details>
+      ) : null}
       {notice && !drawer ? (
         <p
           role="status"
@@ -547,42 +571,6 @@ export function InboxCustomerWorkspaceClient({
                     startTransition(async () => {
                       handleActionResult(
                         await createInboxQuoteAction(formData),
-                      );
-                    });
-                  }}
-                />
-              ) : null}
-              {drawer === "booking" &&
-              teamMembers.length === 0 &&
-              !directory ? (
-                directoryError ? (
-                  <div role="alert">
-                    <p>Team members could not load. Retry before booking.</p>
-                    <button
-                      type="button"
-                      className={teamButtonClass("secondary", "sm")}
-                      onClick={() =>
-                        setDirectoryAttempt((attempt) => attempt + 1)
-                      }
-                    >
-                      Retry team members
-                    </button>
-                  </div>
-                ) : (
-                  <p role="status">Loading team members…</p>
-                )
-              ) : null}
-              {drawer === "booking" && (teamMembers.length > 0 || directory) ? (
-                <BookingDrawer
-                  workspace={workspace}
-                  teamMembers={
-                    teamMembers.length > 0 ? teamMembers : directory!
-                  }
-                  isPending={isPending}
-                  onSubmit={(formData) => {
-                    startTransition(async () => {
-                      handleActionResult(
-                        await bookInboxAppointmentAction(formData),
                       );
                     });
                   }}
@@ -994,183 +982,6 @@ function QuoteDrawer({
   );
 }
 
-function BookingDrawer({
-  workspace,
-  teamMembers,
-  isPending,
-  onSubmit,
-}: {
-  workspace: CustomerWorkspace;
-  teamMembers: TeamMemberOption[];
-  isPending: boolean;
-  onSubmit: (formData: FormData) => void;
-}): React.ReactElement {
-  const [appointmentType, setAppointmentType] =
-    useState<AppointmentBookingSelection>("junk_removal");
-  const [propertyId, setPropertyId] = useState(
-    workspace.properties[0]?.id ?? "",
-  );
-  const selectedProperty =
-    workspace.properties.find((property) => property.id === propertyId) ?? null;
-  const isInPersonQuote = appointmentType === "in_person_quote";
-  const defaultMemberId = workspace.contact.salespersonMemberId ?? "";
-
-  return (
-    <form
-      className="space-y-4"
-      onSubmit={(event) => {
-        event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        formData.set("contactId", workspace.contact.id);
-        formData.set("contactName", workspace.contact.name);
-        formData.set("propertyLabel", propertyLabel(selectedProperty));
-        onSubmit(formData);
-      }}
-    >
-      <Checklist
-        items={[
-          { label: "customer", done: Boolean(workspace.contact.name) },
-          {
-            label: "phone/email",
-            done: Boolean(workspace.contact.phone || workspace.contact.email),
-          },
-          { label: "address", done: workspace.properties.length > 0 },
-          { label: "date/time", done: false },
-          {
-            label: "seller",
-            done: isInPersonQuote || Boolean(defaultMemberId),
-          },
-        ]}
-      />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
-          <span>What are we booking?</span>
-          <select
-            name="appointmentType"
-            value={appointmentType}
-            onChange={(event) =>
-              setAppointmentType(resolveBookingSelection(event.target.value))
-            }
-            className={TEAM_SELECT}
-          >
-            {APPOINTMENT_BOOKING_SELECTION_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
-          <span>Property</span>
-          <select
-            name="propertyId"
-            value={propertyId}
-            onChange={(event) => setPropertyId(event.target.value)}
-            required
-            className={TEAM_SELECT}
-          >
-            {workspace.properties.length ? (
-              workspace.properties.map((property) => (
-                <option key={property.id} value={property.id}>
-                  {propertyLabel(property)}
-                </option>
-              ))
-            ) : (
-              <option value="">Add an address first</option>
-            )}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-slate-700">
-          <span>Start time</span>
-          <input
-            name="startAt"
-            type="datetime-local"
-            required
-            step={300}
-            className={TEAM_INPUT_COMPACT}
-          />
-        </label>
-        {!isInPersonQuote ? (
-          <>
-            <label className="flex flex-col gap-1 text-sm text-slate-700">
-              <span>Duration minutes</span>
-              <input
-                name="durationMinutes"
-                type="number"
-                min={15}
-                step={5}
-                defaultValue={60}
-                className={TEAM_INPUT_COMPACT}
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm text-slate-700">
-              <span>Travel buffer minutes</span>
-              <input
-                name="travelBufferMinutes"
-                type="number"
-                min={0}
-                step={5}
-                defaultValue={30}
-                className={TEAM_INPUT_COMPACT}
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm text-slate-700">
-              <span>Assigned associate</span>
-              <select
-                name="assignedAssociateMemberId"
-                defaultValue={defaultMemberId}
-                className={TEAM_SELECT}
-              >
-                <option value="">Unassigned</option>
-                {teamMembers.map((member) => (
-                  <option key={member.id} value={member.id}>
-                    {member.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="flex flex-col gap-1 text-sm text-slate-700">
-              <span>Who sold the job?</span>
-              <select
-                name="soldByMemberId"
-                defaultValue={defaultMemberId}
-                required
-                className={TEAM_SELECT}
-              >
-                <option value="">Select seller</option>
-                {teamMembers.map((member) => (
-                  <option key={member.id} value={member.id}>
-                    {member.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="sm:col-span-2">
-              <AppointmentBookingDetailsFields
-                teamMembers={teamMembers}
-                serviceType={appointmentType}
-                labelClassName="flex flex-col gap-1 text-sm text-slate-700"
-                fieldClassName={TEAM_INPUT_COMPACT}
-              />
-            </div>
-          </>
-        ) : null}
-      </div>
-      <label className="flex flex-col gap-1 text-sm text-slate-700">
-        <span>Appointment notes</span>
-        <textarea name="notes" rows={3} className={TEAM_INPUT_COMPACT} />
-      </label>
-      <button
-        type="submit"
-        disabled={isPending || !propertyId}
-        className={teamButtonClass("primary", "md")}
-      >
-        {isPending ? "Booking..." : "Book and draft confirmation"}
-      </button>
-    </form>
-  );
-}
-
 function RescheduleDrawer({
   appointments,
   selectedAppointment,
@@ -1186,10 +997,11 @@ function RescheduleDrawer({
   isPending: boolean;
   onSubmit: (formData: FormData) => void;
 }): React.ReactElement {
-  if (!appointments.length) {
+  if (!selectedAppointment || !appointments.length) {
     return (
       <p className="text-sm text-slate-600">
-        No upcoming appointment found. Book a new appointment instead.
+        This appointment is not in the refreshed schedule yet. Close this panel
+        and reopen Reschedule after the details finish loading.
       </p>
     );
   }
@@ -1457,61 +1269,5 @@ function NoteDrawer({
         {saving ? "Saving..." : "Save note"}
       </button>
     </form>
-  );
-}
-
-function CompactCustomerActions({
-  enabled,
-  children,
-}: {
-  enabled: boolean;
-  children: React.ReactNode;
-}) {
-  const [compact, setCompact] = useState(false);
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(max-height: 700px)");
-    const sync = () => {
-      setCompact(enabled && media.matches);
-      setOpen(false);
-    };
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, [enabled]);
-  if (!compact) return <>{children}</>;
-  return (
-    <>
-      <button
-        type="button"
-        className={teamButtonClass("secondary", "sm")}
-        aria-haspopup="dialog"
-        onClick={(event) => {
-          event.currentTarget.focus();
-          setOpen(true);
-        }}
-      >
-        More actions
-      </button>
-      {open ? (
-        <TeamWorkflowDrawer
-          title="Conversation actions"
-          onClose={() => setOpen(false)}
-        >
-          <div
-            onClick={(event) => {
-              // Keep submit actions mounted until the browser has submitted
-              // their form. Only drawer-opening buttons dismiss this menu.
-              if (
-                (event.target as HTMLElement).closest('button[type="button"]')
-              )
-                setOpen(false);
-            }}
-          >
-            {children}
-          </div>
-        </TeamWorkflowDrawer>
-      ) : null}
-    </>
   );
 }

@@ -1,8 +1,8 @@
 # API Route Index (apps/api)
 
-Generated from source. Fingerprint: `24a9ca7433451120`.
+Generated from source. Fingerprint: `44f5e3f1cb8b009e`.
 
-Routes discovered: 512
+Routes discovered: 513
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -117,6 +117,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | DELETE | `/api/admin/inbox/messages/[messageId]` | `apps/api/app/api/admin/inbox/messages/[messageId]/route.ts` |
 | POST | `/api/admin/inbox/new-leads/[contactId]/acknowledge` | `apps/api/app/api/admin/inbox/new-leads/[contactId]/acknowledge/route.ts` |
 | GET | `/api/admin/inbox/new-leads/next` | `apps/api/app/api/admin/inbox/new-leads/next/route.ts` |
+| GET | `/api/admin/inbox/threads/[threadId]/calls` | `apps/api/app/api/admin/inbox/threads/[threadId]/calls/route.ts` |
 | POST | `/api/admin/inbox/threads/[threadId]/draft` | `apps/api/app/api/admin/inbox/threads/[threadId]/draft/route.ts` |
 | POST | `/api/admin/inbox/threads/[threadId]/messages` | `apps/api/app/api/admin/inbox/threads/[threadId]/messages/route.ts` |
 | GET, PATCH | `/api/admin/inbox/threads/[threadId]` | `apps/api/app/api/admin/inbox/threads/[threadId]/route.ts` |

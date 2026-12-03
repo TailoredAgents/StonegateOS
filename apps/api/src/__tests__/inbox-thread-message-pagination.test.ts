@@ -475,7 +475,7 @@ describe("selected Inbox thread Site contract", () => {
       proxy.indexOf("await callAdminApiAs("),
     );
     expect(section).toContain('aria-label="Message pages"');
-    expect(section).toContain("Older messages");
+    expect(section).toContain("InboxMessageHistoryClient");
     expect(section).toContain("Latest messages");
     expect(section).toContain("Messages could not be loaded");
     expect(section).toContain("historyReturnHref=");

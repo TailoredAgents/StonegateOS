@@ -1,4 +1,5 @@
 "use client";
+import { StaffBookingForm } from "./StaffBookingForm";
 import { PropertyFormClient } from "./PropertyFormClient";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -13,7 +14,6 @@ import {
   Trash2,
 } from "lucide-react";
 import { SubmitButton } from "@/components/SubmitButton";
-import { formatPropertyAddress } from "@/lib/property-address";
 import { TEAM_TIME_ZONE } from "../lib/timezone";
 import {
   PIPELINE_STAGES,
@@ -23,7 +23,6 @@ import {
 import { teamButtonClass } from "./team-ui";
 import {
   addPropertyAction,
-  bookAppointmentAction,
   deleteContactAction,
   deletePropertyAction,
   startContactCallAction,
@@ -37,12 +36,7 @@ import type {
   ContactSummary,
   PropertySummary,
 } from "./contacts.types";
-import { AppointmentBookingDetailsFields } from "./AppointmentBookingDetailsFields";
-import {
-  APPOINTMENT_BOOKING_SELECTION_OPTIONS,
-  resolveBookingSelection,
-  type AppointmentBookingSelection,
-} from "../lib/booking-details";
+
 import { teamSurfaceHref, type TeamSurfaceId } from "../surface-registry";
 import { quoteWorkspaceHref } from "../quotes-workspace";
 import { pipelineExpectedVersion } from "../lib/pipeline-stage-mutation";
@@ -111,12 +105,14 @@ function teamLink(
 }
 
 type ContactCardProps = {
+  actorId: string;
   contact: ContactSummary;
   teamMembers: Array<{ id: string; name: string }>;
   canPlaceCalls: boolean;
 };
 
 function ContactCard({
+  actorId,
   contact,
   teamMembers,
   canPlaceCalls,
@@ -126,8 +122,7 @@ function ContactCard({
   const [assigneeSaving, setAssigneeSaving] = useState(false);
   const [assigneeError, setAssigneeError] = useState<string | null>(null);
   const [showBookingForm, setShowBookingForm] = useState(false);
-  const [bookingAppointmentType, setBookingAppointmentType] =
-    useState<AppointmentBookingSelection>("junk_removal");
+
   const [addingProperty, setAddingProperty] = useState(false);
   const [editingPropertyId, setEditingPropertyId] = useState<string | null>(
     null,
@@ -186,7 +181,6 @@ function ContactCard({
       contactIdRef.current = contact.id;
       setAssigneeSaving(false);
       setAssigneeError(null);
-      setBookingAppointmentType("junk_removal");
       setShowNoteForm(false);
       setNoteDraft("");
       setNoteError(null);
@@ -218,21 +212,6 @@ function ContactCard({
   const mapsLink = mapsUrl(primaryProperty);
   const phoneLink = normalizePhoneLink(contactState.phone);
   const canCall = canPlaceCalls && Boolean(phoneLink);
-  const hasBookingName = contactState.name.trim().length > 0;
-  const hasBookingPhone = Boolean(
-    (contactState.phoneE164 ?? contactState.phone ?? "").trim(),
-  );
-  const hasBookingProperty = contactState.properties.length > 0;
-  const isInPersonQuoteBooking = bookingAppointmentType === "in_person_quote";
-  const canSubmitQuoteBooking = hasBookingName && hasBookingProperty;
-  const quoteBookingBlockers = [
-    !hasBookingName ? "contact name" : null,
-    !hasBookingProperty ? "saved address" : null,
-  ].filter((value): value is string => value !== null);
-  const quoteBookingBlockedMessage =
-    isInPersonQuoteBooking && quoteBookingBlockers.length > 0
-      ? `Add ${quoteBookingBlockers.join(", ")} before booking an in-person quote.`
-      : null;
   const inboxLink = teamLink("inbox", { contactId: contactState.id });
   const disabledLinkClass = "pointer-events-none opacity-50";
   const salespersonLabel =
@@ -1130,210 +1109,12 @@ function ContactCard({
         ) : null}
 
         {showBookingForm ? (
-          <form
-            action={bookAppointmentAction}
-            className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-xs text-slate-600 shadow-inner"
-          >
-            <input type="hidden" name="contactId" value={contactState.id} />
-            <input
-              type="hidden"
-              name="currentAssignedAssociateMemberId"
-              value={contactState.salespersonMemberId ?? ""}
-            />
-            {isInPersonQuoteBooking ? (
-              <input
-                type="hidden"
-                name="assignedAssociateMemberId"
-                value={contactState.salespersonMemberId ?? ""}
-              />
-            ) : null}
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="sm:col-span-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                Scheduling
-              </div>
-              <label className="flex flex-col gap-1">
-                <span>What are we booking?</span>
-                <select
-                  name="appointmentType"
-                  value={bookingAppointmentType}
-                  onChange={(event) =>
-                    setBookingAppointmentType(
-                      resolveBookingSelection(event.target.value),
-                    )
-                  }
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                >
-                  {APPOINTMENT_BOOKING_SELECTION_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="flex flex-col gap-1">
-                <span>Property</span>
-                <select
-                  name="propertyId"
-                  defaultValue={primaryProperty?.id ?? ""}
-                  required={isInPersonQuoteBooking}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                >
-                  <option value="">
-                    {isInPersonQuoteBooking
-                      ? "Select saved address"
-                      : "No address yet (create placeholder)"}
-                  </option>
-                  {contactState.properties.map((property) => (
-                    <option key={property.id} value={property.id}>
-                      {formatPropertyAddress(property)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="flex flex-col gap-1">
-                <span>Start time</span>
-                <input
-                  type="datetime-local"
-                  name="startAt"
-                  required
-                  step={300}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                />
-              </label>
-              {isInPersonQuoteBooking ? (
-                <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[11px] text-slate-600">
-                  In-person quote only uses the saved contact details plus a
-                  saved address, date, and time.
-                  {!hasBookingName ? " Add the contact name first." : ""}
-                  {!hasBookingProperty ? " Add a property address first." : ""}
-                </div>
-              ) : (
-                <>
-                  <label className="flex flex-col gap-1">
-                    <span>Duration (minutes)</span>
-                    <input
-                      name="durationMinutes"
-                      type="number"
-                      min={15}
-                      step={5}
-                      defaultValue={60}
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                    />
-                  </label>
-                  <label className="flex flex-col gap-1">
-                    <span>Travel buffer (minutes)</span>
-                    <input
-                      name="travelBufferMinutes"
-                      type="number"
-                      min={0}
-                      step={5}
-                      defaultValue={30}
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                    />
-                  </label>
-                  <div className="sm:col-span-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    Ownership
-                  </div>
-                  <label className="flex flex-col gap-1">
-                    <span>Assigned Associate</span>
-                    <select
-                      name="assignedAssociateMemberId"
-                      defaultValue={contactState.salespersonMemberId ?? ""}
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                    >
-                      <option value="">(Unassigned)</option>
-                      {teamMembers.map((member) => (
-                        <option key={member.id} value={member.id}>
-                          {member.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="flex flex-col gap-1">
-                    <span>Who sold the job?</span>
-                    <select
-                      name="soldByMemberId"
-                      defaultValue={contactState.salespersonMemberId ?? ""}
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                    >
-                      <option value="">(Select seller)</option>
-                      {teamMembers.map((member) => (
-                        <option key={member.id} value={member.id}>
-                          {member.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="flex flex-col gap-1">
-                    <span>Seller override code</span>
-                    <input
-                      name="soldByOverrideCode"
-                      type="password"
-                      autoComplete="off"
-                      placeholder="Only needed if changing seller"
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                    />
-                  </label>
-                  <p className="sm:col-span-2 text-[11px] text-slate-500">
-                    Assigned Associate controls call routing and follow-up
-                    ownership. Who sold the job is kept for attribution only,
-                    and changing it later requires the secret code.
-                  </p>
-                  <AppointmentBookingDetailsFields
-                    teamMembers={teamMembers}
-                    serviceType={bookingAppointmentType}
-                    labelClassName="flex flex-col gap-1"
-                    fieldClassName="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                  />
-                  <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[11px] text-slate-600">
-                    Range-only jobs stay out of exact revenue projections until
-                    a final job total or exact quote is saved.
-                  </div>
-                  <label className="flex flex-col gap-1 sm:col-span-2">
-                    <span>Appointment notes (optional)</span>
-                    <textarea
-                      name="notes"
-                      rows={3}
-                      placeholder="What did they say? Parking/gate notes? Items? Time constraints?"
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2"
-                    />
-                  </label>
-                </>
-              )}
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <SubmitButton
-                className="rounded-full bg-primary-600 px-4 py-2 font-semibold text-white shadow hover:bg-primary-700"
-                pendingLabel="Booking..."
-                disabled={isInPersonQuoteBooking && !canSubmitQuoteBooking}
-              >
-                Confirm booking (adds to calendar)
-              </SubmitButton>
-              <button
-                type="button"
-                className="rounded-full border border-slate-200 px-4 py-2 font-medium text-slate-600 hover:border-slate-300 hover:text-slate-800"
-                onClick={() => {
-                  setShowBookingForm(false);
-                }}
-              >
-                Cancel
-              </button>
-              <span className="text-[11px] text-slate-500">
-                Calendar sync runs via the outbox worker.
-              </span>
-              {quoteBookingBlockedMessage ? (
-                <span className="text-[11px] font-medium text-rose-600">
-                  {quoteBookingBlockedMessage}
-                </span>
-              ) : null}
-              {!hasBookingPhone ? (
-                <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-medium text-amber-800">
-                  Need&apos;s phone number
-                </span>
-              ) : null}
-            </div>
-          </form>
+          <StaffBookingForm
+            employeeId={actorId}
+            contactId={contactState.id}
+            properties={contactState.properties ?? []}
+            handoff={null}
+          />
         ) : null}
 
         <div className="grid gap-4 lg:grid-cols-5">
@@ -1989,10 +1770,12 @@ function NoteRow({
 }
 
 export default function ContactsListClient({
+  actorId,
   contacts,
   teamMembers,
   canPlaceCalls,
 }: {
+  actorId: string;
   contacts: ContactSummary[];
   teamMembers: Array<{ id: string; name: string }>;
   canPlaceCalls: boolean;
@@ -2002,6 +1785,7 @@ export default function ContactsListClient({
       {contacts.map((contact) => (
         <ContactCard
           key={contact.id}
+          actorId={actorId}
           contact={contact}
           teamMembers={teamMembers}
           canPlaceCalls={canPlaceCalls}

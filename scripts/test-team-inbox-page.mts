@@ -210,6 +210,27 @@ const api = createServer(async (req, res) => {
       snapshot: { signature: `timeline-${c.id}`, messageCount: 35 },
     });
   }
+  if (
+    method === "GET" &&
+    /^\/api\/admin\/inbox\/threads\/[^/]+\/calls$/u.test(path)
+  ) {
+    return send({
+      threadId: path.split("/").at(-2),
+      calls: [
+        {
+          id: id(98001),
+          createdAt: at(30),
+          direction: "inbound",
+          durationSec: 125,
+          summary: "Customer asked about furniture removal.",
+          transcript:
+            "Customer: Please remove a sofa and chair.\nStaff: We can help with that.",
+          noteTaskId: null,
+        },
+      ],
+      nextCursor: null,
+    });
+  }
   if (method === "GET" && /^\/api\/admin\/inbox\/threads\/[^/]+$/u.test(path)) {
     const t = threads.find((t) => path.endsWith(t.id));
     if (!t) return send({ error: "not_found" }, 404);
@@ -467,7 +488,6 @@ try {
         "/api/admin/team/directory",
         "/api/appointments",
         "/api/quotes",
-        "/api/admin/crm/tasks",
       ].includes(c.path),
     ).length,
     0,
@@ -840,7 +860,14 @@ try {
   console.log(
     JSON.stringify({
       ok: true,
-      viewports: ["1440x900", "390x900", "320x900", "390x664", "320x568", "1024x600"],
+      viewports: [
+        "1440x900",
+        "390x900",
+        "320x900",
+        "390x664",
+        "320x568",
+        "1024x600",
+      ],
       externalWrites: 0,
       apiRequests: apiCalls.length,
       artifacts: artifact,

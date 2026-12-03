@@ -63,6 +63,11 @@ const api = createServer(async (req, res) => {
     return send({ members: [member] });
   if (method === "GET" && path === "/api/admin/crm/tasks")
     return send({ tasks: [] });
+  const callHistory = path.match(
+    /^\/api\/admin\/inbox\/threads\/([^/]+)\/calls$/,
+  );
+  if (method === "GET" && callHistory)
+    return send({ threadId: callHistory[1], calls: [], nextCursor: null });
   if (method === "GET" && path === "/api/appointments")
     return send({ appointments: [] });
   unexpected.push(method + " " + path);

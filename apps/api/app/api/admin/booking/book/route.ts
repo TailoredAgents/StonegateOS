@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { NextRequest } from "next/server";
 import { WinterSaleSnapshotSchema } from "@myst-os/sdk";
 import { winterServiceDateAllowed } from "@/lib/winter-sale";
@@ -62,6 +63,36 @@ import {
   findOpenAiAdsBookingLead,
 } from "@/lib/openai-ads-capture";
 
+import {
+  beginTeamMutation,
+  TeamMutationFailure,
+  teamMutationSuccessResult,
+  teamMutationExceptionResponse,
+  type TeamMutationContext,
+} from "@/lib/team-mutation";
+import {
+  claimTeamMutationIdempotency,
+  completeTeamMutationIdempotency,
+  settleTeamMutationIdempotencyFailure,
+  type TeamMutationIdempotencyClaim,
+} from "@/lib/team-mutation-idempotency";
+
+const NewAddress = z
+  .object({
+    addressLine1: z.string().trim().min(1).max(300),
+    addressLine2: z.string().trim().max(150).optional(),
+    city: z.string().trim().min(1).max(100),
+    state: z
+      .string()
+      .trim()
+      .regex(/^[a-z]{2}$/i),
+    postalCode: z
+      .string()
+      .trim()
+      .regex(/^\d{5}(-\d{4})?$/),
+  })
+  .strict();
+
 function parseStartAt(value: string, timezone: string): Date | null {
   const trimmed = value.trim();
   const hasTimezone = /[zZ]$/.test(trimmed) || /[+-]\d{2}:\d{2}$/.test(trimmed);
@@ -83,6 +114,7 @@ type BookRequest = {
   openaiAds?: unknown;
   contactId?: string;
   propertyId?: string;
+  newAddress?: unknown;
   appointmentType?: string;
   startAt?: string;
   durationMinutes?: number;
@@ -205,6 +237,20 @@ export async function POST(request: NextRequest): Promise<Response> {
     typeof payload.propertyId === "string" && payload.propertyId.length
       ? payload.propertyId
       : null;
+  const address =
+    payload.newAddress === undefined
+      ? null
+      : NewAddress.safeParse(payload.newAddress);
+  if (address && (!address.success || propertyId)) {
+    return NextResponse.json(
+      {
+        error: "invalid_address",
+        message: "Choose a saved address or enter a complete new address.",
+      },
+      { status: 422 },
+    );
+  }
+  const newAddress = address?.success ? address.data : null;
   const startAtIso =
     typeof payload.startAt === "string" && payload.startAt.length
       ? payload.startAt
@@ -393,7 +439,39 @@ export async function POST(request: NextRequest): Promise<Response> {
   const correlationId = getCalendarMutationCorrelationId(request);
   const now = new Date();
 
+  let mutation: TeamMutationContext | null = null;
+  let claim: TeamMutationIdempotencyClaim | null = null;
+  if (request.headers.get("idempotency-key")) {
+    const boundary = await beginTeamMutation(request, {
+      principalTypes: ["human"],
+      requiredPermissions: ["bookings.manage"],
+      risk: "normal",
+      requiresIdempotency: true,
+      auditAction: "appointment.booked",
+    });
+    if (!boundary.ok) return boundary.response;
+    mutation = boundary.mutation;
+  }
   try {
+    if (mutation) {
+      const claimed = await claimTeamMutationIdempotency(db, mutation, {
+        route: "POST /api/admin/booking/book",
+        entityType: "contact",
+        entityId: contactId,
+        payload,
+      });
+      if (claimed.kind === "replay") {
+        const replay = claimed.replay.result;
+        return NextResponse.json(
+          replay.ok ? { ok: true, ...(replay.data as object) } : replay,
+          {
+            status: claimed.replay.status,
+            headers: { "idempotency-replayed": "true" },
+          },
+        );
+      }
+      claim = claimed.claim;
+    }
     const result = await db.transaction(async (tx) => {
       await acquireScheduleConflictLock(tx);
       let resolvedPropertyId = propertyId;
@@ -510,6 +588,22 @@ export async function POST(request: NextRequest): Promise<Response> {
         }
       }
 
+      if (newAddress) {
+        if (!contact)
+          throw new TeamMutationFailure(
+            "invalid",
+            "This customer is no longer available.",
+          );
+        const created = await resolveOrCreateContactProperty(tx, {
+          contactId,
+          ...newAddress,
+          now,
+        });
+        resolvedPropertyId = created.property.id;
+        createdPropertyId = created.propertyCreated
+          ? created.property.id
+          : null;
+      }
       if (!resolvedPropertyId) {
         const [existing] = await tx
           .select({ id: properties.id })
@@ -832,10 +926,10 @@ export async function POST(request: NextRequest): Promise<Response> {
           requiredPermissions: ["bookings.manage"],
           correlationId,
           committedAt: now,
-          meta: { contactId, placeholder: true, source },
+          meta: { contactId, placeholder: !newAddress, source },
         });
       }
-      await insertCalendarMutationSuccessAudit(tx, {
+      const audit = await insertCalendarMutationSuccessAudit(tx, {
         actor,
         action: "appointment.booked",
         entityType: "appointment",
@@ -875,38 +969,67 @@ export async function POST(request: NextRequest): Promise<Response> {
         },
       });
 
-      return {
+      const responseData = {
         appointmentId,
         openaiAdsBookingEligible,
         version: appointment.updatedAt.toISOString(),
+        propertyId: resolvedPropertyId,
         leadId: resolvedLeadId,
         instantQuoteId,
-        createdPropertyId,
-        propertyId: resolvedPropertyId,
-        soldByMemberId: resolvedSoldByMemberId,
-        marketingMemberId,
-        source,
+        createdPlaceholderProperty: Boolean(createdPropertyId) && !newAddress,
+        startAt: startAt.toISOString(),
         scheduleConflictOverridden: scheduleOverride.overridden,
-        scheduleConflictOverrideReason: scheduleOverride.reason,
-        scheduleConflictFingerprint: scheduleDecision.fingerprint,
         scheduleWarning,
       };
+      if (mutation && claim) {
+        const receipt = teamMutationSuccessResult(mutation, responseData, {
+          entityType: "appointment",
+          entityId: appointmentId,
+          auditEventId: audit.auditEventId,
+          committedAt: now.toISOString(),
+        });
+        await completeTeamMutationIdempotency(
+          tx,
+          mutation,
+          claim,
+          receipt,
+          200,
+          now,
+        );
+      }
+      return responseData;
     });
-
-    return NextResponse.json({
-      ok: true,
-      appointmentId: result.appointmentId,
-      openaiAdsBookingEligible: result.openaiAdsBookingEligible,
-      version: result.version,
-      propertyId: result.propertyId,
-      leadId: result.leadId,
-      instantQuoteId: result.instantQuoteId,
-      createdPlaceholderProperty: Boolean(result.createdPropertyId),
-      startAt: startAt.toISOString(),
-      scheduleConflictOverridden: result.scheduleConflictOverridden,
-      scheduleWarning: result.scheduleWarning,
-    });
+    return NextResponse.json({ ok: true, ...result });
   } catch (error) {
+    if (mutation && claim) {
+      const known =
+        error instanceof BookingScheduleConflictError ||
+        error instanceof InstantQuoteHandoffFailure ||
+        (error instanceof Error &&
+          [
+            "instant_quote_already_booked",
+            "day_full",
+            "sold_by_override_code_required",
+          ].includes(error.message));
+      const failure =
+        error instanceof TeamMutationFailure
+          ? error
+          : new TeamMutationFailure(
+              known ? "conflict" : "internal",
+              error instanceof Error
+                ? error.message
+                : "Unable to save booking.",
+              { retryable: !known },
+            );
+      await settleTeamMutationIdempotencyFailure(
+        db,
+        mutation,
+        claim,
+        failure,
+      ).catch(() => undefined);
+    }
+    if (error instanceof TeamMutationFailure)
+      return teamMutationExceptionResponse(error);
     if (error instanceof BookingScheduleConflictError) {
       return NextResponse.json(
         {

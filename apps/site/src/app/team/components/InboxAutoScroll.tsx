@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 type InboxAutoScrollProps = {
   containerId: string;
@@ -14,6 +14,7 @@ const readingPositions = new Map<string, number>();
 
 export function InboxAutoScroll({
   containerId,
+  bottomId,
   depsKey,
   scopeKey,
   pageKey = "newest",
@@ -22,6 +23,17 @@ export function InboxAutoScroll({
   const nearBottom = useRef(true);
   const scrollRevision = useRef(0);
   const previousPage = useRef<string | null>(null);
+  const messageBottom = useCallback(
+    (container: HTMLElement) => {
+      const anchor = document.getElementById(bottomId);
+      return anchor
+        ? anchor.getBoundingClientRect().top -
+            container.getBoundingClientRect().top +
+            container.scrollTop
+        : container.scrollHeight;
+    },
+    [bottomId],
+  );
   const positionKey = `${scopeKey ?? depsKey.split(":")[0]}:${pageKey}`;
   useEffect(() => {
     const container = document.getElementById(containerId);
@@ -29,8 +41,11 @@ export function InboxAutoScroll({
     const onScroll = () => {
       scrollRevision.current += 1;
       nearBottom.current =
-        container.scrollHeight - container.clientHeight - container.scrollTop <
-        100;
+        Math.abs(
+          messageBottom(container) -
+            container.clientHeight -
+            container.scrollTop,
+        ) < 100;
       readingPositions.set(positionKey, container.scrollTop);
       while (readingPositions.size > 100) {
         const key = readingPositions.keys().next().value;
@@ -43,7 +58,7 @@ export function InboxAutoScroll({
       readingPositions.set(positionKey, container.scrollTop);
       container.removeEventListener("scroll", onScroll);
     };
-  }, [containerId, positionKey]);
+  }, [containerId, messageBottom, positionKey]);
 
   useEffect(() => {
     const container = document.getElementById(containerId);
@@ -56,12 +71,18 @@ export function InboxAutoScroll({
     const frame = requestAnimationFrame(() => {
       if (scrollRevision.current !== revision) return;
       container.scrollTop =
-        saved ?? (isViewingNewest ? container.scrollHeight : 0);
+        saved ??
+        (isViewingNewest
+          ? Math.max(0, messageBottom(container) - container.clientHeight)
+          : 0);
       nearBottom.current =
-        container.scrollHeight - container.clientHeight - container.scrollTop <
-        100;
+        Math.abs(
+          messageBottom(container) -
+            container.clientHeight -
+            container.scrollTop,
+        ) < 100;
     });
     return () => cancelAnimationFrame(frame);
-  }, [containerId, depsKey, positionKey, isViewingNewest]);
+  }, [containerId, messageBottom, depsKey, positionKey, isViewingNewest]);
   return null;
 }

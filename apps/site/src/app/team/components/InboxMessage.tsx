@@ -1,4 +1,5 @@
-import { randomUUID } from "node:crypto";
+"use client";
+import React from "react";
 import { SubmitButton } from "@/components/SubmitButton";
 import { retryFailedMessageAction } from "../actions";
 import type { MessageDetail } from "../inbox-loader";
@@ -23,11 +24,18 @@ export function InboxMessage({
   contactId: string | null;
   channel: string;
 }) {
+  const [retryKey, setRetryKey] = React.useState("");
+  React.useEffect(() => {
+    setRetryKey(`message-retry:${crypto.randomUUID()}`);
+  }, [message.id]);
   const outbound = message.direction !== "inbound";
   const failed = outbound && message.deliveryStatus === "failed";
   const media = message.mediaUrls ?? [];
   return (
-    <article className={`flex ${outbound ? "justify-end" : "justify-start"}`}>
+    <article
+      data-message-id={message.id}
+      className={`flex ${outbound ? "justify-end" : "justify-start"}`}
+    >
       <div
         className={`min-w-0 max-w-[92%] rounded-2xl px-4 py-3 text-sm lg:max-w-[85%] ${outbound ? "bg-[color:var(--team-bubble-outbound)]" : "bg-[color:var(--team-bubble-inbound)]"}`}
       >
@@ -92,17 +100,14 @@ export function InboxMessage({
               name="expectedAccountId"
               value={accountId ?? ""}
             />
-            <input
-              type="hidden"
-              name="idempotencyKey"
-              value={`message-retry:${randomUUID()}`}
-            />
+            <input type="hidden" name="idempotencyKey" value={retryKey} />
             <input type="hidden" name="threadId" value={threadId} />
             <input type="hidden" name="contactId" value={contactId ?? ""} />
             <input type="hidden" name="channel" value={channel} />
             <SubmitButton
               className={teamButtonClass("secondary", "sm")}
               pendingLabel="Retrying…"
+              disabled={!retryKey}
             >
               Retry delivery
             </SubmitButton>
@@ -115,11 +120,17 @@ export function InboxMessage({
 
 function messageTimestamp(value: string | null) {
   if (!value || !Number.isFinite(Date.parse(value))) return "";
-  return new Intl.DateTimeFormat("en-US", {
+  const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: TEAM_TIME_ZONE,
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
-  }).format(new Date(value));
+    hour12: true,
+  }).formatToParts(new Date(value));
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((entry) => entry.type === type)?.value ?? "";
+  // WebKit and Node use different connecting words in a combined date/time.
+  // Keep the server and browser text identical during hydration.
+  return `${part("month")} ${part("day")}, ${part("hour")}:${part("minute")} ${part("dayPeriod")}`;
 }

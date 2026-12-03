@@ -19,6 +19,72 @@ function makeNoteTitle(body: string): string {
   return `${normalized.slice(0, Math.max(0, maxLen - 3))}...`;
 }
 
+/** Read notes independently of the navigation/server-action queue. */
+export async function GET(request: NextRequest): Promise<Response> {
+  const auth = await requireTeamPrincipal(request, {
+    permissions: "contacts.read",
+    returnJson: true,
+  });
+  if (!auth.ok) return auth.response;
+  const contactId = request.nextUrl.searchParams.get("contactId") ?? "";
+  const headers = { "Cache-Control": "private, no-store" };
+  if (
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      contactId,
+    )
+  )
+    return NextResponse.json(
+      { error: "invalid_contact" },
+      { status: 422, headers },
+    );
+  try {
+    const response = await callAdminApiAs(
+      auth.principal,
+      `/api/admin/crm/tasks?contactId=${encodeURIComponent(contactId)}&status=completed`,
+    );
+    if (!response.ok)
+      return NextResponse.json(
+        { error: "notes_unavailable" },
+        { status: response.status, headers },
+      );
+    const data = (await response.json()) as {
+      tasks?: Array<{
+        id?: unknown;
+        contactId?: unknown;
+        notes?: unknown;
+        createdAt?: unknown;
+        updatedAt?: unknown;
+      }>;
+    };
+    if (!Array.isArray(data.tasks)) throw new Error("invalid_notes");
+    const notes = data.tasks.flatMap((task) => {
+      if (
+        task.contactId !== contactId ||
+        typeof task.id !== "string" ||
+        typeof task.notes !== "string" ||
+        typeof task.createdAt !== "string" ||
+        typeof task.updatedAt !== "string" ||
+        !task.notes.trim()
+      )
+        return [];
+      return [
+        {
+          id: task.id,
+          body: task.notes,
+          createdAt: task.createdAt,
+          updatedAt: task.updatedAt,
+        },
+      ];
+    });
+    return NextResponse.json({ ok: true, contactId, notes }, { headers });
+  } catch {
+    return NextResponse.json(
+      { error: "notes_unavailable" },
+      { status: 502, headers },
+    );
+  }
+}
+
 export async function POST(request: NextRequest): Promise<Response> {
   const returnJson = wantsJson(request);
   const redirectTo = getSafeRedirectUrl(request, "/team?tab=contacts");

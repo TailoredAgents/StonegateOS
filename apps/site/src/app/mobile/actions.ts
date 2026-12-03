@@ -1542,12 +1542,16 @@ async function executeMobileAppointmentStatus(
 }
 
 export async function convertMobileQuoteToJobAction(formData: FormData) {
-  await requireMobilePermission("appointments.update");
+  const bookingSession = await requireMobilePermission("appointments.update");
   await requireMobilePermission("payments.collect");
 
   const appointmentIdRaw = formData.get("appointmentId");
   const startAtRaw = formData.get("startAt");
-  const soldByMemberIdRaw = formData.get("soldByMemberId");
+  const soldByMemberIdRaw =
+    formData.get("soldByMemberId") ||
+    formData.get("expectedSoldByMemberId") ||
+    formData.get("expectedAssignedSalespersonMemberId") ||
+    bookingSession.teamMember.id;
   const expectedSoldByMemberId = parseMobileNullableUuid(
     formData.get("expectedSoldByMemberId"),
   );

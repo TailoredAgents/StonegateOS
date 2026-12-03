@@ -77,14 +77,14 @@ async function harness() {
       import {TeamAppShell} from './src/app/team/components/TeamAppShell';
       import {InboxCustomerWorkspaceClient} from './src/app/team/components/InboxCustomerWorkspaceClient';
       import {INBOX_DRAFT_INSERT_EVENT} from './src/app/team/inbox-composer-drafts';
-      const readOnly=new URLSearchParams(location.search).has('readonly'), compact=new URLSearchParams(location.search).has('compact');
+      const readOnly=new URLSearchParams(location.search).has('readonly'), compact=new URLSearchParams(location.search).has('compact'), actor=new URLSearchParams(location.search).has('otherEmployee')?'99999999-9999-4999-8999-999999999999':'${employeeId}';
       window.__insertions=[];window.__actions=[];window.__calls=0;
       window.addEventListener(INBOX_DRAFT_INSERT_EVENT,event=>{window.__insertions.push(event.detail);event.preventDefault();});
       const quickItems=[{id:'calendar',label:'Calendar',href:'/team/calendar'},{id:'inbox',label:'Inbox',href:'/team/inbox'},{id:'contacts',label:'Contacts',href:'/team/contacts'}];
       const groups=[{id:'marketing',label:'Marketing',items:[{id:'seo',label:'SEO',href:'/team/seo'}]},{id:'administration',label:'Administration',items:[{id:'policy',label:'Policy Center',href:'/team/policy'}]}];
       createRoot(document.getElementById('root')).render(<TeamAppShell activeId='inbox' title='Inbox' quickItems={quickItems} groups={groups} utilityItems={[{id:'settings',label:'Settings',href:'/team/settings'}]} access={{hasCrew:true,hasOffice:true,hasOwner:false}} user={{name:'Office User',email:'office@example.test'}} classicHref='/team/inbox?layout=classic'>
         <div className='flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border bg-white p-3'>
-          <InboxCustomerWorkspaceClient canCreateQuote={!readOnly} canBook={!readOnly} canEditContact={!readOnly} canEditAddress={!readOnly} canReschedule={!readOnly} compactActions={compact} primaryActions={compact?<form onSubmit={e=>{e.preventDefault();window.__calls++;}}><button type='submit'>Call</button></form>:null} employeeId='${employeeId}' contactId='${contactId}' threadId='${threadId}' activeChannel='sms' services={[{id:'furniture',label:'Furniture',allowCustomPrice:true}]} zones={[{id:'zone-1',name:'Local'}]} teamMembers={[{id:'${employeeId}',name:'Office User'}]} details={<details><summary>Notes and reminders</summary><p>Extra details stay in the drawer.</p></details>} />
+          <InboxCustomerWorkspaceClient canCreateQuote={!readOnly} canBook={!readOnly} canEditContact={!readOnly} canEditAddress={!readOnly} canReschedule={!readOnly} compactActions={compact} primaryActions={compact?<form onSubmit={e=>{e.preventDefault();window.__calls++;}}><button type='submit'>Call</button></form>:null} employeeId={actor} contactId='${contactId}' threadId='${threadId}' activeChannel='sms' services={[{id:'furniture',label:'Furniture',allowCustomPrice:true}]} zones={[{id:'zone-1',name:'Local'}]} teamMembers={[{id:'${employeeId}',name:'Office User'}]} details={<details><summary>Notes and reminders</summary><p>Extra details stay in the drawer.</p></details>} />
           <div data-conversation-scroll className='min-h-0 flex-1 overflow-y-auto'>{Array.from({length:50},(_,i)=><p key={i} className='py-2'>Customer message {i+1}</p>)}</div>
           <textarea aria-label='Reply' className='shrink-0 border p-2' defaultValue='Keep this unsent reply'/>
         </div>
@@ -121,30 +121,33 @@ async function harness() {
                   ? `import React from 'react';export default function Link({children,...props}){return <a {...props}>{children}</a>}`
                   : `import React from 'react';export default function Image(props){return <img {...props}/>}`,
           }));
-          builder.onResolve({ filter: /(?:^|\/)actions$/ }, (args: any) => {
-            const source = readFileSync(args.importer, "utf8");
-            const match = [
-              ...source.matchAll(
-                /import\s*\{([^}]+)\}\s*from\s*["']([^"']+)["']/gu,
-              ),
-            ].find((entry) => entry[2] === args.path);
-            assert.ok(match, `Action import boundary ${args.importer}`);
-            const names = match[1]
-              .split(",")
-              .map((value) => value.trim())
-              .filter((value) => value && !value.startsWith("type "));
-            const key = `${args.importer}:${args.path}`;
-            modules.set(
-              key,
-              names
-                .map(
-                  (name) =>
-                    `export const ${name}=async form=>{window.__actions.push({name:'${name}',fields:Object.fromEntries(form)});return {ok:true,draftText:'Prepared local confirmation.'}};`,
-                )
-                .join("\n"),
-            );
-            return { path: key, namespace: "actions" };
-          });
+          builder.onResolve(
+            { filter: /(?:^|\/)(?:staff-booking-)?actions$/ },
+            (args: any) => {
+              const source = readFileSync(args.importer, "utf8");
+              const match = [
+                ...source.matchAll(
+                  /import\s*\{([^}]+)\}\s*from\s*["']([^"']+)["']/gu,
+                ),
+              ].find((entry) => entry[2] === args.path);
+              assert.ok(match, `Action import boundary ${args.importer}`);
+              const names = match[1]
+                .split(",")
+                .map((value) => value.trim())
+                .filter((value) => value && !value.startsWith("type "));
+              const key = `${args.importer}:${args.path}`;
+              modules.set(
+                key,
+                names
+                  .map(
+                    (name) =>
+                      `export const ${name}=async form=>{window.__actions.push({name:'${name}',fields:Object.fromEntries(form)});return '${name}'==='bookStaffAppointment' && window.__bookingResults?.length ? window.__bookingResults.shift() : ${name === "bookStaffAppointment" ? JSON.stringify({ ok: true, appointmentId: "appointment-1", startAt: "2026-12-12T15:00:00Z" }) : JSON.stringify({ ok: true, draftText: "Prepared local confirmation." })}};`,
+                  )
+                  .join("\n"),
+              );
+              return { path: key, namespace: "actions" };
+            },
+          );
           builder.onLoad(
             { filter: /.*/, namespace: "actions" },
             (args: any) => ({ contents: modules.get(args.path), loader: "js" }),
@@ -360,6 +363,102 @@ test(
           );
           await properties.selectOption("property-2");
           await expect(properties).toHaveValue("property-2");
+          await expect(
+            page.locator('select[name="soldByMemberId"]'),
+          ).toHaveCount(0);
+          await expect(
+            page.locator('select[name="assignedAssociateMemberId"]'),
+          ).toHaveCount(0);
+          await expect(page.locator("dialog")).toHaveCount(0);
+          await page.locator('input[name="startAt"]').fill("2026-12-12T10:00");
+          await page.locator('input[name="priceRangeMin"]').fill("300");
+          await page.locator('input[name="priceRangeMax"]').fill("500");
+          await page
+            .locator('textarea[name="notes"]')
+            .fill("Keep gate code 1234");
+          await page.locator("[data-inbox-booking] > summary").click();
+          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await expect(page.locator('textarea[name="notes"]')).toHaveValue(
+            "Keep gate code 1234",
+          );
+          await page
+            .getByRole("button", { name: "Book appointment", exact: true })
+            .click();
+          await expect(page.getByText(/Booked for/)).toBeVisible();
+          assert.equal(
+            (await page.evaluate(() => (window as any).__insertions)).length,
+            0,
+            "Booking must not insert a second confirmation reply",
+          );
+          const booking = (
+            await page.evaluate(() => (window as any).__actions)
+          )[0];
+          assert.equal(booking.name, "bookStaffAppointment");
+          assert.equal(booking.fields.propertyId, "property-2");
+          assert.equal(booking.fields.notes, "Keep gate code 1234");
+          assert.ok(booking.fields.requestKey);
+
+          await page.close();
+        },
+      );
+      await t.test(
+        "booking drafts survive reload, stay employee-scoped and safely replay an uncertain save",
+        async () => {
+          const page = await browser.newPage();
+          await page.route("**/api/team/contacts/workspace?**", (route) =>
+            route.fulfill({ json: fixture }),
+          );
+          await page.goto(app.url);
+          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await page.locator('input[name="startAt"]').fill("2027-01-12T10:00");
+          await page.locator('input[name="priceRangeMin"]').fill("300");
+          await page.locator('input[name="priceRangeMax"]').fill("500");
+          await page
+            .locator('textarea[name="notes"]')
+            .fill("Preserved booking notes");
+          await page.reload();
+          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await expect(page.locator('textarea[name="notes"]')).toHaveValue(
+            "Preserved booking notes",
+          );
+          await page.goto(app.url + "?otherEmployee");
+          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await expect(page.locator('textarea[name="notes"]')).toHaveValue("");
+          await page.goto(app.url);
+          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await page.evaluate(() => {
+            (window as any).__bookingResults = [
+              { ok: false, uncertain: true, error: "Connection lost" },
+            ];
+          });
+          await page
+            .getByRole("button", { name: "Book appointment", exact: true })
+            .click();
+          await expect(
+            page.getByRole("button", { name: "Check this booking again" }),
+          ).toBeVisible();
+          await expect(page.locator('textarea[name="notes"]')).toBeDisabled();
+          const first = (
+            await page.evaluate(() => (window as any).__actions)
+          )[0];
+          await page.reload();
+          await page.getByRole("button", { name: "Book", exact: true }).click();
+          await expect(page.locator('textarea[name="notes"]')).toBeDisabled();
+          await page
+            .getByRole("button", { name: "Check this booking again" })
+            .click();
+          await expect(page.getByText(/Booked for/)).toBeVisible();
+          const replay = (
+            await page.evaluate(() => (window as any).__actions)
+          )[0];
+          assert.deepEqual(replay, first);
+          assert.equal(
+            (await page.evaluate(() => (window as any).__insertions)).length,
+            0,
+          );
+          await expect(
+            page.getByRole("textbox", { name: "Reply", exact: true }),
+          ).toHaveValue("Keep this unsent reply");
           await page.close();
         },
       );
@@ -548,7 +647,7 @@ test(
         },
       );
       await t.test(
-        "compact actions preserve native submission and open the chosen drawer",
+        "primary actions stay visible on short screens and preserve native submission",
         async () => {
           const page = await browser.newPage({
             viewport: { width: 320, height: 568 },
@@ -557,28 +656,25 @@ test(
             route.fulfill({ json: fixture }),
           );
           await page.goto(app.url + "?compact");
+          await expect(
+            page.getByRole("button", { name: "Call", exact: true }),
+          ).toBeVisible();
+          await expect(
+            page.getByRole("button", { name: "Book", exact: true }),
+          ).toBeVisible();
+          await expect(
+            page.getByRole("button", { name: "More actions", exact: true }),
+          ).toHaveCount(0);
+          await page.getByRole("button", { name: "Call", exact: true }).click();
+          assert.equal(await page.evaluate(() => (window as any).__calls), 1);
           const trigger = page.getByRole("button", {
-            name: "More actions",
+            name: "Create quote",
             exact: true,
           });
           await trigger.click();
-          await page.getByRole("button", { name: "Call", exact: true }).click();
-          assert.equal(await page.evaluate(() => (window as any).__calls), 1);
-          await page.keyboard.press("Escape");
-          await expect(trigger).toBeFocused();
-          await trigger.click();
-          await page
-            .getByRole("button", { name: "Create quote", exact: true })
-            .click();
           await expect(
             page.getByRole("dialog", { name: "Create quote", exact: true }),
           ).toBeVisible();
-          await expect(
-            page.getByRole("dialog", {
-              name: "Conversation actions",
-              exact: true,
-            }),
-          ).toHaveCount(0);
           await page.keyboard.press("Escape");
           await expect(trigger).toBeFocused();
           await page.close();

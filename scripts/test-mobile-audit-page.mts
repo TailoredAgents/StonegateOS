@@ -217,6 +217,27 @@ const api = createServer(async (req, res) => {
       snapshot: { signature: `timeline-${c.id}`, messageCount: 35 },
     });
   }
+  if (
+    method === "GET" &&
+    /^\/api\/admin\/inbox\/threads\/[^/]+\/calls$/u.test(path)
+  ) {
+    return send({
+      threadId: path.split("/").at(-2),
+      calls: [
+        {
+          id: id(98001),
+          createdAt: at(30),
+          direction: "inbound",
+          durationSec: 125,
+          summary: "Customer asked about furniture removal.",
+          transcript:
+            "Customer: Please remove a sofa and chair.\nStaff: We can help with that.",
+          noteTaskId: null,
+        },
+      ],
+      nextCursor: null,
+    });
+  }
   if (method === "GET" && /^\/api\/admin\/inbox\/threads\/[^/]+$/u.test(path)) {
     const t = threads.find((t) => path.endsWith(t.id));
     if (!t) return send({ error: "not_found" }, 404);
@@ -226,9 +247,11 @@ const api = createServer(async (req, res) => {
       return send({ error: "fixture_unavailable" }, 503);
     const allMessages = messagesFor(t),
       limit = Number(url.searchParams.get("limit") ?? 50),
-      messages = allMessages.slice(-limit),
-      last = messages.at(-1),
-      history = url.searchParams.has("cursor");
+      history = url.searchParams.has("cursor"),
+      messages = history
+        ? allMessages.slice(0, Math.max(0, allMessages.length - limit))
+        : allMessages.slice(-limit),
+      last = allMessages.at(-1);
     return send({
       ok: true,
       thread: t,
@@ -243,9 +266,10 @@ const api = createServer(async (req, res) => {
         limit,
         returned: messages.length,
         snapshot: last ? { createdAt: last.createdAt, id: last.id } : null,
-        hasOlder: allMessages.length > limit,
+        hasOlder: !history && allMessages.length > limit,
         hasNewer: history,
-        olderCursor: allMessages.length > limit ? "fixture_older" : null,
+        olderCursor:
+          !history && allMessages.length > limit ? "fixture_older" : null,
         newerCursor: history ? "fixture_newer" : null,
       },
     });
@@ -675,9 +699,36 @@ try {
             (await history.evaluate((element) => element.scrollTop)) - before,
           ) < 3,
         );
+        const anchor = history.locator("[data-message-id]").first();
+        const anchorId = await anchor.getAttribute("data-message-id");
         await mobile
-          .getByRole("link", { name: "Older messages", exact: true })
+          .getByRole("button", { name: "Older messages", exact: true })
+          .evaluate((button, id) => {
+            button.addEventListener(
+              "click",
+              () => {
+                (window as any).__readingAnchorTop = document
+                  .querySelector(`[data-message-id="${id}"]`)
+                  ?.getBoundingClientRect().top;
+              },
+              { once: true, capture: true },
+            );
+          }, anchorId);
+        await mobile
+          .getByRole("button", { name: "Older messages", exact: true })
           .click();
+        await expect(history).toContainText("Casey SMS message 1:");
+        await expect(history).toContainText("Casey SMS message 35:");
+        const anchorTop = await mobile.evaluate(
+          () => (window as any).__readingAnchorTop,
+        );
+        const newAnchorTop = await history
+          .locator(`[data-message-id="${anchorId}"]`)
+          .evaluate((e) => e.getBoundingClientRect().top);
+        assert.ok(
+          Math.abs(newAnchorTop - anchorTop) < 5,
+          `Prepending preserves the reading anchor (${anchorTop} → ${newAnchorTop})`,
+        );
         await expect(
           mobile.getByRole("link", { name: "Latest messages", exact: true }),
         ).toBeVisible({ timeout: 20000 });
@@ -687,6 +738,26 @@ try {
         await mobile
           .getByRole("link", { name: "Latest messages", exact: true })
           .click();
+        await expect(
+          mobile.getByRole("region", { name: "Call history" }),
+        ).toContainText("Please remove a sofa and chair.");
+        await mobile.getByRole("button", { name: "Book", exact: true }).click();
+        await expect(mobile.locator("[data-staff-booking]")).toBeVisible();
+        await expect(
+          mobile.locator('[data-staff-booking] select[name="soldByMemberId"]'),
+        ).toHaveCount(0);
+        await mobile
+          .locator('[data-staff-booking] textarea[name="notes"]')
+          .fill("Keep the customer context");
+        await mobile.locator("[data-inbox-booking] > summary").click();
+        await mobile.getByRole("button", { name: "Book", exact: true }).click();
+        await expect(
+          mobile.locator('[data-staff-booking] textarea[name="notes"]'),
+        ).toHaveValue("Keep the customer context");
+        if (viewport.width === 390)
+          await mobile.screenshot({
+            path: join(artifact, `${engine.name()}-inline-booking.png`),
+          });
         await mobile.getByRole("link", { name: "← Back", exact: true }).click();
         await expect(mobile.locator("[data-inbox-list-scroll]")).toBeVisible({
           timeout: 20000,
@@ -720,12 +791,15 @@ try {
       element.scrollTop = 0;
     });
     await page
-      .getByRole("link", { name: "Older messages", exact: true })
+      .getByRole("button", { name: "Older messages", exact: true })
       .click();
     await expect(
-      page.getByText("Messages could not be loaded", { exact: true }),
+      page.getByText(
+        "History changed. Return to Latest messages, then try again.",
+        { exact: true },
+      ),
     ).toBeVisible({ timeout: 20000 });
-    await expect(page.getByLabel("Previously loaded messages")).toContainText(
+    await expect(page.locator("[data-inbox-message-history]")).toContainText(
       "Casey SMS message 35",
     );
     await expect(

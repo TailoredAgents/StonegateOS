@@ -20,6 +20,10 @@ export function MobileInboxFrame({ children }: { children: React.ReactNode }) {
           (innerHeight - height > 140 || height < 500),
       );
       element.dataset["keyboard"] = keyboard ? "open" : "closed";
+      element.dataset["bookingFocus"] =
+        focused && document.activeElement?.closest("[data-staff-booking]")
+          ? "true"
+          : "false";
       if (keyboard) {
         Object.assign(element.style, {
           position: "fixed",
@@ -81,14 +85,19 @@ export function MobileInboxFrame({ children }: { children: React.ReactNode }) {
       }
     >
       <style>{`
-        [data-mobile-inbox-frame] [data-inbox-conversation-header]{max-height:30%;overflow-y:auto;overscroll-behavior:contain}
-        [data-mobile-inbox-frame] [data-inbox-reply]{max-height:36%;overflow-y:auto;overscroll-behavior:contain}
         [data-mobile-inbox-frame] [data-inbox-conversation-header]{padding:4px 10px}
+        [data-mobile-inbox-frame][data-booking-focus="true"][data-keyboard="open"] [data-inbox-reply]{display:none}
+        [data-mobile-inbox-frame][data-booking-focus="true"][data-keyboard="open"] [data-inbox-conversation-header]{display:none}
+        [data-mobile-inbox-frame] [data-inbox-customer-workspace] summary{min-height:44px}
         [data-mobile-inbox-frame] [data-inbox-conversation-header] summary{min-height:32px;display:flex;align-items:center}
         [data-mobile-inbox-frame] [data-inbox-conversation-header] [role=status]{padding:4px 8px;margin-top:4px}
         [data-mobile-inbox-frame] [data-inbox-reply]{padding:4px 8px}
-        [data-mobile-inbox-frame] [data-inbox-search] form{display:flex;flex-wrap:wrap;gap:4px}
-        [data-mobile-inbox-frame] [data-inbox-search] form>div:first-child{flex:1 0 100%}
+        [data-mobile-inbox-frame] [data-inbox-search] form{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+        [data-mobile-inbox-frame] [data-inbox-search] form>div:first-child{flex:1;min-width:100px}
+        [data-mobile-inbox-frame] [data-inbox-search] form>div:nth-child(2){margin-top:0;gap:4px}
+        [data-mobile-inbox-frame] [data-inbox-search] form>div:nth-child(2)>button{min-width:40px}
+        [data-mobile-inbox-frame] [data-inbox-search] [data-inbox-filter-label]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+        [data-mobile-inbox-frame] #inbox-filters{flex-basis:100%}
         [data-mobile-inbox-frame] [data-inbox-search]{padding:8px}
         [data-mobile-inbox-frame] input,[data-mobile-inbox-frame] select,[data-mobile-inbox-frame] textarea{font-size:16px}
         [data-mobile-inbox-frame] [data-inbox-composer] textarea{min-height:44px;height:44px;max-height:96px}

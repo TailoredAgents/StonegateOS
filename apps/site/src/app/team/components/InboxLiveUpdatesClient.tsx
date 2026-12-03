@@ -244,7 +244,11 @@ export function InboxLiveUpdatesClient(props: {
         }
 
         if (changed) {
-          if (!props.isViewingNewest || inboxComposerIsBusy()) {
+          if (
+            !props.isViewingNewest ||
+            inboxComposerIsBusy() ||
+            document.querySelector("[data-staff-booking]")
+          ) {
             setHasUpdate(true);
           } else {
             setHasUpdate(false);

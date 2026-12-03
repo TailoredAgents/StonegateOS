@@ -1,3 +1,4 @@
+import { StaffBookingForm } from "../team/components/StaffBookingForm";
 import { PartnerAdministrationSection } from "../team/components/PartnerAdministrationSection";
 import { MobileCustomers } from "./MobileCustomers";
 import { MobileVersionedQuotes } from "./MobileVersionedQuotes";
@@ -58,7 +59,6 @@ import { callAdminApiForCurrentSession } from "../team/lib/api";
 import {
   addMobileContactNoteAction,
   addMobileAppointmentNoteAction,
-  bookMobileAppointmentAction,
   convertMobileQuoteToJobAction,
   createMobileQuoteAction,
   createMobileTeamMemberAction,
@@ -75,8 +75,8 @@ import {
 } from "./actions";
 import { formatDayKey, TEAM_TIME_ZONE } from "../team/lib/timezone";
 import { OfflineBanner } from "./OfflineBanner";
-import { MobileAppointmentPricingFields } from "./MobileAppointmentPricingFields";
-import { MobileBookingAddressFields } from "./MobileBookingAddressFields";
+import { StaffBookingDetailsFields } from "../team/components/StaffBookingDetailsFields";
+import { staffBookingValues } from "../team/lib/staff-booking-values";
 import { MobileAppointmentCard } from "./MobileAppointmentCard";
 import { MobileAppointmentDetail } from "./MobileAppointmentDetail";
 import { MobileCompletionFinalTotalFields } from "./MobileCompletionFinalTotalFields";
@@ -935,35 +935,49 @@ function MobileCompleteAppointmentForm({
                   className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
                 />
               </label>
-              <label className="block">
-                <span className="text-xs font-semibold text-slate-300">
-                  Sold by
-                </span>
-                <select
+              {sellerBaseline && !activeSellerBaseline ? (
+                <label className="block">
+                  <span className="text-xs font-semibold text-slate-300">
+                    Sales credit correction
+                  </span>
+                  <select
+                    name="soldByMemberId"
+                    required
+                    defaultValue={defaultSellerId}
+                    className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
+                  >
+                    <option value="">(Select active seller)</option>
+                    {defaultSellerId ? (
+                      <option value={defaultSellerId}>
+                        {defaultSellerName}
+                      </option>
+                    ) : null}
+                    {selectableSellers.map((member) => (
+                      <option key={member.id} value={member.id}>
+                        {member.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : (
+                <input
+                  type="hidden"
                   name="soldByMemberId"
-                  required
-                  defaultValue={defaultSellerId}
-                  className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
-                >
-                  <option value="">(Select active seller)</option>
-                  {defaultSellerId ? (
-                    <option value={defaultSellerId}>{defaultSellerName}</option>
-                  ) : null}
-                  {selectableSellers.map((member) => (
-                    <option key={member.id} value={member.id}>
-                      {member.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  value={defaultSellerId || currentTeamMemberId}
+                />
+              )}
               {sellerBaseline && !activeSellerBaseline ? (
                 <p className="rounded-md border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-xs leading-5 text-amber-100">
                   The previous seller is inactive. Choose an active seller; this
                   correction requires commission-management permission.
                 </p>
               ) : null}
-              <MobileAppointmentPricingFields
+              <StaffBookingDetailsFields
                 sourceTeamMemberId={currentTeamMemberId}
+                values={staffBookingValues(
+                  event.bookingDetails,
+                  event.quotedTotalCents,
+                )}
                 fixedAppointmentType="job"
               />
               {canCollectPayments ? (
@@ -2791,69 +2805,12 @@ export default async function MobileHomePage({
                     <summary className="cursor-pointer text-sm font-semibold text-cyan-100">
                       Book appointment
                     </summary>
-                    <form
-                      action={bookMobileAppointmentAction}
-                      className="mt-3 space-y-3"
-                    >
-                      <input
-                        type="hidden"
-                        name="contactId"
-                        value={contactDetail.id}
-                      />
-                      <input
-                        type="hidden"
-                        name="returnTo"
-                        value={`/mobile?screen=contacts&contactId=${encodeURIComponent(contactDetail.id)}`}
-                      />
-                      <MobileBookingAddressFields
-                        key={contactDetail.id}
-                        properties={contactDetail.properties ?? []}
-                      />
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Start
-                        </span>
-                        <input
-                          name="startAt"
-                          type="datetime-local"
-                          required
-                          className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
-                        />
-                      </label>
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Minutes
-                        </span>
-                        <input
-                          name="durationMinutes"
-                          type="number"
-                          min="15"
-                          step="15"
-                          defaultValue="60"
-                          className="mt-1 w-full rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-base text-white outline-none focus:border-cyan-300"
-                        />
-                      </label>
-                      <MobileAppointmentPricingFields
-                        sourceTeamMemberId={session.teamMember.id}
-                      />
-                      <label className="block">
-                        <span className="text-xs font-semibold text-slate-300">
-                          Notes
-                        </span>
-                        <textarea
-                          name="notes"
-                          rows={3}
-                          className="mt-1 w-full resize-none rounded-md border border-white/10 bg-slate-950 px-3 py-3 text-base text-white outline-none focus:border-cyan-300"
-                          placeholder="Gate code, job details, crew notes..."
-                        />
-                      </label>
-                      <button
-                        type="submit"
-                        className="w-full rounded-md bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-950"
-                      >
-                        Book appointment
-                      </button>
-                    </form>
+                    <StaffBookingForm
+                      employeeId={session.teamMember.id}
+                      contactId={contactDetail.id}
+                      properties={contactDetail.properties ?? []}
+                      mobile
+                    />
                   </details>
 
                   {contactDetail.properties?.length ? (

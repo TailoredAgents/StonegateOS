@@ -93,6 +93,8 @@ jobs:
           pnpm test:team-ui-repairs
           pnpm test:team-ui-interactions
           pnpm test:team-ui-recovery
+          pnpm test:team-inbox
+          pnpm test:team-inbox-page
           pnpm test:mobile-inbox-layout
           pnpm test:mobile-audit-page
           pnpm exec tsx scripts/test-mobile-audit-page.mts --versioned-quotes
@@ -105,6 +107,7 @@ jobs:
           name: team-ui-artifacts
           path: |
             artifacts/team-ui
+            artifacts/team-inbox-page
             artifacts/mobile-audit-page
             artifacts/mobile-audit-quotes-v2
             artifacts/lead-intelligence
@@ -457,6 +460,7 @@ jobs:
             artifacts/e2e
             artifacts/team-crm-audit
             artifacts/team-ui
+            artifacts/team-inbox-page
             artifacts/mobile-audit-page
 
       - name: Cleanup e2e data

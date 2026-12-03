@@ -224,7 +224,9 @@ export function InboxSearchFiltersClient({
             className={teamButtonClass("secondary", "sm")}
           >
             <SlidersHorizontal size={14} />
-            {count ? `Filters (${count})` : "Filters"}
+            <span data-inbox-filter-label>
+              {count ? `Filters (${count})` : "Filters"}
+            </span>
           </button>
           {canSend && canStartNewMessage ? (
             <button
@@ -233,7 +235,7 @@ export function InboxSearchFiltersClient({
               className={teamButtonClass("secondary", "sm")}
             >
               <Plus size={14} />
-              New message
+              <span data-inbox-filter-label>New message</span>
             </button>
           ) : null}
           {count > 0 ? (

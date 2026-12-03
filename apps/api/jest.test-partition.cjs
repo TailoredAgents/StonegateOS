@@ -73,7 +73,7 @@ function testMatchFor(moduleMode) {
       // These suites require the disposable database guard in their dedicated configs.
       .filter(
         (file) =>
-          !/(?:commercial-[^/]+|outbound-calls[^/]*)\.postgres\.integration\.test\.ts$/u.test(
+          !/(?:commercial-[^/]+|outbound-calls[^/]*|staff-inbox)\.postgres\.integration\.test\.ts$/u.test(
             file,
           ),
       )

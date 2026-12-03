@@ -1,4 +1,5 @@
 "use client";
+import { StaffBookingForm } from "./StaffBookingForm";
 import { PropertyFormClient } from "./PropertyFormClient";
 
 import React from "react";
@@ -22,19 +23,12 @@ import { InboxContactRemindersClient } from "./InboxContactRemindersClient";
 import { SubmitButton } from "@/components/SubmitButton";
 import {
   addPropertyAction,
-  bookAppointmentAction,
   deleteContactAction,
   deletePropertyAction,
   startContactCallAction,
   updatePropertyAction,
 } from "../actions";
-import { AppointmentBookingDetailsFields } from "./AppointmentBookingDetailsFields";
-import {
-  APPOINTMENT_BOOKING_SELECTION_OPTIONS,
-  resolveBookingSelection,
-  type AppointmentBookingDetailsPrefill,
-  type AppointmentBookingSelection,
-} from "../lib/booking-details";
+
 import type { InstantQuoteHandoff } from "../lib/instant-quote-handoff";
 import { quoteWorkspaceHref } from "../quotes-workspace";
 import {
@@ -186,18 +180,6 @@ export function ContactsDetailsPaneClient({
 }: Props): React.ReactElement {
   const router = useRouter();
   const handoffInstantQuoteId = instantQuoteHandoff?.instantQuoteId ?? null;
-  const handoffAppointmentType =
-    instantQuoteHandoff?.bookingPrefill.appointmentType ?? "junk_removal";
-  const handoffLoadSizeKind =
-    instantQuoteHandoff?.bookingPrefill.loadSize.kind ?? null;
-  const handoffCustomLoads =
-    instantQuoteHandoff?.bookingPrefill.loadSize.customLoads ?? null;
-  const handoffPriceRangeMinCents =
-    instantQuoteHandoff?.bookingPrefill.priceRangeMinCents ?? null;
-  const handoffPriceRangeMaxCents =
-    instantQuoteHandoff?.bookingPrefill.priceRangeMaxCents ?? null;
-  const handoffSourceType =
-    instantQuoteHandoff?.bookingPrefill.source?.type ?? null;
   const memberNameById = React.useMemo(
     () => new Map(teamMembers.map((m) => [m.id, m.name])),
     [teamMembers],
@@ -214,8 +196,7 @@ export function ContactsDetailsPaneClient({
   const [showBookingForm, setShowBookingForm] = React.useState(
     () => handoffInstantQuoteId !== null,
   );
-  const [bookingAppointmentType, setBookingAppointmentType] =
-    React.useState<AppointmentBookingSelection>(() => handoffAppointmentType);
+
   const [addingProperty, setAddingProperty] = React.useState(false);
   const [editingPropertyId, setEditingPropertyId] = React.useState<
     string | null
@@ -228,10 +209,9 @@ export function ContactsDetailsPaneClient({
 
   React.useEffect(() => {
     setShowBookingForm(handoffInstantQuoteId !== null);
-    setBookingAppointmentType(handoffAppointmentType);
     setAddingProperty(false);
     setEditingPropertyId(null);
-  }, [contact.id, handoffAppointmentType, handoffInstantQuoteId]);
+  }, [contact.id, handoffInstantQuoteId]);
 
   React.useEffect(() => {
     setStage(contact.pipeline?.stage ?? "new");
@@ -449,67 +429,6 @@ export function ContactsDetailsPaneClient({
     ? (memberNameById.get(assignee) ?? "Assigned")
     : "Unassigned";
   const canCall = Boolean(contact.phoneE164 ?? contact.phone);
-  const handoffPropertyIsAvailable = Boolean(
-    instantQuoteHandoff &&
-      (contact.properties ?? []).some(
-        (property) => property.id === instantQuoteHandoff.propertyId,
-      ),
-  );
-  const primaryPropertyId = handoffPropertyIsAvailable
-    ? (instantQuoteHandoff?.propertyId ?? "")
-    : instantQuoteHandoff
-      ? ""
-      : ((contact.properties ?? [])[0]?.id ?? "");
-  const bookingProperties = instantQuoteHandoff
-    ? (contact.properties ?? []).filter(
-        (property) => property.id === instantQuoteHandoff.propertyId,
-      )
-    : (contact.properties ?? []);
-  const bookingPrefill = React.useMemo<AppointmentBookingDetailsPrefill | null>(
-    () =>
-      handoffInstantQuoteId &&
-      handoffLoadSizeKind &&
-      handoffPriceRangeMinCents !== null &&
-      handoffPriceRangeMaxCents !== null
-        ? {
-            serviceType: handoffAppointmentType,
-            source: handoffSourceType ? { type: handoffSourceType } : null,
-            pricing: {
-              mode: "range",
-              rangeMinCents: handoffPriceRangeMinCents,
-              rangeMaxCents: handoffPriceRangeMaxCents,
-            },
-            loadSize: {
-              kind: handoffLoadSizeKind,
-              customLoads: handoffCustomLoads,
-            },
-          }
-        : null,
-    [
-      handoffAppointmentType,
-      handoffCustomLoads,
-      handoffInstantQuoteId,
-      handoffLoadSizeKind,
-      handoffPriceRangeMaxCents,
-      handoffPriceRangeMinCents,
-      handoffSourceType,
-    ],
-  );
-  const hasBookingName = contact.name.trim().length > 0;
-  const hasBookingPhone = Boolean(
-    (contact.phoneE164 ?? contact.phone ?? "").trim(),
-  );
-  const hasBookingProperty = (contact.properties ?? []).length > 0;
-  const isInPersonQuoteBooking = bookingAppointmentType === "in_person_quote";
-  const canSubmitQuoteBooking = hasBookingName && hasBookingProperty;
-  const quoteBookingBlockers = [
-    !hasBookingName ? "contact name" : null,
-    !hasBookingProperty ? "saved address" : null,
-  ].filter((value): value is string => value !== null);
-  const quoteBookingBlockedMessage =
-    isInPersonQuoteBooking && quoteBookingBlockers.length > 0
-      ? `Add ${quoteBookingBlockers.join(", ")} before booking an in-person quote.`
-      : null;
   const canOpenSubview = (candidate: ContactSubview): boolean => {
     if (candidate === "properties") return capabilities.canReadProperties;
     if (candidate === "communications") return capabilities.canReadMessages;
@@ -778,278 +697,12 @@ export function ContactsDetailsPaneClient({
       ) : null}
 
       {activeSubviewAllowed && capabilities.canBook && showBookingForm ? (
-        <form
-          action={bookAppointmentAction}
-          className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-600"
-        >
-          <input type="hidden" name="contactId" value={contact.id} />
-          {instantQuoteHandoff ? (
-            <>
-              <input
-                type="hidden"
-                name="instantQuoteId"
-                value={instantQuoteHandoff.instantQuoteId}
-              />
-              <input type="hidden" name="source" value="team_instant_quote" />
-            </>
-          ) : null}
-          <input
-            type="hidden"
-            name="currentAssignedAssociateMemberId"
-            value={assignee ?? ""}
-          />
-          {isInPersonQuoteBooking ? (
-            <input
-              type="hidden"
-              name="assignedAssociateMemberId"
-              value={assignee ?? ""}
-            />
-          ) : null}
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {instantQuoteHandoff ? (
-              <div
-                className="sm:col-span-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs text-sky-950"
-                role="status"
-              >
-                <span className="font-semibold">
-                  Verified instant quote loaded.
-                </span>{" "}
-                The saved property, price range, estimated load, attribution,
-                and customer notes are prefilled below. Review them before
-                confirming.
-              </div>
-            ) : null}
-            {instantQuoteHandoff && !handoffPropertyIsAvailable ? (
-              <div
-                className="sm:col-span-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950"
-                role="alert"
-              >
-                The quote&apos;s verified property is not available in this
-                customer view. Refresh or repair the relationship before
-                booking; another address will not be substituted.
-              </div>
-            ) : null}
-            <div className="sm:col-span-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-              Scheduling
-            </div>
-            <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                What are we booking?
-              </span>
-              <select
-                name="appointmentType"
-                value={bookingAppointmentType}
-                onChange={(event) =>
-                  setBookingAppointmentType(
-                    resolveBookingSelection(event.target.value),
-                  )
-                }
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-              >
-                {APPOINTMENT_BOOKING_SELECTION_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                Property
-              </span>
-              <select
-                name="propertyId"
-                defaultValue={primaryPropertyId}
-                required={isInPersonQuoteBooking}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-              >
-                <option value="">
-                  {isInPersonQuoteBooking
-                    ? "Select saved address"
-                    : "No address yet (create placeholder)"}
-                </option>
-                {bookingProperties.map((property) => (
-                  <option key={property.id} value={property.id}>
-                    {formatPropertyAddress(property)}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                Start time
-              </span>
-              <input
-                type="datetime-local"
-                name="startAt"
-                required
-                step={300}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-              />
-            </label>
-
-            {isInPersonQuoteBooking ? (
-              <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[11px] text-slate-600">
-                In-person quote only uses the saved contact details plus a saved
-                address, date, and time.
-                {!hasBookingName ? " Add the contact name first." : ""}
-                {!hasBookingProperty ? " Add a property address first." : ""}
-              </div>
-            ) : (
-              <>
-                <label className="flex flex-col gap-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    Duration (minutes)
-                  </span>
-                  <input
-                    name="durationMinutes"
-                    type="number"
-                    min={15}
-                    step={5}
-                    defaultValue={60}
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    Travel buffer (minutes)
-                  </span>
-                  <input
-                    name="travelBufferMinutes"
-                    type="number"
-                    min={0}
-                    step={5}
-                    defaultValue={30}
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                  />
-                </label>
-
-                <div className="sm:col-span-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                  Ownership
-                </div>
-                <label className="flex flex-col gap-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    Assigned Associate
-                  </span>
-                  <select
-                    name="assignedAssociateMemberId"
-                    defaultValue={assignee ?? ""}
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                  >
-                    <option value="">(Unassigned)</option>
-                    {teamMembers.map((member) => (
-                      <option key={member.id} value={member.id}>
-                        {member.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    Who sold the job?
-                  </span>
-                  <select
-                    name="soldByMemberId"
-                    defaultValue={assignee ?? ""}
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                  >
-                    <option value="">(Select seller)</option>
-                    {teamMembers.map((member) => (
-                      <option key={member.id} value={member.id}>
-                        {member.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    Seller Override Code
-                  </span>
-                  <input
-                    name="soldByOverrideCode"
-                    type="password"
-                    autoComplete="off"
-                    placeholder="Only needed if changing seller"
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                  />
-                </label>
-
-                <p className="sm:col-span-2 text-[11px] text-slate-500">
-                  Assigned Associate keeps the contact routed to the right phone
-                  and owner. Who sold the job is stored on the appointment for
-                  commission payouts, and changing it later requires the secret
-                  code.
-                </p>
-                <AppointmentBookingDetailsFields
-                  teamMembers={teamMembers}
-                  serviceType={bookingAppointmentType}
-                  bookingPrefill={bookingPrefill}
-                  labelClassName="flex flex-col gap-1"
-                  fieldClassName="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                />
-
-                <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[11px] text-slate-600">
-                  Range-only jobs stay out of exact revenue projections until an
-                  exact quote or final job total is saved.
-                </div>
-
-                <label className="flex flex-col gap-1 sm:col-span-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    Appointment notes (optional)
-                  </span>
-                  <textarea
-                    name="notes"
-                    rows={3}
-                    defaultValue={
-                      instantQuoteHandoff?.bookingPrefill.notes ?? ""
-                    }
-                    placeholder="What did they say? Parking/gate notes? Items? Time constraints?"
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
-                  />
-                </label>
-              </>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <SubmitButton
-              className={teamButtonClass("primary", "sm")}
-              pendingLabel="Booking..."
-              disabled={
-                (isInPersonQuoteBooking && !canSubmitQuoteBooking) ||
-                Boolean(instantQuoteHandoff && !handoffPropertyIsAvailable)
-              }
-            >
-              Confirm booking
-            </SubmitButton>
-            <button
-              type="button"
-              className={teamButtonClass("secondary", "sm")}
-              onClick={() => setShowBookingForm(false)}
-            >
-              Cancel
-            </button>
-            <span className="text-[11px] text-slate-500">
-              Calendar sync runs via the outbox worker.
-            </span>
-            {quoteBookingBlockedMessage ? (
-              <span className="text-[11px] font-medium text-rose-600">
-                {quoteBookingBlockedMessage}
-              </span>
-            ) : null}
-            {!hasBookingPhone ? (
-              <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-medium text-amber-800">
-                Need&apos;s phone number
-              </span>
-            ) : null}
-          </div>
-        </form>
+        <StaffBookingForm
+          employeeId={actorId}
+          contactId={contact.id}
+          properties={contact.properties ?? []}
+          handoff={instantQuoteHandoff}
+        />
       ) : null}
 
       {!contactWorkspace || (activeSubviewAllowed && subview === "overview") ? (
