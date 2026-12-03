@@ -1249,18 +1249,17 @@ function PartnerQuoteContextPanel({
       <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--team-link)]">
-            Canonical Quote V2
+            Partner portal
           </p>
           <h3
             id="partner-quote-context-title"
             className="mt-1 text-lg font-semibold text-[color:var(--team-text)]"
           >
-            Create an account-bound quote
+            Create a partner quote
           </h3>
           <p className="mt-1 max-w-3xl text-sm leading-6 text-[color:var(--team-text-muted)]">
-            Choose the exact account-owned contact, CRM property, and Partner
-            job or active location. The quote builder preserves this tenant and
-            target binding through every revision and response.
+            Choose the company contact and the location or job this quote is
+            for. The quote stays linked to that company.
           </p>
         </div>
       </div>
@@ -1273,7 +1272,8 @@ function PartnerQuoteContextPanel({
         </p>
       ) : !context ? (
         <p className="mt-4 text-sm text-[color:var(--team-text-muted)]">
-          Quote context is unavailable. No unbound quote link is being offered.
+          For a regular customer quote, open the company’s contact in Inbox.
+          Portal quotes become available after partner setup.
         </p>
       ) : context.targets.length === 0 ? (
         <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">

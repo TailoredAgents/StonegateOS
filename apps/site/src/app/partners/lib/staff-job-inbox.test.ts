@@ -79,14 +79,11 @@ void test("staff desktop and mobile open direct partner threads with explicit re
   assert.match(view, /isPartnerConversation=\{isPartnerConversation\}/u);
   assert.match(
     view,
-    /selectedThreadId &&\s*channel !== "web" &&[\s\S]{0,100}InboxAutoDraftClient/u,
+    /selectedThreadId &&\s*channel !== "web" &&\s*page\?\.position !== "history" &&\s*channel !== "call" \? \(\s*<InboxAutoDraftClient/u,
   );
   assert.match(composer, /Reply to partner/u);
   assert.match(composer, /Internal note/u);
-  assert.match(
-    mobile,
-    /<InboxSection[\s\S]{0,150}surface="mobile"/u,
-  );
+  assert.match(mobile, /<InboxSection[\s\S]{0,150}surface="mobile"/u);
   assert.match(mobile, /threadId=\{threadId \|\| undefined\}/u);
   assert.match(view, /threadId=\{selectedThreadId\}/u);
 });
