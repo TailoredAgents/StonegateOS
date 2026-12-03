@@ -187,7 +187,7 @@ test.describe("Inbox CRM intent detection", () => {
 test.describe("Inbox CRM workflows", () => {
   test.use({ storageState: adminStorage });
 
-  test("quotes, books inline without a duplicate reply, and reschedules", async ({
+  test("quotes, books from the conversation without a duplicate reply, and reschedules", async ({
     page,
   }) => {
     test.setTimeout(120_000);
@@ -212,6 +212,9 @@ test.describe("Inbox CRM workflows", () => {
     ).toHaveCount(0);
 
     await test.step("Quote drawer creates a quote and fills composer", async () => {
+      await page
+        .getByRole("button", { name: "Customer details", exact: true })
+        .click();
       await page
         .getByRole("button", { name: "Create quote", exact: true })
         .click();
@@ -245,14 +248,16 @@ test.describe("Inbox CRM workflows", () => {
       );
     });
 
-    await test.step("Inline booking preserves the reply and handles staff attribution automatically", async () => {
+    await test.step("Focused booking preserves the reply and handles staff attribution automatically", async () => {
       currentWorkspace = workspaceFixture(seed, "booking");
       await page.reload();
       await page.locator("#inbox-thread-body").fill("Keep this unsent reply");
-      await page.getByRole("button", { name: "Book", exact: true }).click();
+      await page.getByRole("button", { name: "Book job", exact: true }).click();
       const booking = page.locator("[data-staff-booking]");
       await expect(booking).toBeVisible();
-      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(
+        page.getByRole("dialog", { name: "Book job", exact: true }),
+      ).toBeVisible();
       await expect(booking.getByLabel("Assigned associate")).toHaveCount(0);
       await expect(booking.getByLabel("Who sold the job?")).toHaveCount(0);
       await booking.getByLabel(/Date and time/).fill(`${futureDate(7)}T10:00`);
@@ -261,14 +266,23 @@ test.describe("Inbox CRM workflows", () => {
       await booking.getByLabel("Load size").selectOption("quarter_to_half");
       await booking
         .getByLabel("Notes", { exact: true })
-        .fill("E2E inline booking scenario.");
+        .fill("E2E conversation booking scenario.");
+      await booking.getByLabel("Customer confirmation").selectOption("none");
       await booking
-        .getByRole("button", { name: "Book appointment", exact: true })
+        .getByRole("button", { name: "Book without sending", exact: true })
         .click();
       await expect(page.getByText(/Booked for/)).toBeVisible();
       await expect(
-        page.getByRole("link", { name: "View job", exact: true }),
+        page.getByText("Booking saved without sending a confirmation."),
+      ).toBeVisible();
+      await expect(
+        page
+          .getByRole("dialog", { name: "Book job", exact: true })
+          .getByRole("link", { name: "View job", exact: true }),
       ).toHaveAttribute("href", /eventId=db%3A/);
+      await page
+        .getByRole("button", { name: "Close Book job", exact: true })
+        .click();
       await expect(page.locator("#inbox-thread-body")).toHaveValue(
         "Keep this unsent reply",
       );
@@ -286,6 +300,7 @@ test.describe("Inbox CRM workflows", () => {
         .filter({ hasText: /^Appointments/ })
         .click();
       await page
+        .getByRole("dialog")
         .getByRole("button", { name: "Reschedule", exact: true })
         .click();
       await expect(

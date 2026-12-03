@@ -55,6 +55,9 @@ describe("quote lifecycle mutation safety", () => {
   const inboxWorkspace = repoSource(
     "apps/site/src/app/team/components/InboxCustomerWorkspaceClient.tsx",
   );
+  const staffQuoteForm = repoSource(
+    "apps/site/src/app/team/components/StaffQuoteForm.tsx",
+  );
   const mobileActions = repoSource("apps/site/src/app/mobile/actions.ts");
   const mobilePage = repoSource("apps/site/src/app/mobile/page.tsx");
   const publicPage = repoSource("apps/site/src/app/quote/[token]/page.tsx");
@@ -390,8 +393,13 @@ describe("quote lifecycle mutation safety", () => {
     expect(actions).toContain('confirmation: "create_quote"');
     expect(actions).toContain('headers: { "Idempotency-Key": idempotencyKey }');
     expect(actions).toContain("envelope.data.quote?.id");
-    expect(inboxWorkspace).toContain('name="idempotencyKey"');
-    expect(inboxWorkspace).toContain('value="create_quote"');
+    expect(inboxWorkspace).toContain("<StaffQuoteForm");
+    expect(staffQuoteForm).toContain("const [mutationKey] = useState(");
+    expect(staffQuoteForm).toContain(
+      'name="idempotencyKey" value={mutationKey}',
+    );
+    expect(staffQuoteForm).toContain('name="idempotencyKey"');
+    expect(staffQuoteForm).toContain('value="create_quote"');
     expect(mobileActions).toContain('confirmation: "update_quote"');
     expect(mobileActions).toContain('"If-Match": expectedVersion');
     expect(mobileActions).toContain("envelope.data.quote?.id");

@@ -21,11 +21,13 @@ export function InboxRetryClient({
 }) {
   const router = useRouter();
   const [pending, startTransition] = React.useTransition();
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => setReady(true), []);
   return (
     <button
       type="button"
       className={teamButtonClass("secondary", "sm")}
-      disabled={pending}
+      disabled={!ready || pending}
       onClick={() => startTransition(() => router.refresh())}
     >
       {pending ? "Loading…" : label}
