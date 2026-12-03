@@ -462,7 +462,8 @@ const api = createServer(async (req, res) => {
       notes: [
         {
           id: id(777),
-          body: "Imported contact_id: " + "long-import-data".repeat(40),
+          body:
+            "[import:fixture]\nContact ID: " + "long-import-data".repeat(40),
           createdAt: at(1),
           author: null,
         },
