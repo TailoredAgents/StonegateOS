@@ -633,6 +633,8 @@ try {
         );
       }
       const mobile = engine === chromium ? page : await testContext.newPage();
+      if (engine !== chromium)
+        mobile.on("pageerror", (error) => pageErrors.push(error.message));
       mobile.setDefaultTimeout(20000);
       for (const viewport of [
         { width: 320, height: 568 },

@@ -33,10 +33,10 @@ export async function GET(
       { error: "unauthorized" },
       { status: 401, headers },
     );
-  for (const permission of ["messages.read", "contacts.read"] as const) {
-    const denied = await requirePermission(request, permission);
-    if (denied) return denied;
-  }
+  const messageDenied = await requirePermission(request, "messages.read");
+  if (messageDenied) return messageDenied;
+  const contactDenied = await requirePermission(request, "contacts.read");
+  if (contactDenied) return contactDenied;
   const parsed = parseInboxThreadId((await context.params).threadId);
   if (!parsed.ok)
     return NextResponse.json(
