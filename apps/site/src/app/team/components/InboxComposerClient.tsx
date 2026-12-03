@@ -395,6 +395,7 @@ function ComposerEditor(
             <span>Subject</span>
             <input
               name="subject"
+              disabled={!loaded}
               value={draft.subject}
               onChange={(event) => updateText("subject", event.target.value)}
               className="min-h-11 flex-1 rounded-xl border border-[color:var(--team-border)] bg-[color:var(--team-surface)] px-3"
@@ -408,6 +409,7 @@ function ComposerEditor(
           ref={textareaRef}
           id="inbox-thread-body"
           name="body"
+          disabled={!loaded}
           rows={3}
           value={draft.body}
           onInput={(event) => updateText("body", event.currentTarget.value)}
@@ -509,6 +511,7 @@ function ComposerEditor(
                 ref={fileInputRef}
                 type="file"
                 name="attachments"
+                disabled={!loaded}
                 aria-label="Attach photos or videos"
                 multiple
                 accept="image/*,video/*"
@@ -535,7 +538,7 @@ function ComposerEditor(
               />
               <button
                 type="button"
-                disabled={busy || Boolean(draft.pending)}
+                disabled={!loaded || busy || Boolean(draft.pending)}
                 onClick={() => fileInputRef.current?.click()}
                 className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-xs font-medium"
               >
@@ -544,7 +547,9 @@ function ComposerEditor(
               </button>
             </>
           ) : null}
-          <InboxSpeechToTextButtonClient textareaId="inbox-thread-body" />
+          {loaded ? (
+            <InboxSpeechToTextButtonClient textareaId="inbox-thread-body" />
+          ) : null}
         </div>
         <button
           type="submit"

@@ -802,6 +802,23 @@ try {
       .click();
   }
   await page.setViewportSize({ width: 1440, height: 900 });
+  const unhydrated = await browser.newContext({ javaScriptEnabled: false });
+  await unhydrated.addCookies(await context.cookies());
+  const initialPage = await unhydrated.newPage();
+  try {
+    await initialPage.goto(`${siteBase}/team/inbox?threadId=${errorThreadId}`);
+    // Next's streamed HTML stays in a hidden boundary without JavaScript.
+    // Inspect the server controls directly, before hydration can enable them.
+    await expect(initialPage.locator('textarea[name="body"]')).toBeDisabled();
+    await expect(
+      initialPage.locator("button").filter({ hasText: /^Retry messages$/ }),
+    ).toBeDisabled();
+    await expect(
+      initialPage.locator("button").filter({ hasText: /^Filters$/ }),
+    ).toBeDisabled();
+  } finally {
+    await unhydrated.close();
+  }
   await page.goto(`${siteBase}/team/inbox?threadId=${errorThreadId}`, {
     waitUntil: "domcontentloaded",
   });
