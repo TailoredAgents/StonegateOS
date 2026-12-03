@@ -9,6 +9,7 @@ import tailwindConfig from "../apps/site/tailwind.config";
 import {
   customerNotes,
   customerNoteText,
+  isImportedNote,
 } from "../apps/site/src/app/team/lib/customer-note-presentation";
 
 test("customer notes hide generated follow-up metadata while preserving original and human content", () => {
@@ -37,6 +38,26 @@ test("customer notes hide generated follow-up metadata while preserving original
       "[auto] contactId=11111111-1111-4111-8111-111111111111\nkind=speed_to_lead",
     ),
     "",
+  );
+});
+
+test("import details require explicit markers instead of matching words in customer notes", () => {
+  assert.equal(
+    isImportedNote("An important note about the customer's legacy furniture."),
+    false,
+  );
+  assert.equal(isImportedNote("Ask about their migration schedule."), false);
+  assert.equal(
+    isImportedNote(
+      "[outbound-import-note:fixture]\nCustomer asked for a quote.",
+    ),
+    true,
+  );
+  assert.equal(
+    isImportedNote(
+      "Title: Owner | Source list: imported leads | Company ID: SG-003 | Next action: Arrange an estimate.",
+    ),
+    true,
   );
 });
 

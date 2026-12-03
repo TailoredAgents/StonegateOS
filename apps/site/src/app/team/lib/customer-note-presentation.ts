@@ -1,4 +1,15 @@
 /** Presentation only. Original notes remain in the record and audit history. */
+export function isImportedNote(body: string): boolean {
+  return (
+    /^\s*\[(?:import|outbound-import)[^\]]*\]/imu.test(body) ||
+    /(?:^|\n|\|)\s*(?:Import batch|Migration ID|Outreach[_ -]ID|Contact[_ -]ID):/iu.test(
+      body,
+    ) ||
+    (/(?:^|\n|\|)\s*Source list:/iu.test(body) &&
+      /(?:^|\n|\|)\s*Company ID:/iu.test(body))
+  );
+}
+
 export function customerNoteText(body: string): string {
   const automaticTag =
     /^\s*\[auto\]\s+(?:contactId|leadId)=[0-9a-f-]{36}\s*$/iu;

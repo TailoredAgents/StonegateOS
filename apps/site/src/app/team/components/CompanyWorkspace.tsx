@@ -1,6 +1,10 @@
 "use client";
 import * as React from "react";
 import { StaffBookingLauncher } from "./StaffBookingLauncher";
+import {
+  customerNoteText,
+  isImportedNote,
+} from "../lib/customer-note-presentation";
 import { callingApi } from "@/components/calls/calls-client";
 import Link from "next/link";
 import type { Route } from "next";
@@ -878,12 +882,7 @@ export function CompanyWorkspace({
                   </form>
                 ) : null}
                 {data?.notes
-                  ?.filter(
-                    (n) =>
-                      !/import|migration|legacy|outreach[_ -]id|contact[_ -]id/i.test(
-                        n.body,
-                      ),
-                  )
+                  ?.filter((n) => !isImportedNote(n.body))
                   .map((n) => (
                     <article
                       key={n.id}
@@ -897,21 +896,13 @@ export function CompanyWorkspace({
                       </p>
                     </article>
                   ))}
-                {data?.notes?.some((n) =>
-                  /import|migration|legacy|outreach[_ -]id|contact[_ -]id/i.test(
-                    n.body,
-                  ),
-                ) ? (
+                {data?.notes?.some((n) => isImportedNote(n.body)) ? (
                   <details className="mt-3">
                     <summary className="min-h-11 cursor-pointer text-sm">
                       Original import details
                     </summary>{" "}
                     {data?.notes
-                      ?.filter((n) =>
-                        /import|migration|legacy|outreach[_ -]id|contact[_ -]id/i.test(
-                          n.body,
-                        ),
-                      )
+                      ?.filter((n) => isImportedNote(n.body))
                       .map((n) => (
                         <article
                           key={n.id}
@@ -985,10 +976,23 @@ export function CompanyWorkspace({
                     key={item.id}
                     className="border-t border-[color:var(--team-border)] py-3"
                   >
-                    <p className="text-sm font-medium">{item.title}</p>
-                    <p className="mt-1 whitespace-pre-wrap break-words text-sm opacity-65">
-                      {item.body}
-                    </p>
+                    {isImportedNote(item.body) ? (
+                      <details>
+                        <summary className="min-h-11 cursor-pointer text-sm font-medium">
+                          Imported history
+                        </summary>
+                        <p className="mt-1 whitespace-pre-wrap break-words text-sm opacity-65">
+                          {customerNoteText(item.body)}
+                        </p>
+                      </details>
+                    ) : (
+                      <>
+                        <p className="text-sm font-medium">{item.title}</p>
+                        <p className="mt-1 whitespace-pre-wrap break-words text-sm opacity-65">
+                          {customerNoteText(item.body)}
+                        </p>
+                      </>
+                    )}
                     <p className="mt-1 text-xs opacity-50">
                       {date(item.createdAt)}
                     </p>

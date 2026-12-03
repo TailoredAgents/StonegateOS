@@ -116,7 +116,20 @@ const notes: Array<{
   body: string;
   author: string;
   createdAt: string;
-}> = [];
+}> = [
+  {
+    id: id(70),
+    body: "An important note about the customer's legacy furniture.",
+    author: "Fixture",
+    createdAt: "2026-09-23T12:00:00.000Z",
+  },
+  {
+    id: id(71),
+    body: "Title: Owner | Source list: imported leads | Company ID: SG-003 | Next action: Arrange an estimate.",
+    author: "Fixture",
+    createdAt: "2026-09-23T12:00:00.000Z",
+  },
+];
 const apiCalls: Array<{
   method: string;
   path: string;
@@ -178,6 +191,14 @@ const api = createServer(async (req, res) => {
         ...(accountId
           ? {
               notes,
+              outbound: [
+                {
+                  id: id(72),
+                  title: "Note",
+                  body: "[outbound-import-note:fixture]\nImported customer history.",
+                  createdAt: "2026-09-23T12:00:00.000Z",
+                },
+              ],
               threads: threads
                 .filter((t) => t.partnerAccountId === accountId)
                 .map((t) => ({
@@ -243,6 +264,15 @@ const api = createServer(async (req, res) => {
   }
   if (path === "/api/admin/inbox/threads/ensure")
     return send({ ok: true, threadId: id(11) });
+  if (
+    method === "GET" &&
+    /^\/api\/admin\/inbox\/threads\/[^/]+\/calls$/u.test(path)
+  )
+    return send({
+      threadId: path.split("/").at(-2),
+      calls: [],
+      nextCursor: null,
+    });
   if (path === "/api/admin/inbox/threads" && method === "GET") {
     const segment = url.searchParams.get("segment") ?? "residential";
     const selected = threads
@@ -543,6 +573,25 @@ try {
   await page.goto(
     `${siteBase}/team/partners?p_admin=accounts&p_company=${id(3)}`,
   );
+  await expect(
+    page.getByText("An important note about the customer's legacy furniture.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Imported customer history.", { exact: true }),
+  ).not.toBeVisible();
+  const importedHistory = page
+    .locator("summary")
+    .filter({ hasText: /^Imported history$/ });
+  await importedHistory.click();
+  await expect(
+    page.getByText("Imported customer history.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(
+    "[outbound-import-note:",
+  );
+  await importedHistory.click();
   await page.getByRole("button", { name: "Follow up", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Follow up", exact: true }),
