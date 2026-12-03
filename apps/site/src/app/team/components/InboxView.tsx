@@ -265,6 +265,7 @@ export function InboxView({
     contactId && contact?.phone && access.canPlaceCalls ? (
       input.surface === "mobile" ? (
         <a
+          key="contact-call"
           className={teamButtonClass("secondary", "sm")}
           href={`tel:${contact.phone}`}
         >
@@ -898,7 +899,7 @@ export function InboxView({
                   />
                 ) : null}
 
-                {selectedThreadId && access.canReadContacts ? (
+                {(selectedThreadId || contactId) && access.canReadContacts ? (
                   <InboxConversationContextClient
                     threadId={selectedThreadId}
                     contactId={contactId}
@@ -943,7 +944,7 @@ export function InboxView({
                         canEditAddress={access.canEditAddress}
                         canReschedule={access.canReschedule}
                         details={
-                          <>
+                          <React.Fragment key="contact-details">
                             <InboxContactToolsClient
                               key="contact-tools"
                               contactId={contactId}
@@ -953,7 +954,10 @@ export function InboxView({
                             canSend &&
                             detail?.thread.conversationKind === "contact" &&
                             detail.thread.inboxSegment !== "unassigned" ? (
-                              <div className="flex items-center justify-between text-sm">
+                              <div
+                                key="assignment"
+                                className="flex items-center justify-between text-sm"
+                              >
                                 <span>Assign conversation</span>
                                 <InboxAssignmentAction
                                   threadId={detail.thread.id}
@@ -963,7 +967,7 @@ export function InboxView({
                                 />
                               </div>
                             ) : null}
-                          </>
+                          </React.Fragment>
                         }
                       />
                     ) : null}

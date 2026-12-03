@@ -184,10 +184,10 @@ test.describe("Inbox CRM intent detection", () => {
   });
 });
 
-test.describe("Inbox CRM drawers", () => {
+test.describe("Inbox CRM workflows", () => {
   test.use({ storageState: adminStorage });
 
-  test("opens workflow drawers and drafts owner-reviewed messages", async ({
+  test("quotes, books inline without a duplicate reply, and reschedules", async ({
     page,
   }) => {
     test.setTimeout(120_000);
@@ -245,62 +245,32 @@ test.describe("Inbox CRM drawers", () => {
       );
     });
 
-    await test.step("Booking drawer creates appointment and fills composer", async () => {
+    await test.step("Inline booking preserves the reply and handles staff attribution automatically", async () => {
       currentWorkspace = workspaceFixture(seed, "booking");
-      let directoryAttempts = 0;
-      await page.route("**/api/team/directory", async (route) => {
-        directoryAttempts += 1;
-        if (directoryAttempts === 1) {
-          await route.fulfill({ status: 503, json: { ok: false } });
-        } else {
-          await route.continue();
-        }
-      });
       await page.reload();
-      await page.locator("#inbox-thread-body").fill("");
+      await page.locator("#inbox-thread-body").fill("Keep this unsent reply");
       await page.getByRole("button", { name: "Book", exact: true }).click();
-      await expect(
-        page.getByRole("heading", { name: "Book appointment" }),
-      ).toBeVisible();
-
-      await expect(
-        page.getByText("Team members could not load. Retry before booking."),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("button", { name: "Book and draft confirmation" }),
-      ).toHaveCount(0);
-      await page.getByRole("button", { name: "Retry team members" }).click();
-
-      await page.getByLabel("Start time").fill(`${futureDate(7)}T10:00`);
-      await page.getByLabel("Assigned associate").selectOption({ index: 1 });
-      await page.getByLabel("Who sold the job?").selectOption({ index: 1 });
-      await page.getByLabel("Where from?").selectOption("google");
-      await page
-        .getByLabel("Price range, exact quote, or both?")
-        .selectOption("exact");
-      await page
-        .getByRole("spinbutton", { name: "Exact quote", exact: true })
-        .fill("375");
-      await page
-        .getByLabel("How big is this load?")
-        .selectOption("quarter_to_half");
-      await page
-        .getByLabel("Appointment notes")
-        .fill("E2E booking drawer scenario.");
-
-      await page
-        .getByRole("button", { name: "Book and draft confirmation" })
+      const booking = page.locator("[data-staff-booking]");
+      await expect(booking).toBeVisible();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(booking.getByLabel("Assigned associate")).toHaveCount(0);
+      await expect(booking.getByLabel("Who sold the job?")).toHaveCount(0);
+      await booking.getByLabel(/Date and time/).fill(`${futureDate(7)}T10:00`);
+      await booking.getByRole("button", { name: "Exact", exact: true }).click();
+      await booking.getByLabel("Exact quote $").fill("375");
+      await booking.getByLabel("Load size").selectOption("quarter_to_half");
+      await booking
+        .getByLabel("Notes", { exact: true })
+        .fill("E2E inline booking scenario.");
+      await booking
+        .getByRole("button", { name: "Book appointment", exact: true })
         .click();
+      await expect(page.getByText(/Booked for/)).toBeVisible();
       await expect(
-        page.getByText("Saved. Review the prepared reply before sending.", {
-          exact: true,
-        }),
-      ).toBeVisible();
+        page.getByRole("link", { name: "View job", exact: true }),
+      ).toHaveAttribute("href", /eventId=db%3A/);
       await expect(page.locator("#inbox-thread-body")).toHaveValue(
-        /You're booked for/,
-      );
-      await expect(page.locator("#inbox-thread-body")).toHaveValue(
-        /Reply here if anything changes./,
+        "Keep this unsent reply",
       );
     });
 

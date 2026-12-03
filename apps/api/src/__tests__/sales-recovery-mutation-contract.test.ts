@@ -154,7 +154,11 @@ describe("Sales HQ recovery mutation contract", () => {
     }
 
     expect(inboxMessage).toContain('name="idempotencyKey"');
-    expect(inboxMessage).toContain("value={`message-retry:${randomUUID()}`}");
+    expect(inboxMessage).toContain(
+      "setRetryKey(`message-retry:${crypto.randomUUID()}`)",
+    );
+    expect(inboxMessage).toContain("value={retryKey}");
+    expect(inboxMessage).toContain("disabled={!retryKey}");
     expect(inboxComposer).toContain(
       'data.set("idempotencyKey", `team-inbox:${crypto.randomUUID()}`)',
     );
@@ -254,7 +258,9 @@ describe("Sales HQ recovery mutation contract", () => {
     expect(reminders).toContain("Completion was not confirmed");
     expect(reminders).toContain("Your changes were not confirmed");
     expect(reminders.match(/role="alert"/gu)).toHaveLength(2);
-    expect(inboxView).toContain("key={`${employeeId}:${contactId}`}");
+    expect(inboxView).toContain(
+      "key={`${employeeId}:${contactId}:${selectedThreadId}`}",
+    );
     expect(inboxOptionalTools).toContain("}, [contactId, kind, attempt]);");
     expect(salesHq).toContain("key={contactSummary.id}");
     expect(contactDetails).toContain("key={contact.id}");

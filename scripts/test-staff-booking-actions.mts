@@ -108,6 +108,23 @@ void test("staff booking attribution, conditional services, atomic address paylo
     assert.deepEqual(JSON.parse(g.__calls.at(-1).init.body).services, [
       "moving",
     ]);
+    result = await bookStaffAppointment(
+      form({
+        propertyId: "33333333-3333-4333-8333-333333333333",
+        instantQuoteId: "44444444-4444-4444-8444-444444444444",
+        sourceType: "google",
+      }),
+    );
+    assert.equal(result.ok, true);
+    const handoff = JSON.parse(g.__calls.at(-1).init.body);
+    assert.equal(
+      handoff.instantQuoteId,
+      "44444444-4444-4444-8444-444444444444",
+    );
+    assert.equal(handoff.propertyId, "33333333-3333-4333-8333-333333333333");
+    assert.equal(handoff.source, "team_instant_quote");
+    assert.equal(handoff.bookingDetails.source.type, "google");
+    assert.equal(handoff.newAddress, undefined);
     const before = g.__calls.length;
     assert.equal(
       (await bookStaffAppointment(form({ postalCode: "" }))).ok,

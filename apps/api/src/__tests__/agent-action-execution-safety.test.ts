@@ -611,7 +611,12 @@ describe("Agent action execution safety", () => {
       'payload["expectedVersion"] = pickedAppointment.updatedAt',
     );
     expect(agentClient).toContain("expectedVersion: lastBooked.version");
-    expect(apiBookingRoute).toContain("version: result.version");
+    expect(apiBookingRoute).toContain(
+      "version: appointment.updatedAt.toISOString()",
+    );
+    expect(apiBookingRoute).toContain(
+      "NextResponse.json({ ok: true, ...result })",
+    );
   });
 
   it("keeps the old booking endpoint behind the checked compatibility boundary", () => {

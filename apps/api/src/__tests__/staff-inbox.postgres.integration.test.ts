@@ -302,6 +302,8 @@ const BookingResult = z
     ok: z.literal(true),
     appointmentId: z.string().uuid(),
     propertyId: z.string().uuid(),
+    version: z.string().datetime(),
+    instantQuoteId: z.string().uuid().nullable(),
   })
   .passthrough();
 function payload(unit: string) {

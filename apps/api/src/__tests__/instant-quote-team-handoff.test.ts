@@ -245,24 +245,16 @@ describe("verified Team instant-quote handoff", () => {
     );
     const journal = apiSource("src/db/migrations/meta/_journal.json");
 
-    expect(migration).toContain(
-      'appointment."booking_details" IS NULL',
-    );
+    expect(migration).toContain('appointment."booking_details" IS NULL');
     expect(migration).toContain("appointment.\"type\" = 'estimate'");
     expect(migration).toContain(
       "appointment.\"status\" IN ('requested', 'confirmed')",
     );
-    expect(migration).toContain(
-      "quote.\"ai_result\" -> 'priceLowDiscounted'",
-    );
-    expect(migration).toContain(
-      "quote.\"ai_result\" -> 'priceHighDiscounted'",
-    );
+    expect(migration).toContain("quote.\"ai_result\" -> 'priceLowDiscounted'");
+    expect(migration).toContain("quote.\"ai_result\" -> 'priceHighDiscounted'");
     expect(migration).toContain("'rangeMinCents'");
     expect(migration).toContain("'rangeMaxCents'");
-    expect(migration).toContain(
-      'AND appointment."booking_details" IS NULL',
-    );
+    expect(migration).toContain('AND appointment."booking_details" IS NULL');
     expect(journal).toContain("0101_online_booking_quote_range_backfill");
   });
 
@@ -385,7 +377,11 @@ describe("verified Team instant-quote handoff", () => {
     expect(route.slice(appointmentInsert, appointmentInsert + 700)).toContain(
       "leadId: resolvedLeadId",
     );
-    expect(route).toContain("instantQuoteId: result.instantQuoteId");
+    expect(route).toContain("return responseData;");
+    expect(route).toContain("NextResponse.json({ ok: true, ...result })");
+    expect(route.slice(route.indexOf("const responseData ="))).toContain(
+      "instantQuoteId,",
+    );
   });
 
   it("submits the verified quote ID with booking, never with an unrelated call", () => {
@@ -394,10 +390,14 @@ describe("verified Team instant-quote handoff", () => {
     );
     const callStart = contactDetails.indexOf("action={startContactCallAction}");
     const callEnd = contactDetails.indexOf("</form>", callStart);
-    const bookingStart = contactDetails.indexOf(
-      "action={bookAppointmentAction}",
+    const bookingStart = contactDetails.indexOf("<StaffBookingForm");
+    const bookingEnd = contactDetails.indexOf("/>", bookingStart);
+    const bookingForm = repoSource(
+      "apps/site/src/app/team/components/StaffBookingForm.tsx",
     );
-    const bookingEnd = contactDetails.indexOf("</form>", bookingStart);
+    const bookingAction = repoSource(
+      "apps/site/src/app/team/staff-booking-actions.ts",
+    );
 
     expect(callStart).toBeGreaterThan(-1);
     expect(bookingStart).toBeGreaterThan(callEnd);
@@ -405,11 +405,11 @@ describe("verified Team instant-quote handoff", () => {
       'name="instantQuoteId"',
     );
     expect(contactDetails.slice(bookingStart, bookingEnd)).toContain(
-      'name="instantQuoteId"',
+      "handoff={instantQuoteHandoff}",
     );
-    expect(contactDetails.slice(bookingStart, bookingEnd)).toContain(
-      'name="source" value="team_instant_quote"',
-    );
+    expect(bookingForm).toContain('name="instantQuoteId"');
+    expect(bookingAction).toContain('instantQuoteId: get("instantQuoteId")');
+    expect(bookingAction).toContain('"team_instant_quote"');
   });
 
   it("server-loads and checks both destination selections before prefilling", () => {
@@ -444,9 +444,11 @@ describe("verified Team instant-quote handoff", () => {
       "contacts.filter((contact) => contact.id === initialContactId)",
     );
     expect(quoteBuilderClient).toContain("property.id === initialPropertyId");
-    expect(contactDetails).toContain(
-      "[contact.id, handoffAppointmentType, handoffInstantQuoteId]",
+    expect(contactDetails).toContain("handoff={instantQuoteHandoff}");
+    const bookingForm = repoSource(
+      "apps/site/src/app/team/components/StaffBookingForm.tsx",
     );
-    expect(contactDetails).not.toContain("[contact.id, instantQuoteHandoff]");
+    expect(bookingForm).toContain('props.handoff?.instantQuoteId ?? "manual"');
+    expect(bookingForm).toContain("key={scope}");
   });
 });

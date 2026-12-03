@@ -13,7 +13,7 @@ const date = (value: string) =>
 
 /** Each section fails independently so calls never block messages or booking. */
 export function InboxConversationContextClient(props: {
-  threadId: string;
+  threadId: string | null;
   contactId: string | null;
   callQuery?: string;
   showNotes?: boolean;
@@ -21,7 +21,7 @@ export function InboxConversationContextClient(props: {
 }) {
   return (
     <ConversationContext
-      key={`${props.threadId}:${props.callQuery ?? ""}`}
+      key={`${props.threadId ?? props.contactId}:${props.callQuery ?? ""}`}
       {...props}
     />
   );
@@ -45,6 +45,10 @@ function ConversationContext({
   const abort = React.useRef<AbortController | null>(null);
   const load = React.useCallback(
     async (next: string | null = null) => {
+      if (!threadId) {
+        setLoading(false);
+        return;
+      }
       abort.current?.abort();
       const controller = new AbortController();
       abort.current = controller;
@@ -140,80 +144,82 @@ function ConversationContext({
       className="space-y-4 border-t border-[color:var(--team-border)] pt-4"
       data-inbox-conversation-context
     >
-      <section aria-label="Call history" className="space-y-2">
-        <h3 className="text-sm font-semibold">Call history</h3>
-        {loading && !loaded ? (
-          <p role="status" className="text-sm">
-            Loading calls…
-          </p>
-        ) : null}
-        {loaded && calls.length === 0 ? (
-          <p className="text-sm text-[color:var(--team-text-muted)]">
-            No calls recorded for this conversation yet.
-          </p>
-        ) : null}
-        {calls.map((call, index) => (
-          <details
-            key={call.id}
-            open={index === 0 ? true : undefined}
-            className="rounded-xl border border-[color:var(--team-border)] p-3"
-          >
-            <summary className="cursor-pointer text-sm font-medium">
-              {call.direction.toLowerCase().startsWith("in")
-                ? "Incoming call"
-                : "Outgoing call"}{" "}
-              · {date(call.createdAt)}
-              {call.durationSec != null
-                ? ` · ${Math.floor(call.durationSec / 60)}m ${call.durationSec % 60}s`
-                : ""}
-            </summary>
-            <div className="mt-3 space-y-3 text-sm">
-              {call.summary ? (
-                <div>
-                  <p className="mb-1 font-semibold">Summary</p>
-                  <p className="whitespace-pre-wrap break-words">
-                    {call.summary}
+      {threadId ? (
+        <section aria-label="Call history" className="space-y-2">
+          <h3 className="text-sm font-semibold">Call history</h3>
+          {loading && !loaded ? (
+            <p role="status" className="text-sm">
+              Loading calls…
+            </p>
+          ) : null}
+          {loaded && calls.length === 0 ? (
+            <p className="text-sm text-[color:var(--team-text-muted)]">
+              No calls recorded for this conversation yet.
+            </p>
+          ) : null}
+          {calls.map((call, index) => (
+            <details
+              key={call.id}
+              open={index === 0 ? true : undefined}
+              className="rounded-xl border border-[color:var(--team-border)] p-3"
+            >
+              <summary className="cursor-pointer text-sm font-medium">
+                {call.direction.toLowerCase().startsWith("in")
+                  ? "Incoming call"
+                  : "Outgoing call"}{" "}
+                · {date(call.createdAt)}
+                {call.durationSec != null
+                  ? ` · ${Math.floor(call.durationSec / 60)}m ${call.durationSec % 60}s`
+                  : ""}
+              </summary>
+              <div className="mt-3 space-y-3 text-sm">
+                {call.summary ? (
+                  <div>
+                    <p className="mb-1 font-semibold">Summary</p>
+                    <p className="whitespace-pre-wrap break-words">
+                      {call.summary}
+                    </p>
+                  </div>
+                ) : null}
+                {call.transcript ? (
+                  <div>
+                    <p className="mb-1 font-semibold">Transcript</p>
+                    <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+                      {call.transcript}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-[color:var(--team-text-muted)]">
+                    No transcript is available for this call.
                   </p>
-                </div>
-              ) : null}
-              {call.transcript ? (
-                <div>
-                  <p className="mb-1 font-semibold">Transcript</p>
-                  <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
-                    {call.transcript}
-                  </p>
-                </div>
-              ) : (
-                <p className="text-[color:var(--team-text-muted)]">
-                  No transcript is available for this call.
-                </p>
-              )}
+                )}
+              </div>
+            </details>
+          ))}
+          {error ? (
+            <div role="alert" className="space-y-2 text-sm">
+              <p>{error}</p>
+              <button
+                type="button"
+                disabled={loading}
+                className={teamButtonClass("secondary", "sm")}
+                onClick={() => void load(cursor)}
+              >
+                Retry calls
+              </button>
             </div>
-          </details>
-        ))}
-        {error ? (
-          <div role="alert" className="space-y-2 text-sm">
-            <p>{error}</p>
+          ) : cursor ? (
             <button
               type="button"
               disabled={loading}
               className={teamButtonClass("secondary", "sm")}
               onClick={() => void load(cursor)}
             >
-              Retry calls
+              {loading ? "Loading…" : "Older calls"}
             </button>
-          </div>
-        ) : cursor ? (
-          <button
-            type="button"
-            disabled={loading}
-            className={teamButtonClass("secondary", "sm")}
-            onClick={() => void load(cursor)}
-          >
-            {loading ? "Loading…" : "Older calls"}
-          </button>
-        ) : null}
-      </section>
+          ) : null}
+        </section>
+      ) : null}
       {children}
       {showNotes && contactId ? (
         <section aria-label="Recent notes" className="space-y-2">

@@ -55,6 +55,8 @@ const otherContact = {
   phone: "+12025550124",
   phoneE164: "+12025550124",
 };
+const newContact = { ...contact, id: id(6), name: "New Customer" };
+const bookingPayloads: Record<string, unknown>[] = [];
 const at = (n: number) => new Date(Date.UTC(2026, 8, 13, 14, n)).toISOString();
 function makeThread(n: number, c: typeof contact, channel = "sms") {
   return {
@@ -198,9 +200,12 @@ const api = createServer(async (req, res) => {
     });
   }
   if (method === "GET" && path === "/api/admin/inbox/timeline") {
-    const c = threads.find(
-      (t) => t.contact.id === url.searchParams.get("contactId"),
-    )?.contact;
+    const c =
+      url.searchParams.get("contactId") === newContact.id
+        ? newContact
+        : threads.find(
+            (t) => t.contact.id === url.searchParams.get("contactId"),
+          )?.contact;
     if (!c) return send({ error: "not_found" }, 404);
     return send({
       ok: true,
@@ -316,8 +321,11 @@ const api = createServer(async (req, res) => {
     }
     if (path === "/api/admin/contacts") {
       const c =
-        threads.find((t) => t.contact.id === url.searchParams.get("contactId"))
-          ?.contact ?? contact;
+        url.searchParams.get("contactId") === newContact.id
+          ? newContact
+          : (threads.find(
+              (t) => t.contact.id === url.searchParams.get("contactId"),
+            )?.contact ?? contact);
       return send({ contacts: [c] });
     }
     if (path === "/api/appointments") return send({ appointments: [] });
@@ -326,6 +334,24 @@ const api = createServer(async (req, res) => {
       return send({ members: [member] });
     if (path === "/api/admin/crm/tasks") return send({ tasks: [] });
     return send({ providers: [] });
+  }
+  if (method === "GET" && path === "/api/admin/calendar/feed")
+    return send({ ok: true, appointments: [], externalEvents: [] });
+  if (
+    method === "POST" &&
+    [
+      "/api/mobile/offline-media-queue-health",
+      "/api/admin/expenses/queue-health",
+    ].includes(path)
+  )
+    return send({ ok: true });
+  if (method === "POST" && path === "/api/admin/booking/book") {
+    bookingPayloads.push(body as Record<string, unknown>);
+    return send({
+      ok: true,
+      appointmentId: id(88001),
+      startAt: "2027-01-13T15:00:00Z",
+    });
   }
   unexpected.push(`${method} ${path}`);
   return send({ error: "Unexpected fixture request" }, 501);
@@ -812,6 +838,66 @@ try {
   console.log(
     "Failed pages and verified empty pages are distinct; retry keeps drafts.",
   );
+
+  stallOptional = false;
+  await page.goto(
+    `${siteBase}/team/inbox?contactId=${newContact.id}&channel=sms`,
+  );
+  await expect(
+    page.getByRole("heading", { name: "New Customer", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Customer details", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("textbox", { name: "Message", exact: true })
+    .fill("Keep this new customer reply");
+  await page.getByRole("button", { name: "Book", exact: true }).click();
+  const booking = page.locator("[data-staff-booking]");
+  await expect(booking).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await booking.getByLabel("Street", { exact: true }).fill("125 Fixture Lane");
+  await booking.getByLabel("Unit / building", { exact: true }).fill("Unit 12");
+  await booking.getByLabel("City", { exact: true }).fill("Woodstock");
+  await booking.getByLabel("ZIP", { exact: true }).fill("30188");
+  await booking.getByLabel(/Date and time/).fill("2027-01-13T10:00");
+  await booking.getByRole("button", { name: "Exact", exact: true }).click();
+  await booking.getByLabel("Exact quote $").fill("350");
+  await booking
+    .getByRole("button", { name: "Book appointment", exact: true })
+    .click();
+  await expect(page.getByText(/Booked for/)).toBeVisible();
+  await expect(
+    page.getByRole("textbox", { name: "Message", exact: true }),
+  ).toHaveValue("Keep this new customer reply");
+  assert.equal(bookingPayloads.length, 1);
+  assert.equal(bookingPayloads[0].contactId, newContact.id);
+  assert.equal(bookingPayloads[0].assignedAssociateMemberId, employeeId);
+  assert.equal(bookingPayloads[0].soldByMemberId, employeeId);
+  assert.equal(
+    (bookingPayloads[0].newAddress as Record<string, string>).addressLine2,
+    "Unit 12",
+  );
+  console.log(
+    "A customer without a thread can book inline and keep an unsent reply.",
+  );
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto(
+    `${siteBase}/mobile?screen=inbox&contactId=${newContact.id}&channel=sms`,
+  );
+  await expect(
+    page.getByRole("button", { name: "Customer details", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Book", exact: true }).click();
+  await expect(page.getByText(/Booked for/)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "View job", exact: true }),
+  ).toHaveAttribute("href", /jobId=/);
+  await expect(page.locator("#inbox-thread-body")).toHaveValue(
+    "Keep this new customer reply",
+  );
+  await page.setViewportSize({ width: 1440, height: 900 });
+  stallOptional = true;
 
   stallAutomation = true;
   await page.goto(`${siteBase}/team/inbox?threadId=${threadId}`, {
