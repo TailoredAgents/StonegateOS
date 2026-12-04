@@ -118,11 +118,11 @@ function nextJobValues(properties: Property[], previous: Values): Values {
 
 function confirmationStatusText(status: Success["confirmationStatus"]): string {
   return status === "queued"
-    ? "Confirmation queued for delivery."
+    ? "Booking saved. Confirmation queued for delivery; check the conversation for delivery status."
     : status === "not_requested"
-      ? "Saved without sending a confirmation."
+      ? "Booking saved without sending a confirmation."
       : status === "needs_attention"
-        ? "Confirmation needs attention; open the conversation before retrying."
+        ? "Booking saved. Confirmation needs attention; open the conversation before retrying."
         : "";
 }
 
