@@ -32,8 +32,9 @@ type Values = Record<string, string>;
 type Success = Extract<StaffBookingResult, { ok: true }>;
 type Draft = {
   values: Values;
-  attempt?: { key: string; values: Values };
+  attempt?: { key: string; values: Values; addAnother?: boolean };
   receipt?: Success;
+  previousReceipt?: Success;
 };
 const memory = new Map<string, Draft>();
 const field =
@@ -94,6 +95,37 @@ function initialValues(
   };
 }
 
+function nextJobValues(properties: Property[], previous: Values): Values {
+  const values = initialValues(properties);
+  // Reuse customer/location preferences, but require a fresh schedule and scope.
+  for (const key of [
+    "propertyId",
+    "addressLine1",
+    "addressLine2",
+    "city",
+    "state",
+    "postalCode",
+    "serviceType",
+    "durationMinutes",
+    "travelBufferMinutes",
+    "confirmationMode",
+    "confirmationChannel",
+  ]) {
+    if (previous[key] !== undefined) values[key] = previous[key];
+  }
+  return values;
+}
+
+function confirmationStatusText(status: Success["confirmationStatus"]): string {
+  return status === "queued"
+    ? "Confirmation queued for delivery."
+    : status === "not_requested"
+      ? "Saved without sending a confirmation."
+      : status === "needs_attention"
+        ? "Confirmation needs attention; open the conversation before retrying."
+        : "";
+}
+
 export function StaffBookingForm(props: {
   employeeId: string;
   contactId: string;
@@ -120,6 +152,7 @@ function ScopedBookingForm({
   scope,
 }: React.ComponentProps<typeof StaffBookingForm> & { scope: string }) {
   const formRef = React.useRef<HTMLFormElement>(null);
+  const arrivalRef = React.useRef<HTMLInputElement>(null);
   const [recipient, setRecipient] = React.useState<{
     phone: string | null;
     email: string | null;
@@ -159,6 +192,11 @@ function ScopedBookingForm({
   const [propertyId, setPropertyId] = React.useState(
     draft.values["propertyId"] ?? "",
   );
+  // A quote can seed its first booking only. Subsequent jobs are independent.
+  const activeHandoff = draft.previousReceipt ? null : handoff;
+  React.useEffect(() => {
+    if (generation > 0) arrivalRef.current?.focus();
+  }, [generation]);
   const update = React.useCallback(
     (next: Draft) => {
       draftRef.current = next;
@@ -192,8 +230,15 @@ function ScopedBookingForm({
     new FormData(formRef.current).forEach((value, key) => {
       if (typeof value === "string") values[key] = value;
     });
-    update({ values });
+    update({ ...draftRef.current, values });
   }, [update]);
+  function startAnother(receipt: Success, previous: Values) {
+    const values = nextJobValues(properties, previous);
+    update({ values, previousReceipt: receipt });
+    setPropertyId(values["propertyId"] ?? "");
+    setError(null);
+    setGeneration((n) => n + 1);
+  }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy.current) return;
@@ -207,9 +252,17 @@ function ScopedBookingForm({
         setError("Choose the address for this appointment.");
         return;
       }
+      const submitter = (event.nativeEvent as SubmitEvent).submitter;
       update({
+        ...draftRef.current,
         values: { ...draftRef.current.values, ...values },
-        attempt: { key: `staff-booking:${crypto.randomUUID()}`, values },
+        attempt: {
+          key: `staff-booking:${crypto.randomUUID()}`,
+          values,
+          addAnother:
+            submitter instanceof HTMLButtonElement &&
+            submitter.value === "add_another",
+        },
       });
     }
     const attempt = draftRef.current.attempt!;
@@ -233,24 +286,35 @@ function ScopedBookingForm({
     }
     busy.current = false;
     if (result.ok) {
-      update({ values: initialValues(properties, handoff), receipt: result });
+      if (attempt.addAnother && mounted.current) {
+        startAnother(result, attempt.values);
+      } else {
+        update({
+          ...draftRef.current,
+          values: attempt.values,
+          attempt: undefined,
+          receipt: result,
+        });
+      }
       if (mounted.current) onBooked?.(result);
     } else {
-      if (!result.uncertain) update({ values: draftRef.current.values });
+      if (!result.uncertain)
+        update({ ...draftRef.current, attempt: undefined });
       if (mounted.current) setError(result.error);
     }
     if (mounted.current) setPending(false);
   }
   if (!ready) return <p role="status">Loading booking…</p>;
   const receipt = draft.receipt;
-  const jobHref = receipt
+  const lastBooking = receipt ?? draft.previousReceipt;
+  const jobHref = lastBooking
     ? mobile
       ? mobileBookingHref(
           "calendar",
-          formatCalendarDayKey(new Date(receipt.startAt)),
-          receipt.appointmentId,
+          formatCalendarDayKey(new Date(lastBooking.startAt)),
+          lastBooking.appointmentId,
         )
-      : `/team/calendar?calView=day&cal=${formatCalendarDayKey(new Date(receipt.startAt))}&eventId=db%3A${receipt.appointmentId}`
+      : `/team/calendar?calView=day&cal=${formatCalendarDayKey(new Date(lastBooking.startAt))}&eventId=db%3A${lastBooking.appointmentId}`
     : "";
   if (receipt)
     return (
@@ -265,13 +329,7 @@ function ScopedBookingForm({
           .
         </p>
         {receipt.confirmationStatus ? (
-          <p role="status">
-            {receipt.confirmationStatus === "queued"
-              ? "Booking saved. Confirmation queued for delivery; check the conversation for delivery status."
-              : receipt.confirmationStatus === "not_requested"
-                ? "Booking saved without sending a confirmation."
-                : "Booking saved. Confirmation needs attention; open the conversation before retrying."}
-          </p>
+          <p>{confirmationStatusText(receipt.confirmationStatus)}</p>
         ) : null}
         {receipt.warning ? (
           <p className="rounded-lg bg-amber-50 p-3 text-amber-900">
@@ -279,6 +337,13 @@ function ScopedBookingForm({
           </p>
         ) : null}
         <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            className={teamButtonClass("primary", "md") + " w-full"}
+            onClick={() => startAnother(receipt, draft.values)}
+          >
+            Book another job for this client
+          </button>
           <Link
             className={teamButtonClass("secondary", "sm")}
             href={jobHref as Route}
@@ -292,20 +357,6 @@ function ScopedBookingForm({
               onClick={() => onReschedule(receipt.appointmentId)}
             >
               Reschedule
-            </button>
-          ) : null}
-          {!handoff ? (
-            <button
-              type="button"
-              className={teamButtonClass("secondary", "sm")}
-              onClick={() => {
-                const values = initialValues(properties, null);
-                update({ values });
-                setPropertyId(values["propertyId"] ?? "");
-                setGeneration((n) => n + 1);
-              }}
-            >
-              Book another appointment
             </button>
           ) : null}
         </div>
@@ -341,8 +392,14 @@ function ScopedBookingForm({
     }) ?? "";
   const locked = pending || Boolean(draft.attempt);
   const quotePropertyMissing = Boolean(
-    handoff && !properties.some((p) => p.id === handoff.propertyId),
+    activeHandoff && !properties.some((p) => p.id === activeHandoff.propertyId),
   );
+  const cannotSubmit =
+    pending ||
+    quotePropertyMissing ||
+    (!draft.attempt &&
+      sendConfirmation &&
+      (!confirmationRecipient || !confirmationPreview));
   return (
     <form
       ref={formRef}
@@ -355,6 +412,30 @@ function ScopedBookingForm({
       data-booking-busy={locked ? "true" : "false"}
       className="space-y-3 text-sm text-[color:var(--team-text,#f1f5f9)]"
     >
+      {draft.previousReceipt ? (
+        <div
+          role="status"
+          className="space-y-2 rounded-lg border border-[color:var(--team-border)] p-3"
+        >
+          <p className="font-semibold">
+            Previous job booked. Add another for this client.
+          </p>
+          <p>
+            {confirmationStatusText(draft.previousReceipt.confirmationStatus)}
+          </p>
+          {draft.previousReceipt.warning ? (
+            <p className="rounded-lg bg-amber-50 p-3 text-amber-900">
+              {draft.previousReceipt.warning}
+            </p>
+          ) : null}
+          <Link
+            className={teamButtonClass("secondary", "sm")}
+            href={jobHref as Route}
+          >
+            View previous job
+          </Link>
+        </div>
+      ) : null}
       <fieldset
         disabled={locked || quotePropertyMissing}
         className="min-w-0 space-y-3"
@@ -363,14 +444,14 @@ function ScopedBookingForm({
         {threadId ? (
           <input type="hidden" name="threadId" value={threadId} />
         ) : null}
-        {handoff && !draft.receipt ? (
+        {activeHandoff ? (
           <input
             type="hidden"
             name="instantQuoteId"
-            value={handoff.instantQuoteId}
+            value={activeHandoff.instantQuoteId}
           />
         ) : null}
-        {handoff ? (
+        {activeHandoff ? (
           <p>Quote details are filled in. Review them before booking.</p>
         ) : null}
         {quotePropertyMissing ? (
@@ -383,7 +464,7 @@ function ScopedBookingForm({
           <select
             name="propertyId"
             value={propertyId}
-            disabled={Boolean(handoff)}
+            disabled={Boolean(activeHandoff)}
             onChange={(e) => {
               setPropertyId(e.target.value);
             }}
@@ -400,8 +481,12 @@ function ScopedBookingForm({
             <option value="">Add a new address</option>
           </select>
         </label>
-        {handoff ? (
-          <input type="hidden" name="propertyId" value={handoff.propertyId} />
+        {activeHandoff ? (
+          <input
+            type="hidden"
+            name="propertyId"
+            value={activeHandoff.propertyId}
+          />
         ) : null}
         <fieldset
           hidden={propertyId !== ""}
@@ -437,6 +522,7 @@ function ScopedBookingForm({
             (Eastern)
           </span>
           <input
+            ref={arrivalRef}
             name="startAt"
             type="datetime-local"
             required
@@ -519,6 +605,7 @@ function ScopedBookingForm({
                   value={confirmationChannel}
                   onChange={(event) =>
                     update({
+                      ...draftRef.current,
                       values: {
                         ...draftRef.current.values,
                         confirmationChannel: event.target.value,
@@ -582,13 +669,7 @@ function ScopedBookingForm({
       ) : null}
       <button
         type="submit"
-        disabled={
-          pending ||
-          quotePropertyMissing ||
-          (!draft.attempt &&
-            sendConfirmation &&
-            (!confirmationRecipient || !confirmationPreview))
-        }
+        disabled={cannotSubmit}
         className={teamButtonClass("primary", "md") + " w-full"}
       >
         {pending
@@ -599,6 +680,16 @@ function ScopedBookingForm({
               ? "Book and send confirmation"
               : "Book without sending"}
       </button>
+      {!draft.attempt ? (
+        <button
+          type="submit"
+          value="add_another"
+          disabled={cannotSubmit}
+          className={teamButtonClass("secondary", "md") + " w-full"}
+        >
+          Book and add another
+        </button>
+      ) : null}
     </form>
   );
 }

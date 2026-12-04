@@ -151,14 +151,17 @@ async function harness() {
       contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
       import {TeamAppShell} from './src/app/team/components/TeamAppShell';
+      import {StaffBookingForm} from './src/app/team/components/StaffBookingForm';
       import {InboxCustomerWorkspaceClient} from './src/app/team/components/InboxCustomerWorkspaceClient';
       import {INBOX_DRAFT_INSERT_EVENT} from './src/app/team/inbox-composer-drafts';
       const readOnly=new URLSearchParams(location.search).has('readonly'), compact=new URLSearchParams(location.search).has('compact'), actor=new URLSearchParams(location.search).has('otherEmployee')?'99999999-9999-4999-8999-999999999999':'${employeeId}';
+      const params=new URLSearchParams(location.search);
+      const handoff=params.has('quote')?{instantQuoteId:'quote-1',contactId:'${contactId}',propertyId:'property-1',leadId:'lead-1',attribution:{quoteSource:'website',leadSource:'website'},bookingPrefill:{appointmentType:'junk_removal',propertyId:'property-1',priceRangeMinCents:30000,priceRangeMaxCents:50000,loadSize:{kind:'quarter_to_half',customLoads:null},source:{type:'website'},notes:'Original quote scope'}}:null;
       window.__insertions=[];window.__actions=[];window.__calls=0;
       window.addEventListener(INBOX_DRAFT_INSERT_EVENT,event=>{window.__insertions.push(event.detail);event.preventDefault();});
       const quickItems=[{id:'calendar',label:'Calendar',href:'/team/calendar'},{id:'inbox',label:'Inbox',href:'/team/inbox'},{id:'contacts',label:'Contacts',href:'/team/contacts'}];
       const groups=[{id:'marketing',label:'Marketing',items:[{id:'seo',label:'SEO',href:'/team/seo'}]},{id:'administration',label:'Administration',items:[{id:'policy',label:'Policy Center',href:'/team/policy'}]}];
-      createRoot(document.getElementById('root')).render(<TeamAppShell activeId='inbox' title='Inbox' quickItems={quickItems} groups={groups} utilityItems={[{id:'settings',label:'Settings',href:'/team/settings'}]} access={{hasCrew:true,hasOffice:true,hasOwner:false}} user={{name:'Office User',email:'office@example.test'}} classicHref='/team/inbox?layout=classic'>
+      createRoot(document.getElementById('root')).render(params.has('bookingOnly')?<main className='p-4'><StaffBookingForm employeeId={actor} contactId='${contactId}' properties={params.has('newAddress')?[]:${JSON.stringify([property, { ...property, id: "property-2", addressLine2: "Building 4, Unit 211" }])}} handoff={handoff} mobile /></main>:<TeamAppShell activeId='inbox' title='Inbox' quickItems={quickItems} groups={groups} utilityItems={[{id:'settings',label:'Settings',href:'/team/settings'}]} access={{hasCrew:true,hasOffice:true,hasOwner:false}} user={{name:'Office User',email:'office@example.test'}} classicHref='/team/inbox?layout=classic'>
         <div className='flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border bg-white p-3'>
           <InboxCustomerWorkspaceClient canCreateQuote={!readOnly} canBook={!readOnly} canEditContact={!readOnly} canEditAddress={!readOnly} canReschedule={!readOnly} compactActions={compact} primaryActions={compact?<form onSubmit={e=>{e.preventDefault();window.__calls++;}}><button type='submit'>Call</button></form>:null} employeeId={actor} contactId='${contactId}' threadId='${threadId}' activeChannel='sms' services={[{id:'furniture',label:'Furniture',allowCustomPrice:true}]} zones={[{id:'zone-1',name:'Local'}]} teamMembers={[{id:'${employeeId}',name:'Office User'}]} details={<details><summary>Notes and reminders</summary><p>Extra details stay in the drawer.</p></details>} />
           <div data-conversation-scroll className='min-h-0 flex-1 overflow-y-auto'>{Array.from({length:50},(_,i)=><p key={i} className='py-2'>Customer message {i+1}</p>)}</div>
@@ -566,6 +569,298 @@ test(
           await expect(
             page.getByRole("textbox", { name: "Reply", exact: true }),
           ).toHaveValue("Keep this unsent reply");
+          await page.close();
+        },
+      );
+      await t.test(
+        "mobile staff can book consecutive jobs for the same client without re-entering the address",
+        async () => {
+          const page = await browser.newPage({
+            viewport: { width: 390, height: 844 },
+          });
+          await page.route("**/api/team/contacts/workspace?**", (route) =>
+            route.fulfill({ json: fixture }),
+          );
+          await page.goto(app.url + "?bookingOnly");
+          await page
+            .locator('select[name="propertyId"]')
+            .selectOption("property-2");
+          await page
+            .locator('select[name="serviceType"]')
+            .selectOption("moving");
+          await page.locator('input[name="startAt"]').fill("2026-12-12T10:00");
+          await page
+            .getByRole("button", { name: "Exact", exact: true })
+            .click();
+          await page.locator('input[name="quotedTotal"]').fill("450");
+          await page
+            .locator('textarea[name="notes"]')
+            .fill("First job scope only");
+          const confirmation =
+            "Stonegate: You're booked for Sat, Dec 12, 2026, 10:00 AM–10:30 AM Eastern. Reply here if you need changes.";
+          await expect(page.locator("[data-confirmation-preview]")).toHaveText(
+            confirmation,
+          );
+          await page.evaluate(() => {
+            (window as any).__bookingResults = [
+              {
+                ok: true,
+                appointmentId: "job-1",
+                startAt: "2026-12-12T15:00:00Z",
+                confirmationStatus: "needs_attention",
+                warning: "First job overlaps another appointment.",
+              },
+              {
+                ok: true,
+                appointmentId: "job-2",
+                startAt: "2026-12-13T16:00:00Z",
+                confirmationStatus: "queued",
+              },
+            ];
+          });
+          await page
+            .getByRole("button", { name: "Book and add another", exact: true })
+            .click();
+          await expect(
+            page.getByText("Previous job booked. Add another for this client."),
+          ).toBeVisible();
+          await expect(
+            page.getByText(/Confirmation needs attention/),
+          ).toBeVisible();
+          await expect(
+            page.getByText("First job overlaps another appointment."),
+          ).toBeVisible();
+          await expect(
+            page.getByRole("link", { name: "View previous job" }),
+          ).toHaveAttribute("href", /jobId=job-1/);
+          await expect(page.locator('input[name="startAt"]')).toBeFocused();
+          await expect(page.locator('input[name="startAt"]')).toHaveValue("");
+          await expect(page.locator('select[name="propertyId"]')).toHaveValue(
+            "property-2",
+          );
+          await expect(page.locator('select[name="serviceType"]')).toHaveValue(
+            "moving",
+          );
+          await expect(page.locator('textarea[name="notes"]')).toHaveValue("");
+          await expect(
+            page.locator('input[name="priceInputMode"]'),
+          ).toHaveValue("pending");
+          await expect(
+            page.getByRole("button", {
+              name: "Book and add another",
+              exact: true,
+            }),
+          ).toBeDisabled();
+          await page.locator('input[name="startAt"]').fill("2026-12-13T11:00");
+          await page.locator('textarea[name="notes"]').fill("Second job scope");
+          await page
+            .getByRole("button", {
+              name: "Book and send confirmation",
+              exact: true,
+            })
+            .click();
+          await expect(
+            page.getByRole("link", { name: "View job", exact: true }),
+          ).toHaveAttribute("href", /jobId=job-2/);
+          const actions = await page.evaluate(() => (window as any).__actions);
+          assert.equal(actions.length, 2);
+          assert.notEqual(
+            actions[0].fields.requestKey,
+            actions[1].fields.requestKey,
+          );
+          assert.equal(actions[0].fields.confirmationPreview, confirmation);
+          for (const action of actions) {
+            assert.equal(action.fields.contactId, contactId);
+            assert.equal(action.fields.propertyId, "property-2");
+          }
+          assert.equal(actions[1].fields.startAt, "2026-12-13T11:00");
+          assert.equal(actions[1].fields.notes, "Second job scope");
+          assert.equal(actions[1].fields.quotedTotal, undefined);
+          await page
+            .getByRole("button", { name: "Book another job for this client" })
+            .click();
+          await expect(page.locator('select[name="propertyId"]')).toHaveValue(
+            "property-2",
+          );
+          await expect(page.locator('input[name="startAt"]')).toHaveValue("");
+          await expect(page.locator('input[name="startAt"]')).toBeFocused();
+          assert.equal(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            true,
+          );
+          await page.close();
+        },
+      );
+      await t.test(
+        "add-another retries recover the same booking across reload and retain a newly entered address",
+        async () => {
+          const page = await browser.newPage({
+            viewport: { width: 320, height: 844 },
+          });
+          await page.route("**/api/team/contacts/workspace?**", (route) =>
+            route.fulfill({ json: fixture }),
+          );
+          await page.goto(app.url + "?bookingOnly&newAddress");
+          for (const [name, value] of Object.entries({
+            addressLine1: "987 New Street",
+            addressLine2: "Unit 20",
+            city: "Atlanta",
+            state: "GA",
+            postalCode: "30301",
+            startAt: "2026-12-12T10:00",
+          })) {
+            await page.locator(`input[name="${name}"]`).fill(value);
+          }
+          await page
+            .locator('select[name="confirmationMode"]')
+            .selectOption("none");
+          await page.evaluate(() => {
+            (window as any).__bookingResults = [
+              { ok: false, uncertain: true, error: "Connection interrupted" },
+            ];
+          });
+          await page
+            .getByRole("button", { name: "Book and add another", exact: true })
+            .click();
+          await expect(page.locator('input[name="startAt"]')).toBeDisabled();
+          await expect(
+            page.getByRole("button", {
+              name: "Book and add another",
+              exact: true,
+            }),
+          ).toHaveCount(0);
+          const first = (
+            await page.evaluate(() => (window as any).__actions)
+          )[0];
+          await page.reload();
+          await page
+            .getByRole("button", { name: "Check this booking again" })
+            .click();
+          await expect(
+            page.getByText("Previous job booked. Add another for this client."),
+          ).toBeVisible();
+          const replay = (
+            await page.evaluate(() => (window as any).__actions)
+          )[0];
+          assert.deepEqual(replay, first);
+          await expect(page.locator('input[name="startAt"]')).toHaveValue("");
+          await expect(page.locator('input[name="addressLine1"]')).toHaveValue(
+            "987 New Street",
+          );
+          await expect(page.locator('input[name="addressLine2"]')).toHaveValue(
+            "Unit 20",
+          );
+          await expect(
+            page.locator('select[name="confirmationMode"]'),
+          ).toHaveValue("none");
+          await page.reload();
+          await expect(page.locator('input[name="addressLine1"]')).toHaveValue(
+            "987 New Street",
+          );
+          await page.locator('input[name="startAt"]').fill("2026-12-14T10:00");
+          await page.evaluate(() => {
+            (window as any).__bookingResults = [
+              { ok: false, error: "Choose another time." },
+            ];
+          });
+          await page
+            .getByRole("button", { name: "Book and add another", exact: true })
+            .click();
+          await expect(page.getByRole("alert")).toHaveText(
+            "Choose another time.",
+          );
+          await expect(
+            page.getByText("Previous job booked. Add another for this client."),
+          ).toBeVisible();
+          await expect(page.locator('input[name="startAt"]')).toHaveValue(
+            "2026-12-14T10:00",
+          );
+          await expect(page.locator('input[name="startAt"]')).toBeEnabled();
+          assert.equal(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            true,
+          );
+          await page.close();
+        },
+      );
+      await t.test(
+        "a second job after a quote booking starts independently and stays independent after channel changes and reload",
+        async () => {
+          const page = await browser.newPage();
+          await page.route("**/api/team/contacts/workspace?**", (route) =>
+            route.fulfill({
+              json: {
+                ...fixture,
+                contact: {
+                  ...fixture.contact,
+                  email: "fictional@example.invalid",
+                },
+              },
+            }),
+          );
+          await page.goto(app.url + "?bookingOnly&quote");
+          await expect(
+            page.locator('select[name="propertyId"]'),
+          ).toBeDisabled();
+          await page.locator('input[name="startAt"]').fill("2026-12-12T10:00");
+          await page
+            .getByRole("button", {
+              name: "Book and send confirmation",
+              exact: true,
+            })
+            .click();
+          const first = (
+            await page.evaluate(() => (window as any).__actions)
+          )[0];
+          assert.equal(first.fields.instantQuoteId, "quote-1");
+          assert.equal(first.fields.sourceType, "website");
+          await page
+            .getByRole("button", { name: "Book another job for this client" })
+            .click();
+          await expect(page.locator('select[name="propertyId"]')).toBeEnabled();
+          await expect(
+            page.locator('input[name="instantQuoteId"]'),
+          ).toHaveCount(0);
+          await expect(page.locator('textarea[name="notes"]')).toHaveValue("");
+          await expect(page.locator('input[name="sourceType"]')).toHaveValue(
+            "team_member",
+          );
+          await page
+            .locator('select[name="confirmationChannel"]')
+            .selectOption("email");
+          await page
+            .locator('select[name="propertyId"]')
+            .selectOption("property-2");
+          await page.reload();
+          await expect(
+            page.locator('input[name="instantQuoteId"]'),
+          ).toHaveCount(0);
+          await expect(page.locator('select[name="propertyId"]')).toHaveValue(
+            "property-2",
+          );
+          await expect(
+            page.locator('select[name="confirmationChannel"]'),
+          ).toHaveValue("email");
+          await page.locator('input[name="startAt"]').fill("2026-12-15T09:00");
+          await page
+            .getByRole("button", {
+              name: "Book and send confirmation",
+              exact: true,
+            })
+            .click();
+          await expect(page.getByText(/Booked for/)).toBeVisible();
+          const second = (
+            await page.evaluate(() => (window as any).__actions)
+          )[0];
+          assert.equal(second.fields.instantQuoteId, undefined);
+          assert.equal(second.fields.sourceType, "team_member");
+          assert.equal(second.fields.propertyId, "property-2");
+          assert.equal(second.fields.confirmationChannel, "email");
+          assert.notEqual(first.fields.requestKey, second.fields.requestKey);
           await page.close();
         },
       );

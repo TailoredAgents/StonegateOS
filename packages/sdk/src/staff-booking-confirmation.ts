@@ -5,7 +5,7 @@ export type StaffBookingConfirmation = {
   preview?: string;
 };
 
-/** Deterministic customer copy. Internal notes are deliberately not an input. */
+/** Keep the preview and sent confirmation brief: booking time and reply instructions. */
 export function staffBookingConfirmationText(input: {
   localStartAt: string;
   address: string;
@@ -27,7 +27,7 @@ export function staffBookingConfirmationText(input: {
     hour: "numeric",
     minute: "2-digit",
   });
-  return `Stonegate: Your ${input.estimateVisit ? "estimate visit" : "job"} is booked for ${date}. Arrival: ${time.format(start)}–${time.format(new Date(start.getTime() + 30 * 60_000))} Eastern.\nAddress: ${input.address}\n${input.estimateVisit ? "We’ll confirm your quote during the visit." : input.price}\nReply here if you need changes.`;
+  return `Stonegate: You're booked for ${date}, ${time.format(start)}–${time.format(new Date(start.getTime() + 30 * 60_000))} Eastern. Reply here if you need changes.`;
 }
 
 export function staffBookingAddress(property: {
