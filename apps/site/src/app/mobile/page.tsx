@@ -1,3 +1,4 @@
+import { mobileOfflineSnapshots } from "./lib/offline-snapshots";
 import { StaffQuoteLauncher } from "../team/components/StaffQuoteLauncher";
 import { customerNotes } from "../team/lib/customer-note-presentation";
 import { zones as staffQuoteZones } from "@myst-os/pricing/src/config/defaults";
@@ -6,10 +7,15 @@ import { isStaffDailyWorkflowEnabled } from "@/lib/staff-daily-workflow";
 import { StaffBookingLauncher } from "../team/components/StaffBookingLauncher";
 import { PartnerAdministrationSection } from "../team/components/PartnerAdministrationSection";
 import { MobileCustomers } from "./MobileCustomers";
+import { MobileCustomersSection } from "./MobileCustomersSection";
 import { MobileVersionedQuotes } from "./MobileVersionedQuotes";
 import { isQuoteV2StaffFeatureEnabled } from "../team/lib/quote-v2-staff-feature";
 import { customerLabel } from "./lib/customer-display";
-import { CallsWorkspace } from "@/components/calls/CallsWorkspace";
+import {
+  CallsWorkspace,
+  MobileSpendV2,
+  MobileAppointmentDetail,
+} from "./MobileLazyScreens";
 import { MobileInboxFrame } from "./MobileInboxFrame";
 import { InboxSection } from "../team/components/InboxSection";
 import { CompanyWorkspaceSection } from "../team/components/CompanyWorkspaceSection";
@@ -39,7 +45,7 @@ import {
   formatPropertyAddress,
   formatPropertyStreet,
 } from "@/lib/property-address";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/NavigationLink";
 import type { Route } from "next";
 import { redirect } from "next/navigation";
 import {
@@ -83,16 +89,18 @@ import { OfflineBanner } from "./OfflineBanner";
 import { StaffBookingDetailsFields } from "../team/components/StaffBookingDetailsFields";
 import { staffBookingValues } from "../team/lib/staff-booking-values";
 import { MobileAppointmentCard } from "./MobileAppointmentCard";
-import { MobileAppointmentDetail } from "./MobileAppointmentDetail";
 import { MobileCompletionFinalTotalFields } from "./MobileCompletionFinalTotalFields";
 import { CrewPayoutSelector } from "../team/components/CrewPayoutSelector";
 import type { SavedCrewPayout } from "../team/lib/crew-payout-form";
 import { MobileLogoutForm } from "./MobileLogoutForm";
-import { MobileOfflineRuntime } from "./MobileOfflineRuntime";
+import {
+  MobileOfflineRuntime,
+  MobileOfflineSnapshotCache,
+  MobileOfflineSnapshotLoader,
+} from "./MobileOfflineRuntime";
 import { MobilePayoutCreateButton } from "./MobilePayoutCreateButton";
 import { MobileReceivedPayments } from "./MobileReceivedPayments";
 import { MobileSpendErrorBoundary } from "./MobileSpendErrorBoundary";
-import { MobileSpendV2 } from "./MobileSpendV2";
 import type { AppointmentMediaSummary } from "./MobileQuotedWorkPanel";
 import type { AppointmentPaymentSummary } from "./MobilePaymentPanel";
 import {
@@ -1958,63 +1966,56 @@ export default async function MobileHomePage({
     typeof params.error === "string" && params.error.trim().length
       ? params.error.trim()
       : null;
-  const contactDetail =
-    activeScreen === "contacts" && contactId
-      ? await loadMobileContact(contactId)
-      : null;
-  const contactDisplayNotes = customerNotes(contactDetail?.notes ?? []);
   const calendarWeekDays = weekDayKeys(calendarDay);
-  const calendarWeekResult =
+  const offlineTodayKey = formatDayKey(new Date());
+  const versionedQuotes = isQuoteV2StaffFeatureEnabled();
+  // These reads are independent; none should wait for another screen's data.
+  const [
+    contactDetail,
+    calendarWeekResult,
+    expenseJobRange,
+    teamMembers,
+    quotesResult,
+    ownerSummary,
+    accessData,
+  ] = await Promise.all([
+    activeScreen === "contacts" && contactId
+      ? loadMobileContact(contactId)
+      : null,
     activeScreen === "calendar" || activeScreen === "myday"
-      ? await loadMobileCalendarRange(calendarWeekDays[0] ?? calendarDay, 8)
-      : null;
+      ? loadMobileCalendarRange(calendarWeekDays[0] ?? calendarDay, 8)
+      : null,
+    activeScreen === "expenses" &&
+    hasMobilePermission(session.teamMember.permissions, "appointments.read")
+      ? loadMobileCalendarRange(addDaysToKey(offlineTodayKey, -45), 53)
+      : null,
+    activeScreen === "myday" ||
+    activeScreen === "calendar" ||
+    (activeScreen === "expenses" && session.isOwner)
+      ? loadMobileTeamMembers()
+      : [],
+    activeScreen === "quotes" && !versionedQuotes
+      ? loadMobileQuotes("all")
+      : [],
+    activeScreen === "owner" && session.isOwner
+      ? loadMobileOwnerSummary()
+      : null,
+    activeScreen === "access" && session.isOwner ? loadMobileAccess() : null,
+  ]);
+  const contactDisplayNotes = customerNotes(contactDetail?.notes ?? []);
   const calendarWeekEvents = (calendarWeekResult?.events ?? []).filter(
     (event) => calendarWeekDays.includes(eventDayKey(event)),
   );
-  const offlineTodayKey = formatDayKey(new Date());
-  const offlineTodayResult =
-    (activeScreen === "calendar" || activeScreen === "myday") &&
-    calendarWeekDays.includes(offlineTodayKey)
-      ? {
-          authoritative: calendarWeekResult?.authoritative ?? false,
-          events: eventsForDay(calendarWeekEvents, offlineTodayKey),
-        }
-      : await loadMobileCalendarRange(offlineTodayKey, 1);
-  const offlineTodayEvents = offlineTodayResult.events;
-  const expenseJobRange =
-    activeScreen === "expenses" &&
-    hasMobilePermission(session.teamMember.permissions, "appointments.read")
-      ? await loadMobileCalendarRange(addDaysToKey(offlineTodayKey, -45), 53)
-      : null;
   const calendarEvents = eventsForDay(calendarWeekEvents, calendarDay);
   const visibleTodayEvents =
     activeScreen === "myday"
       ? calendarEvents.filter((event) => !isCanceledEvent(event))
       : calendarEvents;
-  const teamMembers =
-    activeScreen === "myday" ||
-    activeScreen === "calendar" ||
-    (activeScreen === "expenses" && session.isOwner)
-      ? await loadMobileTeamMembers()
-      : [];
-  const versionedQuotes = isQuoteV2StaffFeatureEnabled();
-  const quotesResult =
-    activeScreen === "quotes" && !versionedQuotes
-      ? await loadMobileQuotes("all")
-      : [];
   const allQuotes = quotesResult ?? [];
   const quotes =
     quoteStatus === "all"
       ? allQuotes
       : allQuotes.filter((quote) => quote.status === quoteStatus);
-  const ownerSummary =
-    activeScreen === "owner" && session.isOwner
-      ? await loadMobileOwnerSummary()
-      : null;
-  const accessData =
-    activeScreen === "access" && session.isOwner
-      ? await loadMobileAccess()
-      : null;
   const canOpenMessageThreads = hasMobilePermission(
     session.teamMember.permissions,
     "messages.read",
@@ -2154,34 +2155,6 @@ export default async function MobileHomePage({
       date: eventDayKey(event),
     }))
     .filter((job) => Boolean(job.id));
-  const offlineSnapshots = offlineTodayEvents
-    .filter(
-      (event) =>
-        event.source === "db" &&
-        !isCanceledEvent(event) &&
-        !isQuoteOnlyAppointmentType(event.appointmentType),
-    )
-    .map((event) => {
-      const appointmentId =
-        event.appointmentId ??
-        (event.id.startsWith("db:") ? event.id.replace(/^db:/, "") : "");
-      return {
-        appointmentId,
-        contactName: event.contactName ?? event.title,
-        serviceCategoryLabel: mobileServiceCategory(event),
-        partnerAffiliation: event.partnerAffiliation ?? null,
-        address: event.address ?? null,
-        start: event.start,
-        end: event.end,
-        dayKey: offlineTodayKey,
-        status: event.status ?? null,
-        canCaptureMedia,
-        quotedScopeText: event.quotedScopeText ?? null,
-        mediaSummary: eventMediaSummary(event),
-        paymentSummary: eventPaymentSummary(event),
-      };
-    })
-    .filter((event) => Boolean(event.appointmentId));
 
   const completedTodayEvents = visibleTodayEvents.filter(
     (event) =>
@@ -2272,10 +2245,34 @@ export default async function MobileHomePage({
               activeScreen !== "calls"
             }
             employeeId={session.teamMember.id}
-            dayKey={offlineTodayKey}
-            authoritative={offlineTodayResult.authoritative}
-            snapshots={offlineSnapshots}
           />
+          {hasMobilePermission(
+            session.teamMember.permissions,
+            "appointments.read",
+          ) ? (
+            (calendarWeekResult &&
+              calendarWeekDays.includes(offlineTodayKey)) ||
+            expenseJobRange ? (
+              <MobileOfflineSnapshotCache
+                employeeId={session.teamMember.id}
+                dayKey={offlineTodayKey}
+                authoritative={
+                  (calendarWeekResult ?? expenseJobRange)!.authoritative
+                }
+                snapshots={mobileOfflineSnapshots(
+                  (calendarWeekResult ?? expenseJobRange)!.events,
+                  offlineTodayKey,
+                  canCaptureMedia,
+                )}
+              />
+            ) : (
+              <MobileOfflineSnapshotLoader
+                employeeId={session.teamMember.id}
+                dayKey={offlineTodayKey}
+                refreshKey={params}
+              />
+            )
+          ) : null}
           {!dailyWorkflow && ["contacts", "partners"].includes(activeScreen) ? (
             <nav aria-label="Customer views" className="flex gap-2">
               {allowedNav
@@ -2991,7 +2988,7 @@ export default async function MobileHomePage({
                 </div>
               ) : (
                 <div className="rounded-lg border border-white/10 bg-white/[0.08] p-4">
-                  <MobileCustomers
+                  <MobileCustomersSection
                     initialQuery={inboxQuery}
                     restoreOffset={Number(params.contact_offset) || 0}
                   />

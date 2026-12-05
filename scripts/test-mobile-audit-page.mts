@@ -8,19 +8,33 @@ import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, webkit, expect } from "@playwright/test";
+import { measureMobilePerformance } from "./lib/mobile-performance";
 
 // Real Next route, SSR and client navigation. Only synthetic loopback services.
 // The disposable Site excludes every .env file and cannot fetch external hosts.
 const repo = fileURLToPath(new URL("../", import.meta.url)).replace(/\/$/u, "");
 const siteRequire = createRequire(`${repo}/apps/site/package.json`);
-const versionedQuotes = process.argv.includes("--versioned-quotes");
+const performanceLabel = process.argv
+  .find((arg) => arg.startsWith("--performance="))
+  ?.split("=")[1];
+const performanceAudit = Boolean(performanceLabel);
+const versionedQuotes =
+  performanceAudit || process.argv.includes("--versioned-quotes");
 const artifact = join(
   repo,
-  versionedQuotes
-    ? "artifacts/mobile-audit-quotes-v2"
-    : "artifacts/mobile-audit-page",
+  performanceAudit
+    ? `artifacts/mobile-performance/${performanceLabel}`
+    : versionedQuotes
+      ? "artifacts/mobile-audit-quotes-v2"
+      : "artifacts/mobile-audit-page",
 );
-const fixture = await mkdtemp(join(tmpdir(), "stonegate-mobile-audit-"));
+if (performanceAudit) await mkdir(join(repo, "artifacts"), { recursive: true });
+const fixture = await mkdtemp(
+  join(
+    performanceAudit ? join(repo, "artifacts") : tmpdir(),
+    "stonegate-mobile-audit-",
+  ),
+);
 const fixtureSite = join(fixture, "apps/site");
 const directoryLinkType = process.platform === "win32" ? "junction" : "dir";
 const id = (n: number) =>
@@ -95,6 +109,8 @@ const apiCalls: Array<{
   method: string;
   path: string;
   query: Record<string, string>;
+  startedAt?: number;
+  durationMs?: number;
 }> = [];
 const unexpected: string[] = [];
 let failMessages = false;
@@ -135,7 +151,18 @@ const api = createServer(async (req, res) => {
   let rawBody = "";
   for await (const chunk of req) rawBody += String(chunk);
   const body = rawBody ? JSON.parse(rawBody) : null;
-  apiCalls.push({ method, path, query: Object.fromEntries(url.searchParams) });
+  const call = {
+    method,
+    path,
+    query: Object.fromEntries(url.searchParams),
+    startedAt: performance.now(),
+    durationMs: 0,
+  };
+  apiCalls.push(call);
+  res.on("finish", () => {
+    call.durationMs = performance.now() - call.startedAt;
+  });
+  if (performanceAudit) await delay(150);
   const send = (data: unknown, status = 200) => {
     res.statusCode = status;
     res.setHeader("Content-Type", "application/json");
@@ -376,8 +403,93 @@ const api = createServer(async (req, res) => {
     if (path === "/api/admin/crm/tasks") return send({ tasks: [] });
     return send({ providers: [] });
   }
-  if (path === "/api/admin/calendar/feed")
-    return send({ ok: true, appointments: [], externalEvents: [] });
+  if (path === "/api/admin/calendar/feed") {
+    const day = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    return send({
+      ok: true,
+      appointments: performanceAudit
+        ? Array.from({ length: 12 }, (_, i) => ({
+            id: `db:${id(600 + i)}`,
+            appointmentId: id(600 + i),
+            title: `Job Customer ${i + 1}`,
+            contactId,
+            contactName: `Job Customer ${i + 1}`,
+            source: "db",
+            start: `${day}T${String(13 + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}:00.000Z`,
+            end: `${day}T${String(14 + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}:00.000Z`,
+            appointmentType: "job",
+            address: "123 Fixture Street, Atlanta, GA",
+            status: "confirmed",
+            version: at(1),
+            serviceCategoryLabel: "Junk removal",
+            bookingDetails: { serviceType: "junk_removal" },
+            quotedScopeText: "Remove the labeled furniture from the garage.",
+            quotedTotalCents: 35000,
+            finalTotalCents: null,
+            mediaSummary: {
+              readyCount: 0,
+              pendingCount: 0,
+              coverMediaId: null,
+              needsScope: false,
+            },
+            paymentSummary: {
+              jobTotalCents: 35000,
+              paidTowardJobCents: 0,
+              tipCents: 0,
+              refundedCents: 0,
+              balanceCents: 35000,
+              status: "unpaid",
+              activeAttemptId: null,
+              latestReceiptUrl: null,
+            },
+            crewMembers: [],
+            notes: [],
+          }))
+        : [],
+      externalEvents: [],
+    });
+  }
+  if (performanceAudit && /^\/api\/appointments\/[^/]+\/media$/u.test(path))
+    return send({ items: [] });
+  if (performanceAudit && path === "/api/admin/outbound/calls")
+    return send({
+      ok: true,
+      items: [],
+      nextEligible: null,
+      nextOffset: null,
+      session: null,
+      current: null,
+      operation: null,
+      counts: { due: 0, scheduled: 0, review: 0 },
+      nextSteps: [],
+      history: [],
+      members: [member],
+      health: { error: null, lastScanAt: at(1), review: 0 },
+      features: { intake: true, phone: true, browser: true },
+      suggestedCallbackAt: at(1),
+    });
+  if (performanceAudit && path === "/api/admin/expenses/capabilities")
+    return send({
+      capabilities: {
+        manualEntry: true,
+        receiptCapture: false,
+        reimbursement: true,
+        dailyAdSpend: false,
+        overview: false,
+        exactDuplicateReview: false,
+        fixedCosts: false,
+        dumpTickets: false,
+      },
+    });
+  if (performanceAudit && path === "/api/admin/expenses/categories")
+    return send({
+      categories: [{ id: id(970), key: "fuel", name: "Fuel", active: true }],
+    });
   if (
     path === "/api/mobile/offline-media-queue-health" ||
     path === "/api/admin/expenses/queue-health"
@@ -522,11 +634,55 @@ try {
   const sitePort = siteAddress.port;
   await new Promise<void>((resolve) => portServer.close(() => resolve()));
   const siteBase = `http://127.0.0.1:${sitePort}`;
+  const siteEnv = {
+    PATH: process.env.PATH,
+    HOME: process.env.HOME,
+    TMPDIR: process.env.TMPDIR,
+    NODE_ENV: performanceAudit ? "production" : "development",
+    STAFF_DAILY_WORKFLOW_ENABLED: "1",
+    QUOTE_V2_STAFF_ENABLED: versionedQuotes ? "1" : "0",
+    API_BASE_URL: base,
+    NEXT_PUBLIC_API_BASE_URL: base,
+    ADMIN_API_KEY: "fixture-only",
+    SITE_URL: siteBase,
+    NEXT_PUBLIC_SITE_URL: siteBase,
+    NEXT_TELEMETRY_DISABLED: "1",
+    CONTENTLAYER_TELEMETRY_DISABLED: "1",
+    NODE_OPTIONS: `--require ${guard}`,
+  };
+  if (performanceAudit) {
+    await cp(
+      `${repo}/apps/site/.contentlayer`,
+      join(fixtureSite, ".contentlayer"),
+      { recursive: true },
+    );
+    const build = spawn(
+      process.execPath,
+      [siteRequire.resolve("next/dist/bin/next"), "build", "--turbopack"],
+      { cwd: fixtureSite, env: siteEnv, stdio: ["ignore", "pipe", "pipe"] },
+    );
+    let buildLog = "";
+    build.stdout?.on("data", (chunk) => {
+      buildLog += String(chunk);
+    });
+    build.stderr?.on("data", (chunk) => {
+      buildLog += String(chunk);
+    });
+    console.log(
+      "Building isolated production site for performance measurement.",
+    );
+    const code = await new Promise<number | null>((resolve) =>
+      build.once("exit", resolve),
+    );
+    await writeFile(join(artifact, "build.log"), buildLog);
+    if (code !== 0)
+      throw Error(`Performance build failed: ${buildLog.slice(-6000)}`);
+  }
   next = spawn(
     process.execPath,
     [
       siteRequire.resolve("next/dist/bin/next"),
-      "dev",
+      performanceAudit ? "start" : "dev",
       "--hostname",
       "127.0.0.1",
       "--port",
@@ -534,23 +690,7 @@ try {
     ],
     {
       cwd: fixtureSite,
-      env: {
-        PATH: process.env.PATH,
-        HOME: process.env.HOME,
-        TMPDIR: process.env.TMPDIR,
-        NODE_ENV: "development",
-        STAFF_DAILY_WORKFLOW_ENABLED: "1",
-        QUOTE_V2_STAFF_ENABLED: versionedQuotes ? "1" : "0",
-        API_BASE_URL: base,
-        NEXT_PUBLIC_API_BASE_URL: base,
-        ADMIN_API_KEY: "fixture-only",
-        SITE_URL: siteBase,
-        NEXT_PUBLIC_SITE_URL: siteBase,
-
-        NEXT_TELEMETRY_DISABLED: "1",
-        CONTENTLAYER_TELEMETRY_DISABLED: "1",
-        NODE_OPTIONS: `--require ${guard}`,
-      },
+      env: siteEnv,
       stdio: ["ignore", "pipe", "pipe"],
     },
   );
@@ -597,7 +737,23 @@ try {
   page.on("console", (message) => {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
-  if (versionedQuotes) {
+  if (performanceAudit) {
+    await writeFile(
+      join(artifact, "server.json"),
+      JSON.stringify({ siteBase, fixtureSite }),
+    );
+    await measureMobilePerformance({
+      browser,
+      siteBase,
+      artifact,
+      apiCalls,
+      ids: { contactId: id(901), threadId, jobId: id(600), companyId: id(888) },
+    });
+    if (process.argv.includes("--performance-serve")) {
+      console.log(`Performance server ready for DevTools: ${siteBase}`);
+      await new Promise<void>((resolve) => process.once("SIGINT", resolve));
+    }
+  } else if (versionedQuotes) {
     await page.setViewportSize({ width: 390, height: 664 });
     await page.goto(`${siteBase}/mobile?screen=quotes`);
     await expect(

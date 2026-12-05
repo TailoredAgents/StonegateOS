@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/NavigationLink";
 import type { Route } from "next";
 import {
   customerLabel,
@@ -9,7 +9,7 @@ import {
   type MobileCustomer,
 } from "./lib/customer-display";
 
-type Page = {
+export type MobileCustomerPage = {
   contacts: MobileCustomer[];
   pagination?: { nextOffset: number | null; total: number };
 };
@@ -19,15 +19,21 @@ export function MobileCustomers({
   picker = false,
   initialQuery = "",
   restoreOffset = 0,
+  initialPage,
 }: {
   picker?: boolean;
   initialQuery?: string;
   restoreOffset?: number;
+  initialPage?: MobileCustomerPage;
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [search, setSearch] = useState(initialQuery);
-  const [rows, setRows] = useState<MobileCustomer[]>([]);
-  const [next, setNext] = useState<number | null>(null);
+  const [rows, setRows] = useState<MobileCustomer[]>(
+    initialPage?.contacts ?? [],
+  );
+  const [next, setNext] = useState<number | null>(
+    initialPage?.pagination?.nextOffset ?? null,
+  );
   const [offset, setOffset] = useState(0);
   const restore = useRef(
     Math.max(
@@ -36,13 +42,18 @@ export function MobileCustomers({
     ),
   );
   const [loadedOffset, setLoadedOffset] = useState(0);
-  const [busy, setBusy] = useState(true);
+  const [busy, setBusy] = useState(!initialPage);
+  const initialPageRef = useRef(initialPage);
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
   const [selected, setSelected] = useState<MobileCustomer | null>(null);
   const [propertyId, setPropertyId] = useState("");
   const request = useRef(0);
   useEffect(() => {
+    if (initialPageRef.current) {
+      initialPageRef.current = undefined;
+      return;
+    }
     const controller = new AbortController();
     const id = ++request.current;
     setBusy(true);
@@ -64,7 +75,7 @@ export function MobileCustomers({
               ? "You do not have access to these customers."
               : "Customers could not be loaded. Please retry.",
           );
-        const page = (await response.json()) as Page;
+        const page = (await response.json()) as MobileCustomerPage;
         if (!Array.isArray(page.contacts))
           throw new Error("Customers could not be loaded. Please retry.");
         let lastOffset = offset;
@@ -85,7 +96,7 @@ export function MobileCustomers({
             throw new Error(
               "The previous customer list could not be restored. Please retry.",
             );
-          const extra = (await more.json()) as Page;
+          const extra = (await more.json()) as MobileCustomerPage;
           if (!Array.isArray(extra.contacts))
             throw new Error("Customers could not be loaded. Please retry.");
           page.contacts.push(...extra.contacts);

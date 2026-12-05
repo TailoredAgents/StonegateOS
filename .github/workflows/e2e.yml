@@ -97,6 +97,7 @@ jobs:
           pnpm test:team-inbox-page
           pnpm test:mobile-inbox-layout
           pnpm test:mobile-audit-page
+          pnpm test:mobile-media-warmup
           pnpm exec tsx scripts/test-mobile-audit-page.mts --versioned-quotes
           pnpm test:lead-intelligence:ui
           node --test scripts/test-team-api-release.mjs

@@ -35,14 +35,23 @@ export async function InboxSection(
         ? "partners"
         : "residential"),
   };
-  const conversation = await loadInboxConversation(input, read);
+  const listSegment = input.segment;
+  const [conversation, requestedList] = await Promise.all([
+    loadInboxConversation(input, read),
+    loadInboxList({ ...input, accountId: undefined }, read),
+  ]);
   if (conversation.detail?.thread.inboxSegment)
     input = {
       ...input,
       segment: conversation.detail.thread.inboxSegment,
       accountId: conversation.detail.thread.partnerAccountId ?? undefined,
     };
-  const list = await loadInboxList({ ...input, accountId: undefined }, read);
+  // Most selections keep the current segment. Only a cross-segment deep link
+  // needs a second list read after the authoritative conversation resolves.
+  const list =
+    input.segment === listSegment
+      ? requestedList
+      : await loadInboxList({ ...input, accountId: undefined }, read);
   return (
     <InboxView
       input={input}

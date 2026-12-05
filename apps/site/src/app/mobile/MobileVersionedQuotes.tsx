@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/NavigationLink";
 import { requireCurrentTeamPrincipal } from "@/lib/team-principal";
 import { hasTeamPermissionValue } from "@/lib/team-permissions";
 import { quoteWorkspaceHref } from "../team/quotes-workspace";

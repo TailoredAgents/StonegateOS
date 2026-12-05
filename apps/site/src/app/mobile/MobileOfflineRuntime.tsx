@@ -15,7 +15,6 @@ import {
   requestPersistentStorage,
   saveAppointmentSnapshots,
   syncQueuedMedia,
-  type OfflineAppointmentSnapshot,
   type MobileMediaSyncIssueEventDetail,
   type PersistentStorageState,
   type QueueSummary,
@@ -27,10 +26,62 @@ import {
   syncEmployeeExpenseCaptures,
 } from "./lib/expense-capture-queue";
 
-type SnapshotInput = Omit<
-  OfflineAppointmentSnapshot,
-  "key" | "employeeId" | "savedAt" | "expiresAt"
->;
+import type { MobileSnapshotInput as SnapshotInput } from "./lib/offline-snapshots";
+
+/** Background snapshots never delay or stream into the interactive screen. */
+export function MobileOfflineSnapshotLoader({
+  employeeId,
+  dayKey,
+  refreshKey,
+}: {
+  employeeId: string;
+  dayKey: string;
+  refreshKey: object;
+}) {
+  const [data, setData] = React.useState<{
+    employeeId: string;
+    dayKey: string;
+    snapshots: SnapshotInput[];
+  } | null>(null);
+  React.useEffect(() => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      if (!navigator.onLine) return;
+      void fetch("/api/mobile/offline-snapshots", {
+        cache: "no-store",
+        signal: controller.signal,
+      })
+        .then(async (response) => {
+          if (!response.ok) return;
+          const payload = (await response.json()) as {
+            employeeId?: string;
+            dayKey?: string;
+            snapshots?: SnapshotInput[];
+          } | null;
+          if (
+            !controller.signal.aborted &&
+            payload?.employeeId === employeeId &&
+            payload.dayKey === dayKey &&
+            Array.isArray(payload.snapshots)
+          )
+            setData({ employeeId, dayKey, snapshots: payload.snapshots });
+        })
+        .catch(() => undefined);
+    }, 500);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [employeeId, dayKey, refreshKey]);
+  return data?.employeeId === employeeId && data.dayKey === dayKey ? (
+    <MobileOfflineSnapshotCache
+      employeeId={employeeId}
+      dayKey={dayKey}
+      authoritative
+      snapshots={data.snapshots}
+    />
+  ) : null;
+}
 
 function queueIssueMessage(
   issue: MobileMediaSyncIssueEventDetail | null,
@@ -89,18 +140,92 @@ function mediaItems(payload: unknown): Array<{
     : [];
 }
 
-export function MobileOfflineRuntime({
-  showStorageGuidance = true,
+// Only offline warming is cached. Open job views still fetch current media.
+// Keys include the employee so signing into a different account cannot reuse a cache.
+const warmedMedia = new Map<string, { revision: string; at: number }>();
+
+export function MobileOfflineSnapshotCache({
   employeeId,
   dayKey,
   authoritative,
   snapshots,
 }: {
-  showStorageGuidance?: boolean;
   employeeId: string;
   dayKey: string;
   authoritative: boolean;
   snapshots: SnapshotInput[];
+}) {
+  React.useEffect(() => {
+    void saveAppointmentSnapshots(employeeId, dayKey, snapshots, {
+      authoritative,
+    }).catch(() => undefined);
+    const controller = new AbortController();
+    const prefetch = async () => {
+      const pending = [...snapshots];
+      const worker = async () => {
+        while (pending.length && !controller.signal.aborted) {
+          const snapshot = pending.shift()!;
+          const key = `${employeeId}:${snapshot.appointmentId}`;
+          const revision = JSON.stringify(snapshot.mediaSummary);
+          const previous = warmedMedia.get(key);
+          if (
+            previous?.revision === revision &&
+            Date.now() - previous.at < 60_000
+          )
+            continue;
+          try {
+            let items: NonNullable<ReturnType<typeof mediaItems>> = [];
+            // An authoritative empty summary also removes photos deleted since the last visit.
+            if (!snapshot.mediaKnownEmpty) {
+              const response = await fetch(
+                `/api/mobile/appointments/${encodeURIComponent(snapshot.appointmentId)}/media`,
+                {
+                  cache: "no-store",
+                  signal: controller.signal,
+                },
+              );
+              if (!response.ok) continue;
+              const parsed = mediaItems(await response.json());
+              if (!parsed) continue;
+              items = parsed;
+            }
+            if (controller.signal.aborted) return;
+            await cacheAppointmentMedia(
+              employeeId,
+              snapshot.appointmentId,
+              items.map((item) => ({
+                ...item,
+                orderIndex: item.sortOrder ?? 0,
+              })),
+            );
+            warmedMedia.set(key, { revision, at: Date.now() });
+            if (warmedMedia.size > 500)
+              warmedMedia.delete(warmedMedia.keys().next().value!);
+          } catch {
+            // Failed/aborted reads remain eligible on the next visit.
+          }
+        }
+      };
+      // Background work must not fill every connection while the user opens a record.
+      await Promise.all([worker(), worker()]);
+    };
+    const timer = window.setTimeout(() => {
+      void prefetch();
+    }, 1_000);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [authoritative, dayKey, employeeId, snapshots]);
+  return null;
+}
+
+export function MobileOfflineRuntime({
+  showStorageGuidance = true,
+  employeeId,
+}: {
+  showStorageGuidance?: boolean;
+  employeeId: string;
 }) {
   const router = useRouter();
   const [queue, setQueue] = React.useState<QueueSummary | null>(null);
@@ -201,40 +326,9 @@ export function MobileOfflineRuntime({
   }, [router]);
 
   React.useEffect(() => {
-    void saveAppointmentSnapshots(employeeId, dayKey, snapshots, {
-      authoritative,
-    });
     void requestPersistentStorage().then(setPersistentStorage);
     void checkStoragePressure().then(setStoragePressure);
-
-    const prefetch = async () => {
-      const workers = snapshots.map(async (snapshot) => {
-        try {
-          const response = await fetch(
-            `/api/mobile/appointments/${encodeURIComponent(snapshot.appointmentId)}/media`,
-            { cache: "no-store" },
-          );
-          if (!response.ok) return;
-          const payload = (await response.json().catch(() => null)) as unknown;
-          const parsedItems = mediaItems(payload);
-          if (!parsedItems) return;
-          const items = parsedItems.map((item) => ({
-            ...item,
-            orderIndex: item.sortOrder ?? 0,
-          }));
-          await cacheAppointmentMedia(
-            employeeId,
-            snapshot.appointmentId,
-            items,
-          );
-        } catch {
-          // A partial cache is still useful; retry on the next foreground.
-        }
-      });
-      await Promise.allSettled(workers);
-    };
-    void prefetch();
-  }, [authoritative, dayKey, employeeId, snapshots]);
+  }, []);
 
   React.useEffect(() => {
     void refreshQueue();

@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-04",
+  "baselineCommit": "dba184105fabb1c8bcce1bfb5a7058e0ee9fec2c",
+  "environment": {
+    "build": "production",
+    "data": "synthetic local API",
+    "apiLatencyMs": 150,
+    "viewport": "390x844",
+    "cpuSlowdown": 4,
+    "networkLatencyMs": 80,
+    "downloadMbps": 1.6,
+    "serviceWorkers": "blocked",
+    "note": "Lab timings, not production field Core Web Vitals. maxEventMs is a sampled interaction duration, not a field INP percentile."
+  },
+  "navigationMedians": [
+    {
+      "interaction": "Inbox \u2192 Schedule",
+      "beforeMs": 896,
+      "afterMs": 597,
+      "improvementPercent": 33
+    },
+    {
+      "interaction": "Schedule \u2192 People",
+      "beforeMs": 1814,
+      "afterMs": 380,
+      "improvementPercent": 79
+    },
+    {
+      "interaction": "People \u2192 Person",
+      "beforeMs": 680,
+      "afterMs": 397,
+      "improvementPercent": 42
+    },
+    {
+      "interaction": "Inbox \u2192 Conversation",
+      "beforeMs": 1045,
+      "afterMs": 595,
+      "improvementPercent": 43
+    },
+    {
+      "interaction": "Schedule \u2192 Settings",
+      "beforeMs": 529,
+      "afterMs": 246,
+      "improvementPercent": 54
+    },
+    {
+      "interaction": "Settings \u2192 Expenses",
+      "beforeMs": 828,
+      "afterMs": 378,
+      "improvementPercent": 54
+    },
+    {
+      "interaction": "Settings \u2192 Quotes",
+      "beforeMs": 678,
+      "afterMs": 365,
+      "improvementPercent": 46
+    },
+    {
+      "interaction": "Conversation \u2192 Booking drawer",
+      "beforeMs": 79,
+      "afterMs": 82,
+      "improvementPercent": -4
+    }
+  ],
+  "coldLoads": [
+    {
+      "screen": "Inbox",
+      "beforeLcpMs": 1568,
+      "afterLcpMs": 1472,
+      "beforeVisibleMs": 1608,
+      "afterVisibleMs": 1481,
+      "beforeCls": 0,
+      "afterCls": 0,
+      "beforeApiRequests": 48,
+      "afterApiRequests": 12
+    },
+    {
+      "screen": "Conversation",
+      "beforeLcpMs": 1600,
+      "afterLcpMs": 1484,
+      "beforeVisibleMs": 1747,
+      "afterVisibleMs": 1485,
+      "beforeCls": 0.029,
+      "afterCls": 0.029,
+      "beforeApiRequests": 79,
+      "afterApiRequests": 43
+    },
+    {
+      "screen": "Schedule",
+      "beforeLcpMs": 3404,
+      "afterLcpMs": 2620,
+      "beforeVisibleMs": 1665,
+      "afterVisibleMs": 1710,
+      "beforeCls": 0.123,
+      "afterCls": 0.123,
+      "beforeApiRequests": 46,
+      "afterApiRequests": 9
+    },
+    {
+      "screen": "Job",
+      "beforeLcpMs": 3420,
+      "afterLcpMs": 2620,
+      "beforeVisibleMs": 3458,
+      "afterVisibleMs": 2994,
+      "beforeCls": 0.123,
+      "afterCls": 0.194,
+      "beforeApiRequests": 46,
+      "afterApiRequests": 9
+    },
+    {
+      "screen": "People",
+      "beforeLcpMs": 3016,
+      "afterLcpMs": 2348,
+      "beforeVisibleMs": 4480,
+      "afterVisibleMs": 831,
+      "beforeCls": 0.051,
+      "afterCls": 0.123,
+      "beforeApiRequests": 47,
+      "afterApiRequests": 10
+    },
+    {
+      "screen": "Person",
+      "beforeLcpMs": 3180,
+      "afterLcpMs": 2396,
+      "beforeVisibleMs": 1351,
+      "afterVisibleMs": 825,
+      "beforeCls": 0.125,
+      "afterCls": 0.125,
+      "beforeApiRequests": 50,
+      "afterApiRequests": 14
+    },
+    {
+      "screen": "Companies",
+      "beforeLcpMs": 4244,
+      "afterLcpMs": 2732,
+      "beforeVisibleMs": 1209,
+      "afterVisibleMs": 1617,
+      "beforeCls": 0,
+      "afterCls": 0,
+      "beforeApiRequests": 47,
+      "afterApiRequests": 11
+    },
+    {
+      "screen": "Company",
+      "beforeLcpMs": 4248,
+      "afterLcpMs": 2744,
+      "beforeVisibleMs": 1201,
+      "afterVisibleMs": 1140,
+      "beforeCls": 0,
+      "afterCls": 0,
+      "beforeApiRequests": 47,
+      "afterApiRequests": 11
+    },
+    {
+      "screen": "Quotes",
+      "beforeLcpMs": 3180,
+      "afterLcpMs": 2348,
+      "beforeVisibleMs": 1367,
+      "afterVisibleMs": 830,
+      "beforeCls": 0.131,
+      "afterCls": 0.131,
+      "beforeApiRequests": 46,
+      "afterApiRequests": 10
+    },
+    {
+      "screen": "Create quote",
+      "beforeLcpMs": 3048,
+      "afterLcpMs": 2384,
+      "beforeVisibleMs": 1221,
+      "afterVisibleMs": 880,
+      "beforeCls": 0.131,
+      "afterCls": 0.131,
+      "beforeApiRequests": 45,
+      "afterApiRequests": 9
+    },
+    {
+      "screen": "Calls",
+      "beforeLcpMs": 4228,
+      "afterLcpMs": 2740,
+      "beforeVisibleMs": 1213,
+      "afterVisibleMs": 1113,
+      "beforeCls": 0,
+      "afterCls": 0,
+      "beforeApiRequests": 47,
+      "afterApiRequests": 11
+    },
+    {
+      "screen": "Expenses",
+      "beforeLcpMs": 3328,
+      "afterLcpMs": 2536,
+      "beforeVisibleMs": 1516,
+      "afterVisibleMs": 1102,
+      "beforeCls": 0.084,
+      "afterCls": 0.084,
+      "beforeApiRequests": 53,
+      "afterApiRequests": 15
+    },
+    {
+      "screen": "Owner",
+      "beforeLcpMs": 3168,
+      "afterLcpMs": 2388,
+      "beforeVisibleMs": 1351,
+      "afterVisibleMs": 823,
+      "beforeCls": 0.123,
+      "afterCls": 0.123,
+      "beforeApiRequests": 51,
+      "afterApiRequests": 15
+    },
+    {
+      "screen": "Access",
+      "beforeLcpMs": 3160,
+      "afterLcpMs": 2368,
+      "beforeVisibleMs": 1347,
+      "afterVisibleMs": 820,
+      "beforeCls": 0.084,
+      "afterCls": 0.084,
+      "beforeApiRequests": 47,
+      "afterApiRequests": 11
+    },
+    {
+      "screen": "Settings",
+      "beforeLcpMs": 3016,
+      "afterLcpMs": 2348,
+      "beforeVisibleMs": 1195,
+      "afterVisibleMs": 1613,
+      "beforeCls": 0.123,
+      "afterCls": 0.123,
+      "beforeApiRequests": 45,
+      "afterApiRequests": 9
+    }
+  ],
+  "browserErrors": [],
+  "httpFailures": [],
+  "horizontalOverflow": false
+}

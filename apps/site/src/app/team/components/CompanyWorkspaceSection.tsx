@@ -2,7 +2,7 @@ import {
   hasTeamPermission,
   requireCurrentTeamPrincipal,
 } from "@/lib/team-principal";
-import { CompanyWorkspace } from "./CompanyWorkspace";
+import { CompanyWorkspace } from "../../mobile/MobileLazyScreens";
 export async function CompanyWorkspaceSection({
   mobile = false,
 }: {

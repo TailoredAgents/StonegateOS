@@ -12,7 +12,7 @@ import {
 import type { Route } from "next";
 import { randomUUID } from "node:crypto";
 import React from "react";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/NavigationLink";
 import { serviceRates, zones } from "@myst-os/pricing/src/config/defaults";
 import { SubmitButton } from "@/components/SubmitButton";
 import { TEAM_TIME_ZONE } from "../lib/timezone";
