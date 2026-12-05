@@ -11,7 +11,7 @@ const job = {
   end: "2026-12-05T04:00:00Z",
   status: "confirmed",
 };
-test("offline day includes late Eastern jobs and excludes canceled jobs, estimates and other days", () => {
+void test("offline day includes late Eastern jobs and excludes canceled jobs, estimates and other days", () => {
   const result = mobileOfflineSnapshots(
     [
       job,
@@ -48,7 +48,7 @@ test("offline day includes late Eastern jobs and excludes canceled jobs, estimat
   );
   assert.equal(empty[0]?.mediaKnownEmpty, true);
 });
-test("offline calendar requests cover the full local day across daylight saving transitions", () => {
+void test("offline calendar requests cover the full local day across daylight saving transitions", () => {
   for (const [day, hours] of [
     ["2026-03-08", 23],
     ["2026-11-01", 25],
