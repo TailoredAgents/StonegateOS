@@ -8,7 +8,7 @@ import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, webkit, expect } from "@playwright/test";
-import { measureMobilePerformance } from "./lib/mobile-performance";
+import { measureMobilePerformance } from "./lib/mobile-performance.mts";
 
 // Real Next route, SSR and client navigation. Only synthetic loopback services.
 // The disposable Site excludes every .env file and cannot fetch external hosts.
