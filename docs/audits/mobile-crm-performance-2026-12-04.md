@@ -69,6 +69,7 @@ The first command generates Contentlayer output required by the production fixtu
 ## Validation and production context
 
 - Real mobile regression suite: Chromium and WebKit, 14 viewport checks, plus customer pagination, quotes, companies and navigation.
+- The WebKit regression checks record its [known document-replacement cancellation error](https://github.com/microsoft/playwright/issues/43120) separately only for the same-origin offline snapshot request during an explicit hard navigation. The endpoint must return 200 in both engines; errors during normal use and errors for other URLs still fail. This does not affect the Chromium performance measurements above.
 - Crew job workflow: open/close/reopen, draft restoration, note save, completion and message-to-job return; all mutations target the local fixture.
 - Offline warming: two concurrent job reads, failed-read retry, changed-summary refresh, employee isolation, cancellation, authoritative day pruning; Eastern-day and DST mapping tests.
 - Team session verification and Inbox loader tests; site typecheck, targeted ESLint, Prettier and diff checks.

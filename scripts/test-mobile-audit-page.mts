@@ -588,6 +588,7 @@ let next: ChildProcess | undefined;
 let nextLog = "";
 const pageErrors: string[] = [];
 const consoleErrors: string[] = [];
+const documentCancellations: string[] = [];
 let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
 try {
   await mkdir(artifact, { recursive: true });
@@ -709,6 +710,11 @@ try {
     await delay(500);
   }
   console.log("Disposable Next server ready; loading real /mobile pages.");
+  // Compile the dev manifest before browser sessions subscribe to Fast Refresh.
+  // Otherwise its first lazy compilation can reload a departing test document.
+  if (!performanceAudit) {
+    assert.equal((await fetch(`${siteBase}/manifest.webmanifest`)).status, 200);
+  }
   browser = await chromium.launch();
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
@@ -809,9 +815,26 @@ try {
         );
       }
       const mobile = engine === chromium ? page : await testContext.newPage();
-      if (engine !== chromium)
-        mobile.on("pageerror", (error) => pageErrors.push(error.message));
+      let replacingDocument = false;
+      if (engine !== chromium) {
+        mobile.on("pageerror", (error) => {
+          // WebKit misclassifies a same-origin fetch started while a hard
+          // navigation replaces its document. Keep this narrowly scoped to the
+          // known background read and the explicit page.goto window; an error
+          // during normal use (or on any other URL) must still fail the audit.
+          // https://github.com/microsoft/playwright/issues/43120
+          const snapshotUrl = `${new URL(siteBase).host}/api/mobile/offline-snapshots`;
+          const cancellationMessages = [
+            `/${snapshotUrl} due to access control checks.`,
+            `Fetch API cannot load ${siteBase}/api/mobile/offline-snapshots due to access control checks.`,
+          ];
+          if (replacingDocument && cancellationMessages.includes(error.message))
+            documentCancellations.push(error.message);
+          else pageErrors.push(error.message);
+        });
+      }
       mobile.setDefaultTimeout(20000);
+      let verifySnapshotRead = true;
       for (const viewport of [
         { width: 320, height: 568 },
         { width: 375, height: 667 },
@@ -822,10 +845,26 @@ try {
         { width: 1440, height: 900 },
       ]) {
         await mobile.setViewportSize(viewport);
-        await mobile.goto(
-          `${siteBase}/mobile?screen=inbox&threadId=${threadId}&inbox_message_limit=20`,
-          { waitUntil: "domcontentloaded", timeout: 120000 },
-        );
+        const snapshotRead = verifySnapshotRead
+          ? mobile.waitForResponse(
+              (response) =>
+                response.url() === `${siteBase}/api/mobile/offline-snapshots`,
+              { timeout: 120000 },
+            )
+          : null;
+        replacingDocument = true;
+        try {
+          await mobile.goto(
+            `${siteBase}/mobile?screen=inbox&threadId=${threadId}&inbox_message_limit=20`,
+            { waitUntil: "domcontentloaded", timeout: 120000 },
+          );
+        } finally {
+          replacingDocument = false;
+        }
+        if (snapshotRead) {
+          assert.equal((await snapshotRead).status(), 200);
+          verifySnapshotRead = false;
+        }
         const history = mobile.locator("#inbox-thread-scroll");
         await expect(history).toContainText("Casey SMS message 35");
         const minimum = viewport.height >= 568 ? 160 : 80;
@@ -946,6 +985,9 @@ try {
           .getByRole("button", { name: "Close Book job", exact: true })
           .click();
         await mobile.getByRole("link", { name: "← Back", exact: true }).click();
+        await mobile.waitForURL((url) => !url.searchParams.has("threadId"), {
+          timeout: 20000,
+        });
         await expect(mobile.locator("[data-inbox-list-scroll]")).toBeVisible({
           timeout: 20000,
         });
@@ -1102,6 +1144,7 @@ try {
       engines: versionedQuotes ? 1 : 2,
       viewportChecks: versionedQuotes ? 1 : 14,
       externalWrites: 0,
+      documentCancellations: documentCancellations.length,
     }),
   );
 } catch (error) {
@@ -1126,7 +1169,11 @@ try {
   ).catch(() => undefined);
   await writeFile(
     join(artifact, "browser-errors.json"),
-    JSON.stringify({ pageErrors, consoleErrors }, null, 2),
+    JSON.stringify(
+      { pageErrors, consoleErrors, documentCancellations },
+      null,
+      2,
+    ),
   ).catch(() => undefined);
   await browser?.close();
   if (next && next.exitCode === null) {
