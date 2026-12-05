@@ -1,8 +1,8 @@
 # API Route Index (apps/site)
 
-Generated from source. Fingerprint: `c03d59d14ab16baa`.
+Generated from source. Fingerprint: `2117b6f33157476e`.
 
-Routes discovered: 136
+Routes discovered: 137
 
 This index inventories exported HTTP handlers. It does not replace endpoint authentication, request-schema, response-schema, or side-effect documentation.
 
@@ -50,6 +50,7 @@ This index inventories exported HTTP handlers. It does not replace endpoint auth
 | GET | `/api/mobile/inbox/threads/[threadId]` | `apps/site/src/app/api/mobile/inbox/threads/[threadId]/route.ts` |
 | GET | `/api/mobile/me` | `apps/site/src/app/api/mobile/me/route.ts` |
 | POST | `/api/mobile/offline-media-queue-health` | `apps/site/src/app/api/mobile/offline-media-queue-health/route.ts` |
+| GET | `/api/mobile/offline-snapshots` | `apps/site/src/app/api/mobile/offline-snapshots/route.ts` |
 | POST | `/api/mobile/owner/payout-runs/refresh` | `apps/site/src/app/api/mobile/owner/payout-runs/refresh/route.ts` |
 | GET | `/api/mobile/owner/summary` | `apps/site/src/app/api/mobile/owner/summary/route.ts` |
 | GET | `/api/mobile/payments/received` | `apps/site/src/app/api/mobile/payments/received/route.ts` |
